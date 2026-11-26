@@ -9,6 +9,7 @@ analyzer:
     missing_return: error
   exclude:
     - "**/*.g.dart"
+    - "**/l10n/app_localizations*.dart"
     - "build/**"
 
 linter:

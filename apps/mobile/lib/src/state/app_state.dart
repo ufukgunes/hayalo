@@ -1,0 +1,280 @@
+import 'dart:math';
+
+import 'package:drift/drift.dart';
+import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart' show BuildContext;
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../data/content_catalog.dart';
+import '../data/database.dart';
+import '../data/photo_store.dart';
+
+/// SPEC §6: at most five child profiles.
+const int kMaxProfiles = 5;
+
+/// Plays step narration clips.
+abstract class Narrator {
+  Future<void> play(String assetKey);
+  Future<void> stop();
+}
+
+class SilentNarrator implements Narrator {
+  const SilentNarrator();
+
+  @override
+  Future<void> play(String assetKey) async {}
+
+  @override
+  Future<void> stop() async {}
+}
+
+/// Takes a photo of a drawing; returns JPEG bytes or `null` when cancelled.
+typedef PhotoCapture = Future<Uint8List?> Function(BuildContext context);
+
+// Provided by `bootstrap` (see bootstrap.dart).
+final databaseProvider = Provider<AppDatabase>(
+  (ref) => throw UnimplementedError('databaseProvider is not overridden'),
+);
+final contentProvider = Provider<ContentCatalog>(
+  (ref) => throw UnimplementedError('contentProvider is not overridden'),
+);
+final photoStoreProvider = Provider<PhotoStore>(
+  (ref) => throw UnimplementedError('photoStoreProvider is not overridden'),
+);
+final initialAppStateProvider = Provider<AppState>(
+  (ref) => throw UnimplementedError('initialAppStateProvider not overridden'),
+);
+final photoCaptureProvider = Provider<PhotoCapture>(
+  (ref) => throw UnimplementedError('photoCaptureProvider is not overridden'),
+);
+
+final narratorProvider = Provider<Narrator>((ref) => const SilentNarrator());
+final randomProvider = Provider<Random>((ref) => Random());
+final clockProvider = Provider<DateTime Function()>((ref) => DateTime.now);
+
+@immutable
+class AppState {
+  const AppState({
+    required this.settings,
+    this.profiles = const [],
+    this.activeProfileId,
+    this.progress = const {},
+    this.artworks = const [],
+  });
+
+  final AppSettings settings;
+  final List<ChildProfile> profiles;
+  final int? activeProfileId;
+
+  /// Stored progress of the active profile, by lesson id.
+  final Map<String, LessonProgress> progress;
+
+  /// Artworks of the active profile, newest first.
+  final List<Artwork> artworks;
+
+  ChildProfile? get activeProfile {
+    for (final p in profiles) {
+      if (p.id == activeProfileId) return p;
+    }
+    return null;
+  }
+
+  AppState copyWith({
+    AppSettings? settings,
+    List<ChildProfile>? profiles,
+    int? activeProfileId,
+    Map<String, LessonProgress>? progress,
+    List<Artwork>? artworks,
+  }) => AppState(
+    settings: settings ?? this.settings,
+    profiles: profiles ?? this.profiles,
+    activeProfileId: activeProfileId ?? this.activeProfileId,
+    progress: progress ?? this.progress,
+    artworks: artworks ?? this.artworks,
+  );
+}
+
+/// Loads what the first frame needs. With a single profile it is selected
+/// right away; with several the child picks one first.
+Future<AppState> loadAppState(AppDatabase db) async {
+  final settings = await db.loadSettings();
+  final profiles = await db.loadProfiles();
+  if (profiles.length != 1) {
+    return AppState(settings: settings, profiles: profiles);
+  }
+  final id = profiles.single.id;
+  return AppState(
+    settings: settings,
+    profiles: profiles,
+    activeProfileId: id,
+    progress: await db.loadProgress(id),
+    artworks: await db.loadArtworks(id),
+  );
+}
+
+/// Effective status of every lesson: a path unlocks one lesson at a time.
+Map<String, LessonStatus> lessonStatuses(
+  ContentCatalog content,
+  Map<String, LessonProgress> progress,
+) {
+  final out = <String, LessonStatus>{};
+  for (final path in content.paths) {
+    var previousDone = true;
+    for (final id in path.lessons) {
+      final stored = progress[id]?.status;
+      out[id] = switch (stored) {
+        LessonStatus.done => LessonStatus.done,
+        LessonStatus.inProgress => LessonStatus.inProgress,
+        _ => previousDone ? LessonStatus.available : LessonStatus.locked,
+      };
+      previousDone = stored == LessonStatus.done;
+    }
+  }
+  return out;
+}
+
+final appProvider = NotifierProvider<AppController, AppState>(
+  AppController.new,
+);
+
+/// All user data lives in memory for the active profile (it is tiny) and is
+/// written through to the database on every change.
+class AppController extends Notifier<AppState> {
+  @override
+  AppState build() => ref.watch(initialAppStateProvider);
+
+  AppDatabase get _db => ref.read(databaseProvider);
+  DateTime _now() => ref.read(clockProvider)();
+
+  Future<void> _settings(AppSettingsEntriesCompanion change) async {
+    state = state.copyWith(settings: await _db.updateSettings(change));
+  }
+
+  Future<void> setLocale(String locale) =>
+      _settings(AppSettingsEntriesCompanion(locale: Value(locale)));
+
+  Future<void> setSoundOn(bool on) =>
+      _settings(AppSettingsEntriesCompanion(soundOn: Value(on)));
+
+  Future<void> markCameraExplained() => _settings(
+    const AppSettingsEntriesCompanion(cameraExplained: Value(true)),
+  );
+
+  Future<void> completeOnboarding() =>
+      _settings(const AppSettingsEntriesCompanion(onboardingDone: Value(true)));
+
+  /// Creates a profile ([id] null) or updates one, and returns its id.
+  /// A new profile becomes the active one.
+  Future<int?> saveProfile({
+    required String name,
+    required String avatarId,
+    required String ageBand,
+    required bool leftHanded,
+    int? id,
+    List<String>? interests,
+  }) async {
+    final trimmed = name.trim();
+    if (trimmed.isEmpty) return null;
+    if (id == null) {
+      if (state.profiles.length >= kMaxProfiles) return null;
+      final newId = await _db
+          .into(_db.childProfiles)
+          .insert(
+            ChildProfilesCompanion.insert(
+              name: trimmed,
+              avatarId: avatarId,
+              ageBand: ageBand,
+              interests: interests ?? const [],
+              leftHanded: Value(leftHanded),
+              createdAt: _now(),
+            ),
+          );
+      state = AppState(
+        settings: state.settings,
+        profiles: await _db.loadProfiles(),
+        activeProfileId: newId,
+      );
+      return newId;
+    }
+    await (_db.update(_db.childProfiles)..where((p) => p.id.equals(id))).write(
+      ChildProfilesCompanion(
+        name: Value(trimmed),
+        avatarId: Value(avatarId),
+        ageBand: Value(ageBand),
+        leftHanded: Value(leftHanded),
+        interests: interests == null ? const Value.absent() : Value(interests),
+      ),
+    );
+    state = state.copyWith(profiles: await _db.loadProfiles());
+    return id;
+  }
+
+  Future<void> selectProfile(int id) async {
+    if (!state.profiles.any((p) => p.id == id)) return;
+    state = AppState(
+      settings: state.settings,
+      profiles: state.profiles,
+      activeProfileId: id,
+      progress: await _db.loadProgress(id),
+      artworks: await _db.loadArtworks(id),
+    );
+  }
+
+  /// Remembers how far the child got, so the lesson resumes there.
+  Future<void> recordStep(String lessonId, int stepsDone) async {
+    final profileId = state.activeProfileId;
+    if (profileId == null) return;
+    final current = state.progress[lessonId];
+    if (current?.status == LessonStatus.done) return;
+    if (current != null && current.stepsDone == stepsDone) return;
+    await _writeProgress(
+      LessonProgress(
+        profileId: profileId,
+        lessonId: lessonId,
+        status: LessonStatus.inProgress,
+        stepsDone: stepsDone,
+      ),
+    );
+  }
+
+  Future<void> completeLesson(String lessonId, int steps) async {
+    final profileId = state.activeProfileId;
+    if (profileId == null) return;
+    await _writeProgress(
+      LessonProgress(
+        profileId: profileId,
+        lessonId: lessonId,
+        status: LessonStatus.done,
+        stepsDone: steps,
+        // Keep the first completion date (needed for "then / now" later).
+        completedAt: state.progress[lessonId]?.completedAt ?? _now(),
+      ),
+    );
+  }
+
+  Future<void> _writeProgress(LessonProgress row) async {
+    await _db.into(_db.lessonProgressEntries).insertOnConflictUpdate(row);
+    state = state.copyWith(progress: {...state.progress, row.lessonId: row});
+  }
+
+  /// Stores a plain photo of a drawing in the active profile's gallery.
+  Future<Artwork?> addPhoto(Uint8List bytes, {String? lessonId}) async {
+    final profileId = state.activeProfileId;
+    if (profileId == null) return null;
+    final now = _now();
+    final path = ref.read(photoStoreProvider).save(profileId, bytes, now);
+    final id = await _db
+        .into(_db.artworks)
+        .insert(
+          ArtworksCompanion.insert(
+            profileId: profileId,
+            lessonId: Value(lessonId),
+            photoPath: path,
+            createdAt: now,
+          ),
+        );
+    final artworks = await _db.loadArtworks(profileId);
+    state = state.copyWith(artworks: artworks);
+    return artworks.firstWhere((a) => a.id == id);
+  }
+}

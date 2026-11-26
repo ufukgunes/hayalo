@@ -1,0 +1,88 @@
+{
+  "@@locale": "en",
+  "appTitle": "Kalemo",
+  "next": "Next",
+  "back": "Back",
+  "cancel": "Cancel",
+  "ok": "OK",
+  "save": "Save",
+  "close": "Close",
+
+  "onboardingLanguageTitle": "Choose your language",
+  "onboardingPaperTitle": "Grab paper and a pencil!",
+  "onboardingPaperBody": "Kalemo is used with real paper and a real pencil. Your child watches each step on the screen and draws it on paper.",
+  "onboardingProfileTitle": "Who is drawing?",
+  "onboardingInterestsTitle": "What do you like to draw?",
+  "onboardingInterestsHint": "Pick as many as you like.",
+  "onboardingStart": "Start drawing",
+
+  "interestSea": "Sea",
+  "interestAnimals": "Animals",
+  "interestCute": "Cute things",
+
+  "profileName": "Name",
+  "profileAvatar": "Pick a friend",
+  "profileAge": "Age",
+  "profileLeftHanded": "Left-handed",
+  "profileLeftHandedHint": "Drawings are mirrored so the drawing hand does not cover the lines.",
+  "profilePickTitle": "Who is drawing today?",
+  "profileAdd": "Add",
+  "profileEdit": "Edit profile",
+  "profileNew": "New profile",
+
+  "mapGallery": "My drawings",
+  "mapSwitchProfile": "Switch profile",
+  "mapLessonLocked": "Finish the drawing before this one first.",
+  "mapComingSoon": "New drawings are coming soon!",
+  "mapEmpty": "No drawings to learn yet.",
+
+  "playerStep": "{current} / {total}",
+  "@playerStep": {
+    "placeholders": {
+      "current": { "type": "int" },
+      "total": { "type": "int" }
+    }
+  },
+  "playerPrevious": "Previous step",
+  "playerNext": "Next step",
+  "playerReplay": "Show again",
+  "playerDone": "I'm done!",
+  "playerSoundOn": "Sound on",
+  "playerSoundOff": "Sound off",
+  "playerSpeed": "Speed",
+  "playerLessonMissing": "This drawing is not available.",
+
+  "doneTitle": "Great job, {name}!",
+  "@doneTitle": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "doneBody": "You finished your drawing. Shall we keep a photo of it?",
+  "doneTakePhoto": "Take a photo",
+  "doneBackToMap": "Back to the map",
+
+  "galleryTitle": "My drawings",
+  "galleryEmpty": "Your drawings will live here. Take a photo of one!",
+  "galleryAdd": "Add a photo",
+  "galleryFreeDrawing": "My own drawing",
+
+  "gateTitle": "Grown-ups only",
+  "gateBody": "Please ask a grown-up to solve this.",
+  "gateQuestion": "{a} × {b} = ?",
+  "@gateQuestion": {
+    "placeholders": {
+      "a": { "type": "int" },
+      "b": { "type": "int" }
+    }
+  },
+  "gateAnswer": "Answer",
+  "gateWrong": "That is not right. Try this one.",
+
+  "cameraExplainTitle": "Camera access",
+  "cameraExplainBody": "Kalemo uses the camera only to take photos of your child's drawings. Photos stay on this device and are never sent anywhere.",
+  "cameraExplainContinue": "Continue",
+  "cameraUnavailable": "The camera could not be opened. Check the camera permission in the device settings.",
+  "cameraHint": "Fit the whole paper inside the frame.",
+  "cameraShutter": "Take photo"
+}

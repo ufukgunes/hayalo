@@ -1,0 +1,25 @@
+import 'package:drift_flutter/drift_flutter.dart';
+import 'package:flutter/widgets.dart';
+import 'package:path_provider/path_provider.dart';
+
+import 'src/app.dart';
+import 'src/data/database.dart';
+import 'src/data/narrator.dart';
+import 'src/ui/camera_screen.dart';
+
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  // Database and photos both live in the app documents directory, which the
+  // platform backs up (SPEC §7). Nothing leaves the device.
+  final environment = await AppEnvironment.load(
+    database: AppDatabase(driftDatabase(name: 'kalemo')),
+    photoRoot: await getApplicationDocumentsDirectory(),
+  );
+  runApp(
+    KalemoApp(
+      environment: environment,
+      capture: captureWithCamera,
+      narrator: JustAudioNarrator(),
+    ),
+  );
+}

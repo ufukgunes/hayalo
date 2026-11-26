@@ -1,0 +1,21 @@
+name: kalemo_content
+description: Kalemo lesson content, bundled into the mobile app as assets.
+publish_to: none
+version: 0.1.0
+resolution: workspace
+
+environment:
+  sdk: ^3.10.0
+  flutter: ">=3.38.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+# Flutter does not recurse into asset folders: list every lesson folder (and
+# its audio/<lang>/ folders). apps/mobile/test/content_bundle_test.dart fails
+# when a lesson on disk is missing here.
+flutter:
+  assets:
+    - paths.json
+    - lessons/sea/fish_01/

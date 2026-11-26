@@ -1,0 +1,193 @@
+import 'dart:convert';
+import 'dart:io';
+import 'dart:ui' as ui;
+
+import 'package:drift/native.dart';
+import 'package:flutter/rendering.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:kalemo/src/app.dart';
+import 'package:kalemo/src/data/content_catalog.dart';
+import 'package:kalemo/src/data/database.dart';
+import 'package:kalemo/src/state/app_state.dart';
+import 'package:material_ui/material_ui.dart';
+
+const String fishDir = '../../content/lessons/sea/fish_01';
+
+String fishSource() => File('$fishDir/lesson.json').readAsStringSync();
+
+/// The fish lesson under another id/title: enough to fill a test map.
+String lessonSource(String id, String title, {int order = 1}) {
+  final json = jsonDecode(fishSource()) as Map<String, Object?>;
+  json['id'] = id;
+  json['path'] = id.split('.').first;
+  json['order'] = order;
+  json['title'] = {'tr': title, 'en': '$title (en)'};
+  return jsonEncode(json);
+}
+
+/// Two paths: sea (3 lessons) and animals (2 lessons).
+ContentCatalog testCatalog() {
+  const paths = {
+    'sea': ['sea.fish_01', 'sea.crab_01', 'sea.whale_01'],
+    'animals': ['animals.cat_01', 'animals.dog_01'],
+  };
+  final sources = <String, String>{};
+  for (final ids in paths.values) {
+    for (final (i, id) in ids.indexed) {
+      sources[id] = lessonSource(id, id.split('.').last, order: i + 1);
+    }
+  }
+  return ContentCatalog.fromSources(
+    jsonEncode({
+      'schema': 1,
+      'paths': [
+        {
+          'id': 'sea',
+          'order': 1,
+          'title': {'tr': 'Deniz', 'en': 'Sea'},
+          'scene': 'ocean',
+          'lessons': paths['sea'],
+        },
+        {
+          'id': 'animals',
+          'order': 2,
+          'title': {'tr': 'Hayvanlar', 'en': 'Animals'},
+          'scene': 'forest',
+          'lessons': paths['animals'],
+        },
+      ],
+    }),
+    sources,
+  );
+}
+
+class FakeNarrator implements Narrator {
+  final List<String> played = [];
+  int stops = 0;
+
+  @override
+  Future<void> play(String assetKey) async => played.add(assetKey);
+
+  @override
+  Future<void> stop() async => stops++;
+}
+
+/// A real photo from the synthetic pipeline set.
+Uint8List samplePhoto() =>
+    File('../../test_assets/photos/fish_01_marker_clean.jpg').readAsBytesSync();
+
+class TestApp {
+  TestApp(this.database, this.photoRoot, this.content);
+
+  final AppDatabase database;
+  final Directory photoRoot;
+  final ContentCatalog content;
+  final FakeNarrator narrator = FakeNarrator();
+  int captures = 0;
+
+  /// Logical screen size (a phone by default).
+  Size screen = const Size(390, 844);
+
+  /// What the fake camera returns; `null` simulates a cancelled capture.
+  Uint8List? photo = samplePhoto();
+
+  /// Starts (or, called again, restarts) the app on a phone-sized screen.
+  Future<void> pump(WidgetTester tester) async {
+    tester.view.physicalSize = screen;
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final environment = await AppEnvironment.load(
+      database: database,
+      photoRoot: photoRoot,
+      content: content,
+    );
+    await tester.pumpWidget(
+      RepaintBoundary(
+        key: const Key('shot'),
+        child: KalemoApp(
+          key: UniqueKey(),
+          environment: environment,
+          narrator: narrator,
+          capture: (_) async {
+            captures++;
+            return photo;
+          },
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+  }
+}
+
+TestApp createTestApp({ContentCatalog? content}) {
+  final database = AppDatabase(NativeDatabase.memory());
+  final photoRoot = Directory.systemTemp.createTempSync('kalemo_test_');
+  addTearDown(() async {
+    await database.close();
+    try {
+      photoRoot.deleteSync(recursive: true);
+    } on FileSystemException {
+      // Windows: a thumbnail may still be open in the image decoder.
+    }
+  });
+  return TestApp(database, photoRoot, content ?? testCatalog());
+}
+
+Future<void> tapKey(WidgetTester tester, String key) async {
+  final finder = find.byKey(Key(key));
+  await tester.ensureVisible(finder);
+  await tester.pumpAndSettle();
+  await tester.tap(finder);
+  await tester.pumpAndSettle();
+}
+
+/// Solves the parental gate that is currently on screen.
+Future<void> passGate(WidgetTester tester) async {
+  final question = tester
+      .widget<Text>(find.byKey(const Key('gate-question')))
+      .data!;
+  final m = RegExp(r'(\d+) × (\d+)').firstMatch(question)!;
+  final answer = int.parse(m.group(1)!) * int.parse(m.group(2)!);
+  await tester.enterText(find.byKey(const Key('gate-answer')), '$answer');
+  await tester.tap(find.byKey(const Key('gate-ok')));
+  await tester.pumpAndSettle();
+}
+
+/// Real fonts make the screenshots in `build/screens/` readable; without
+/// them the tests still pass, text just renders as boxes.
+Future<void> loadFonts() async {
+  Future<void> load(String family, List<String> candidates) async {
+    for (final path in candidates) {
+      final file = File(path);
+      if (!file.existsSync()) continue;
+      final bytes = file.readAsBytesSync();
+      await (FontLoader(
+        family,
+      )..addFont(Future.value(ByteData.sublistView(bytes)))).load();
+      return;
+    }
+  }
+
+  final flutterRoot = Platform.environment['FLUTTER_ROOT'] ?? '';
+  await load('Roboto', [
+    'C:/Windows/Fonts/segoeui.ttf',
+    '/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf',
+  ]);
+  await load('MaterialIcons', [
+    '$flutterRoot/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf',
+  ]);
+}
+
+Future<void> screenshot(WidgetTester tester, String name) async {
+  final boundary = tester.renderObject<RenderRepaintBoundary>(
+    find.byKey(const Key('shot')),
+  );
+  await tester.runAsync(() async {
+    final image = await boundary.toImage();
+    final png = await image.toByteData(format: ui.ImageByteFormat.png);
+    Directory('build/screens').createSync(recursive: true);
+    File('build/screens/$name.png').writeAsBytesSync(png!.buffer.asUint8List());
+    image.dispose();
+  });
+}

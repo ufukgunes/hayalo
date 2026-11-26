@@ -40,6 +40,12 @@ jobs:
       - name: Build studio (web)
         working-directory: apps/studio
         run: flutter build web
+      - name: Analyze mobile
+        working-directory: apps/mobile
+        run: flutter analyze
+      - name: Test mobile
+        working-directory: apps/mobile
+        run: flutter test
       - name: Upload golden failures
         if: failure()
         uses: actions/upload-artifact@v4

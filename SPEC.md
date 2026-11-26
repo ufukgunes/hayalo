@@ -291,9 +291,22 @@ Studio notları:
 - Elle düzenlenen derslerde şablonu yenilemek için: `dart run packages/lesson_core/tool/rebuild_templates.dart`.
 
 **Faz 2 — Mobil çekirdek (hafta 3–5)**
-- [ ] Onboarding, profiller, yol haritası, ders oynatıcı (ses, hız, adım kontrolü).
-- [ ] Galeri: düz fotoğraf ekleme.
-- [ ] tr/en ARB, tüm stringler yerelleştirilmiş.
+- [x] Onboarding, profiller, yol haritası, ders oynatıcı (ses, hız, adım kontrolü).
+- [x] Galeri: düz fotoğraf ekleme.
+- [x] tr/en ARB, tüm stringler yerelleştirilmiş.
+
+Faz 2 notları:
+- Doğrulama: widget testleri (bellek içi veritabanı, sahte kamera/ses) + Android emülatöründe (API 35) elle uçtan uca: onboarding → ders → Bitirdim → açıklama → ebeveyn kapısı → sistem kamera izni → çekim → galeri → yeniden açılışta ilerleme duruyor. **Gerçek telefonda ve iOS'ta denenmedi; ses çalma denenmedi** (içerikte henüz ses dosyası yok).
+- Oynatıcı her adımı bir kez oynatır ve çocuğun çizmesini bekler (otomatik ilerlemez). Yarıda bırakılan ders kaldığı adımdan devam eder.
+- Kilit = sıra kilidi: her yolun ilk dersi açık, sonraki bir önceki bitince açılır. Ücretli içerik kilidi (§8) Faz 5'te eklenir.
+- Ebeveyn kapısı (iki basamaklı çarpma) öne çekildi: kamera izni ve profil ekleme/düzenleme şimdiden kapının arkasında (§9). Kapının "sayıyı yazıyla gir" çeşidi ve ayarlar ekranı Faz 5'te.
+- Kamera ilk kullanımda: açıklama → ebeveyn kapısı → sistem izni. Fotoğraflar belgeler dizininde, veritabanında göreli yol saklanır.
+- İlgi alanları sabit üç kart (`sea`, `animals`, `cute`): planlanan yolların kimlikleri. Seçilen yollar haritada üstte gelir; ilk ders seçilen ilk yoldan açılır.
+- "Bitirdim" şimdilik tebrik + fotoğraf çekme ekranına gider; canlanma ekranı Faz 3'te bunun yerini alır. "AR modu" butonu Faz 4'te eklenir.
+- Tablolar: §7'den yalnızca bu fazda kullanılanlar (`ChildProfile`, `LessonProgress`, `Artwork`, `AppSettings` + `cameraExplained`). Diğerleri kendi fazlarında, drift migration ile.
+- İçerik `content/` klasöründen Flutter asset paketi (`kalemo_content`) olarak gömülür; kopya yok. Her ders klasörü `content/pubspec.yaml`'a eklenir (test denetler).
+- Avatarlar ve ilgi kartları emoji, maskot kodla çizilmiş yer tutucu (§13).
+- Dil seçimi onboarding'de; sonradan değiştirme Faz 5 ayarlarında.
 
 **Faz 3 — Canlanma pipeline'ı (hafta 5–8)**
 - [ ] §5 adım 1–9. `swim`, `hop`, `wiggle`, `sticker` presetleri.
