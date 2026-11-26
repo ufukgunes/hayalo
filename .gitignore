@@ -1,0 +1,17 @@
+# Dart / Flutter
+.dart_tool/
+.packages
+build/
+pubspec_overrides.yaml
+coverage/
+*.iml
+.idea/
+.flutter-plugins
+.flutter-plugins-dependencies
+
+# Golden test failure output
+**/test/**/failures/
+
+# OS
+.DS_Store
+Thumbs.db

@@ -1,0 +1,337 @@
+# SPEC — Kalemo: Çocuk Çizim Uygulaması
+
+> Bu dosya Claude Code için tek doğruluk kaynağıdır. Repo köküne `SPEC.md` olarak koy.
+> `CLAUDE.md` içine şu satırı ekle: `Her oturumda önce SPEC.md'yi oku. Fazları sırayla uygula.`
+> Hazırlanma tarihi: 2026-11-25 · Sahip: Ufuk Güneş (Güneş Labs)
+
+---
+
+## 0. Claude Code için çalışma kuralları
+
+1. **Ücretli servis yok.** Backend, BaaS (Firebase vb.), RevenueCat, analytics, crash-reporting, reklam SDK'sı, bulut AI API'si **eklenmez**. Yeni bir bağımlılık ağ erişimi yapıyorsa önce sor.
+2. **Uygulama tamamen offline çalışır.** Tek ağ trafiği: mağaza satın alma API'leri ve (Faz 7'de) statik içerik paketlerinin HTTPS GET ile indirilmesi. Hiçbir istekte kullanıcı/cihaz kimliği gönderilmez.
+3. **Çocuk güvenliği kuralları (Apple Kids / Google Families) her kararda önceliklidir.** Bkz. §9.
+4. Kod, yorumlar, commit mesajları İngilizce. Kullanıcıya görünen tüm metinler ARB/ders JSON'undan gelir (hard-coded string yok).
+5. Her faz ayrı branch + PR. Bitti demeden önce: `flutter analyze` temiz, `flutter test` yeşil, ilgili kabul kriterleri tek tek işaretli.
+6. Simply Draw'un ders, karakter, görsel veya metinleri **kopyalanmaz.** Akış ve psikoloji örnek alınabilir, içerik özgündür. Lisanslı karakter (Disney, Pokémon vb.) yok.
+7. Belirsizlikte en basit, offline, bağımlılıksız çözümü seç ve PR açıklamasında belirt.
+
+---
+
+## 1. Ürün özeti
+
+- **Ne:** 6–10 yaş çocuklara kâğıt-kalemle adım adım çizim öğreten mobil uygulama (iOS + Android). *(Yaş bandı varsayımdır; değişirse §13'e bak.)*
+- **Ad:** Kalemo (kök: "kalem"). Maskot da Kalemo adında, gülümseyen bir kalem karakteri.
+- **Konum cümlesi:** "Çiz, canlansın." Çocuk kâğıda çizer, fotoğrafını çeker, çizimi ekranda canlanıp hareket eder.
+- **Ödeme yapan:** Ebeveyn. Uygulama ekransız öğrenmeyi ve görünür gelişimi satar.
+- **Farklılaştırıcılar:** (1) **her** çizimin canlanması — ders dışı ve boyalı çizimler dahil, (2) Benim Dünyam + gölge koleksiyonu (çizdikçe dolan dünya), (3) ebeveyn gelişim paneli ("o zaman / şimdi"), (4) yerel kültür içeriği + çok dil, (5) uygun fiyat. AR iz modu ve solak modu destekleyici özelliklerdir; pazarlamanın merkezi canlanma ve dünyadır.
+- **İş modeli:** Abonelik + ömür boyu satın alma. Reklam yok. Reklam bütçesi yok; büyüme organik (§11).
+
+---
+
+## 2. Teknoloji yığını
+
+| Alan | Seçim | Not |
+|---|---|---|
+| Framework | Flutter stable (≥ 3.38), Dart ≥ 3.10 | iOS + Android + (studio için) web |
+| State | Riverpod | |
+| Routing | go_router | |
+| Yerel DB | drift (SQLite) | Tüm kullanıcı verisi cihazda |
+| i18n | `flutter gen-l10n` (ARB) | Lansman: `tr`, `en` |
+| Kamera | `camera` | Çekim + AR önizleme |
+| Görüntü işleme | `opencv_dart` **v2.x** (Apache-2.0, FFI) | v1.x Flutter < 3.38 içindir; v2 kullan. Web'de çalışmaz (studio'da gerekmez) |
+| Çizim/animasyon | `CustomPainter`, `Canvas.drawVertices` + `ImageShader` | Mesh deformasyonu |
+| Satın alma | `in_app_purchase` (+ `_storekit`, `_android`) | StoreKit 2 doğrulaması cihazda. Üçüncü parti "local verify" paketleri **kullanılmaz** |
+| Ses | `just_audio` | Adım seslendirmeleri |
+| Bildirim | `flutter_local_notifications` | Günlük görev (v1.1) |
+| PDF | `pdf` | Sanat kitabı, çalışma sayfası |
+| Paylaşım | `share_plus` | Sadece ebeveyn kapısı arkasında |
+| Video dışa aktarma | Platform channel: iOS `AVAssetWriter`, Android `MediaCodec`+`MediaMuxer` | ffmpeg_kit kullanma. MVP'de animasyonlu GIF yedeği (`image` paketi) |
+
+---
+
+## 3. Repo yapısı (monorepo)
+
+```
+/apps/mobile            Flutter iOS+Android uygulaması
+/apps/studio            Flutter web — ders üretim aracı (authoring tool), sadece geliştirici kullanır
+/packages/lesson_core   Paylaşılan: modeller, JSON şema, stroke renderer, mesh deform, animasyon presetleri
+/packages/paper_pipeline  Kâğıt fotoğrafı → doku + maske + hizalama + kademe (§5), opencv_dart
+/tools/photo_gen        Python — sentetik test fotoğrafı ve GIF üretici (sadece geliştirme)
+/tools/site_gen         Dart CLI — dersten statik SEO sitesi üretir (Faz 7)
+/content/lessons/<path>/<lesson_id>/   lesson.json, anim.json, audio/<lang>/*.m4a, thumb.png
+/content/paths.json     Yolların sırası ve meta verisi
+/site                   site_gen çıktısı (GitHub Pages)
+/test_assets/photos     Pipeline testleri için örnek kâğıt fotoğrafları
+SPEC.md, CLAUDE.md
+```
+
+---
+
+## 4. Ders formatı (`lesson_core`)
+
+Tüm koordinatlar **0–1000 normalize** kare tuvalde. Çizgiler nokta dizisi olarak saklanır (animasyonu kolay, boyutu küçük).
+
+```jsonc
+// content/lessons/sea/fish_01/lesson.json
+{
+  "schema": 1,
+  "id": "sea.fish_01",
+  "path": "sea",
+  "order": 1,
+  "difficulty": 1,              // 1–5
+  "ageMin": 5,
+  "free": true,                 // ilk ders ücretsiz
+  "title": { "tr": "Balık", "en": "Fish" },
+  "skills": ["oval", "triangle", "pattern"],
+  "steps": [
+    {
+      "id": "s1",
+      "instruction": { "tr": "Büyük bir yumurta şekli çiz.", "en": "Draw a big egg shape." },
+      "audio": { "tr": "audio/tr/s1.m4a", "en": "audio/en/s1.m4a" },
+      "strokes": [
+        { "points": [[300,500],[320,420]], "width": 8, "tool": "pencil" }
+      ],
+      "durationMs": 2500
+    }
+  ],
+  "template": {
+    "silhouette": [[...]],      // final çizimin dış hattı (otomatik üretilir)
+    "bbox": [180, 300, 820, 700]
+  },
+  "animation": "anim.json"
+}
+```
+
+```jsonc
+// anim.json — çizimin nasıl canlanacağı
+{
+  "schema": 1,
+  "preset": "swim",             // swim | hop | walk | fly | wiggle | spin | sticker
+  "regions": [                  // opsiyonel: preset'in parçalara uygulanması
+    { "id": "tail", "polygon": [[...]], "motion": "flap", "pivot": [760, 500] }
+  ],
+  "params": { "amplitude": 0.08, "speed": 1.0 },
+  "scene": "ocean"              // Benim Dünyam'da hangi sahneye gider
+}
+```
+
+**Animasyon presetleri (kemik/rig gerekmez):**
+- `swim`: x ekseni boyunca sinüs dalgası mesh deformasyonu + yatay süzülme
+- `hop`: squash & stretch + zıplama eğrisi
+- `walk`: bacak bölgeleri pivot etrafında salınım + gövde sallanması
+- `fly`: kanat bölgeleri flap + yukarı-aşağı süzülme
+- `wiggle`: genel jöle titreşimi (sevimli nesneler)
+- `spin`: dönme + parıltı
+- `sticker`: **yedek** — çizim sabit, hafif sallanma + parıltı efekti (hizalama başarısızsa)
+
+Şema `lesson_core` içinde Dart modelleri + JSON doğrulama ile tanımlanır. Bilinmeyen `schema` versiyonu dersi gizler, uygulamayı çökertmez.
+
+**Yardımcı çizgiler ve adım modları (schema 1):**
+- Çizgi `kind`: `line` (varsayılan) | `guide`. Yardımcı çizgiler (orta hat, oran çizgisi) soluk çizilir; final çizime, şablona, silüete ve bbox'a dahil edilmez.
+- Adım `mode`: `draw` (varsayılan, ≥1 çizgi) | `eraseGuides` (çizgisiz; önceki yardımcı çizgiler oynatıcıda solarak silinir) | `freeform` (çizgisiz; "kendi desenini ekle" — her çocuğun çizimi farklı olur).
+- Doğrulayıcı uyarır: silinmeyen yardımcı çizgi, yardımcısı olmayan silme adımı.
+- Her dersin son adımı tercihen `freeform` olur.
+
+**Solak modu:** renderer `mirrored` stili ile dersi yatay aynalar (oynatıcı + AR). Ayar profil başınadır.
+
+---
+
+## 5. Kâğıttan animasyona pipeline (en kritik özellik)
+
+Tamamı cihazda, `opencv_dart` ile. Hedef süre: orta seviye bir telefonda < 2 sn.
+
+1. **Çekim:** Kamera ekranında kâğıt çerçevesi rehberi. Odak + flaş kapalı.
+2. **Kâğıt tespiti:** gri tonlama, blur, Canny, en büyük 4 köşeli kontur. Bulunamazsa kullanıcıya rehberli manuel köşe ayarı.
+3. **Perspektif düzeltme:** `warpPerspective`; kâğıdın en-boy oranı korunur, uzun kenar 1000 px.
+4. **Mürekkep çıkarma:** adaptive threshold, morfolojik temizlik → çizgi maskesi. Ardından **dış kontur doldurulur** (iç boşluklar dahil): boyanmış çizimler renkleriyle birlikte canlanır, sadece çizgi değil.
+5. **Şablona hizalama:** mürekkep bbox ile `template.bbox` arasında benzerlik dönüşümü (ölçek + öteleme). Hizalama skoru = maske ile şablon silüeti IoU.
+6. **Doku:** düzeltilmiş fotoğraf, dolu maske ile kesilir. Arka plan şeffaf PNG olarak kaydedilir.
+7. **Mesh:** **çocuğun kendi dolu maskesi** içinde üçgenlenmiş grid (≈ 20×20) — şablon silüeti değil. Bölgeler `anim.json`'dan, hizalama dönüşümüyle çocuğun çizimine taşınır.
+8. **Oynatma:** preset her karede vertex'leri deforme eder. `Canvas.drawVertices` + `ImageShader(texture)`.
+9. **Kademeli yedek (çocuğa asla hata gösterilmez):**
+   - IoU ≥ eşik (başlangıç 0.35) → preset + bölgeler (ör. kuyruk ayrıca çırpar).
+   - IoU < eşik ama maske sağlıklı → **aynı preset, bölgesiz** (tüm gövdeye uygulanır; hizalama gerektirmez).
+   - Maske yok/çok küçük → `sticker`.
+10. **Serbest çizim:** ders dışı çizimlerde 2–4, 6–8 aynen çalışır; şablon yoktur, varsayılan preset `wiggle` (Benim Dünyam'da `room`). Ders içeriği olmadan da her çizim canlanır.
+
+Kabul kriteri: `test_assets/photos` içindeki en az 20 örnek fotoğrafta (farklı ışık, açı, kalem, boyalı/boyasız) pipeline çökmez; ≥ %70'inde bölgeli preset, ≥ %90'ında en az bölgesiz preset çalışır.
+
+---
+
+## 6. Ekranlar
+
+**Çocuk alanı**
+1. **Profil seç:** avatar ızgarası (en fazla 5 profil).
+2. **Ana ekran / yol haritası:** yollar ve dersler adacık haritası olarak. Kilitli dersler kilit ikonuyla.
+3. **Ders oynatıcı:** mevcut adımın çizgi animasyonu (önceki adımlar gri, yeni çizgiler renkli). İleri/geri, tekrar oynat, hız (0.5×/1×/1.5×), ses aç/kapa, "AR modu" butonu, "Bitirdim" butonu.
+4. **AR iz modu:** kamera önizleme + ders çizgileri yarı saydam katman. Opaklık kaydırıcısı, kilitle, adım ileri/geri. Kullanım ipucu: "telefonu bir bardağa yasla".
+5. **Çekim:** §5 adım 1–2.
+6. **Canlanma ekranı (wow anı):** konfeti, çizim canlanıyor, maskot övgüsü. Butonlar: "Dünyama ekle", "Tekrar çiz", (ebeveyn kapısı) "Paylaş".
+7. **Benim Dünyam:** sahneler (okyanus, orman, gökyüzü, oda). Çizilen karakterler preset'leriyle dolaşır. Dokununca zıplar. **Gölge koleksiyonu:** sahnede henüz çizilmemiş ders karakterleri soluk gölge olarak durur; gölgeye dokunmak o dersi açar (kilitliyse kilit gösterir). Tamamlanma hissi = tutma.
+8. **Galeri (Journal):** tüm çizimler, tarih sırası. Ders dışı çizimler de kameradan eklenebilir ve canlanır (§5 adım 10).
+
+**Ebeveyn alanı (her girişte ebeveyn kapısı)**
+9. **Ebeveyn paneli:** profil başına tamamlanan ders, öğrenilen beceriler (`skills`), haftalık süre, son çizimler. **"O zaman / şimdi":** aynı ders ≥ 30 gün arayla tekrar çizildiyse ilk ve son çizim yan yana (görünür gelişimin kanıtı). Ders tekrarına uygun dersler haritada "tekrar dene" rozeti alır.
+10. **Abonelik / paywall:** §8.
+11. **Ayarlar:** profiller (solak modu dahil), dil, ses, bildirimler, satın almaları geri yükle, gizlilik politikası linki, değerlendirme.
+12. **Onboarding (ilk açılış, ebeveynle):** dil → "bu uygulama kâğıt ve kalemle kullanılır" → çocuk profili (ad, avatar, yaş bandı) → ilgi alanı seçimi (3 kart) → ilk ders.
+
+**Ebeveyn kapısı:** rastgele iki basamaklı çarpma veya "3 basamaklı sayıyı yazıyla verilen haliyle gir". Satın alma, dış link, paylaşım, ayarlar, değerlendirme isteği ve izin istekleri hep kapının arkasında.
+
+---
+
+## 7. Veri modeli (drift)
+
+```
+ChildProfile(id, name, avatarId, ageBand, interests[], leftHanded, createdAt)
+LessonProgress(profileId, lessonId, status[locked|available|in_progress|done], stepsDone, completedAt)
+Artwork(id, profileId, lessonId?, photoPath, texturePath, maskPath, alignScore, preset, createdAt)
+WorldItem(artworkId, sceneId, x, y, scale)
+ParentStats(profileId, date, minutes, lessonsDone)          // panel için günlük özet
+Entitlement(productId, state, expiresAt?, lastVerifiedAt)   // mağazadan doğrulanmış önbellek
+FreeLessonGrant(weekKey, lessonId)                          // haftalık ücretsiz ders
+AppSettings(locale, soundOn, notificationsOn, onboardingDone)
+```
+
+Fotoğraflar uygulama belgeler dizininde. Yedekleme: iOS'ta iCloud cihaz yedeği, Android'de Auto Backup. Ayrı sunucu yok.
+
+---
+
+## 8. Satın alma ve paywall
+
+**Ürünler (aile, 5 profil)**
+
+| Product ID | Tür | ABD fiyatı |
+|---|---|---|
+| `family_yearly` | Otomatik yenilenen abonelik, 3 gün deneme | 39,99 $ |
+| `family_monthly` | Otomatik yenilenen abonelik | 7,99 $ |
+| `family_lifetime` | Non-consumable | 79,99 $ |
+
+- Fiyatlar mağaza panelinden yönetilir. TR, BR, IN, ID, EG için elle düşük bölgesel fiyat (kod değişikliği gerekmez).
+- **Ücretsiz içerik:** her yolun ilk dersi + haftada 1 dönen ücretsiz ders (`weekKey` = ISO hafta).
+- **Paywall zamanı:** ilk dersin canlanma ekranından sonra, ebeveyn kapısıyla, ebeveyne yönelik metinle ("Çocuğunuz ilk çizimini bitirdi"). Kapatılabilir; çocuk ücretsiz içerikle devam eder.
+- **Doğrulama:** iOS'ta StoreKit 2'nin yerleşik doğrulaması (`unverified` = geçersiz). Android'de Play Billing purchase state + acknowledge. Sunucu yok. Korsanlık riski bilinçli olarak kabul edilir.
+- **Geri yükleme** ayarlarda. Offer code desteği (StoreKit 2, `in_app_purchase_storekit` ≥ 0.4.9).
+- Test: Xcode StoreKit Configuration dosyası + Play internal testing.
+
+---
+
+## 9. Uyum ve gizlilik (zorunlu)
+
+- Apple **Kids kategorisi** (yaş bandı §1). Üçüncü parti analitik/reklam yok, üçüncü taraflara veri yok. Dış link, satın alma ve izinler ebeveyn kapısı arkasında.
+- Google Play **Families** politikası: doğru hedef yaş, gizlilik politikası, çocuklara uygun olmayan API yok.
+- Kamera izni istenmeden önce ebeveyn kapısı ve açıklama ekranı.
+- Mağaza gizlilik etiketleri: "Veri toplanmıyor".
+- Gizlilik politikası ve destek sayfası `/site` altında statik sayfa.
+- Mağaza metninde "ücretsiz" değil, "ilk ders ücretsiz" ifadesi.
+
+---
+
+## 10. Studio (ders üretim aracı) — `apps/studio`
+
+Sadece geliştirici kullanır, Flutter web, lokal çalışır (`flutter run -d chrome`). Hedef: **bir ders 1–2 saatte** hazır olmalı.
+
+- Tuval: fare/kalem ile çizim, basınçtan kalınlık. Çizgiler kaydedilir, geri al/yinele.
+- Çizgileri adımlara grupla, sürükle-bırak sırala, adım başına süre.
+- Adım talimatları: her dil için metin alanı. "Eksik çeviriler" uyarısı.
+- Önizleme: `lesson_core` renderer ile birebir aynı oynatma.
+- Silüet ve bbox otomatik üretimi (son adımın birleşik hattı).
+- `anim.json` editörü: preset seç, bölge poligonu çiz, pivot koy, canlı önizleme (örnek bir "çocuk çizimi" dokusuyla).
+- SVG içe aktarma (Inkscape'te çizilen katmanlardan adım üretme).
+- Dışa aktar: `content/lessons/...` klasörüne JSON + thumbnail PNG.
+- Seslendirme: dosya yükleme alanı. Kayıt dışarıda yapılır.
+
+---
+
+## 11. Büyüme özellikleri (koda dökülenler)
+
+- **Paylaşılabilir video:** canlanan çizim, 5 sn dikey MP4 (yedek: GIF), köşede küçük logo + "çiz, canlansın". Ebeveyn kapısı arkasında.
+- **Değerlendirme isteği:** 3. başarılı canlanmadan sonra, ebeveyn kapısıyla, sistemin kendi penceresi (`in_app_review`).
+- **In-App Events içerikleri:** sezonluk ders paketleri JSON'da `season` alanıyla (23 Nisan, yaz kampı, yılbaşı).
+- **Portföy kartı:** ebeveyn panelinde Güneş Labs'in diğer çocuk uygulamaları (statik liste, mağaza linki, kapı arkasında).
+- **SEO sitesi (Faz 7):** `tools/site_gen` her ders × her dil için statik HTML üretir: adım SVG'leri, yazdırılabilir PDF, mağaza butonları, `hreflang`, sitemap. GitHub Pages'e deploy.
+
+---
+
+## 12. Fazlar ve kabul kriterleri
+
+**Faz 0 — İskelet (hafta 1)**
+- [x] Monorepo, melos veya basit workspace, ortak lint, GitHub Actions (analyze + test).
+- [x] `lesson_core`: modeller, JSON parse/validate, stroke renderer, golden testler.
+- [x] 1 örnek ders (`sea.fish_01`) elle yazılmış JSON.
+- [x] Yardımcı çizgi / adım modları / ayna (§4).
+
+**Faz 0.5 — Pipeline denemesi (spike, 2–3 gün)** — Studio'dan önce en büyük riski ölç.
+- [x] 20 **sentetik** test fotoğrafı (`tools/photo_gen`; boyalı/boyasız, loş, gölge, perspektif, çizgili/kareli defter, minik/dev, şablona benzemeyen). Gerçek değerler `manifest.json`'da.
+- [ ] **Açık:** ≥ 10 gerçek çocuk çizimi fotoğrafıyla tekrar ölçüm. Sentetik sonuçlar gerçek çizimler için kanıt değildir.
+- [x] `packages/paper_pipeline`: `opencv_dart` ile §5 adım 2–6, Windows'ta `flutter test` altında. Çıktı: düzeltilmiş görüntü, dolu maske, doku, IoU, kademe.
+- [x] `lesson_core`: mesh (çocuğun maskesinden) + `swim` + bölge bağlama + `DrawingPainter`. Önizleme: kare dizisi → GIF (`build/swim/`).
+- **Sonuç (sentetik set):** 20/20 bölgeli preset, kâğıt köşe hatası < %0,7, masaüstünde 35–75 ms/fotoğraf (telefonda ölçülmedi).
+
+**Denemeden çıkan kararlar (§5'e uygulanır):**
+- Kâğıt 1000×1000 kareye zorlanmaz; **kâğıdın kendi en-boy oranı** korunur (uzun kenar 1000). Kare, çizimi ezer.
+- Kâğıt = en büyük dörtgen değil; **büyük + parlak + düz renkli** dörtgen (desenli masa örtüsünde en büyük dörtgen yanlış çıkıyor). Kenar (Canny) ve parlaklık adayları birlikte puanlanır.
+- Mürekkep = koyu çizgi (adaptive threshold) **veya** kâğıttan belirgin doygun renk. Defter çizgileri yalnızca *ince* çizgilerden ayıklanır (boyalı alanlar uzun düz çizgi sanılmasın).
+- Dolgu kademeli: 9/21/41 px kapama; kontur hâlâ açıksa dış bükey zarf (`hull`).
+- Hizalama üç adaydan en iyi IoU: `similarity` (SPEC'teki), `stretch` (x/y ayrı ölçek: yanlış oranlı çizimler), `rotated` (ana eksen dönmesi: eğik çizilmiş balık). Dalga, hizalamadan gelen gövde ekseni boyunca ilerler.
+- Işık normalizasyonu: çıplak kâğıttan aydınlatma tahmini bölünür; loş/gölgeli fotoğrafta bile çizimin içi beyaz kalır.
+- Animasyon frekansları 0,5 Hz'in katları: 2 sn'de kusursuz döngü (video/GIF dışa aktarma için).
+- Bilinen kusurlar: kareli defterde kuyruk ucunda küçük diş artıkları; açık konturlu çizimde zarf içinde boş kâğıt üçgenleri.
+
+**Faz 1 — Studio MVP (hafta 2–3)**
+- [ ] Çiz → adımlara böl → talimat (tr/en) → önizle → dışa aktar akışı uçtan uca çalışıyor.
+- [ ] Silüet/bbox otomatik. `anim.json` preset + bölge editörü.
+
+**Faz 2 — Mobil çekirdek (hafta 3–5)**
+- [ ] Onboarding, profiller, yol haritası, ders oynatıcı (ses, hız, adım kontrolü).
+- [ ] Galeri: düz fotoğraf ekleme.
+- [ ] tr/en ARB, tüm stringler yerelleştirilmiş.
+
+**Faz 3 — Canlanma pipeline'ı (hafta 5–8)**
+- [ ] §5 adım 1–9. `swim`, `hop`, `wiggle`, `sticker` presetleri.
+- [ ] §5 kabul kriteri (20 fotoğraf).
+- [ ] Canlanma ekranı (wow anı).
+
+**Faz 4 — AR iz modu (hafta 8–9)**
+- [ ] Kamera + katman + opaklık + adım kontrolü. 60 fps hedefi.
+
+**Faz 5 — Dünya, ebeveyn, para (hafta 9–11)**
+- [ ] Benim Dünyam (okyanus + orman sahneleri), gölge koleksiyonu.
+- [ ] Ebeveyn paneli "o zaman / şimdi".
+- [ ] Ebeveyn kapısı, ebeveyn paneli, ayarlar.
+- [ ] IAP (§8), paywall, ücretsiz içerik kuralları, geri yükleme. StoreKit config ile test.
+- [ ] `walk`, `fly` presetleri.
+
+**Faz 6 — İçerik ve yumuşak lansman (hafta 11–12)**
+- [ ] Deniz yolu: 15 ders, tr+en, seslendirmeli.
+- [ ] Mağaza ekran görüntüleri ve metinleri (tr/en), gizlilik politikası sayfası.
+- [ ] TestFlight + Play internal → TR yumuşak lansman.
+- **Kapı:** 7. gün tutma ≥ %10 ve indirme→ödeme ≥ %3 (mağaza panellerinden). Geçmezse global lansman bekler.
+
+**Faz 7 — Büyüme (lansman sonrası)**
+- [ ] MP4 dışa aktarma (platform channel).
+- [ ] `site_gen` SEO sitesi.
+- [ ] Yıl sonu sanat kitabı PDF, günlük görev + rozetler, tamamlama kontrolü.
+- [ ] Hayvanlar + Sevimli Nesneler yolları (toplam 45 ders), yeni diller: ar, it, pl, id, ja, ko.
+- [ ] Yerel kültür paketleri: her dil için o kültüre özgü bir yol (TR: Van kedisi, lale, simit, 23 Nisan…). Global rakiplerin üretmediği içerik.
+- [ ] Yazdırılabilir çalışma sayfaları, sınıf modu (v2).
+
+---
+
+## 13. Açık kararlar (varsayılanlarla ilerlenir)
+
+| Karar | Varsayılan | Değişirse etkisi |
+|---|---|---|
+| Hedef yaş | 6–10 | Ders zorluğu, Kids yaş bandı, UI metin yoğunluğu |
+| Uygulama adı | **Kalemo** (karar verildi). Bundle `com.guneslabs.kalemo`. Mağaza: "Kalemo: Çiz, Canlansın" / "Kalemo: Draw & Bring to Life" | Sadece config + mağaza |
+| Yayıncı | Güneş Labs | — |
+| Dersleri kim çizer | Ufuk, studio ile | İllüstratör gelirse SVG import öncelik kazanır |
+| Maskot | Kalemo — gülümseyen kalem karakteri, Faz 2'de placeholder çizim | Ses ve onboarding görselleri |
+| Haftalık zaman | Bilinmiyor | Faz süreleri buna göre esner |
+
+---
+
+## 14. Yapılmayacaklar (kapsam dışı)
+
+Sohbet, sosyal akış, başkalarının çizimlerini görme, hesap/giriş sistemi, bulut senkronizasyonu, reklam, analitik SDK'sı, AI görsel üretimi, ekranda serbest dijital boyama (Faz 7'den önce).

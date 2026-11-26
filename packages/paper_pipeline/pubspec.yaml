@@ -1,0 +1,20 @@
+name: paper_pipeline
+description: On-device paper photo to animatable texture pipeline (SPEC §5).
+version: 0.1.0
+publish_to: none
+resolution: workspace
+
+environment:
+  sdk: ^3.10.0
+  flutter: ">=3.38.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  lesson_core:
+    path: ../lesson_core
+  opencv_dart: ^2.3.3
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter

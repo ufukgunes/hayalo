@@ -1,0 +1,12 @@
+name: kalemo_workspace
+publish_to: none
+
+environment:
+  sdk: ^3.10.0
+
+workspace:
+  - packages/lesson_core
+  - packages/paper_pipeline
+
+dev_dependencies:
+  flutter_lints: ^6.0.0

@@ -1,0 +1,1116 @@
+{
+  "note": "Synthetic photos from tools/photo_gen/gen_photos.py. Not real children's drawings.",
+  "lesson": "sea.fish_01",
+  "photos": [
+    {
+      "file": "fish_01_marker_clean.jpg",
+      "paperCorners": [
+        [
+          191.9,
+          438.3
+        ],
+        [
+          1064.3,
+          528.8
+        ],
+        [
+          1076.1,
+          1190.4
+        ],
+        [
+          80.8,
+          1121.6
+        ]
+      ],
+      "drawingQuad": [
+        [
+          476.0,
+          665.6
+        ],
+        [
+          814.6,
+          697.3
+        ],
+        [
+          806.9,
+          937.9
+        ],
+        [
+          451.8,
+          909.0
+        ]
+      ],
+      "colored": false,
+      "extras": [],
+      "offTemplate": false,
+      "traits": {
+        "pencil": false,
+        "ruling": "none",
+        "desk": "wood",
+        "light": 1.0,
+        "shadow": 0.0,
+        "perspective": 0.04,
+        "paperRot": 4,
+        "size": 0.8,
+        "rotate": 0,
+        "gaps": 0.0,
+        "keepGuide": false
+      }
+    },
+    {
+      "file": "fish_02_pencil_light.jpg",
+      "paperCorners": [
+        [
+          193.9,
+          441.0
+        ],
+        [
+          1070.5,
+          516.1
+        ],
+        [
+          1069.9,
+          1165.4
+        ],
+        [
+          74.3,
+          1110.1
+        ]
+      ],
+      "drawingQuad": [
+        [
+          478.2,
+          661.5
+        ],
+        [
+          815.1,
+          687.3
+        ],
+        [
+          802.9,
+          930.4
+        ],
+        [
+          449.6,
+          907.2
+        ]
+      ],
+      "colored": false,
+      "extras": [],
+      "offTemplate": false,
+      "traits": {
+        "pencil": true,
+        "ruling": "none",
+        "desk": "wood",
+        "light": 1.0,
+        "shadow": 0.0,
+        "perspective": 0.04,
+        "paperRot": 4,
+        "size": 0.8,
+        "rotate": 0,
+        "gaps": 0.0,
+        "keepGuide": false
+      }
+    },
+    {
+      "file": "fish_03_crayon_fill.jpg",
+      "paperCorners": [
+        [
+          126.2,
+          518.2
+        ],
+        [
+          1002.7,
+          428.1
+        ],
+        [
+          1138.5,
+          1079.4
+        ],
+        [
+          163.4,
+          1198.4
+        ]
+      ],
+      "drawingQuad": [
+        [
+          455.0,
+          680.8
+        ],
+        [
+          781.9,
+          645.4
+        ],
+        [
+          821.3,
+          885.9
+        ],
+        [
+          481.4,
+          925.1
+        ]
+      ],
+      "colored": true,
+      "extras": [],
+      "offTemplate": false,
+      "traits": {
+        "pencil": false,
+        "ruling": "none",
+        "desk": "wood",
+        "light": 1.0,
+        "shadow": 0.0,
+        "perspective": 0.04,
+        "paperRot": -6,
+        "size": 0.8,
+        "rotate": 0,
+        "gaps": 0.0,
+        "keepGuide": false
+      }
+    },
+    {
+      "file": "fish_04_fill_bubbles_cloth.jpg",
+      "paperCorners": [
+        [
+          195.2,
+          410.8
+        ],
+        [
+          1099.9,
+          568.6
+        ],
+        [
+          1054.0,
+          1202.3
+        ],
+        [
+          52.2,
+          1074.0
+        ]
+      ],
+      "drawingQuad": [
+        [
+          484.3,
+          661.7
+        ],
+        [
+          829.0,
+          717.0
+        ],
+        [
+          802.4,
+          956.2
+        ],
+        [
+          444.4,
+          905.0
+        ]
+      ],
+      "colored": true,
+      "extras": [
+        "bubbles",
+        "stripes"
+      ],
+      "offTemplate": false,
+      "traits": {
+        "pencil": false,
+        "ruling": "none",
+        "desk": "cloth",
+        "light": 1.0,
+        "shadow": 0.0,
+        "perspective": 0.04,
+        "paperRot": 8,
+        "size": 0.8,
+        "rotate": 0,
+        "gaps": 0.0,
+        "keepGuide": false
+      }
+    },
+    {
+      "file": "fish_05_dim_pencil_blurry.jpg",
+      "paperCorners": [
+        [
+          197.2,
+          433.9
+        ],
+        [
+          1065.0,
+          501.2
+        ],
+        [
+          1061.7,
+          1169.7
+        ],
+        [
+          70.1,
+          1097.7
+        ]
+      ],
+      "drawingQuad": [
+        [
+          464.2,
+          645.4
+        ],
+        [
+          797.6,
+          670.8
+        ],
+        [
+          782.7,
+          920.2
+        ],
+        [
+          432.3,
+          894.2
+        ]
+      ],
+      "colored": false,
+      "extras": [],
+      "offTemplate": false,
+      "traits": {
+        "pencil": true,
+        "ruling": "none",
+        "desk": "dark",
+        "light": 0.5,
+        "shadow": 0.0,
+        "perspective": 0.04,
+        "paperRot": 4,
+        "size": 0.8,
+        "rotate": 0,
+        "gaps": 0.0,
+        "keepGuide": false
+      }
+    },
+    {
+      "file": "fish_06_strong_shadow.jpg",
+      "paperCorners": [
+        [
+          190.0,
+          433.1
+        ],
+        [
+          1065.1,
+          523.3
+        ],
+        [
+          1050.4,
+          1180.4
+        ],
+        [
+          78.1,
+          1106.0
+        ]
+      ],
+      "drawingQuad": [
+        [
+          470.1,
+          658.6
+        ],
+        [
+          801.2,
+          690.2
+        ],
+        [
+          785.7,
+          934.2
+        ],
+        [
+          441.5,
+          904.7
+        ]
+      ],
+      "colored": false,
+      "extras": [],
+      "offTemplate": false,
+      "traits": {
+        "pencil": false,
+        "ruling": "none",
+        "desk": "wood",
+        "light": 1.0,
+        "shadow": 0.5,
+        "perspective": 0.04,
+        "paperRot": 4,
+        "size": 0.8,
+        "rotate": 0,
+        "gaps": 0.0,
+        "keepGuide": false
+      }
+    },
+    {
+      "file": "fish_07_steep_perspective.jpg",
+      "paperCorners": [
+        [
+          235.5,
+          545.6
+        ],
+        [
+          912.2,
+          485.8
+        ],
+        [
+          1092.1,
+          1151.0
+        ],
+        [
+          194.8,
+          1190.7
+        ]
+      ],
+      "drawingQuad": [
+        [
+          469.0,
+          692.6
+        ],
+        [
+          730.9,
+          672.5
+        ],
+        [
+          771.8,
+          919.8
+        ],
+        [
+          480.3,
+          937.4
+        ]
+      ],
+      "colored": false,
+      "extras": [],
+      "offTemplate": false,
+      "traits": {
+        "pencil": false,
+        "ruling": "none",
+        "desk": "wood",
+        "light": 1.0,
+        "shadow": 0.0,
+        "perspective": 0.13,
+        "paperRot": -3,
+        "size": 0.8,
+        "rotate": 0,
+        "gaps": 0.0,
+        "keepGuide": false
+      }
+    },
+    {
+      "file": "fish_08_rotated_paper_fill.jpg",
+      "paperCorners": [
+        [
+          395.3,
+          359.8
+        ],
+        [
+          1059.0,
+          750.8
+        ],
+        [
+          841.1,
+          1241.3
+        ],
+        [
+          88.5,
+          884.8
+        ]
+      ],
+      "drawingQuad": [
+        [
+          554.9,
+          661.1
+        ],
+        [
+          805.4,
+          799.5
+        ],
+        [
+          720.0,
+          977.1
+        ],
+        [
+          458.2,
+          843.2
+        ]
+      ],
+      "colored": true,
+      "extras": [],
+      "offTemplate": false,
+      "traits": {
+        "pencil": false,
+        "ruling": "none",
+        "desk": "dark",
+        "light": 1.0,
+        "shadow": 0.0,
+        "perspective": 0.04,
+        "paperRot": 27,
+        "size": 0.8,
+        "rotate": 0,
+        "gaps": 0.0,
+        "keepGuide": false
+      }
+    },
+    {
+      "file": "fish_09_tiny_in_corner.jpg",
+      "paperCorners": [
+        [
+          168.6,
+          436.0
+        ],
+        [
+          1061.0,
+          513.8
+        ],
+        [
+          1052.8,
+          1192.8
+        ],
+        [
+          71.3,
+          1128.6
+        ]
+      ],
+      "drawingQuad": [
+        [
+          310.9,
+          592.7
+        ],
+        [
+          451.2,
+          604.3
+        ],
+        [
+          441.4,
+          704.6
+        ],
+        [
+          299.0,
+          693.3
+        ]
+      ],
+      "colored": false,
+      "extras": [],
+      "offTemplate": false,
+      "traits": {
+        "pencil": false,
+        "ruling": "none",
+        "desk": "wood",
+        "light": 1.0,
+        "shadow": 0.0,
+        "perspective": 0.04,
+        "paperRot": 4,
+        "size": 0.33,
+        "rotate": 0,
+        "gaps": 0.0,
+        "keepGuide": false
+      }
+    },
+    {
+      "file": "fish_10_huge_to_edges.jpg",
+      "paperCorners": [
+        [
+          182.3,
+          449.1
+        ],
+        [
+          1056.1,
+          525.2
+        ],
+        [
+          1064.7,
+          1177.2
+        ],
+        [
+          78.4,
+          1117.3
+        ]
+      ],
+      "drawingQuad": [
+        [
+          399.6,
+          610.8
+        ],
+        [
+          882.8,
+          650.1
+        ],
+        [
+          876.2,
+          990.1
+        ],
+        [
+          361.7,
+          955.2
+        ]
+      ],
+      "colored": false,
+      "extras": [],
+      "offTemplate": false,
+      "traits": {
+        "pencil": false,
+        "ruling": "none",
+        "desk": "wood",
+        "light": 1.0,
+        "shadow": 0.0,
+        "perspective": 0.04,
+        "paperRot": 4,
+        "size": 1.18,
+        "rotate": 0,
+        "gaps": 0.0,
+        "keepGuide": false
+      }
+    },
+    {
+      "file": "fish_11_toddler_wobbly.jpg",
+      "paperCorners": [
+        [
+          187.8,
+          440.5
+        ],
+        [
+          1078.9,
+          524.2
+        ],
+        [
+          1057.9,
+          1185.2
+        ],
+        [
+          76.9,
+          1108.1
+        ]
+      ],
+      "drawingQuad": [
+        [
+          477.4,
+          634.8
+        ],
+        [
+          804.9,
+          664.3
+        ],
+        [
+          781.9,
+          988.3
+        ],
+        [
+          438.6,
+          960.0
+        ]
+      ],
+      "colored": false,
+      "extras": [],
+      "offTemplate": true,
+      "traits": {
+        "pencil": false,
+        "ruling": "none",
+        "desk": "wood",
+        "light": 1.0,
+        "shadow": 0.0,
+        "perspective": 0.04,
+        "paperRot": 4,
+        "size": 0.8,
+        "rotate": 0,
+        "gaps": 0.06,
+        "keepGuide": false
+      }
+    },
+    {
+      "file": "fish_12_long_thin_fish.jpg",
+      "paperCorners": [
+        [
+          173.1,
+          458.2
+        ],
+        [
+          1064.2,
+          508.2
+        ],
+        [
+          1054.3,
+          1168.9
+        ],
+        [
+          77.9,
+          1111.6
+        ]
+      ],
+      "drawingQuad": [
+        [
+          411.2,
+          723.5
+        ],
+        [
+          833.7,
+          747.6
+        ],
+        [
+          828.0,
+          870.4
+        ],
+        [
+          398.2,
+          845.7
+        ]
+      ],
+      "colored": false,
+      "extras": [],
+      "offTemplate": true,
+      "traits": {
+        "pencil": false,
+        "ruling": "none",
+        "desk": "wood",
+        "light": 1.0,
+        "shadow": 0.0,
+        "perspective": 0.04,
+        "paperRot": 4,
+        "size": 0.8,
+        "rotate": 0,
+        "gaps": 0.0,
+        "keepGuide": false
+      }
+    },
+    {
+      "file": "fish_13_fish_rotated_35.jpg",
+      "paperCorners": [
+        [
+          198.0,
+          460.5
+        ],
+        [
+          1052.4,
+          519.0
+        ],
+        [
+          1059.9,
+          1193.2
+        ],
+        [
+          80.8,
+          1128.2
+        ]
+      ],
+      "drawingQuad": [
+        [
+          497.5,
+          699.1
+        ],
+        [
+          764.3,
+          717.2
+        ],
+        [
+          752.6,
+          956.5
+        ],
+        [
+          472.6,
+          937.7
+        ]
+      ],
+      "colored": false,
+      "extras": [],
+      "offTemplate": true,
+      "traits": {
+        "pencil": false,
+        "ruling": "none",
+        "desk": "wood",
+        "light": 1.0,
+        "shadow": 0.0,
+        "perspective": 0.04,
+        "paperRot": 4,
+        "size": 0.7,
+        "rotate": 35,
+        "gaps": 0.0,
+        "keepGuide": false
+      }
+    },
+    {
+      "file": "fish_14_lined_notebook_pen.jpg",
+      "paperCorners": [
+        [
+          115.5,
+          209.2
+        ],
+        [
+          971.8,
+          136.1
+        ],
+        [
+          1114.0,
+          1427.5
+        ],
+        [
+          205.0,
+          1484.8
+        ]
+      ],
+      "drawingQuad": [
+        [
+          365.3,
+          627.3
+        ],
+        [
+          864.8,
+          588.5
+        ],
+        [
+          903.8,
+          966.8
+        ],
+        [
+          395.4,
+          1003.0
+        ]
+      ],
+      "colored": false,
+      "extras": [],
+      "offTemplate": false,
+      "traits": {
+        "pencil": false,
+        "ruling": "lined",
+        "desk": "wood",
+        "light": 1.0,
+        "shadow": 0.0,
+        "perspective": 0.04,
+        "paperRot": -5,
+        "size": 0.9,
+        "rotate": 0,
+        "gaps": 0.0,
+        "keepGuide": false
+      }
+    },
+    {
+      "file": "fish_15_squared_pencil.jpg",
+      "paperCorners": [
+        [
+          215.0,
+          148.6
+        ],
+        [
+          1076.0,
+          222.7
+        ],
+        [
+          1010.9,
+          1477.3
+        ],
+        [
+          97.0,
+          1431.2
+        ]
+      ],
+      "drawingQuad": [
+        [
+          383.6,
+          608.5
+        ],
+        [
+          911.7,
+          647.4
+        ],
+        [
+          890.4,
+          1012.4
+        ],
+        [
+          353.1,
+          978.3
+        ]
+      ],
+      "colored": false,
+      "extras": [],
+      "offTemplate": false,
+      "traits": {
+        "pencil": true,
+        "ruling": "squared",
+        "desk": "dark",
+        "light": 1.0,
+        "shadow": 0.0,
+        "perspective": 0.04,
+        "paperRot": 4,
+        "size": 0.9,
+        "rotate": 0,
+        "gaps": 0.0,
+        "keepGuide": false
+      }
+    },
+    {
+      "file": "fish_16_white_desk_low_contrast.jpg",
+      "paperCorners": [
+        [
+          206.8,
+          419.4
+        ],
+        [
+          1070.7,
+          526.3
+        ],
+        [
+          1064.5,
+          1207.1
+        ],
+        [
+          84.9,
+          1091.0
+        ]
+      ],
+      "drawingQuad": [
+        [
+          484.6,
+          651.1
+        ],
+        [
+          804.6,
+          690.2
+        ],
+        [
+          790.4,
+          930.0
+        ],
+        [
+          455.9,
+          889.8
+        ]
+      ],
+      "colored": false,
+      "extras": [],
+      "offTemplate": false,
+      "traits": {
+        "pencil": false,
+        "ruling": "none",
+        "desk": "white",
+        "light": 1.0,
+        "shadow": 0.0,
+        "perspective": 0.04,
+        "paperRot": 6,
+        "size": 0.8,
+        "rotate": 0,
+        "gaps": 0.0,
+        "keepGuide": false
+      }
+    },
+    {
+      "file": "fish_17_name_and_sun.jpg",
+      "paperCorners": [
+        [
+          185.5,
+          456.3
+        ],
+        [
+          1055.4,
+          515.2
+        ],
+        [
+          1081.5,
+          1193.6
+        ],
+        [
+          96.1,
+          1096.0
+        ]
+      ],
+      "drawingQuad": [
+        [
+          510.4,
+          742.4
+        ],
+        [
+          772.6,
+          763.4
+        ],
+        [
+          769.0,
+          964.6
+        ],
+        [
+          496.8,
+          940.2
+        ]
+      ],
+      "colored": true,
+      "extras": [
+        "name",
+        "sun",
+        "bubbles"
+      ],
+      "offTemplate": false,
+      "traits": {
+        "pencil": false,
+        "ruling": "none",
+        "desk": "wood",
+        "light": 1.0,
+        "shadow": 0.0,
+        "perspective": 0.04,
+        "paperRot": 4,
+        "size": 0.62,
+        "rotate": 0,
+        "gaps": 0.0,
+        "keepGuide": false
+      }
+    },
+    {
+      "file": "fish_18_open_outline_guide_left.jpg",
+      "paperCorners": [
+        [
+          170.7,
+          446.6
+        ],
+        [
+          1056.2,
+          510.9
+        ],
+        [
+          1075.0,
+          1190.4
+        ],
+        [
+          85.7,
+          1125.8
+        ]
+      ],
+      "drawingQuad": [
+        [
+          454.2,
+          668.3
+        ],
+        [
+          799.4,
+          692.6
+        ],
+        [
+          795.6,
+          936.8
+        ],
+        [
+          436.3,
+          912.5
+        ]
+      ],
+      "colored": false,
+      "extras": [],
+      "offTemplate": false,
+      "traits": {
+        "pencil": true,
+        "ruling": "none",
+        "desk": "wood",
+        "light": 1.0,
+        "shadow": 0.0,
+        "perspective": 0.04,
+        "paperRot": 4,
+        "size": 0.8,
+        "rotate": 0,
+        "gaps": 0.14,
+        "keepGuide": true
+      }
+    },
+    {
+      "file": "fish_19_sloppy_fill_dim.jpg",
+      "paperCorners": [
+        [
+          192.2,
+          435.8
+        ],
+        [
+          1050.6,
+          521.3
+        ],
+        [
+          1066.9,
+          1176.0
+        ],
+        [
+          76.4,
+          1119.7
+        ]
+      ],
+      "drawingQuad": [
+        [
+          475.2,
+          661.8
+        ],
+        [
+          807.8,
+          690.8
+        ],
+        [
+          801.2,
+          924.3
+        ],
+        [
+          451.5,
+          899.1
+        ]
+      ],
+      "colored": true,
+      "extras": [],
+      "offTemplate": false,
+      "traits": {
+        "pencil": false,
+        "ruling": "none",
+        "desk": "carpet",
+        "light": 0.62,
+        "shadow": 0.25,
+        "perspective": 0.04,
+        "paperRot": 4,
+        "size": 0.8,
+        "rotate": 0,
+        "gaps": 0.0,
+        "keepGuide": false
+      }
+    },
+    {
+      "file": "fish_20_two_fish_waves.jpg",
+      "paperCorners": [
+        [
+          165.1,
+          458.7
+        ],
+        [
+          1065.4,
+          520.3
+        ],
+        [
+          1071.7,
+          1180.3
+        ],
+        [
+          69.0,
+          1108.6
+        ]
+      ],
+      "drawingQuad": [
+        [
+          418.4,
+          660.8
+        ],
+        [
+          671.6,
+          678.3
+        ],
+        [
+          661.3,
+          859.7
+        ],
+        [
+          400.3,
+          841.3
+        ]
+      ],
+      "colored": true,
+      "extras": [
+        "fish2",
+        "waves"
+      ],
+      "offTemplate": false,
+      "traits": {
+        "pencil": false,
+        "ruling": "none",
+        "desk": "cloth",
+        "light": 1.0,
+        "shadow": 0.0,
+        "perspective": 0.04,
+        "paperRot": 4,
+        "size": 0.6,
+        "rotate": 0,
+        "gaps": 0.0,
+        "keepGuide": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "paths": [
+    {
+      "id": "sea",
+      "order": 1,
+      "title": { "tr": "Deniz", "en": "Sea" },
+      "scene": "ocean",
+      "lessons": ["sea.fish_01"]
+    }
+  ]
+}

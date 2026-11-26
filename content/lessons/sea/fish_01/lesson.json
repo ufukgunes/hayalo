@@ -1,0 +1,320 @@
+{
+  "schema": 1,
+  "id": "sea.fish_01",
+  "path": "sea",
+  "order": 1,
+  "difficulty": 1,
+  "ageMin": 5,
+  "free": true,
+  "title": {
+    "tr": "Balık",
+    "en": "Fish"
+  },
+  "skills": [
+    "oval",
+    "triangle",
+    "pattern"
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "instruction": {
+        "tr": "Önce ortadan hafifçe yatay bir çizgi çiz. Balığın ne kadar uzun olacağını gösterir.",
+        "en": "First draw a light line across the middle. It shows how long your fish will be."
+      },
+      "strokes": [
+        {
+          "points": [
+            [210, 500],
+            [880, 500]
+          ],
+          "width": 4,
+          "tool": "pencil",
+          "kind": "guide"
+        }
+      ],
+      "durationMs": 1500
+    },
+    {
+      "id": "s2",
+      "instruction": {
+        "tr": "Çizginin üstüne büyük bir yumurta şekli çiz. Bu balığın gövdesi olacak.",
+        "en": "Draw a big egg shape on the line. This will be the fish's body."
+      },
+      "strokes": [
+        {
+          "points": [
+            [220, 500],
+            [225, 467],
+            [240, 435],
+            [264, 406],
+            [296, 380],
+            [336, 359],
+            [381, 343],
+            [429, 333],
+            [480, 330],
+            [531, 333],
+            [579, 343],
+            [624, 359],
+            [664, 380],
+            [696, 406],
+            [720, 435],
+            [735, 467],
+            [740, 500],
+            [735, 533],
+            [720, 565],
+            [696, 594],
+            [664, 620],
+            [624, 641],
+            [579, 657],
+            [531, 667],
+            [480, 670],
+            [429, 667],
+            [381, 657],
+            [336, 641],
+            [296, 620],
+            [264, 594],
+            [240, 565],
+            [225, 533],
+            [220, 500]
+          ],
+          "width": 8,
+          "tool": "pencil"
+        }
+      ],
+      "durationMs": 3000
+    },
+    {
+      "id": "s3",
+      "instruction": {
+        "tr": "Sağ tarafa iki sivri ucu olan bir kuyruk ekle.",
+        "en": "Add a tail with two pointy tips on the right."
+      },
+      "strokes": [
+        {
+          "points": [
+            [738, 500],
+            [800, 450],
+            [870, 390],
+            [855, 445],
+            [845, 500],
+            [855, 555],
+            [870, 610],
+            [800, 550],
+            [738, 500]
+          ],
+          "width": 8,
+          "tool": "pencil"
+        }
+      ],
+      "durationMs": 2500
+    },
+    {
+      "id": "s4",
+      "instruction": {
+        "tr": "Gözü çiz: bir daire, içine küçük bir nokta.",
+        "en": "Draw the eye: a circle with a small dot inside."
+      },
+      "strokes": [
+        {
+          "points": [
+            [377, 465],
+            [375, 477],
+            [368, 488],
+            [357, 495],
+            [345, 497],
+            [333, 495],
+            [322, 488],
+            [315, 477],
+            [313, 465],
+            [315, 453],
+            [322, 442],
+            [333, 435],
+            [345, 433],
+            [357, 435],
+            [368, 442],
+            [375, 453],
+            [377, 465]
+          ],
+          "width": 8,
+          "tool": "pencil"
+        },
+        {
+          "points": [
+            [362, 465],
+            [359, 472],
+            [352, 475],
+            [345, 472],
+            [342, 465],
+            [345, 458],
+            [352, 455],
+            [359, 458],
+            [362, 465]
+          ],
+          "width": 12,
+          "tool": "pencil"
+        }
+      ],
+      "durationMs": 2000
+    },
+    {
+      "id": "s5",
+      "instruction": {
+        "tr": "Gülümseyen bir ağız çiz.",
+        "en": "Draw a smiling mouth."
+      },
+      "strokes": [
+        {
+          "points": [
+            [339, 538],
+            [334, 542],
+            [329, 547],
+            [322, 550],
+            [315, 553],
+            [308, 554],
+            [300, 555],
+            [292, 554],
+            [285, 553]
+          ],
+          "width": 8,
+          "tool": "pencil"
+        }
+      ],
+      "durationMs": 1200
+    },
+    {
+      "id": "s6",
+      "instruction": {
+        "tr": "Üste ve alta birer yüzgeç ekle.",
+        "en": "Add a fin on top and one at the bottom."
+      },
+      "strokes": [
+        {
+          "points": [
+            [400, 345],
+            [430, 300],
+            [480, 265],
+            [540, 280],
+            [590, 340]
+          ],
+          "width": 8,
+          "tool": "pencil"
+        },
+        {
+          "points": [
+            [450, 668],
+            [480, 720],
+            [530, 735],
+            [545, 662]
+          ],
+          "width": 8,
+          "tool": "pencil"
+        }
+      ],
+      "durationMs": 2500
+    },
+    {
+      "id": "s7",
+      "mode": "eraseGuides",
+      "instruction": {
+        "tr": "Yardımcı çizgiyi silgiyle hafifçe sil.",
+        "en": "Gently erase the helper line."
+      },
+      "strokes": [],
+      "durationMs": 1500
+    },
+    {
+      "id": "s8",
+      "instruction": {
+        "tr": "Gövdeye kavisli çizgilerle pullar çiz.",
+        "en": "Draw scales on the body with curved lines."
+      },
+      "strokes": [
+        {
+          "points": [
+            [515, 448],
+            [521, 458],
+            [526, 470],
+            [529, 484],
+            [530, 500],
+            [529, 516],
+            [526, 530],
+            [521, 542],
+            [515, 552]
+          ],
+          "width": 6,
+          "tool": "pencil"
+        },
+        {
+          "points": [
+            [590, 448],
+            [596, 458],
+            [601, 470],
+            [604, 484],
+            [605, 500],
+            [604, 516],
+            [601, 530],
+            [596, 542],
+            [590, 552]
+          ],
+          "width": 6,
+          "tool": "pencil"
+        },
+        {
+          "points": [
+            [660, 448],
+            [666, 458],
+            [671, 470],
+            [674, 484],
+            [675, 500],
+            [674, 516],
+            [671, 530],
+            [666, 542],
+            [660, 552]
+          ],
+          "width": 6,
+          "tool": "pencil"
+        }
+      ],
+      "durationMs": 2500
+    },
+    {
+      "id": "s9",
+      "mode": "freeform",
+      "instruction": {
+        "tr": "Şimdi sıra sende! Balığını kendi desenlerinle süsle: kabarcıklar, noktalar, çizgiler...",
+        "en": "Your turn! Decorate your fish with your own patterns: bubbles, dots, stripes..."
+      },
+      "strokes": [],
+      "durationMs": 3000
+    }
+  ],
+  "template": {
+    "silhouette": [
+      [
+        [220, 500],
+        [225, 467],
+        [240, 435],
+        [264, 406],
+        [296, 380],
+        [480, 265],
+        [540, 280],
+        [870, 390],
+        [870, 610],
+        [530, 735],
+        [480, 720],
+        [296, 620],
+        [264, 594],
+        [240, 565],
+        [225, 533]
+      ]
+    ],
+    "bbox": [
+      220,
+      265,
+      870,
+      735
+    ]
+  },
+  "animation": "anim.json"
+}
