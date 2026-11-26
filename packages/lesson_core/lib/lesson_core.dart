@@ -12,5 +12,8 @@ export 'src/model/geometry.dart';
 export 'src/model/learning_path.dart';
 export 'src/model/lesson.dart';
 export 'src/model/localized_text.dart';
+export 'src/template/stroke_math.dart';
+export 'src/template/template_builder.dart';
+export 'src/validation/content_json.dart';
 export 'src/validation/parse_result.dart';
 export 'src/validation/parsers.dart';

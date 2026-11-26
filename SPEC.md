@@ -280,8 +280,15 @@ Sadece geliştirici kullanır, Flutter web, lokal çalışır (`flutter run -d c
 - Bilinen kusurlar: kareli defterde kuyruk ucunda küçük diş artıkları; açık konturlu çizimde zarf içinde boş kâğıt üçgenleri.
 
 **Faz 1 — Studio MVP (hafta 2–3)**
-- [ ] Çiz → adımlara böl → talimat (tr/en) → önizle → dışa aktar akışı uçtan uca çalışıyor.
-- [ ] Silüet/bbox otomatik. `anim.json` preset + bölge editörü.
+- [x] Çiz → adımlara böl → talimat (tr/en) → önizle → dışa aktar akışı uçtan uca çalışıyor (widget testi + web derlemesi; **klasöre yazma gerçek tarayıcıda elle denenmedi**).
+- [x] Silüet/bbox otomatik (`lesson_core` `buildTemplate`, saf Dart). `anim.json` preset + bölge editörü, pivot, canlı önizleme (şimdilik yalnız `swim` hareket eder).
+- [x] SVG içe aktarma (katman = adım, `guide…` katmanı = yardımcı çizgi), geri al/yinele, seslendirme dosyası seçme, eksik çeviri uyarısı.
+
+Studio notları:
+- Çalıştırma: `cd apps/studio && flutter run -d chrome` (veya Edge). Dışa aktarma File System Access API kullanır: ilk seferde `content/lessons` klasörü seçilir, sonra `<path>/<name>/` altına yazılır. Bu API yoksa dosyalar tek tek indirilir.
+- State: `ChangeNotifier` (Riverpod değil): tek ekranlı geliştirici aracı için en basit çözüm; geri alma, değişmez belge kopyalarının yığınıdır.
+- Arayüz metinleri İngilizce ve koda gömülü (yalnız geliştirici kullanır; kural 4 mobil uygulama içindir).
+- Elle düzenlenen derslerde şablonu yenilemek için: `dart run packages/lesson_core/tool/rebuild_templates.dart`.
 
 **Faz 2 — Mobil çekirdek (hafta 3–5)**
 - [ ] Onboarding, profiller, yol haritası, ders oynatıcı (ses, hız, adım kontrolü).

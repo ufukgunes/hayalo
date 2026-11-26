@@ -18,7 +18,7 @@ jobs:
       - name: Resolve workspace
         run: flutter pub get
       - name: Format
-        run: dart format --set-exit-if-changed packages
+        run: dart format --set-exit-if-changed packages apps
       - name: Analyze lesson_core
         working-directory: packages/lesson_core
         run: flutter analyze
@@ -31,6 +31,15 @@ jobs:
       - name: Test paper_pipeline
         working-directory: packages/paper_pipeline
         run: flutter test
+      - name: Analyze studio
+        working-directory: apps/studio
+        run: flutter analyze
+      - name: Test studio
+        working-directory: apps/studio
+        run: flutter test
+      - name: Build studio (web)
+        working-directory: apps/studio
+        run: flutter build web
       - name: Upload golden failures
         if: failure()
         uses: actions/upload-artifact@v4
