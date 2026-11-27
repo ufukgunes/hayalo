@@ -72,6 +72,16 @@ class FakeStore implements PurchaseService {
     }
   }
 
+  /// The App Store's offer code sheet: off unless a test turns it on.
+  bool codes = false;
+  int redeemSheets = 0;
+
+  @override
+  bool get canRedeemCode => codes;
+
+  @override
+  Future<void> redeemCode() async => redeemSheets++;
+
   @override
   Stream<PurchaseUpdate> get updates => _updates.stream;
 

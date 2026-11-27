@@ -96,6 +96,13 @@ class SettingsScreen extends ConsumerWidget {
               }
             },
           ),
+          if (ref.read(purchaseServiceProvider).canRedeemCode)
+            ListTile(
+              key: const Key('settings-redeem'),
+              leading: const Icon(Icons.redeem_rounded),
+              title: Text(l10n.settingsRedeem),
+              onTap: () => ref.read(purchaseServiceProvider).redeemCode(),
+            ),
           ListTile(
             key: const Key('settings-privacy'),
             leading: const Icon(Icons.privacy_tip_outlined),

@@ -359,6 +359,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsRestoreAsked => 'Asked the store for earlier purchases.';
 
   @override
+  String get settingsRedeem => 'Redeem an offer code';
+
+  @override
   String get settingsPrivacy => 'Privacy';
 
   @override

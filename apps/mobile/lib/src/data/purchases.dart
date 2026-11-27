@@ -41,6 +41,13 @@ abstract class PurchaseService {
   /// Asks the store for earlier purchases; they arrive on [updates].
   Future<void> restore();
 
+  /// Whether the store's own sheet for redeeming an offer code can be shown
+  /// in the app (App Store only; Play codes are redeemed in the Play Store).
+  bool get canRedeemCode;
+
+  /// Shows that sheet. A redeemed code arrives on [updates] like a purchase.
+  Future<void> redeemCode();
+
   Stream<PurchaseUpdate> get updates;
 
   void dispose();
@@ -56,6 +63,12 @@ class NoStore implements PurchaseService {
 
   @override
   Future<void> restore() async {}
+
+  @override
+  bool get canRedeemCode => false;
+
+  @override
+  Future<void> redeemCode() async {}
 
   @override
   Stream<PurchaseUpdate> get updates => const Stream.empty();

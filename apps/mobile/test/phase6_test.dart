@@ -175,4 +175,26 @@ void main() {
     expect(await db.loadProfiles(), isEmpty);
     expect(find.byKey(const Key('profile-add')), findsOneWidget);
   });
+
+  testWidgets('settings offer the offer code sheet only where the store has '
+      'one', (tester) async {
+    final app = createTestApp()..screen = const Size(390, 1200);
+    await app.pump(tester);
+    await onboard(tester);
+
+    Future<void> openSettings() async {
+      await app.pump(tester);
+      await tapKey(tester, 'map-parent');
+      await passGate(tester);
+      await tapKey(tester, 'parent-settings');
+    }
+
+    await openSettings();
+    expect(find.byKey(const Key('settings-redeem')), findsNothing);
+
+    app.store.codes = true; // The App Store.
+    await openSettings();
+    await tapKey(tester, 'settings-redeem');
+    expect(app.store.redeemSheets, 1);
+  });
 }

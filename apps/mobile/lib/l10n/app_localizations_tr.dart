@@ -358,6 +358,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get settingsRestoreAsked => 'Önceki satın almalar mağazadan istendi.';
 
   @override
+  String get settingsRedeem => 'Teklif kodu kullan';
+
+  @override
   String get settingsPrivacy => 'Gizlilik';
 
   @override

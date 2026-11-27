@@ -758,6 +758,12 @@ abstract class AppLocalizations {
   /// **'Asked the store for earlier purchases.'**
   String get settingsRestoreAsked;
 
+  /// No description provided for @settingsRedeem.
+  ///
+  /// In en, this message translates to:
+  /// **'Redeem an offer code'**
+  String get settingsRedeem;
+
   /// No description provided for @settingsPrivacy.
   ///
   /// In en, this message translates to:
