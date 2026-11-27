@@ -236,4 +236,161 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get traceUnlock => 'Hold to unlock';
+
+  @override
+  String get mapWorld => 'My World';
+
+  @override
+  String get worldEmpty =>
+      'Bring your drawings here! Tap \"Add to my world\" when one comes alive.';
+
+  @override
+  String get sceneOcean => 'Ocean';
+
+  @override
+  String get sceneForest => 'Forest';
+
+  @override
+  String get sceneSky => 'Sky';
+
+  @override
+  String get sceneRoom => 'Room';
+
+  @override
+  String get aliveAddWorld => 'Add to my world';
+
+  @override
+  String get aliveSeeWorld => 'See it in my world';
+
+  @override
+  String get parentTitle => 'Parents';
+
+  @override
+  String get parentMinutesThisWeek => 'minutes drawing this week';
+
+  @override
+  String get parentLessonsDone => 'drawings learned';
+
+  @override
+  String get parentSkills => 'Skills';
+
+  @override
+  String get parentNothingYet => 'Nothing yet.';
+
+  @override
+  String get parentThenNow => 'Then / now';
+
+  @override
+  String get parentThenNowHint =>
+      'When a drawing is made again at least 30 days later, the first and the latest appear here side by side.';
+
+  @override
+  String get parentThen => 'Then';
+
+  @override
+  String get parentNow => 'Now';
+
+  @override
+  String get parentRecent => 'Recent drawings';
+
+  @override
+  String get parentUnlockAll => 'Unlock all drawings';
+
+  @override
+  String get parentSubscribed => 'All drawings are unlocked. Thank you!';
+
+  @override
+  String get skillOval => 'Ovals';
+
+  @override
+  String get skillTriangle => 'Triangles';
+
+  @override
+  String get skillCircle => 'Circles';
+
+  @override
+  String get skillLine => 'Lines';
+
+  @override
+  String get skillCurve => 'Curves';
+
+  @override
+  String get skillPattern => 'Patterns';
+
+  @override
+  String get skillSymmetry => 'Symmetry';
+
+  @override
+  String get settingsTitle => 'Settings';
+
+  @override
+  String get settingsLanguage => 'Language';
+
+  @override
+  String get settingsSound => 'Narration and sounds';
+
+  @override
+  String get settingsNotifications => 'Daily drawing reminder';
+
+  @override
+  String get settingsNotificationsHint => 'Coming in a later version.';
+
+  @override
+  String get settingsProfiles => 'Children';
+
+  @override
+  String get settingsRestore => 'Restore purchases';
+
+  @override
+  String get settingsRestoreAsked => 'Asked the store for earlier purchases.';
+
+  @override
+  String get settingsPrivacy => 'Privacy';
+
+  @override
+  String get settingsPrivacyBody =>
+      'Kalemo collects no data. There is no account, no analytics and no advertising. Photos of drawings stay on this device. The only network traffic is purchases through the App Store or Google Play.';
+
+  @override
+  String get paywallTitle => 'All of Kalemo for your family';
+
+  @override
+  String get paywallFirstTitle => 'Your child finished their first drawing!';
+
+  @override
+  String get paywallThanks => 'Thank you! Every drawing is open now.';
+
+  @override
+  String get paywallPointLessons =>
+      'Every drawing path, and new drawings as they come';
+
+  @override
+  String get paywallPointProfiles => 'Up to 5 children on this device';
+
+  @override
+  String get paywallPointNoAds => 'No ads, ever';
+
+  @override
+  String get paywallPointOffline =>
+      'Works offline; drawings stay on the device';
+
+  @override
+  String get paywallStoreUnavailable =>
+      'The store cannot be reached right now. The free drawings stay open.';
+
+  @override
+  String get paywallYearly => 'Yearly';
+
+  @override
+  String get paywallMonthly => 'Monthly';
+
+  @override
+  String get paywallLifetime => 'Forever (one payment)';
+
+  @override
+  String get paywallTrial => '3 days free, then yearly';
+
+  @override
+  String get paywallLegal =>
+      'Subscriptions renew automatically and can be cancelled any time in the store account settings.';
 }

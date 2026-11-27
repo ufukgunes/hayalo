@@ -1598,6 +1598,21 @@ class $AppSettingsEntriesTable extends AppSettingsEntries
     ),
     defaultValue: const Constant(false),
   );
+  static const VerificationMeta _paywallShownMeta = const VerificationMeta(
+    'paywallShown',
+  );
+  @override
+  late final GeneratedColumn<bool> paywallShown = GeneratedColumn<bool>(
+    'paywall_shown',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("paywall_shown" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -1606,6 +1621,7 @@ class $AppSettingsEntriesTable extends AppSettingsEntries
     notificationsOn,
     onboardingDone,
     cameraExplained,
+    paywallShown,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -1661,6 +1677,15 @@ class $AppSettingsEntriesTable extends AppSettingsEntries
         ),
       );
     }
+    if (data.containsKey('paywall_shown')) {
+      context.handle(
+        _paywallShownMeta,
+        paywallShown.isAcceptableOrUnknown(
+          data['paywall_shown']!,
+          _paywallShownMeta,
+        ),
+      );
+    }
     return context;
   }
 
@@ -1694,6 +1719,10 @@ class $AppSettingsEntriesTable extends AppSettingsEntries
         DriftSqlType.bool,
         data['${effectivePrefix}camera_explained'],
       )!,
+      paywallShown: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}paywall_shown'],
+      )!,
     );
   }
 
@@ -1714,6 +1743,9 @@ class AppSettings extends DataClass implements Insertable<AppSettings> {
 
   /// A parent has passed the gate and read why the camera is needed.
   final bool cameraExplained;
+
+  /// The paywall after the first finished drawing has been offered once.
+  final bool paywallShown;
   const AppSettings({
     required this.id,
     this.locale,
@@ -1721,6 +1753,7 @@ class AppSettings extends DataClass implements Insertable<AppSettings> {
     required this.notificationsOn,
     required this.onboardingDone,
     required this.cameraExplained,
+    required this.paywallShown,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -1733,6 +1766,7 @@ class AppSettings extends DataClass implements Insertable<AppSettings> {
     map['notifications_on'] = Variable<bool>(notificationsOn);
     map['onboarding_done'] = Variable<bool>(onboardingDone);
     map['camera_explained'] = Variable<bool>(cameraExplained);
+    map['paywall_shown'] = Variable<bool>(paywallShown);
     return map;
   }
 
@@ -1746,6 +1780,7 @@ class AppSettings extends DataClass implements Insertable<AppSettings> {
       notificationsOn: Value(notificationsOn),
       onboardingDone: Value(onboardingDone),
       cameraExplained: Value(cameraExplained),
+      paywallShown: Value(paywallShown),
     );
   }
 
@@ -1761,6 +1796,7 @@ class AppSettings extends DataClass implements Insertable<AppSettings> {
       notificationsOn: serializer.fromJson<bool>(json['notificationsOn']),
       onboardingDone: serializer.fromJson<bool>(json['onboardingDone']),
       cameraExplained: serializer.fromJson<bool>(json['cameraExplained']),
+      paywallShown: serializer.fromJson<bool>(json['paywallShown']),
     );
   }
   @override
@@ -1773,6 +1809,7 @@ class AppSettings extends DataClass implements Insertable<AppSettings> {
       'notificationsOn': serializer.toJson<bool>(notificationsOn),
       'onboardingDone': serializer.toJson<bool>(onboardingDone),
       'cameraExplained': serializer.toJson<bool>(cameraExplained),
+      'paywallShown': serializer.toJson<bool>(paywallShown),
     };
   }
 
@@ -1783,6 +1820,7 @@ class AppSettings extends DataClass implements Insertable<AppSettings> {
     bool? notificationsOn,
     bool? onboardingDone,
     bool? cameraExplained,
+    bool? paywallShown,
   }) => AppSettings(
     id: id ?? this.id,
     locale: locale.present ? locale.value : this.locale,
@@ -1790,6 +1828,7 @@ class AppSettings extends DataClass implements Insertable<AppSettings> {
     notificationsOn: notificationsOn ?? this.notificationsOn,
     onboardingDone: onboardingDone ?? this.onboardingDone,
     cameraExplained: cameraExplained ?? this.cameraExplained,
+    paywallShown: paywallShown ?? this.paywallShown,
   );
   AppSettings copyWithCompanion(AppSettingsEntriesCompanion data) {
     return AppSettings(
@@ -1805,6 +1844,9 @@ class AppSettings extends DataClass implements Insertable<AppSettings> {
       cameraExplained: data.cameraExplained.present
           ? data.cameraExplained.value
           : this.cameraExplained,
+      paywallShown: data.paywallShown.present
+          ? data.paywallShown.value
+          : this.paywallShown,
     );
   }
 
@@ -1816,7 +1858,8 @@ class AppSettings extends DataClass implements Insertable<AppSettings> {
           ..write('soundOn: $soundOn, ')
           ..write('notificationsOn: $notificationsOn, ')
           ..write('onboardingDone: $onboardingDone, ')
-          ..write('cameraExplained: $cameraExplained')
+          ..write('cameraExplained: $cameraExplained, ')
+          ..write('paywallShown: $paywallShown')
           ..write(')'))
         .toString();
   }
@@ -1829,6 +1872,7 @@ class AppSettings extends DataClass implements Insertable<AppSettings> {
     notificationsOn,
     onboardingDone,
     cameraExplained,
+    paywallShown,
   );
   @override
   bool operator ==(Object other) =>
@@ -1839,7 +1883,8 @@ class AppSettings extends DataClass implements Insertable<AppSettings> {
           other.soundOn == this.soundOn &&
           other.notificationsOn == this.notificationsOn &&
           other.onboardingDone == this.onboardingDone &&
-          other.cameraExplained == this.cameraExplained);
+          other.cameraExplained == this.cameraExplained &&
+          other.paywallShown == this.paywallShown);
 }
 
 class AppSettingsEntriesCompanion extends UpdateCompanion<AppSettings> {
@@ -1849,6 +1894,7 @@ class AppSettingsEntriesCompanion extends UpdateCompanion<AppSettings> {
   final Value<bool> notificationsOn;
   final Value<bool> onboardingDone;
   final Value<bool> cameraExplained;
+  final Value<bool> paywallShown;
   const AppSettingsEntriesCompanion({
     this.id = const Value.absent(),
     this.locale = const Value.absent(),
@@ -1856,6 +1902,7 @@ class AppSettingsEntriesCompanion extends UpdateCompanion<AppSettings> {
     this.notificationsOn = const Value.absent(),
     this.onboardingDone = const Value.absent(),
     this.cameraExplained = const Value.absent(),
+    this.paywallShown = const Value.absent(),
   });
   AppSettingsEntriesCompanion.insert({
     this.id = const Value.absent(),
@@ -1864,6 +1911,7 @@ class AppSettingsEntriesCompanion extends UpdateCompanion<AppSettings> {
     this.notificationsOn = const Value.absent(),
     this.onboardingDone = const Value.absent(),
     this.cameraExplained = const Value.absent(),
+    this.paywallShown = const Value.absent(),
   });
   static Insertable<AppSettings> custom({
     Expression<int>? id,
@@ -1872,6 +1920,7 @@ class AppSettingsEntriesCompanion extends UpdateCompanion<AppSettings> {
     Expression<bool>? notificationsOn,
     Expression<bool>? onboardingDone,
     Expression<bool>? cameraExplained,
+    Expression<bool>? paywallShown,
   }) {
     return RawValuesInsertable({
       if (id != null) 'id': id,
@@ -1880,6 +1929,7 @@ class AppSettingsEntriesCompanion extends UpdateCompanion<AppSettings> {
       if (notificationsOn != null) 'notifications_on': notificationsOn,
       if (onboardingDone != null) 'onboarding_done': onboardingDone,
       if (cameraExplained != null) 'camera_explained': cameraExplained,
+      if (paywallShown != null) 'paywall_shown': paywallShown,
     });
   }
 
@@ -1890,6 +1940,7 @@ class AppSettingsEntriesCompanion extends UpdateCompanion<AppSettings> {
     Value<bool>? notificationsOn,
     Value<bool>? onboardingDone,
     Value<bool>? cameraExplained,
+    Value<bool>? paywallShown,
   }) {
     return AppSettingsEntriesCompanion(
       id: id ?? this.id,
@@ -1898,6 +1949,7 @@ class AppSettingsEntriesCompanion extends UpdateCompanion<AppSettings> {
       notificationsOn: notificationsOn ?? this.notificationsOn,
       onboardingDone: onboardingDone ?? this.onboardingDone,
       cameraExplained: cameraExplained ?? this.cameraExplained,
+      paywallShown: paywallShown ?? this.paywallShown,
     );
   }
 
@@ -1922,6 +1974,9 @@ class AppSettingsEntriesCompanion extends UpdateCompanion<AppSettings> {
     if (cameraExplained.present) {
       map['camera_explained'] = Variable<bool>(cameraExplained.value);
     }
+    if (paywallShown.present) {
+      map['paywall_shown'] = Variable<bool>(paywallShown.value);
+    }
     return map;
   }
 
@@ -1933,7 +1988,1210 @@ class AppSettingsEntriesCompanion extends UpdateCompanion<AppSettings> {
           ..write('soundOn: $soundOn, ')
           ..write('notificationsOn: $notificationsOn, ')
           ..write('onboardingDone: $onboardingDone, ')
-          ..write('cameraExplained: $cameraExplained')
+          ..write('cameraExplained: $cameraExplained, ')
+          ..write('paywallShown: $paywallShown')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $WorldItemsTable extends WorldItems
+    with TableInfo<$WorldItemsTable, WorldItem> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $WorldItemsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _artworkIdMeta = const VerificationMeta(
+    'artworkId',
+  );
+  @override
+  late final GeneratedColumn<int> artworkId = GeneratedColumn<int>(
+    'artwork_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES artworks (id) ON DELETE CASCADE',
+    ),
+  );
+  static const VerificationMeta _sceneIdMeta = const VerificationMeta(
+    'sceneId',
+  );
+  @override
+  late final GeneratedColumn<String> sceneId = GeneratedColumn<String>(
+    'scene_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _xMeta = const VerificationMeta('x');
+  @override
+  late final GeneratedColumn<double> x = GeneratedColumn<double>(
+    'x',
+    aliasedName,
+    false,
+    type: DriftSqlType.double,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _yMeta = const VerificationMeta('y');
+  @override
+  late final GeneratedColumn<double> y = GeneratedColumn<double>(
+    'y',
+    aliasedName,
+    false,
+    type: DriftSqlType.double,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _scaleMeta = const VerificationMeta('scale');
+  @override
+  late final GeneratedColumn<double> scale = GeneratedColumn<double>(
+    'scale',
+    aliasedName,
+    false,
+    type: DriftSqlType.double,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(1),
+  );
+  @override
+  List<GeneratedColumn> get $columns => [artworkId, sceneId, x, y, scale];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'world_items';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<WorldItem> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('artwork_id')) {
+      context.handle(
+        _artworkIdMeta,
+        artworkId.isAcceptableOrUnknown(data['artwork_id']!, _artworkIdMeta),
+      );
+    }
+    if (data.containsKey('scene_id')) {
+      context.handle(
+        _sceneIdMeta,
+        sceneId.isAcceptableOrUnknown(data['scene_id']!, _sceneIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_sceneIdMeta);
+    }
+    if (data.containsKey('x')) {
+      context.handle(_xMeta, x.isAcceptableOrUnknown(data['x']!, _xMeta));
+    } else if (isInserting) {
+      context.missing(_xMeta);
+    }
+    if (data.containsKey('y')) {
+      context.handle(_yMeta, y.isAcceptableOrUnknown(data['y']!, _yMeta));
+    } else if (isInserting) {
+      context.missing(_yMeta);
+    }
+    if (data.containsKey('scale')) {
+      context.handle(
+        _scaleMeta,
+        scale.isAcceptableOrUnknown(data['scale']!, _scaleMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {artworkId};
+  @override
+  WorldItem map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return WorldItem(
+      artworkId: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}artwork_id'],
+      )!,
+      sceneId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}scene_id'],
+      )!,
+      x: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}x'],
+      )!,
+      y: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}y'],
+      )!,
+      scale: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}scale'],
+      )!,
+    );
+  }
+
+  @override
+  $WorldItemsTable createAlias(String alias) {
+    return $WorldItemsTable(attachedDatabase, alias);
+  }
+}
+
+class WorldItem extends DataClass implements Insertable<WorldItem> {
+  final int artworkId;
+  final String sceneId;
+  final double x;
+  final double y;
+  final double scale;
+  const WorldItem({
+    required this.artworkId,
+    required this.sceneId,
+    required this.x,
+    required this.y,
+    required this.scale,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['artwork_id'] = Variable<int>(artworkId);
+    map['scene_id'] = Variable<String>(sceneId);
+    map['x'] = Variable<double>(x);
+    map['y'] = Variable<double>(y);
+    map['scale'] = Variable<double>(scale);
+    return map;
+  }
+
+  WorldItemsCompanion toCompanion(bool nullToAbsent) {
+    return WorldItemsCompanion(
+      artworkId: Value(artworkId),
+      sceneId: Value(sceneId),
+      x: Value(x),
+      y: Value(y),
+      scale: Value(scale),
+    );
+  }
+
+  factory WorldItem.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return WorldItem(
+      artworkId: serializer.fromJson<int>(json['artworkId']),
+      sceneId: serializer.fromJson<String>(json['sceneId']),
+      x: serializer.fromJson<double>(json['x']),
+      y: serializer.fromJson<double>(json['y']),
+      scale: serializer.fromJson<double>(json['scale']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'artworkId': serializer.toJson<int>(artworkId),
+      'sceneId': serializer.toJson<String>(sceneId),
+      'x': serializer.toJson<double>(x),
+      'y': serializer.toJson<double>(y),
+      'scale': serializer.toJson<double>(scale),
+    };
+  }
+
+  WorldItem copyWith({
+    int? artworkId,
+    String? sceneId,
+    double? x,
+    double? y,
+    double? scale,
+  }) => WorldItem(
+    artworkId: artworkId ?? this.artworkId,
+    sceneId: sceneId ?? this.sceneId,
+    x: x ?? this.x,
+    y: y ?? this.y,
+    scale: scale ?? this.scale,
+  );
+  WorldItem copyWithCompanion(WorldItemsCompanion data) {
+    return WorldItem(
+      artworkId: data.artworkId.present ? data.artworkId.value : this.artworkId,
+      sceneId: data.sceneId.present ? data.sceneId.value : this.sceneId,
+      x: data.x.present ? data.x.value : this.x,
+      y: data.y.present ? data.y.value : this.y,
+      scale: data.scale.present ? data.scale.value : this.scale,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('WorldItem(')
+          ..write('artworkId: $artworkId, ')
+          ..write('sceneId: $sceneId, ')
+          ..write('x: $x, ')
+          ..write('y: $y, ')
+          ..write('scale: $scale')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(artworkId, sceneId, x, y, scale);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is WorldItem &&
+          other.artworkId == this.artworkId &&
+          other.sceneId == this.sceneId &&
+          other.x == this.x &&
+          other.y == this.y &&
+          other.scale == this.scale);
+}
+
+class WorldItemsCompanion extends UpdateCompanion<WorldItem> {
+  final Value<int> artworkId;
+  final Value<String> sceneId;
+  final Value<double> x;
+  final Value<double> y;
+  final Value<double> scale;
+  const WorldItemsCompanion({
+    this.artworkId = const Value.absent(),
+    this.sceneId = const Value.absent(),
+    this.x = const Value.absent(),
+    this.y = const Value.absent(),
+    this.scale = const Value.absent(),
+  });
+  WorldItemsCompanion.insert({
+    this.artworkId = const Value.absent(),
+    required String sceneId,
+    required double x,
+    required double y,
+    this.scale = const Value.absent(),
+  }) : sceneId = Value(sceneId),
+       x = Value(x),
+       y = Value(y);
+  static Insertable<WorldItem> custom({
+    Expression<int>? artworkId,
+    Expression<String>? sceneId,
+    Expression<double>? x,
+    Expression<double>? y,
+    Expression<double>? scale,
+  }) {
+    return RawValuesInsertable({
+      if (artworkId != null) 'artwork_id': artworkId,
+      if (sceneId != null) 'scene_id': sceneId,
+      if (x != null) 'x': x,
+      if (y != null) 'y': y,
+      if (scale != null) 'scale': scale,
+    });
+  }
+
+  WorldItemsCompanion copyWith({
+    Value<int>? artworkId,
+    Value<String>? sceneId,
+    Value<double>? x,
+    Value<double>? y,
+    Value<double>? scale,
+  }) {
+    return WorldItemsCompanion(
+      artworkId: artworkId ?? this.artworkId,
+      sceneId: sceneId ?? this.sceneId,
+      x: x ?? this.x,
+      y: y ?? this.y,
+      scale: scale ?? this.scale,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (artworkId.present) {
+      map['artwork_id'] = Variable<int>(artworkId.value);
+    }
+    if (sceneId.present) {
+      map['scene_id'] = Variable<String>(sceneId.value);
+    }
+    if (x.present) {
+      map['x'] = Variable<double>(x.value);
+    }
+    if (y.present) {
+      map['y'] = Variable<double>(y.value);
+    }
+    if (scale.present) {
+      map['scale'] = Variable<double>(scale.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('WorldItemsCompanion(')
+          ..write('artworkId: $artworkId, ')
+          ..write('sceneId: $sceneId, ')
+          ..write('x: $x, ')
+          ..write('y: $y, ')
+          ..write('scale: $scale')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $ParentStatsTable extends ParentStats
+    with TableInfo<$ParentStatsTable, ParentStat> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $ParentStatsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _profileIdMeta = const VerificationMeta(
+    'profileId',
+  );
+  @override
+  late final GeneratedColumn<int> profileId = GeneratedColumn<int>(
+    'profile_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES child_profiles (id) ON DELETE CASCADE',
+    ),
+  );
+  static const VerificationMeta _dateMeta = const VerificationMeta('date');
+  @override
+  late final GeneratedColumn<String> date = GeneratedColumn<String>(
+    'date',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _secondsMeta = const VerificationMeta(
+    'seconds',
+  );
+  @override
+  late final GeneratedColumn<int> seconds = GeneratedColumn<int>(
+    'seconds',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _lessonsDoneMeta = const VerificationMeta(
+    'lessonsDone',
+  );
+  @override
+  late final GeneratedColumn<int> lessonsDone = GeneratedColumn<int>(
+    'lessons_done',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  @override
+  List<GeneratedColumn> get $columns => [profileId, date, seconds, lessonsDone];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'parent_stats';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<ParentStat> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('profile_id')) {
+      context.handle(
+        _profileIdMeta,
+        profileId.isAcceptableOrUnknown(data['profile_id']!, _profileIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_profileIdMeta);
+    }
+    if (data.containsKey('date')) {
+      context.handle(
+        _dateMeta,
+        date.isAcceptableOrUnknown(data['date']!, _dateMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_dateMeta);
+    }
+    if (data.containsKey('seconds')) {
+      context.handle(
+        _secondsMeta,
+        seconds.isAcceptableOrUnknown(data['seconds']!, _secondsMeta),
+      );
+    }
+    if (data.containsKey('lessons_done')) {
+      context.handle(
+        _lessonsDoneMeta,
+        lessonsDone.isAcceptableOrUnknown(
+          data['lessons_done']!,
+          _lessonsDoneMeta,
+        ),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {profileId, date};
+  @override
+  ParentStat map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return ParentStat(
+      profileId: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}profile_id'],
+      )!,
+      date: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}date'],
+      )!,
+      seconds: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}seconds'],
+      )!,
+      lessonsDone: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}lessons_done'],
+      )!,
+    );
+  }
+
+  @override
+  $ParentStatsTable createAlias(String alias) {
+    return $ParentStatsTable(attachedDatabase, alias);
+  }
+}
+
+class ParentStat extends DataClass implements Insertable<ParentStat> {
+  final int profileId;
+
+  /// Local date, `yyyy-mm-dd`.
+  final String date;
+
+  /// Time spent drawing along (player and trace mode).
+  final int seconds;
+  final int lessonsDone;
+  const ParentStat({
+    required this.profileId,
+    required this.date,
+    required this.seconds,
+    required this.lessonsDone,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['profile_id'] = Variable<int>(profileId);
+    map['date'] = Variable<String>(date);
+    map['seconds'] = Variable<int>(seconds);
+    map['lessons_done'] = Variable<int>(lessonsDone);
+    return map;
+  }
+
+  ParentStatsCompanion toCompanion(bool nullToAbsent) {
+    return ParentStatsCompanion(
+      profileId: Value(profileId),
+      date: Value(date),
+      seconds: Value(seconds),
+      lessonsDone: Value(lessonsDone),
+    );
+  }
+
+  factory ParentStat.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return ParentStat(
+      profileId: serializer.fromJson<int>(json['profileId']),
+      date: serializer.fromJson<String>(json['date']),
+      seconds: serializer.fromJson<int>(json['seconds']),
+      lessonsDone: serializer.fromJson<int>(json['lessonsDone']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'profileId': serializer.toJson<int>(profileId),
+      'date': serializer.toJson<String>(date),
+      'seconds': serializer.toJson<int>(seconds),
+      'lessonsDone': serializer.toJson<int>(lessonsDone),
+    };
+  }
+
+  ParentStat copyWith({
+    int? profileId,
+    String? date,
+    int? seconds,
+    int? lessonsDone,
+  }) => ParentStat(
+    profileId: profileId ?? this.profileId,
+    date: date ?? this.date,
+    seconds: seconds ?? this.seconds,
+    lessonsDone: lessonsDone ?? this.lessonsDone,
+  );
+  ParentStat copyWithCompanion(ParentStatsCompanion data) {
+    return ParentStat(
+      profileId: data.profileId.present ? data.profileId.value : this.profileId,
+      date: data.date.present ? data.date.value : this.date,
+      seconds: data.seconds.present ? data.seconds.value : this.seconds,
+      lessonsDone: data.lessonsDone.present
+          ? data.lessonsDone.value
+          : this.lessonsDone,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ParentStat(')
+          ..write('profileId: $profileId, ')
+          ..write('date: $date, ')
+          ..write('seconds: $seconds, ')
+          ..write('lessonsDone: $lessonsDone')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(profileId, date, seconds, lessonsDone);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is ParentStat &&
+          other.profileId == this.profileId &&
+          other.date == this.date &&
+          other.seconds == this.seconds &&
+          other.lessonsDone == this.lessonsDone);
+}
+
+class ParentStatsCompanion extends UpdateCompanion<ParentStat> {
+  final Value<int> profileId;
+  final Value<String> date;
+  final Value<int> seconds;
+  final Value<int> lessonsDone;
+  final Value<int> rowid;
+  const ParentStatsCompanion({
+    this.profileId = const Value.absent(),
+    this.date = const Value.absent(),
+    this.seconds = const Value.absent(),
+    this.lessonsDone = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  ParentStatsCompanion.insert({
+    required int profileId,
+    required String date,
+    this.seconds = const Value.absent(),
+    this.lessonsDone = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : profileId = Value(profileId),
+       date = Value(date);
+  static Insertable<ParentStat> custom({
+    Expression<int>? profileId,
+    Expression<String>? date,
+    Expression<int>? seconds,
+    Expression<int>? lessonsDone,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (profileId != null) 'profile_id': profileId,
+      if (date != null) 'date': date,
+      if (seconds != null) 'seconds': seconds,
+      if (lessonsDone != null) 'lessons_done': lessonsDone,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  ParentStatsCompanion copyWith({
+    Value<int>? profileId,
+    Value<String>? date,
+    Value<int>? seconds,
+    Value<int>? lessonsDone,
+    Value<int>? rowid,
+  }) {
+    return ParentStatsCompanion(
+      profileId: profileId ?? this.profileId,
+      date: date ?? this.date,
+      seconds: seconds ?? this.seconds,
+      lessonsDone: lessonsDone ?? this.lessonsDone,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (profileId.present) {
+      map['profile_id'] = Variable<int>(profileId.value);
+    }
+    if (date.present) {
+      map['date'] = Variable<String>(date.value);
+    }
+    if (seconds.present) {
+      map['seconds'] = Variable<int>(seconds.value);
+    }
+    if (lessonsDone.present) {
+      map['lessons_done'] = Variable<int>(lessonsDone.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ParentStatsCompanion(')
+          ..write('profileId: $profileId, ')
+          ..write('date: $date, ')
+          ..write('seconds: $seconds, ')
+          ..write('lessonsDone: $lessonsDone, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $EntitlementsTable extends Entitlements
+    with TableInfo<$EntitlementsTable, Entitlement> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $EntitlementsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _productIdMeta = const VerificationMeta(
+    'productId',
+  );
+  @override
+  late final GeneratedColumn<String> productId = GeneratedColumn<String>(
+    'product_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _stateMeta = const VerificationMeta('state');
+  @override
+  late final GeneratedColumn<String> state = GeneratedColumn<String>(
+    'state',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _expiresAtMeta = const VerificationMeta(
+    'expiresAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> expiresAt = GeneratedColumn<DateTime>(
+    'expires_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _lastVerifiedAtMeta = const VerificationMeta(
+    'lastVerifiedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> lastVerifiedAt =
+      GeneratedColumn<DateTime>(
+        'last_verified_at',
+        aliasedName,
+        false,
+        type: DriftSqlType.dateTime,
+        requiredDuringInsert: true,
+      );
+  @override
+  List<GeneratedColumn> get $columns => [
+    productId,
+    state,
+    expiresAt,
+    lastVerifiedAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'entitlements';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<Entitlement> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('product_id')) {
+      context.handle(
+        _productIdMeta,
+        productId.isAcceptableOrUnknown(data['product_id']!, _productIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_productIdMeta);
+    }
+    if (data.containsKey('state')) {
+      context.handle(
+        _stateMeta,
+        state.isAcceptableOrUnknown(data['state']!, _stateMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_stateMeta);
+    }
+    if (data.containsKey('expires_at')) {
+      context.handle(
+        _expiresAtMeta,
+        expiresAt.isAcceptableOrUnknown(data['expires_at']!, _expiresAtMeta),
+      );
+    }
+    if (data.containsKey('last_verified_at')) {
+      context.handle(
+        _lastVerifiedAtMeta,
+        lastVerifiedAt.isAcceptableOrUnknown(
+          data['last_verified_at']!,
+          _lastVerifiedAtMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_lastVerifiedAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {productId};
+  @override
+  Entitlement map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return Entitlement(
+      productId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}product_id'],
+      )!,
+      state: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}state'],
+      )!,
+      expiresAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}expires_at'],
+      ),
+      lastVerifiedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}last_verified_at'],
+      )!,
+    );
+  }
+
+  @override
+  $EntitlementsTable createAlias(String alias) {
+    return $EntitlementsTable(attachedDatabase, alias);
+  }
+}
+
+class Entitlement extends DataClass implements Insertable<Entitlement> {
+  final String productId;
+
+  /// `active` or `expired`.
+  final String state;
+  final DateTime? expiresAt;
+  final DateTime lastVerifiedAt;
+  const Entitlement({
+    required this.productId,
+    required this.state,
+    this.expiresAt,
+    required this.lastVerifiedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['product_id'] = Variable<String>(productId);
+    map['state'] = Variable<String>(state);
+    if (!nullToAbsent || expiresAt != null) {
+      map['expires_at'] = Variable<DateTime>(expiresAt);
+    }
+    map['last_verified_at'] = Variable<DateTime>(lastVerifiedAt);
+    return map;
+  }
+
+  EntitlementsCompanion toCompanion(bool nullToAbsent) {
+    return EntitlementsCompanion(
+      productId: Value(productId),
+      state: Value(state),
+      expiresAt: expiresAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(expiresAt),
+      lastVerifiedAt: Value(lastVerifiedAt),
+    );
+  }
+
+  factory Entitlement.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return Entitlement(
+      productId: serializer.fromJson<String>(json['productId']),
+      state: serializer.fromJson<String>(json['state']),
+      expiresAt: serializer.fromJson<DateTime?>(json['expiresAt']),
+      lastVerifiedAt: serializer.fromJson<DateTime>(json['lastVerifiedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'productId': serializer.toJson<String>(productId),
+      'state': serializer.toJson<String>(state),
+      'expiresAt': serializer.toJson<DateTime?>(expiresAt),
+      'lastVerifiedAt': serializer.toJson<DateTime>(lastVerifiedAt),
+    };
+  }
+
+  Entitlement copyWith({
+    String? productId,
+    String? state,
+    Value<DateTime?> expiresAt = const Value.absent(),
+    DateTime? lastVerifiedAt,
+  }) => Entitlement(
+    productId: productId ?? this.productId,
+    state: state ?? this.state,
+    expiresAt: expiresAt.present ? expiresAt.value : this.expiresAt,
+    lastVerifiedAt: lastVerifiedAt ?? this.lastVerifiedAt,
+  );
+  Entitlement copyWithCompanion(EntitlementsCompanion data) {
+    return Entitlement(
+      productId: data.productId.present ? data.productId.value : this.productId,
+      state: data.state.present ? data.state.value : this.state,
+      expiresAt: data.expiresAt.present ? data.expiresAt.value : this.expiresAt,
+      lastVerifiedAt: data.lastVerifiedAt.present
+          ? data.lastVerifiedAt.value
+          : this.lastVerifiedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('Entitlement(')
+          ..write('productId: $productId, ')
+          ..write('state: $state, ')
+          ..write('expiresAt: $expiresAt, ')
+          ..write('lastVerifiedAt: $lastVerifiedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(productId, state, expiresAt, lastVerifiedAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is Entitlement &&
+          other.productId == this.productId &&
+          other.state == this.state &&
+          other.expiresAt == this.expiresAt &&
+          other.lastVerifiedAt == this.lastVerifiedAt);
+}
+
+class EntitlementsCompanion extends UpdateCompanion<Entitlement> {
+  final Value<String> productId;
+  final Value<String> state;
+  final Value<DateTime?> expiresAt;
+  final Value<DateTime> lastVerifiedAt;
+  final Value<int> rowid;
+  const EntitlementsCompanion({
+    this.productId = const Value.absent(),
+    this.state = const Value.absent(),
+    this.expiresAt = const Value.absent(),
+    this.lastVerifiedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  EntitlementsCompanion.insert({
+    required String productId,
+    required String state,
+    this.expiresAt = const Value.absent(),
+    required DateTime lastVerifiedAt,
+    this.rowid = const Value.absent(),
+  }) : productId = Value(productId),
+       state = Value(state),
+       lastVerifiedAt = Value(lastVerifiedAt);
+  static Insertable<Entitlement> custom({
+    Expression<String>? productId,
+    Expression<String>? state,
+    Expression<DateTime>? expiresAt,
+    Expression<DateTime>? lastVerifiedAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (productId != null) 'product_id': productId,
+      if (state != null) 'state': state,
+      if (expiresAt != null) 'expires_at': expiresAt,
+      if (lastVerifiedAt != null) 'last_verified_at': lastVerifiedAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  EntitlementsCompanion copyWith({
+    Value<String>? productId,
+    Value<String>? state,
+    Value<DateTime?>? expiresAt,
+    Value<DateTime>? lastVerifiedAt,
+    Value<int>? rowid,
+  }) {
+    return EntitlementsCompanion(
+      productId: productId ?? this.productId,
+      state: state ?? this.state,
+      expiresAt: expiresAt ?? this.expiresAt,
+      lastVerifiedAt: lastVerifiedAt ?? this.lastVerifiedAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (productId.present) {
+      map['product_id'] = Variable<String>(productId.value);
+    }
+    if (state.present) {
+      map['state'] = Variable<String>(state.value);
+    }
+    if (expiresAt.present) {
+      map['expires_at'] = Variable<DateTime>(expiresAt.value);
+    }
+    if (lastVerifiedAt.present) {
+      map['last_verified_at'] = Variable<DateTime>(lastVerifiedAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('EntitlementsCompanion(')
+          ..write('productId: $productId, ')
+          ..write('state: $state, ')
+          ..write('expiresAt: $expiresAt, ')
+          ..write('lastVerifiedAt: $lastVerifiedAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $FreeLessonGrantsTable extends FreeLessonGrants
+    with TableInfo<$FreeLessonGrantsTable, FreeLessonGrant> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $FreeLessonGrantsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _weekKeyMeta = const VerificationMeta(
+    'weekKey',
+  );
+  @override
+  late final GeneratedColumn<String> weekKey = GeneratedColumn<String>(
+    'week_key',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _lessonIdMeta = const VerificationMeta(
+    'lessonId',
+  );
+  @override
+  late final GeneratedColumn<String> lessonId = GeneratedColumn<String>(
+    'lesson_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [weekKey, lessonId];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'free_lesson_grants';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<FreeLessonGrant> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('week_key')) {
+      context.handle(
+        _weekKeyMeta,
+        weekKey.isAcceptableOrUnknown(data['week_key']!, _weekKeyMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_weekKeyMeta);
+    }
+    if (data.containsKey('lesson_id')) {
+      context.handle(
+        _lessonIdMeta,
+        lessonId.isAcceptableOrUnknown(data['lesson_id']!, _lessonIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_lessonIdMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {weekKey};
+  @override
+  FreeLessonGrant map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return FreeLessonGrant(
+      weekKey: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}week_key'],
+      )!,
+      lessonId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}lesson_id'],
+      )!,
+    );
+  }
+
+  @override
+  $FreeLessonGrantsTable createAlias(String alias) {
+    return $FreeLessonGrantsTable(attachedDatabase, alias);
+  }
+}
+
+class FreeLessonGrant extends DataClass implements Insertable<FreeLessonGrant> {
+  final String weekKey;
+  final String lessonId;
+  const FreeLessonGrant({required this.weekKey, required this.lessonId});
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['week_key'] = Variable<String>(weekKey);
+    map['lesson_id'] = Variable<String>(lessonId);
+    return map;
+  }
+
+  FreeLessonGrantsCompanion toCompanion(bool nullToAbsent) {
+    return FreeLessonGrantsCompanion(
+      weekKey: Value(weekKey),
+      lessonId: Value(lessonId),
+    );
+  }
+
+  factory FreeLessonGrant.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return FreeLessonGrant(
+      weekKey: serializer.fromJson<String>(json['weekKey']),
+      lessonId: serializer.fromJson<String>(json['lessonId']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'weekKey': serializer.toJson<String>(weekKey),
+      'lessonId': serializer.toJson<String>(lessonId),
+    };
+  }
+
+  FreeLessonGrant copyWith({String? weekKey, String? lessonId}) =>
+      FreeLessonGrant(
+        weekKey: weekKey ?? this.weekKey,
+        lessonId: lessonId ?? this.lessonId,
+      );
+  FreeLessonGrant copyWithCompanion(FreeLessonGrantsCompanion data) {
+    return FreeLessonGrant(
+      weekKey: data.weekKey.present ? data.weekKey.value : this.weekKey,
+      lessonId: data.lessonId.present ? data.lessonId.value : this.lessonId,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('FreeLessonGrant(')
+          ..write('weekKey: $weekKey, ')
+          ..write('lessonId: $lessonId')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(weekKey, lessonId);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is FreeLessonGrant &&
+          other.weekKey == this.weekKey &&
+          other.lessonId == this.lessonId);
+}
+
+class FreeLessonGrantsCompanion extends UpdateCompanion<FreeLessonGrant> {
+  final Value<String> weekKey;
+  final Value<String> lessonId;
+  final Value<int> rowid;
+  const FreeLessonGrantsCompanion({
+    this.weekKey = const Value.absent(),
+    this.lessonId = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  FreeLessonGrantsCompanion.insert({
+    required String weekKey,
+    required String lessonId,
+    this.rowid = const Value.absent(),
+  }) : weekKey = Value(weekKey),
+       lessonId = Value(lessonId);
+  static Insertable<FreeLessonGrant> custom({
+    Expression<String>? weekKey,
+    Expression<String>? lessonId,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (weekKey != null) 'week_key': weekKey,
+      if (lessonId != null) 'lesson_id': lessonId,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  FreeLessonGrantsCompanion copyWith({
+    Value<String>? weekKey,
+    Value<String>? lessonId,
+    Value<int>? rowid,
+  }) {
+    return FreeLessonGrantsCompanion(
+      weekKey: weekKey ?? this.weekKey,
+      lessonId: lessonId ?? this.lessonId,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (weekKey.present) {
+      map['week_key'] = Variable<String>(weekKey.value);
+    }
+    if (lessonId.present) {
+      map['lesson_id'] = Variable<String>(lessonId.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('FreeLessonGrantsCompanion(')
+          ..write('weekKey: $weekKey, ')
+          ..write('lessonId: $lessonId, ')
+          ..write('rowid: $rowid')
           ..write(')'))
         .toString();
   }
@@ -1947,6 +3205,12 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $ArtworksTable artworks = $ArtworksTable(this);
   late final $AppSettingsEntriesTable appSettingsEntries =
       $AppSettingsEntriesTable(this);
+  late final $WorldItemsTable worldItems = $WorldItemsTable(this);
+  late final $ParentStatsTable parentStats = $ParentStatsTable(this);
+  late final $EntitlementsTable entitlements = $EntitlementsTable(this);
+  late final $FreeLessonGrantsTable freeLessonGrants = $FreeLessonGrantsTable(
+    this,
+  );
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -1956,6 +3220,10 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     lessonProgressEntries,
     artworks,
     appSettingsEntries,
+    worldItems,
+    parentStats,
+    entitlements,
+    freeLessonGrants,
   ];
   @override
   StreamQueryUpdateRules get streamUpdateRules => const StreamQueryUpdateRules([
@@ -1972,6 +3240,20 @@ abstract class _$AppDatabase extends GeneratedDatabase {
         limitUpdateKind: UpdateKind.delete,
       ),
       result: [TableUpdate('artworks', kind: UpdateKind.delete)],
+    ),
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
+        'artworks',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [TableUpdate('world_items', kind: UpdateKind.delete)],
+    ),
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
+        'child_profiles',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [TableUpdate('parent_stats', kind: UpdateKind.delete)],
     ),
   ]);
 }

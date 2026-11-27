@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 import 'dart:ui' as ui;
@@ -9,6 +10,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:kalemo/src/app.dart';
 import 'package:kalemo/src/data/content_catalog.dart';
 import 'package:kalemo/src/data/database.dart';
+import 'package:kalemo/src/data/purchases.dart';
 import 'package:kalemo/src/state/app_state.dart';
 import 'package:lesson_core/lesson_render.dart';
 import 'package:material_ui/material_ui.dart';
@@ -19,8 +21,14 @@ const String fishDir = '../../content/lessons/sea/fish_01';
 String fishSource() => File('$fishDir/lesson.json').readAsStringSync();
 
 /// The fish lesson under another id/title: enough to fill a test map.
-String lessonSource(String id, String title, {int order = 1}) {
+String lessonSource(
+  String id,
+  String title, {
+  int order = 1,
+  bool free = true,
+}) {
   final json = jsonDecode(fishSource()) as Map<String, Object?>;
+  json['free'] = free;
   json['id'] = id;
   json['path'] = id.split('.').first;
   json['order'] = order;
@@ -28,8 +36,50 @@ String lessonSource(String id, String title, {int order = 1}) {
   return jsonEncode(json);
 }
 
-/// Two paths: sea (3 lessons) and animals (2 lessons).
-ContentCatalog testCatalog() {
+/// A store that sells instantly and remembers what was bought.
+class FakeStore implements PurchaseService {
+  final StreamController<PurchaseUpdate> _updates =
+      StreamController.broadcast();
+  final List<String> bought = [];
+  bool available = true;
+
+  @override
+  Future<List<StoreProduct>> loadProducts() async => available
+      ? const [
+          StoreProduct(id: 'family_monthly', title: 'Monthly', price: '₺99,99'),
+          StoreProduct(id: 'family_yearly', title: 'Yearly', price: '₺499,99'),
+          StoreProduct(
+            id: 'family_lifetime',
+            title: 'Lifetime',
+            price: '₺999,99',
+          ),
+        ]
+      : const [];
+
+  @override
+  Future<bool> buy(String productId) async {
+    bought.add(productId);
+    _updates.add(PurchaseUpdate(productId: productId, active: true));
+    return true;
+  }
+
+  @override
+  Future<void> restore() async {
+    for (final id in bought) {
+      _updates.add(PurchaseUpdate(productId: id, active: true));
+    }
+  }
+
+  @override
+  Stream<PurchaseUpdate> get updates => _updates.stream;
+
+  @override
+  void dispose() => unawaited(_updates.close());
+}
+
+/// Two paths: sea (3 lessons) and animals (2 lessons). With [paid], only
+/// the first lesson of each path is free.
+ContentCatalog testCatalog({bool paid = false}) {
   const paths = {
     'sea': ['sea.fish_01', 'sea.crab_01', 'sea.whale_01'],
     'animals': ['animals.cat_01', 'animals.dog_01'],
@@ -37,7 +87,12 @@ ContentCatalog testCatalog() {
   final sources = <String, String>{};
   for (final ids in paths.values) {
     for (final (i, id) in ids.indexed) {
-      sources[id] = lessonSource(id, id.split('.').last, order: i + 1);
+      sources[id] = lessonSource(
+        id,
+        id.split('.').last,
+        order: i + 1,
+        free: !paid || i == 0,
+      );
     }
   }
   return ContentCatalog.fromSources(
@@ -95,6 +150,7 @@ class TestApp {
   final Directory photoRoot;
   final ContentCatalog content;
   final FakeNarrator narrator = FakeNarrator();
+  final FakeStore store = FakeStore();
   int captures = 0;
 
   /// Photos handed to the pipeline, with the corners set by hand (if any).
@@ -127,6 +183,7 @@ class TestApp {
           environment: environment,
           narrator: narrator,
           cameraView: (_) => const FakeCameraView(),
+          purchases: store,
           capture: (_) async {
             captures++;
             return photo;

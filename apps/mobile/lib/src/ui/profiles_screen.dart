@@ -142,9 +142,13 @@ class _AddTile extends StatelessWidget {
 
 /// Parent-only form to add ([profileId] null) or edit a profile.
 class ProfileEditScreen extends ConsumerStatefulWidget {
-  const ProfileEditScreen({this.profileId, super.key});
+  const ProfileEditScreen({this.profileId, this.backTo, super.key});
 
   final int? profileId;
+
+  /// Where saving or going back leads (the parent settings, when opened
+  /// from there).
+  final String? backTo;
 
   @override
   ConsumerState<ProfileEditScreen> createState() => _ProfileEditScreenState();
@@ -170,7 +174,8 @@ class _ProfileEditScreenState extends ConsumerState<ProfileEditScreen> {
       leftHanded: _draft.leftHanded,
     );
     if (id != null) await app.selectProfile(id);
-    if (mounted) context.go(id == null ? '/profiles' : '/');
+    if (!mounted) return;
+    context.go(widget.backTo ?? (id == null ? '/profiles' : '/'));
   }
 
   @override
@@ -180,7 +185,7 @@ class _ProfileEditScreenState extends ConsumerState<ProfileEditScreen> {
       appBar: AppBar(
         leading: IconButton(
           tooltip: l10n.back,
-          onPressed: () => context.go('/profiles'),
+          onPressed: () => context.go(widget.backTo ?? '/profiles'),
           icon: const Icon(Icons.arrow_back_rounded),
         ),
         title: Text(

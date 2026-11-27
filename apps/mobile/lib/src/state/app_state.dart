@@ -11,6 +11,7 @@ import 'package:paper_pipeline/paper_pipeline.dart';
 import '../data/content_catalog.dart';
 import '../data/database.dart';
 import '../data/photo_store.dart';
+import 'access.dart';
 
 /// SPEC §6: at most five child profiles.
 const int kMaxProfiles = 5;
@@ -76,6 +77,10 @@ class AppState {
     this.activeProfileId,
     this.progress = const {},
     this.artworks = const [],
+    this.world = const {},
+    this.entitlements = const [],
+    this.fullAccess = false,
+    this.weeklyFree,
   });
 
   final AppSettings settings;
@@ -87,6 +92,18 @@ class AppState {
 
   /// Artworks of the active profile, newest first.
   final List<Artwork> artworks;
+
+  /// Which of those live in "My World", by artwork id.
+  final Map<int, WorldItem> world;
+
+  /// Store purchases (shared by the family).
+  final List<Entitlement> entitlements;
+
+  /// A purchase is in force: every lesson is open.
+  final bool fullAccess;
+
+  /// This week's free lesson (SPEC §8).
+  final String? weeklyFree;
 
   ChildProfile? get activeProfile {
     for (final p in profiles) {
@@ -101,38 +118,94 @@ class AppState {
     int? activeProfileId,
     Map<String, LessonProgress>? progress,
     List<Artwork>? artworks,
+    Map<int, WorldItem>? world,
+    List<Entitlement>? entitlements,
+    bool? fullAccess,
   }) => AppState(
     settings: settings ?? this.settings,
     profiles: profiles ?? this.profiles,
     activeProfileId: activeProfileId ?? this.activeProfileId,
     progress: progress ?? this.progress,
     artworks: artworks ?? this.artworks,
+    world: world ?? this.world,
+    entitlements: entitlements ?? this.entitlements,
+    fullAccess: fullAccess ?? this.fullAccess,
+    weeklyFree: weeklyFree,
+  );
+
+  /// Same device-wide data, another (or no) active profile.
+  AppState forProfile(
+    int? id, {
+    Map<String, LessonProgress> progress = const {},
+    List<Artwork> artworks = const [],
+    Map<int, WorldItem> world = const {},
+  }) => AppState(
+    settings: settings,
+    profiles: profiles,
+    activeProfileId: id,
+    progress: progress,
+    artworks: artworks,
+    world: world,
+    entitlements: entitlements,
+    fullAccess: fullAccess,
+    weeklyFree: weeklyFree,
   );
 }
 
 /// Loads what the first frame needs. With a single profile it is selected
 /// right away; with several the child picks one first.
-Future<AppState> loadAppState(AppDatabase db) async {
+Future<AppState> loadAppState(
+  AppDatabase db, {
+  ContentCatalog? content,
+  DateTime? now,
+}) async {
+  final today = now ?? DateTime.now();
   final settings = await db.loadSettings();
   final profiles = await db.loadProfiles();
-  if (profiles.length != 1) {
-    return AppState(settings: settings, profiles: profiles);
+  final entitlements = await db.loadEntitlements();
+  String? weeklyFree;
+  if (content != null) {
+    // Fixed once chosen, so a content update cannot take it away mid-week.
+    final week = isoWeekKey(today);
+    final grant = await (db.select(
+      db.freeLessonGrants,
+    )..where((g) => g.weekKey.equals(week))).getSingleOrNull();
+    weeklyFree = grant?.lessonId ?? pickWeeklyFree(content, week);
+    if (grant == null && weeklyFree != null) {
+      await db
+          .into(db.freeLessonGrants)
+          .insert(
+            FreeLessonGrantsCompanion.insert(
+              weekKey: week,
+              lessonId: weeklyFree,
+            ),
+          );
+    }
   }
-  final id = profiles.single.id;
-  return AppState(
+  final base = AppState(
     settings: settings,
     profiles: profiles,
-    activeProfileId: id,
+    entitlements: entitlements,
+    fullAccess: hasFullAccess(entitlements, today),
+    weeklyFree: weeklyFree,
+  );
+  if (profiles.length != 1) return base;
+  final id = profiles.single.id;
+  return base.forProfile(
+    id,
     progress: await db.loadProgress(id),
     artworks: await db.loadArtworks(id),
+    world: await db.loadWorld(id),
   );
 }
 
-/// Effective status of every lesson: a path unlocks one lesson at a time.
+/// Effective status of every lesson: a path unlocks one lesson at a time;
+/// this week's free lesson is open wherever it is.
 Map<String, LessonStatus> lessonStatuses(
   ContentCatalog content,
-  Map<String, LessonProgress> progress,
-) {
+  Map<String, LessonProgress> progress, {
+  String? weeklyFree,
+}) {
   final out = <String, LessonStatus>{};
   for (final path in content.paths) {
     var previousDone = true;
@@ -141,7 +214,10 @@ Map<String, LessonStatus> lessonStatuses(
       out[id] = switch (stored) {
         LessonStatus.done => LessonStatus.done,
         LessonStatus.inProgress => LessonStatus.inProgress,
-        _ => previousDone ? LessonStatus.available : LessonStatus.locked,
+        _ =>
+          previousDone || id == weeklyFree
+              ? LessonStatus.available
+              : LessonStatus.locked,
       };
       previousDone = stored == LessonStatus.done;
     }
@@ -168,6 +244,18 @@ class AppController extends Notifier<AppState> {
 
   Future<void> setLocale(String locale) =>
       _settings(AppSettingsEntriesCompanion(locale: Value(locale)));
+
+  Future<void> setNotificationsOn(bool on) =>
+      _settings(AppSettingsEntriesCompanion(notificationsOn: Value(on)));
+
+  Future<void> markPaywallShown() =>
+      _settings(const AppSettingsEntriesCompanion(paywallShown: Value(true)));
+
+  /// Whether [lesson] needs a purchase before it can be opened.
+  bool needsPurchase(Lesson lesson) =>
+      !state.fullAccess &&
+      lesson.id != state.weeklyFree &&
+      !isFreeLesson(ref.read(contentProvider), lesson);
 
   Future<void> setSoundOn(bool on) =>
       _settings(AppSettingsEntriesCompanion(soundOn: Value(on)));
@@ -205,11 +293,8 @@ class AppController extends Notifier<AppState> {
               createdAt: _now(),
             ),
           );
-      state = AppState(
-        settings: state.settings,
-        profiles: await _db.loadProfiles(),
-        activeProfileId: newId,
-      );
+      state = state.forProfile(newId);
+      state = state.copyWith(profiles: await _db.loadProfiles());
       return newId;
     }
     await (_db.update(_db.childProfiles)..where((p) => p.id.equals(id))).write(
@@ -227,12 +312,11 @@ class AppController extends Notifier<AppState> {
 
   Future<void> selectProfile(int id) async {
     if (!state.profiles.any((p) => p.id == id)) return;
-    state = AppState(
-      settings: state.settings,
-      profiles: state.profiles,
-      activeProfileId: id,
+    state = state.forProfile(
+      id,
       progress: await _db.loadProgress(id),
       artworks: await _db.loadArtworks(id),
+      world: await _db.loadWorld(id),
     );
   }
 
@@ -256,6 +340,7 @@ class AppController extends Notifier<AppState> {
   Future<void> completeLesson(String lessonId, int steps) async {
     final profileId = state.activeProfileId;
     if (profileId == null) return;
+    await _addStats(profileId, lessonsDone: 1);
     await _writeProgress(
       LessonProgress(
         profileId: profileId,
@@ -319,5 +404,86 @@ class AppController extends Notifier<AppState> {
     final artworks = await _db.loadArtworks(profileId);
     state = state.copyWith(artworks: artworks);
     return artworks.firstWhere((a) => a.id == id);
+  }
+
+  /// Adds time spent drawing along to today's parent stats.
+  Future<void> addActiveTime(Duration time) async {
+    final profileId = state.activeProfileId;
+    // Ignore taps in and out; cap a phone left lying on the table.
+    if (profileId == null || time.inSeconds < 1) return;
+    final seconds = time.inSeconds.clamp(1, const Duration(hours: 1).inSeconds);
+    await _addStats(profileId, seconds: seconds);
+  }
+
+  Future<void> _addStats(
+    int profileId, {
+    int seconds = 0,
+    int lessonsDone = 0,
+  }) => _db
+      .into(_db.parentStats)
+      .insert(
+        ParentStatsCompanion.insert(
+          profileId: profileId,
+          date: dateKey(_now()),
+          seconds: Value(seconds),
+          lessonsDone: Value(lessonsDone),
+        ),
+        onConflict: DoUpdate(
+          (old) => ParentStatsCompanion.custom(
+            seconds: old.seconds + Variable(seconds),
+            lessonsDone: old.lessonsDone + Variable(lessonsDone),
+          ),
+        ),
+      );
+
+  /// Puts an artwork into its scene in "My World" at a free-looking spot;
+  /// a drawing already there stays where it is.
+  Future<WorldItem?> placeInWorld(int artworkId, String sceneId) async {
+    final existing = state.world[artworkId];
+    if (existing != null) return existing;
+    final random = ref.read(randomProvider);
+    final item = WorldItem(
+      artworkId: artworkId,
+      sceneId: sceneId,
+      x: 0.15 + random.nextDouble() * 0.7,
+      y: 0.3 + random.nextDouble() * 0.45,
+      scale: 1,
+    );
+    await _db.into(_db.worldItems).insertOnConflictUpdate(item);
+    state = state.copyWith(world: {...state.world, artworkId: item});
+    return item;
+  }
+
+  /// Drag in "My World": [x], [y] are fractions of the scene.
+  Future<void> moveInWorld(int artworkId, double x, double y) async {
+    final item = state.world[artworkId];
+    if (item == null) return;
+    final moved = item.copyWith(x: x.clamp(0.05, 0.95), y: y.clamp(0.1, 0.9));
+    await _db.into(_db.worldItems).insertOnConflictUpdate(moved);
+    state = state.copyWith(world: {...state.world, artworkId: moved});
+  }
+
+  /// Stores what the store confirmed (SPEC §8: verified on the device).
+  Future<void> setEntitlement(
+    String productId, {
+    required bool active,
+    DateTime? expiresAt,
+  }) async {
+    final now = _now();
+    await _db
+        .into(_db.entitlements)
+        .insertOnConflictUpdate(
+          Entitlement(
+            productId: productId,
+            state: active ? 'active' : 'expired',
+            expiresAt: expiresAt,
+            lastVerifiedAt: now,
+          ),
+        );
+    final entitlements = await _db.loadEntitlements();
+    state = state.copyWith(
+      entitlements: entitlements,
+      fullAccess: hasFullAccess(entitlements, now),
+    );
   }
 }

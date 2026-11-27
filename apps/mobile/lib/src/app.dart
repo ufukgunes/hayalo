@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:cupertino_ui/cupertino_ui.dart'
@@ -13,15 +14,20 @@ import '../l10n/app_localizations.dart';
 import 'data/content_catalog.dart';
 import 'data/database.dart';
 import 'data/photo_store.dart';
+import 'data/purchases.dart';
 import 'state/app_state.dart';
 import 'ui/alive_screen.dart';
 import 'ui/camera_view.dart';
 import 'ui/gallery_screen.dart';
 import 'ui/map_screen.dart';
 import 'ui/onboarding_screen.dart';
+import 'ui/parent_screen.dart';
+import 'ui/paywall_screen.dart';
 import 'ui/player_screen.dart';
 import 'ui/profiles_screen.dart';
+import 'ui/settings_screen.dart';
 import 'ui/theme.dart';
+import 'ui/world_screen.dart';
 
 /// Everything loaded before the first frame.
 class AppEnvironment {
@@ -42,12 +48,15 @@ class AppEnvironment {
     required Directory photoRoot,
     AssetBundle? bundle,
     ContentCatalog? content,
-  }) async => AppEnvironment(
-    database: database,
-    content: content ?? await ContentCatalog.load(bundle ?? rootBundle),
-    photoStore: PhotoStore(photoRoot),
-    initialState: await loadAppState(database),
-  );
+  }) async {
+    final catalog = content ?? await ContentCatalog.load(bundle ?? rootBundle);
+    return AppEnvironment(
+      database: database,
+      content: catalog,
+      photoStore: PhotoStore(photoRoot),
+      initialState: await loadAppState(database, content: catalog),
+    );
+  }
 }
 
 /// The app with its dependencies wired in. Tests pass fakes for the device
@@ -59,6 +68,7 @@ class KalemoApp extends StatelessWidget {
     required this.processor,
     this.narrator = const SilentNarrator(),
     this.cameraView,
+    this.purchases,
     super.key,
   });
 
@@ -69,6 +79,9 @@ class KalemoApp extends StatelessWidget {
 
   /// Live camera picture for the trace mode; the device camera by default.
   final CameraViewBuilder? cameraView;
+
+  /// The stores; none by default (tests, and until store setup).
+  final PurchaseService? purchases;
 
   @override
   Widget build(BuildContext context) => ProviderScope(
@@ -81,16 +94,50 @@ class KalemoApp extends StatelessWidget {
       drawingProcessorProvider.overrideWithValue(processor),
       narratorProvider.overrideWithValue(narrator),
       if (cameraView != null) cameraViewProvider.overrideWithValue(cameraView!),
+      if (purchases != null)
+        purchaseServiceProvider.overrideWithValue(purchases!),
     ],
     child: const _KalemoRoot(),
   );
 }
 
-class _KalemoRoot extends ConsumerWidget {
+class _KalemoRoot extends ConsumerStatefulWidget {
   const _KalemoRoot();
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<_KalemoRoot> createState() => _KalemoRootState();
+}
+
+class _KalemoRootState extends ConsumerState<_KalemoRoot> {
+  StreamSubscription<PurchaseUpdate>? _purchases;
+
+  @override
+  void initState() {
+    super.initState();
+    // Whatever the store confirms, wherever it was started, unlocks (or
+    // relocks) the lessons.
+    _purchases = ref
+        .read(purchaseServiceProvider)
+        .updates
+        .listen(
+          (u) => ref
+              .read(appProvider.notifier)
+              .setEntitlement(
+                u.productId,
+                active: u.active,
+                expiresAt: u.expiresAt,
+              ),
+        );
+  }
+
+  @override
+  void dispose() {
+    unawaited(_purchases?.cancel());
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final locale = ref.watch(appProvider.select((s) => s.settings.locale));
     return MaterialApp.router(
       onGenerateTitle: (context) => context.l10n.appTitle,
@@ -140,6 +187,7 @@ final routerProvider = Provider<GoRouter>((ref) {
             path: 'edit',
             builder: (_, state) => ProfileEditScreen(
               profileId: int.tryParse(state.uri.queryParameters['id'] ?? ''),
+              backTo: state.uri.queryParameters['back'],
             ),
           ),
         ],
@@ -173,6 +221,29 @@ final routerProvider = Provider<GoRouter>((ref) {
             },
           ),
           GoRoute(path: 'gallery', builder: (_, _) => const GalleryScreen()),
+          GoRoute(
+            path: 'world',
+            builder: (_, state) => WorldScreen(
+              scene: state.uri.queryParameters['scene'] ?? 'ocean',
+            ),
+          ),
+          GoRoute(
+            path: 'paywall',
+            builder: (_, state) => PaywallScreen(
+              then: state.uri.queryParameters['then'] ?? '/',
+              firstDrawing: state.uri.queryParameters['first'] == '1',
+            ),
+          ),
+          GoRoute(
+            path: 'parent',
+            builder: (_, _) => const ParentScreen(),
+            routes: [
+              GoRoute(
+                path: 'settings',
+                builder: (_, _) => const SettingsScreen(),
+              ),
+            ],
+          ),
         ],
       ),
     ],

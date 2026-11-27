@@ -35,10 +35,22 @@ class _LessonPlayerState extends ConsumerState<LessonPlayerScreen>
       .read(contentProvider)
       .geometry(widget.lessonId);
 
+  // Read up front: `ref` cannot be used in dispose().
+  late final AppController _app;
+
+  /// Time spent in the lesson, for the parent panel.
+  final Stopwatch _time = Stopwatch()..start();
+
   int _step = 0;
   double _speed = 1;
   bool _started = false;
   bool _finishing = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _app = ref.read(appProvider.notifier);
+  }
 
   @override
   void didChangeDependencies() {
@@ -56,6 +68,7 @@ class _LessonPlayerState extends ConsumerState<LessonPlayerScreen>
 
   @override
   void dispose() {
+    unawaited(_app.addActiveTime(_time.elapsed));
     _anim.dispose();
     super.dispose();
   }

@@ -98,18 +98,85 @@ class AppSettingsEntries extends Table {
   BoolColumn get cameraExplained =>
       boolean().withDefault(const Constant(false))();
 
+  /// The paywall after the first finished drawing has been offered once.
+  BoolColumn get paywallShown => boolean().withDefault(const Constant(false))();
+
   @override
   Set<Column<Object>> get primaryKey => {id};
 }
 
+/// A drawing placed in "My World" (SPEC §6.7). Position is a fraction of
+/// the scene, so it survives any screen size.
+class WorldItems extends Table {
+  IntColumn get artworkId =>
+      integer().references(Artworks, #id, onDelete: KeyAction.cascade)();
+  TextColumn get sceneId => text()();
+  RealColumn get x => real()();
+  RealColumn get y => real()();
+  RealColumn get scale => real().withDefault(const Constant(1))();
+
+  @override
+  Set<Column<Object>> get primaryKey => {artworkId};
+}
+
+/// Daily summary for the parent panel (SPEC §7).
+@DataClassName('ParentStat')
+class ParentStats extends Table {
+  IntColumn get profileId =>
+      integer().references(ChildProfiles, #id, onDelete: KeyAction.cascade)();
+
+  /// Local date, `yyyy-mm-dd`.
+  TextColumn get date => text()();
+
+  /// Time spent drawing along (player and trace mode).
+  IntColumn get seconds => integer().withDefault(const Constant(0))();
+  IntColumn get lessonsDone => integer().withDefault(const Constant(0))();
+
+  @override
+  Set<Column<Object>> get primaryKey => {profileId, date};
+}
+
+/// What the store last confirmed (SPEC §8). The store stays the authority;
+/// this is the offline cache.
+class Entitlements extends Table {
+  TextColumn get productId => text()();
+
+  /// `active` or `expired`.
+  TextColumn get state => text()();
+  DateTimeColumn get expiresAt => dateTime().nullable()();
+  DateTimeColumn get lastVerifiedAt => dateTime()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {productId};
+}
+
+/// The lesson given away in an ISO week (`2026-W48`), fixed once chosen.
+@DataClassName('FreeLessonGrant')
+class FreeLessonGrants extends Table {
+  TextColumn get weekKey => text()();
+  TextColumn get lessonId => text()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {weekKey};
+}
+
 @DriftDatabase(
-  tables: [ChildProfiles, LessonProgressEntries, Artworks, AppSettingsEntries],
+  tables: [
+    ChildProfiles,
+    LessonProgressEntries,
+    Artworks,
+    AppSettingsEntries,
+    WorldItems,
+    ParentStats,
+    Entitlements,
+    FreeLessonGrants,
+  ],
 )
 class AppDatabase extends _$AppDatabase {
   AppDatabase(super.e);
 
   @override
-  int get schemaVersion => 2;
+  int get schemaVersion => 3;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -117,6 +184,13 @@ class AppDatabase extends _$AppDatabase {
       if (from < 2) {
         await m.addColumn(artworks, artworks.animTier);
         await m.addColumn(artworks, artworks.toTemplate);
+      }
+      if (from < 3) {
+        await m.addColumn(appSettingsEntries, appSettingsEntries.paywallShown);
+        await m.createTable(worldItems);
+        await m.createTable(parentStats);
+        await m.createTable(entitlements);
+        await m.createTable(freeLessonGrants);
       }
     },
     beforeOpen: (details) async {
@@ -149,6 +223,29 @@ class AppDatabase extends _$AppDatabase {
     )..where((p) => p.profileId.equals(profileId))).get();
     return {for (final r in rows) r.lessonId: r};
   }
+
+  /// World placements of [profileId]'s drawings, by artwork id.
+  Future<Map<int, WorldItem>> loadWorld(int profileId) async {
+    final query = select(worldItems).join([
+      innerJoin(artworks, artworks.id.equalsExp(worldItems.artworkId)),
+    ])..where(artworks.profileId.equals(profileId));
+    final rows = await query.get();
+    return {
+      for (final r in rows)
+        r.readTable(worldItems).artworkId: r.readTable(worldItems),
+    };
+  }
+
+  /// Daily stats of [profileId] from [fromDate] (`yyyy-mm-dd`) on.
+  Future<List<ParentStat>> loadStats(int profileId, String fromDate) =>
+      (select(parentStats)..where(
+            (s) =>
+                s.profileId.equals(profileId) &
+                s.date.isBiggerOrEqualValue(fromDate),
+          ))
+          .get();
+
+  Future<List<Entitlement>> loadEntitlements() => select(entitlements).get();
 
   /// Newest first.
   Future<List<Artwork>> loadArtworks(int profileId) =>

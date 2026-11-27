@@ -235,4 +235,161 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get traceUnlock => 'Açmak için basılı tut';
+
+  @override
+  String get mapWorld => 'Benim Dünyam';
+
+  @override
+  String get worldEmpty =>
+      'Çizimlerini buraya getir! Canlanınca \"Dünyama ekle\"ye dokun.';
+
+  @override
+  String get sceneOcean => 'Okyanus';
+
+  @override
+  String get sceneForest => 'Orman';
+
+  @override
+  String get sceneSky => 'Gökyüzü';
+
+  @override
+  String get sceneRoom => 'Oda';
+
+  @override
+  String get aliveAddWorld => 'Dünyama ekle';
+
+  @override
+  String get aliveSeeWorld => 'Dünyamda gör';
+
+  @override
+  String get parentTitle => 'Ebeveyn alanı';
+
+  @override
+  String get parentMinutesThisWeek => 'dakika çizim (bu hafta)';
+
+  @override
+  String get parentLessonsDone => 'öğrenilen çizim';
+
+  @override
+  String get parentSkills => 'Beceriler';
+
+  @override
+  String get parentNothingYet => 'Henüz yok.';
+
+  @override
+  String get parentThenNow => 'O zaman / şimdi';
+
+  @override
+  String get parentThenNowHint =>
+      'Bir çizim en az 30 gün sonra tekrar yapıldığında ilki ve sonuncusu burada yan yana görünür.';
+
+  @override
+  String get parentThen => 'O zaman';
+
+  @override
+  String get parentNow => 'Şimdi';
+
+  @override
+  String get parentRecent => 'Son çizimler';
+
+  @override
+  String get parentUnlockAll => 'Tüm çizimleri aç';
+
+  @override
+  String get parentSubscribed => 'Tüm çizimler açık. Teşekkürler!';
+
+  @override
+  String get skillOval => 'Oval';
+
+  @override
+  String get skillTriangle => 'Üçgen';
+
+  @override
+  String get skillCircle => 'Daire';
+
+  @override
+  String get skillLine => 'Çizgi';
+
+  @override
+  String get skillCurve => 'Eğri';
+
+  @override
+  String get skillPattern => 'Desen';
+
+  @override
+  String get skillSymmetry => 'Simetri';
+
+  @override
+  String get settingsTitle => 'Ayarlar';
+
+  @override
+  String get settingsLanguage => 'Dil';
+
+  @override
+  String get settingsSound => 'Seslendirme ve sesler';
+
+  @override
+  String get settingsNotifications => 'Günlük çizim hatırlatması';
+
+  @override
+  String get settingsNotificationsHint => 'Sonraki bir sürümde gelecek.';
+
+  @override
+  String get settingsProfiles => 'Çocuklar';
+
+  @override
+  String get settingsRestore => 'Satın almaları geri yükle';
+
+  @override
+  String get settingsRestoreAsked => 'Önceki satın almalar mağazadan istendi.';
+
+  @override
+  String get settingsPrivacy => 'Gizlilik';
+
+  @override
+  String get settingsPrivacyBody =>
+      'Kalemo hiçbir veri toplamaz. Hesap, analiz ve reklam yoktur. Çizim fotoğrafları bu cihazda kalır. Tek ağ trafiği App Store veya Google Play üzerinden yapılan satın almalardır.';
+
+  @override
+  String get paywallTitle => 'Kalemo\'nun tamamı ailenize';
+
+  @override
+  String get paywallFirstTitle => 'Çocuğunuz ilk çizimini bitirdi!';
+
+  @override
+  String get paywallThanks => 'Teşekkürler! Bütün çizimler artık açık.';
+
+  @override
+  String get paywallPointLessons =>
+      'Bütün çizim yolları ve gelen yeni çizimler';
+
+  @override
+  String get paywallPointProfiles => 'Bu cihazda 5 çocuğa kadar';
+
+  @override
+  String get paywallPointNoAds => 'Hiçbir zaman reklam yok';
+
+  @override
+  String get paywallPointOffline =>
+      'İnternetsiz çalışır; çizimler cihazda kalır';
+
+  @override
+  String get paywallStoreUnavailable =>
+      'Mağazaya şu an ulaşılamıyor. Ücretsiz çizimler açık kalmaya devam ediyor.';
+
+  @override
+  String get paywallYearly => 'Yıllık';
+
+  @override
+  String get paywallMonthly => 'Aylık';
+
+  @override
+  String get paywallLifetime => 'Ömür boyu (tek ödeme)';
+
+  @override
+  String get paywallTrial => '3 gün ücretsiz, sonra yıllık';
+
+  @override
+  String get paywallLegal =>
+      'Abonelikler otomatik yenilenir; mağaza hesabı ayarlarından istediğiniz zaman iptal edilebilir.';
 }

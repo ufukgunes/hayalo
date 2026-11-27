@@ -1,0 +1,425 @@
+import 'dart:async';
+import 'dart:math' as math;
+
+import 'package:flutter/scheduler.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:lesson_core/lesson_render.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../data/database.dart';
+import '../state/app_state.dart';
+import 'alive_screen.dart';
+import 'lesson_access.dart';
+import 'live_drawing.dart';
+import 'theme.dart';
+import 'widgets.dart';
+
+/// Scenes of "My World", in the order of their tabs.
+const List<String> kWorldScenes = ['ocean', 'forest', 'sky', 'room'];
+
+const Map<String, String> _sceneEmoji = {
+  'ocean': '🌊',
+  'forest': '🌳',
+  'sky': '☁️',
+  'room': '🏠',
+};
+
+/// "My World" (SPEC §6.7): the drawings live in their scenes and move with
+/// their presets. Lessons not drawn yet wait as shadows; tapping one opens
+/// it. Dragging moves a drawing, tapping makes it jump.
+class WorldScreen extends ConsumerWidget {
+  const WorldScreen({required this.scene, super.key});
+
+  final String scene;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final app = ref.watch(appProvider);
+    final content = ref.watch(contentProvider);
+    final mirrored = app.activeProfile?.leftHanded ?? false;
+
+    final residents = [
+      for (final a in app.artworks.reversed)
+        if (app.world[a.id]?.sceneId == scene) a,
+    ];
+    final drawn = {for (final a in app.artworks) a.lessonId};
+    final shadows = [
+      for (final path in content.paths)
+        for (final lesson in content.lessonsOf(path))
+          if (content.animFor(lesson.id).scene == scene &&
+              !drawn.contains(lesson.id))
+            lesson,
+    ];
+    final names = {
+      'ocean': l10n.sceneOcean,
+      'forest': l10n.sceneForest,
+      'sky': l10n.sceneSky,
+      'room': l10n.sceneRoom,
+    };
+
+    return Scaffold(
+      body: Stack(
+        fit: StackFit.expand,
+        children: [
+          CustomPaint(painter: ScenePainter(scene)),
+          SafeArea(
+            child: LayoutBuilder(
+              builder: (context, box) {
+                final size = Size(box.maxWidth, box.maxHeight);
+                final side = math.min(size.width, size.height) * 0.3;
+                return Stack(
+                  children: [
+                    for (final (i, a) in residents.indexed)
+                      _Resident(
+                        key: ValueKey('resident-${a.id}'),
+                        artwork: a,
+                        item: app.world[a.id]!,
+                        area: size,
+                        side: side,
+                        phase: i * 1.7,
+                        // Drawings aligned with a lesson face its way; they
+                        // turn round when they swim or walk back.
+                        canTurn: a.animTier == 'regions' && !mirrored,
+                      ),
+                    if (shadows.isNotEmpty)
+                      Positioned(
+                        left: 0,
+                        right: 0,
+                        bottom: 96,
+                        height: side * 0.8,
+                        child: ListView(
+                          scrollDirection: Axis.horizontal,
+                          padding: const EdgeInsets.symmetric(horizontal: 12),
+                          children: [
+                            for (final lesson in shadows)
+                              _Shadow(lesson: lesson, size: side * 0.8),
+                          ],
+                        ),
+                      ),
+                    if (residents.isEmpty)
+                      Align(
+                        alignment: const Alignment(0, -0.3),
+                        child: Padding(
+                          padding: const EdgeInsets.all(24),
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              const KalemoMascot(size: 80),
+                              const SizedBox(width: 12),
+                              Flexible(
+                                child: Container(
+                                  padding: const EdgeInsets.all(12),
+                                  decoration: BoxDecoration(
+                                    color: Colors.white,
+                                    borderRadius: BorderRadius.circular(18),
+                                  ),
+                                  child: Text(
+                                    l10n.worldEmpty,
+                                    key: const Key('world-empty'),
+                                    style: Theme.of(
+                                      context,
+                                    ).textTheme.titleMedium,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                  ],
+                );
+              },
+            ),
+          ),
+          SafeArea(
+            child: Padding(
+              padding: const EdgeInsets.all(12),
+              child: Align(
+                alignment: Alignment.topLeft,
+                child: IconButton.filledTonal(
+                  key: const Key('world-close'),
+                  tooltip: l10n.back,
+                  onPressed: () => context.go('/'),
+                  icon: const Icon(Icons.arrow_back_rounded),
+                ),
+              ),
+            ),
+          ),
+          Align(
+            alignment: Alignment.bottomCenter,
+            child: SafeArea(
+              child: Padding(
+                padding: const EdgeInsets.all(12),
+                child: Wrap(
+                  spacing: 8,
+                  alignment: WrapAlignment.center,
+                  children: [
+                    for (final s in kWorldScenes)
+                      ChoiceChip(
+                        key: Key('scene-$s'),
+                        avatar: Text(_sceneEmoji[s]!),
+                        label: Text(names[s]!),
+                        selected: s == scene,
+                        onSelected: (_) => context.go('/world?scene=$s'),
+                      ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// One drawing living in the scene: its own preset, a slow stroll for the
+/// ones that move, a jump when tapped.
+class _Resident extends ConsumerStatefulWidget {
+  const _Resident({
+    required this.artwork,
+    required this.item,
+    required this.area,
+    required this.side,
+    required this.phase,
+    required this.canTurn,
+    super.key,
+  });
+
+  final Artwork artwork;
+  final WorldItem item;
+  final Size area;
+  final double side;
+  final double phase;
+  final bool canTurn;
+
+  @override
+  ConsumerState<_Resident> createState() => _ResidentState();
+}
+
+class _ResidentState extends ConsumerState<_Resident>
+    with TickerProviderStateMixin {
+  late final Ticker _ticker = createTicker(_tick);
+  late final AnimationController _jump = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 650),
+  );
+  double _seconds = 0;
+  Offset? _drag;
+
+  bool get _strolls => switch (widget.artwork.preset) {
+    'swim' || 'walk' || 'fly' => true,
+    _ => false,
+  };
+
+  @override
+  void initState() {
+    super.initState();
+    if (_strolls) unawaited(_ticker.start());
+  }
+
+  @override
+  void dispose() {
+    _ticker.dispose();
+    _jump.dispose();
+    super.dispose();
+  }
+
+  void _tick(Duration elapsed) => setState(
+    () => _seconds = elapsed.inMicroseconds / Duration.microsecondsPerSecond,
+  );
+
+  @override
+  Widget build(BuildContext context) {
+    final area = widget.area;
+    final side = widget.side * widget.item.scale;
+    final t = _seconds * 0.35 + widget.phase;
+    final stroll = _strolls ? math.sin(t) * area.width * 0.12 : 0.0;
+    // Moving right while the drawing faces left (lesson drawings do).
+    final turned = widget.canTurn && _strolls && math.cos(t) > 0;
+    final centre =
+        _drag ??
+        Offset(widget.item.x * area.width, widget.item.y * area.height);
+
+    return Positioned(
+      left: centre.dx + stroll - side / 2,
+      top: centre.dy - side / 2,
+      width: side,
+      height: side,
+      child: GestureDetector(
+        key: Key('world-${widget.artwork.id}'),
+        onTap: () => unawaited(_jump.forward(from: 0)),
+        onPanStart: (_) => setState(() => _drag = centre),
+        onPanUpdate: (d) => setState(() => _drag = _drag! + d.delta),
+        onPanEnd: (_) {
+          final at = _drag!;
+          setState(() => _drag = null);
+          unawaited(
+            ref
+                .read(appProvider.notifier)
+                .moveInWorld(
+                  widget.artwork.id,
+                  at.dx / area.width,
+                  at.dy / area.height,
+                ),
+          );
+        },
+        child: AnimatedBuilder(
+          animation: _jump,
+          builder: (context, child) => Transform.translate(
+            offset: Offset(0, -math.sin(math.pi * _jump.value) * side * 0.4),
+            child: child,
+          ),
+          child: Transform.flip(
+            flipX: turned,
+            child: LiveDrawingView(artwork: widget.artwork),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// A lesson not drawn yet: its outline as a soft shadow. Tapping opens it
+/// (or says why it cannot be opened yet).
+class _Shadow extends ConsumerWidget {
+  const _Shadow({required this.lesson, required this.size});
+
+  final Lesson lesson;
+  final double size;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) => Padding(
+    padding: const EdgeInsets.symmetric(horizontal: 6),
+    child: GestureDetector(
+      key: Key('shadow-${lesson.id}'),
+      onTap: () => openLesson(context, ref, lesson),
+      child: SizedBox(
+        width: size,
+        height: size,
+        child: CustomPaint(painter: _SilhouettePainter(lesson.template)),
+      ),
+    ),
+  );
+}
+
+class _SilhouettePainter extends CustomPainter {
+  _SilhouettePainter(this.template);
+
+  final LessonTemplate template;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final box = template.bbox;
+    final scale = math.min(size.width / box.width, size.height / box.height);
+    canvas
+      ..translate(
+        (size.width - box.width * scale) / 2,
+        (size.height - box.height * scale) / 2,
+      )
+      ..scale(scale)
+      ..translate(-box.left, -box.top);
+    final path = Path();
+    for (final poly in template.silhouette) {
+      if (poly.length < 3) continue;
+      path.addPolygon([for (final p in poly) Offset(p.x, p.y)], true);
+    }
+    canvas
+      ..drawPath(path, Paint()..color = const Color(0x40000000))
+      ..drawPath(
+        path,
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 6 / scale
+          ..color = const Color(0x66FFFFFF),
+      );
+  }
+
+  @override
+  bool shouldRepaint(_SilhouettePainter oldDelegate) =>
+      oldDelegate.template != template;
+}
+
+/// Backdrops of the scenes, drawn in code (placeholder art).
+class ScenePainter extends CustomPainter {
+  const ScenePainter(this.scene);
+
+  final String scene;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final (top, bottom) = kSceneColors[scene] ?? kSceneColors['room']!;
+    final rect = Offset.zero & size;
+    canvas.drawRect(
+      rect,
+      Paint()
+        ..shader = LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [top, bottom],
+        ).createShader(rect),
+    );
+    final w = size.width;
+    final h = size.height;
+    final paint = Paint();
+    switch (scene) {
+      case 'ocean':
+        paint.color = const Color(0xFFF4D58D);
+        canvas.drawOval(
+          Rect.fromLTWH(-w * 0.2, h * 0.86, w * 1.4, h * 0.4),
+          paint,
+        );
+        paint.color = const Color(0xFF2A9D8F);
+        for (final x in [0.12, 0.3, 0.78, 0.9]) {
+          canvas.drawRRect(
+            RRect.fromRectAndRadius(
+              Rect.fromLTWH(w * x, h * 0.7, w * 0.03, h * 0.2),
+              const Radius.circular(8),
+            ),
+            paint,
+          );
+        }
+        paint.color = const Color(0x66FFFFFF);
+        for (final (x, y, r) in [
+          (0.2, 0.3, 8.0),
+          (0.7, 0.2, 12.0),
+          (0.5, 0.5, 6.0),
+        ]) {
+          canvas.drawCircle(Offset(w * x, h * y), r, paint);
+        }
+      case 'forest':
+        paint.color = const Color(0xFF74C69D);
+        canvas.drawRect(Rect.fromLTWH(0, h * 0.72, w, h * 0.28), paint);
+        for (final x in [0.08, 0.3, 0.72, 0.92]) {
+          paint.color = const Color(0xFF8D6E63);
+          canvas.drawRect(
+            Rect.fromLTWH(w * x - 6, h * 0.55, 12, h * 0.18),
+            paint,
+          );
+          paint.color = const Color(0xFF40916C);
+          canvas.drawCircle(Offset(w * x, h * 0.52), w * 0.09, paint);
+        }
+      case 'sky':
+        paint.color = const Color(0xFFFFFFFF);
+        for (final (x, y) in [(0.2, 0.2), (0.7, 0.35), (0.4, 0.6)]) {
+          canvas
+            ..drawCircle(Offset(w * x, h * y), w * 0.07, paint)
+            ..drawCircle(Offset(w * (x + 0.07), h * y), w * 0.09, paint)
+            ..drawCircle(Offset(w * (x + 0.15), h * y), w * 0.06, paint);
+        }
+      default:
+        paint.color = const Color(0xFFE9C46A);
+        canvas.drawRect(Rect.fromLTWH(0, h * 0.75, w, h * 0.25), paint);
+        paint.color = const Color(0xFFBDE0FE);
+        canvas.drawRect(
+          Rect.fromLTWH(w * 0.6, h * 0.12, w * 0.28, h * 0.2),
+          paint,
+        );
+    }
+  }
+
+  @override
+  bool shouldRepaint(ScenePainter oldDelegate) => oldDelegate.scene != scene;
+}

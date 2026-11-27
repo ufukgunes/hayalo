@@ -3,8 +3,9 @@ import 'package:go_router/go_router.dart';
 import 'package:lesson_core/lesson_render.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../data/database.dart';
 import '../state/app_state.dart';
+import 'lesson_access.dart';
+import 'parent_gate.dart';
 import 'theme.dart';
 import 'widgets.dart';
 
@@ -18,7 +19,7 @@ class MapScreen extends ConsumerWidget {
     final app = ref.watch(appProvider);
     final content = ref.watch(contentProvider);
     final profile = app.activeProfile;
-    final statuses = lessonStatuses(content, app.progress);
+    final now = ref.watch(clockProvider)();
 
     // Paths the child is interested in come first.
     final interests = profile?.interests ?? const <String>[];
@@ -54,12 +55,31 @@ class MapScreen extends ConsumerWidget {
         ),
         actions: [
           IconButton.filled(
+            key: const Key('map-world'),
+            tooltip: l10n.mapWorld,
+            onPressed: () => context.go('/world?scene=ocean'),
+            icon: const Icon(Icons.public_rounded),
+          ),
+          const SizedBox(width: 4),
+          IconButton.filled(
             key: const Key('map-gallery'),
             tooltip: l10n.mapGallery,
             onPressed: () => context.go('/gallery'),
             icon: const Icon(Icons.photo_library_rounded),
           ),
-          const SizedBox(width: 12),
+          IconButton(
+            key: const Key('map-parent'),
+            tooltip: l10n.parentTitle,
+            onPressed: () async {
+              final passed = await showParentGate(
+                context,
+                ref.read(randomProvider),
+              );
+              if (passed && context.mounted) context.go('/parent');
+            },
+            icon: const Icon(Icons.lock_person_rounded),
+          ),
+          const SizedBox(width: 8),
         ],
       ),
       body: SafeArea(
@@ -78,8 +98,9 @@ class MapScreen extends ConsumerWidget {
                           child: _Island(
                             lesson: lesson,
                             geometry: content.geometry(lesson.id)!,
-                            status: statuses[lesson.id] ?? LessonStatus.locked,
+                            badge: lessonBadge(ref, lesson, now),
                             mirrored: profile?.leftHanded ?? false,
+                            onTap: () => openLesson(context, ref, lesson),
                           ),
                         ),
                     ],
@@ -149,36 +170,61 @@ class _Island extends StatelessWidget {
   const _Island({
     required this.lesson,
     required this.geometry,
-    required this.status,
+    required this.badge,
     required this.mirrored,
+    required this.onTap,
   });
 
   final Lesson lesson;
   final LessonGeometry geometry;
-  final LessonStatus status;
+  final LessonBadge badge;
   final bool mirrored;
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
-    final locked = status == LessonStatus.locked;
+    final dim = badge == LessonBadge.locked || badge == LessonBadge.premium;
     final title = lesson.title.resolve(context.lang);
+    final (key, icon, color) = switch (badge) {
+      LessonBadge.locked => (
+        'badge-locked',
+        Icons.lock_rounded,
+        const Color(0xFF8D99A6),
+      ),
+      LessonBadge.premium => (
+        'badge-premium',
+        Icons.star_rounded,
+        const Color(0xFFF4A261),
+      ),
+      LessonBadge.done => (
+        'badge-done',
+        Icons.check_rounded,
+        KalemoColors.leaf,
+      ),
+      LessonBadge.retry => (
+        'badge-retry',
+        Icons.replay_rounded,
+        KalemoColors.deepSea,
+      ),
+      LessonBadge.inProgress => (
+        'badge-in-progress',
+        Icons.edit_rounded,
+        KalemoColors.pencil,
+      ),
+      LessonBadge.gift => (
+        'badge-gift',
+        Icons.card_giftcard_rounded,
+        KalemoColors.eraser,
+      ),
+      LessonBadge.open => (null, null, null),
+    };
     return Semantics(
       button: true,
       label: title,
       child: GestureDetector(
         key: Key('lesson-${lesson.id}'),
         behavior: HitTestBehavior.opaque,
-        onTap: () {
-          if (!locked) {
-            context.go('/lesson/${lesson.id}');
-            return;
-          }
-          ScaffoldMessenger.of(context)
-            ..hideCurrentSnackBar()
-            ..showSnackBar(
-              SnackBar(content: Text(context.l10n.mapLessonLocked)),
-            );
-        },
+        onTap: onTap,
         child: Padding(
           padding: const EdgeInsets.symmetric(vertical: 10),
           child: Column(
@@ -212,42 +258,18 @@ class _Island extends StatelessWidget {
                         child: LessonThumbnail(
                           geometry: geometry,
                           mirrored: mirrored,
-                          color: locked
+                          color: dim
                               ? const Color(0xFFC4CCD4)
                               : KalemoColors.ink,
                         ),
                       ),
                     ),
                   ),
-                  if (locked)
-                    const Positioned(
+                  if (key != null)
+                    Positioned(
                       right: 0,
                       top: 0,
-                      child: _Badge(
-                        key: Key('badge-locked'),
-                        icon: Icons.lock_rounded,
-                        color: Color(0xFF8D99A6),
-                      ),
-                    ),
-                  if (status == LessonStatus.done)
-                    const Positioned(
-                      right: 0,
-                      top: 0,
-                      child: _Badge(
-                        key: Key('badge-done'),
-                        icon: Icons.check_rounded,
-                        color: KalemoColors.leaf,
-                      ),
-                    ),
-                  if (status == LessonStatus.inProgress)
-                    const Positioned(
-                      right: 0,
-                      top: 0,
-                      child: _Badge(
-                        key: Key('badge-in-progress'),
-                        icon: Icons.edit_rounded,
-                        color: KalemoColors.pencil,
-                      ),
+                      child: _Badge(key: Key(key), icon: icon!, color: color!),
                     ),
                 ],
               ),
@@ -257,7 +279,7 @@ class _Island extends StatelessWidget {
                 style: TextStyle(
                   fontSize: 20,
                   fontWeight: FontWeight.w800,
-                  color: locked
+                  color: dim
                       ? KalemoColors.ink.withValues(alpha: 0.5)
                       : KalemoColors.ink,
                 ),

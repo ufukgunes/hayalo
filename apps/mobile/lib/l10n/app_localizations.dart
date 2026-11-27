@@ -523,6 +523,306 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Hold to unlock'**
   String get traceUnlock;
+
+  /// No description provided for @mapWorld.
+  ///
+  /// In en, this message translates to:
+  /// **'My World'**
+  String get mapWorld;
+
+  /// No description provided for @worldEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Bring your drawings here! Tap \"Add to my world\" when one comes alive.'**
+  String get worldEmpty;
+
+  /// No description provided for @sceneOcean.
+  ///
+  /// In en, this message translates to:
+  /// **'Ocean'**
+  String get sceneOcean;
+
+  /// No description provided for @sceneForest.
+  ///
+  /// In en, this message translates to:
+  /// **'Forest'**
+  String get sceneForest;
+
+  /// No description provided for @sceneSky.
+  ///
+  /// In en, this message translates to:
+  /// **'Sky'**
+  String get sceneSky;
+
+  /// No description provided for @sceneRoom.
+  ///
+  /// In en, this message translates to:
+  /// **'Room'**
+  String get sceneRoom;
+
+  /// No description provided for @aliveAddWorld.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to my world'**
+  String get aliveAddWorld;
+
+  /// No description provided for @aliveSeeWorld.
+  ///
+  /// In en, this message translates to:
+  /// **'See it in my world'**
+  String get aliveSeeWorld;
+
+  /// No description provided for @parentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Parents'**
+  String get parentTitle;
+
+  /// No description provided for @parentMinutesThisWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'minutes drawing this week'**
+  String get parentMinutesThisWeek;
+
+  /// No description provided for @parentLessonsDone.
+  ///
+  /// In en, this message translates to:
+  /// **'drawings learned'**
+  String get parentLessonsDone;
+
+  /// No description provided for @parentSkills.
+  ///
+  /// In en, this message translates to:
+  /// **'Skills'**
+  String get parentSkills;
+
+  /// No description provided for @parentNothingYet.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing yet.'**
+  String get parentNothingYet;
+
+  /// No description provided for @parentThenNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Then / now'**
+  String get parentThenNow;
+
+  /// No description provided for @parentThenNowHint.
+  ///
+  /// In en, this message translates to:
+  /// **'When a drawing is made again at least 30 days later, the first and the latest appear here side by side.'**
+  String get parentThenNowHint;
+
+  /// No description provided for @parentThen.
+  ///
+  /// In en, this message translates to:
+  /// **'Then'**
+  String get parentThen;
+
+  /// No description provided for @parentNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Now'**
+  String get parentNow;
+
+  /// No description provided for @parentRecent.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent drawings'**
+  String get parentRecent;
+
+  /// No description provided for @parentUnlockAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock all drawings'**
+  String get parentUnlockAll;
+
+  /// No description provided for @parentSubscribed.
+  ///
+  /// In en, this message translates to:
+  /// **'All drawings are unlocked. Thank you!'**
+  String get parentSubscribed;
+
+  /// No description provided for @skillOval.
+  ///
+  /// In en, this message translates to:
+  /// **'Ovals'**
+  String get skillOval;
+
+  /// No description provided for @skillTriangle.
+  ///
+  /// In en, this message translates to:
+  /// **'Triangles'**
+  String get skillTriangle;
+
+  /// No description provided for @skillCircle.
+  ///
+  /// In en, this message translates to:
+  /// **'Circles'**
+  String get skillCircle;
+
+  /// No description provided for @skillLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Lines'**
+  String get skillLine;
+
+  /// No description provided for @skillCurve.
+  ///
+  /// In en, this message translates to:
+  /// **'Curves'**
+  String get skillCurve;
+
+  /// No description provided for @skillPattern.
+  ///
+  /// In en, this message translates to:
+  /// **'Patterns'**
+  String get skillPattern;
+
+  /// No description provided for @skillSymmetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Symmetry'**
+  String get skillSymmetry;
+
+  /// No description provided for @settingsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get settingsTitle;
+
+  /// No description provided for @settingsLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get settingsLanguage;
+
+  /// No description provided for @settingsSound.
+  ///
+  /// In en, this message translates to:
+  /// **'Narration and sounds'**
+  String get settingsSound;
+
+  /// No description provided for @settingsNotifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily drawing reminder'**
+  String get settingsNotifications;
+
+  /// No description provided for @settingsNotificationsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Coming in a later version.'**
+  String get settingsNotificationsHint;
+
+  /// No description provided for @settingsProfiles.
+  ///
+  /// In en, this message translates to:
+  /// **'Children'**
+  String get settingsProfiles;
+
+  /// No description provided for @settingsRestore.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore purchases'**
+  String get settingsRestore;
+
+  /// No description provided for @settingsRestoreAsked.
+  ///
+  /// In en, this message translates to:
+  /// **'Asked the store for earlier purchases.'**
+  String get settingsRestoreAsked;
+
+  /// No description provided for @settingsPrivacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy'**
+  String get settingsPrivacy;
+
+  /// No description provided for @settingsPrivacyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Kalemo collects no data. There is no account, no analytics and no advertising. Photos of drawings stay on this device. The only network traffic is purchases through the App Store or Google Play.'**
+  String get settingsPrivacyBody;
+
+  /// No description provided for @paywallTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'All of Kalemo for your family'**
+  String get paywallTitle;
+
+  /// No description provided for @paywallFirstTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your child finished their first drawing!'**
+  String get paywallFirstTitle;
+
+  /// No description provided for @paywallThanks.
+  ///
+  /// In en, this message translates to:
+  /// **'Thank you! Every drawing is open now.'**
+  String get paywallThanks;
+
+  /// No description provided for @paywallPointLessons.
+  ///
+  /// In en, this message translates to:
+  /// **'Every drawing path, and new drawings as they come'**
+  String get paywallPointLessons;
+
+  /// No description provided for @paywallPointProfiles.
+  ///
+  /// In en, this message translates to:
+  /// **'Up to 5 children on this device'**
+  String get paywallPointProfiles;
+
+  /// No description provided for @paywallPointNoAds.
+  ///
+  /// In en, this message translates to:
+  /// **'No ads, ever'**
+  String get paywallPointNoAds;
+
+  /// No description provided for @paywallPointOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Works offline; drawings stay on the device'**
+  String get paywallPointOffline;
+
+  /// No description provided for @paywallStoreUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'The store cannot be reached right now. The free drawings stay open.'**
+  String get paywallStoreUnavailable;
+
+  /// No description provided for @paywallYearly.
+  ///
+  /// In en, this message translates to:
+  /// **'Yearly'**
+  String get paywallYearly;
+
+  /// No description provided for @paywallMonthly.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly'**
+  String get paywallMonthly;
+
+  /// No description provided for @paywallLifetime.
+  ///
+  /// In en, this message translates to:
+  /// **'Forever (one payment)'**
+  String get paywallLifetime;
+
+  /// No description provided for @paywallTrial.
+  ///
+  /// In en, this message translates to:
+  /// **'3 days free, then yearly'**
+  String get paywallTrial;
+
+  /// No description provided for @paywallLegal.
+  ///
+  /// In en, this message translates to:
+  /// **'Subscriptions renew automatically and can be cancelled any time in the store account settings.'**
+  String get paywallLegal;
 }
 
 class _AppLocalizationsDelegate

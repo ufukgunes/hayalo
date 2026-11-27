@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../state/app_state.dart';
+import 'parent_gate.dart';
 import 'live_drawing.dart';
 import 'theme.dart';
 import 'widgets.dart';
@@ -54,6 +55,27 @@ class _AliveScreenState extends ConsumerState<AliveScreen>
     super.dispose();
   }
 
+  /// Goes on to [target]. After the first lesson's drawing a parent is
+  /// offered the paywall once, behind the gate (SPEC §8); a child who
+  /// cannot pass the gate simply carries on.
+  Future<void> _leave(String target, {required bool lessonDrawing}) async {
+    final app = ref.read(appProvider);
+    if (widget.fromGallery ||
+        !lessonDrawing ||
+        app.fullAccess ||
+        app.settings.paywallShown) {
+      context.go(target);
+      return;
+    }
+    await ref.read(appProvider.notifier).markPaywallShown();
+    if (!mounted) return;
+    final passed = await showParentGate(context, ref.read(randomProvider));
+    if (!mounted) return;
+    context.go(
+      passed ? '/paywall?first=1&then=${Uri.encodeComponent(target)}' : target,
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
@@ -77,8 +99,9 @@ class _AliveScreenState extends ConsumerState<AliveScreen>
     final content = ref.watch(contentProvider);
     final lessonId = artwork.lessonId;
     final lesson = lessonId == null ? null : content.lesson(lessonId);
-    final (top, bottom) =
-        kSceneColors[content.animFor(lessonId).scene] ?? kSceneColors['room']!;
+    final scene = content.animFor(lessonId).scene;
+    final (top, bottom) = kSceneColors[scene] ?? kSceneColors['room']!;
+    final inWorld = app.world.containsKey(artwork.id);
     final name = app.activeProfile?.name ?? '';
 
     return Scaffold(
@@ -149,6 +172,27 @@ class _AliveScreenState extends ConsumerState<AliveScreen>
                       ],
                     ),
                     const SizedBox(height: 16),
+                    FilledButton.icon(
+                      key: const Key('alive-world'),
+                      style: FilledButton.styleFrom(
+                        backgroundColor: KalemoColors.leaf,
+                        minimumSize: const Size.fromHeight(56),
+                      ),
+                      onPressed: () async {
+                        await ref
+                            .read(appProvider.notifier)
+                            .placeInWorld(artwork.id, scene);
+                        await _leave(
+                          '/world?scene=$scene',
+                          lessonDrawing: lesson != null,
+                        );
+                      },
+                      icon: const Icon(Icons.public_rounded),
+                      label: Text(
+                        inWorld ? l10n.aliveSeeWorld : l10n.aliveAddWorld,
+                      ),
+                    ),
+                    const SizedBox(height: 10),
                     Row(
                       children: [
                         if (lesson != null) ...[
@@ -171,7 +215,8 @@ class _AliveScreenState extends ConsumerState<AliveScreen>
                         Expanded(
                           child: FilledButton(
                             key: const Key('alive-continue'),
-                            onPressed: () => context.go(back),
+                            onPressed: () =>
+                                _leave(back, lessonDrawing: lesson != null),
                             child: Text(l10n.aliveContinue),
                           ),
                         ),
