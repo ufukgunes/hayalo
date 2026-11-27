@@ -1013,8 +1013,8 @@ final List<LessonDraft> drafts = [
           ],
         )
         ..draw(
-          'Karnına üç uzun çizgi çiz.',
-          'Draw three long lines on its belly.',
+          'Karnına iki uzun çizgi çiz.',
+          'Draw two long lines on its belly.',
           [
             line(
               curve([
@@ -1328,7 +1328,7 @@ final List<LessonDraft> drafts = [
         ..erase()
         ..free(
           'Şimdi sıra sende! Topu renkli çizgilerle, foku beneklerle süsle.',
-          'Your turn! Give the ball colourful stripes and the seal some spots.',
+          'Your turn! Give the ball colorful stripes and the seal some spots.',
         );
     },
   ),

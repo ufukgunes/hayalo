@@ -222,8 +222,8 @@
     {
       "id": "s5",
       "instruction": {
-        "tr": "Karnına üç uzun çizgi çiz.",
-        "en": "Draw three long lines on its belly."
+        "tr": "Karnına iki uzun çizgi çiz.",
+        "en": "Draw two long lines on its belly."
       },
       "strokes": [
         {
