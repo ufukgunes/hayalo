@@ -5,7 +5,9 @@
 library;
 
 export 'src/anim/affine2.dart';
+export 'src/anim/deformer.dart';
 export 'src/anim/drawing_mesh.dart';
+export 'src/anim/presets.dart';
 export 'src/anim/swim.dart';
 export 'src/model/anim_spec.dart';
 export 'src/model/geometry.dart';

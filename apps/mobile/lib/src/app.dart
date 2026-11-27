@@ -14,7 +14,7 @@ import 'data/content_catalog.dart';
 import 'data/database.dart';
 import 'data/photo_store.dart';
 import 'state/app_state.dart';
-import 'ui/capture_flow.dart';
+import 'ui/alive_screen.dart';
 import 'ui/gallery_screen.dart';
 import 'ui/map_screen.dart';
 import 'ui/onboarding_screen.dart';
@@ -55,12 +55,14 @@ class KalemoApp extends StatelessWidget {
   const KalemoApp({
     required this.environment,
     required this.capture,
+    required this.processor,
     this.narrator = const SilentNarrator(),
     super.key,
   });
 
   final AppEnvironment environment;
   final PhotoCapture capture;
+  final DrawingProcessor processor;
   final Narrator narrator;
 
   @override
@@ -71,6 +73,7 @@ class KalemoApp extends StatelessWidget {
       photoStoreProvider.overrideWithValue(environment.photoStore),
       initialAppStateProvider.overrideWithValue(environment.initialState),
       photoCaptureProvider.overrideWithValue(capture),
+      drawingProcessorProvider.overrideWithValue(processor),
       narratorProvider.overrideWithValue(narrator),
     ],
     child: const _KalemoRoot(),
@@ -149,12 +152,17 @@ final routerProvider = Provider<GoRouter>((ref) {
           ),
           GoRoute(
             path: 'done/:id',
+            builder: (_, state) =>
+                LessonDoneScreen(lessonId: state.pathParameters['id']!),
+          ),
+          GoRoute(
+            path: 'alive/:id',
             builder: (_, state) {
-              final id = state.pathParameters['id']!;
-              return LessonDoneScreen(
-                lessonId: id,
-                onTakePhoto: (context, ref) =>
-                    addPhotoFlow(context, ref, lessonId: id),
+              final id = int.tryParse(state.pathParameters['id']!) ?? -1;
+              return AliveScreen(
+                key: ValueKey(id),
+                artworkId: id,
+                fromGallery: state.uri.queryParameters['from'] == 'gallery',
               );
             },
           ),

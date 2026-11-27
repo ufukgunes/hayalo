@@ -39,7 +39,12 @@ class GalleryScreen extends ConsumerWidget {
       ),
       floatingActionButton: FloatingActionButton.extended(
         key: const Key('gallery-add'),
-        onPressed: () => addPhotoFlow(context, ref),
+        onPressed: () async {
+          final artwork = await addPhotoFlow(context, ref);
+          if (artwork != null && context.mounted) {
+            context.go('/alive/${artwork.id}?from=gallery');
+          }
+        },
         icon: const Icon(Icons.photo_camera_rounded),
         label: Text(l10n.galleryAdd),
       ),
@@ -66,16 +71,15 @@ class GalleryScreen extends ConsumerWidget {
               itemCount: artworks.length,
               itemBuilder: (context, i) {
                 final a = artworks[i];
-                final file = store.file(a.photoPath);
+                final texture = a.texturePath;
                 return _ArtworkCard(
                   key: Key('artwork-${a.id}'),
-                  file: file,
+                  // The cut-out drawing when there is one, else the photo.
+                  file: store.file(texture ?? a.photoPath),
+                  cutOut: texture != null,
                   caption: caption(a),
                   date: DateFormat.yMMMd(context.lang).format(a.createdAt),
-                  onTap: () => showDialog<void>(
-                    context: context,
-                    builder: (_) => _PhotoDialog(file: file),
-                  ),
+                  onTap: () => context.go('/alive/${a.id}?from=gallery'),
                 );
               },
             ),
@@ -86,6 +90,7 @@ class GalleryScreen extends ConsumerWidget {
 class _ArtworkCard extends StatelessWidget {
   const _ArtworkCard({
     required this.file,
+    required this.cutOut,
     required this.caption,
     required this.date,
     required this.onTap,
@@ -93,6 +98,7 @@ class _ArtworkCard extends StatelessWidget {
   });
 
   final File file;
+  final bool cutOut;
   final String caption;
   final String date;
   final VoidCallback onTap;
@@ -111,7 +117,7 @@ class _ArtworkCard extends StatelessWidget {
           Expanded(
             child: Image.file(
               file,
-              fit: BoxFit.cover,
+              fit: cutOut ? BoxFit.contain : BoxFit.cover,
               cacheWidth: 440,
               errorBuilder: (_, _, _) => const ColoredBox(
                 color: KalemoColors.sand,
@@ -136,32 +142,6 @@ class _ArtworkCard extends StatelessWidget {
           ),
         ],
       ),
-    ),
-  );
-}
-
-class _PhotoDialog extends StatelessWidget {
-  const _PhotoDialog({required this.file});
-
-  final File file;
-
-  @override
-  Widget build(BuildContext context) => Dialog(
-    insetPadding: const EdgeInsets.all(16),
-    clipBehavior: Clip.antiAlias,
-    child: Stack(
-      children: [
-        InteractiveViewer(child: Image.file(file, fit: BoxFit.contain)),
-        Positioned(
-          right: 4,
-          top: 4,
-          child: IconButton.filledTonal(
-            tooltip: context.l10n.close,
-            onPressed: () => Navigator.of(context).pop(),
-            icon: const Icon(Icons.close_rounded),
-          ),
-        ),
-      ],
     ),
   );
 }

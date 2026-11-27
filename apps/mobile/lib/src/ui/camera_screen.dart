@@ -43,7 +43,7 @@ class _CameraScreenState extends State<CameraScreen> {
       );
       final controller = CameraController(
         camera,
-        ResolutionPreset.high,
+        ResolutionPreset.veryHigh,
         enableAudio: false,
       );
       await controller.initialize();

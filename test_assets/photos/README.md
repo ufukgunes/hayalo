@@ -13,3 +13,6 @@ evidence that it works on real children's drawings: add real photos here
 thresholds before launch.
 
 Regenerate: `python tools/photo_gen/gen_photos.py` (numpy, opencv-python-headless).
+
+`../other/blank_sheet.jpg` is an empty sheet on a desk (also synthetic), used
+to exercise the sticker fallback.

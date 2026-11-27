@@ -4,6 +4,12 @@ import 'package:lesson_core/lesson_render.dart';
 /// Asset key prefix of the bundled `content/` package.
 const String kContentRoot = 'packages/kalemo_content/';
 
+/// SPEC §5 step 10: any drawing comes alive, with or without a lesson.
+const AnimSpec kFreeDrawingAnim = AnimSpec(
+  preset: AnimPreset.wiggle,
+  scene: 'room',
+);
+
 /// Every lesson the app can show, loaded once at startup.
 ///
 /// Lessons that are missing, invalid or from a newer schema are left out
@@ -12,8 +18,10 @@ class ContentCatalog {
   ContentCatalog({
     required List<LearningPath> paths,
     required Map<String, Lesson> lessons,
+    Map<String, AnimSpec> anims = const {},
     this.root = kContentRoot,
   }) : _lessons = lessons,
+       _anims = anims,
        paths = [
          for (final p in paths)
            LearningPath(
@@ -32,21 +40,30 @@ class ContentCatalog {
   factory ContentCatalog.fromSources(
     String pathsSource,
     Map<String, String> lessonSources, {
+    Map<String, String> animSources = const {},
     String root = kContentRoot,
   }) {
     final catalog = decodePathCatalog(pathsSource).value;
     final lessons = <String, Lesson>{};
+    final anims = <String, AnimSpec>{};
     for (final path in catalog?.paths ?? const <LearningPath>[]) {
       for (final id in path.lessons) {
         final source = lessonSources[id];
         if (source == null) continue;
         final lesson = decodeLesson(source).value;
-        if (lesson != null && lesson.id == id) lessons[id] = lesson;
+        if (lesson == null || lesson.id != id) continue;
+        lessons[id] = lesson;
+        final animSource = animSources[id];
+        final anim = animSource == null
+            ? null
+            : decodeAnimSpec(animSource).value;
+        if (anim != null) anims[id] = anim;
       }
     }
     return ContentCatalog(
       paths: catalog?.paths ?? const [],
       lessons: lessons,
+      anims: anims,
       root: root,
     );
   }
@@ -60,6 +77,7 @@ class ContentCatalog {
       return ContentCatalog(paths: const [], lessons: const {}, root: root);
     }
     final sources = <String, String>{};
+    final animSources = <String, String>{};
     for (final path
         in decodePathCatalog(pathsSource).value?.paths ??
             const <LearningPath>[]) {
@@ -68,10 +86,18 @@ class ContentCatalog {
           bundle,
           '$root${lessonDir(id)}/lesson.json',
         );
-        if (source != null) sources[id] = source;
+        if (source == null) continue;
+        sources[id] = source;
+        final anim = await _tryLoad(bundle, '$root${lessonDir(id)}/anim.json');
+        if (anim != null) animSources[id] = anim;
       }
     }
-    return ContentCatalog.fromSources(pathsSource, sources, root: root);
+    return ContentCatalog.fromSources(
+      pathsSource,
+      sources,
+      animSources: animSources,
+      root: root,
+    );
   }
 
   static Future<String?> _tryLoad(AssetBundle bundle, String key) async {
@@ -91,6 +117,7 @@ class ContentCatalog {
   /// Sorted by order; each lists only the lessons that loaded.
   final List<LearningPath> paths;
   final Map<String, Lesson> _lessons;
+  final Map<String, AnimSpec> _anims;
   final Map<String, LessonGeometry> _geometry = {};
 
   Lesson? lesson(String id) => _lessons[id];
@@ -98,6 +125,10 @@ class ContentCatalog {
   List<Lesson> lessonsOf(LearningPath path) => [
     for (final id in path.lessons) _lessons[id]!,
   ];
+
+  /// How drawings come alive: the lesson's `anim.json`, or a jelly wiggle
+  /// for free drawings and lessons without (valid) animation data.
+  AnimSpec animFor(String? lessonId) => _anims[lessonId] ?? kFreeDrawingAnim;
 
   /// Cached stroke geometry; `null` for an unknown lesson.
   LessonGeometry? geometry(String lessonId) {

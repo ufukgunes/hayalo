@@ -1,10 +1,12 @@
 import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kalemo/src/data/database.dart';
 import 'package:kalemo/src/data/content_catalog.dart';
 import 'package:lesson_core/lesson_render.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:paper_pipeline/paper_pipeline.dart';
 
 import 'support.dart';
 
@@ -145,40 +147,187 @@ void main() {
     expect(app.captures, 0);
     await passGate(tester);
 
+    // The photo went through the pipeline and the drawing came alive.
     expect(app.captures, 1);
-    expect(find.text('Çizimlerim'), findsOneWidget);
+    expect(app.processed, [null]);
+    expect(find.text('Çizimin canlandı!'), findsOneWidget);
+    expect(find.text('Harika çizmişsin, Ada!'), findsOneWidget);
     final artwork = (await app.database.loadArtworks(profile.id)).single;
     expect(artwork.lessonId, lesson.id);
+    expect(artwork.animTier, 'regions');
+    expect(artwork.preset, 'swim');
+    expect(artwork.alignScore, greaterThan(0.65));
+    expect(artwork.toTemplate, hasLength(6));
+    final files = app.photoRoot
+        .listSync(recursive: true)
+        .whereType<File>()
+        .toList();
+    expect(files.map((f) => f.path.split('.').last).toSet(), {'jpg', 'png'});
     expect(
-      app.photoRoot
-          .listSync(recursive: true)
-          .whereType<File>()
-          .single
-          .lengthSync(),
+      File('${app.photoRoot.path}/${artwork.photoPath}').lengthSync(),
       app.photo!.length,
     );
+
+    // Until the texture is decoded the plain photo stands in.
+    expect(find.byKey(const Key('live-photo')), findsOneWidget);
+    await letLoad(tester);
+    expect(find.byKey(const Key('live-drawing')), findsOneWidget);
+    DrawingPainter live() =>
+        tester
+                .widget<CustomPaint>(find.byKey(const Key('live-drawing')))
+                .painter!
+            as DrawingPainter;
+    final before = Float32List.fromList(live().positions);
+    await tester.pump(const Duration(milliseconds: 300));
+    await screenshot(tester, '8_alive');
+    expect(live().positions, isNot(before));
+    expect(live().mesh.triangleCount, greaterThan(50));
+
+    // "Draw again" reopens the lesson from the first step.
+    await tapLive(tester, 'alive-again');
+    await tester.pumpAndSettle();
+    expect(find.text('1 / 9'), findsOneWidget);
+    await tapKey(tester, 'player-close');
+
+    // The gallery shows the cut-out; opening it plays the drawing again.
+    await tapKey(tester, 'map-gallery');
     expect(find.byKey(Key('artwork-${artwork.id}')), findsOneWidget);
     expect(find.text('cat_01'), findsOneWidget);
+    await tapKey(tester, 'artwork-${artwork.id}');
+    await letLoad(tester);
+    expect(find.byKey(const Key('live-drawing')), findsOneWidget);
+    await tapLive(tester, 'alive-continue');
+    await tester.pumpAndSettle();
+    expect(find.text('Çizimlerim'), findsOneWidget);
 
-    // A drawing made outside a lesson: no explanation or gate any more.
+    // A drawing made outside a lesson: no explanation or gate any more, and
+    // it wiggles (no lesson to align with).
     await tapKey(tester, 'gallery-add');
     expect(app.captures, 2);
+    final free = (await app.database.loadArtworks(profile.id)).first;
+    expect(free.lessonId, isNull);
+    expect(free.animTier, 'wholeBody');
+    expect(free.preset, 'wiggle');
+    expect(free.toTemplate, isNull);
+    await letLoad(tester);
+    expect(find.byKey(const Key('live-drawing')), findsOneWidget);
+    await tapLive(tester, 'alive-continue');
+    await tester.pumpAndSettle();
     expect(find.text('Kendi çizimim'), findsOneWidget);
-    expect(await app.database.loadArtworks(profile.id), hasLength(2));
 
     // A cancelled capture adds nothing.
     app.photo = null;
     await tapKey(tester, 'gallery-add');
     expect(await app.database.loadArtworks(profile.id), hasLength(2));
 
-    // Let the thumbnails decode (real file I/O) for the screenshot.
-    for (var i = 0; i < 10; i++) {
-      await tester.runAsync(
-        () => Future<void>.delayed(const Duration(milliseconds: 100)),
+    await letLoad(tester);
+    await screenshot(tester, '9_gallery');
+  });
+
+  testWidgets('a photo is never an error: sticker, failure, hand-set corners', (
+    tester,
+  ) async {
+    final app = createTestApp();
+    await app.pump(tester);
+    await onboard(tester);
+    await tapKey(tester, 'player-close');
+    await tapKey(tester, 'map-gallery');
+    final profile = (await app.database.loadProfiles()).single;
+
+    Future<Artwork> newest() async =>
+        (await app.database.loadArtworks(profile.id)).first;
+
+    // A blank sheet: the whole page becomes a gently rocking sticker.
+    app.photo = blankSheetPhoto();
+    await tapKey(tester, 'gallery-add');
+    await tapKey(tester, 'camera-explain-continue');
+    await passGate(tester);
+    var artwork = await newest();
+    expect(artwork.animTier, 'sticker');
+    expect(artwork.preset, 'sticker');
+    await letLoad(tester);
+    expect(find.byKey(const Key('live-drawing')), findsOneWidget);
+    await screenshot(tester, '10_sticker');
+    await tapLive(tester, 'alive-continue');
+    await tester.pumpAndSettle();
+
+    // The pipeline blows up: the photo is kept, and the whole photo rocks
+    // as a sparkling sticker.
+    app
+      ..photo = samplePhoto()
+      ..processor = (_, {lesson, paperCorners}) => throw StateError('boom');
+    await tapKey(tester, 'gallery-add');
+    artwork = await newest();
+    expect(artwork.texturePath, isNull);
+    expect(artwork.animTier, isNull);
+    expect(find.text('Çizimin canlandı!'), findsOneWidget);
+    expect(find.byKey(const Key('live-photo')), findsOneWidget);
+    await letLoad(tester);
+    final sticker = tester.widget<CustomPaint>(
+      find.byKey(const Key('live-drawing')),
+    );
+    expect(sticker.foregroundPainter, isNotNull, reason: 'sparkles');
+    final photoTexture = (sticker.painter! as DrawingPainter).image;
+    // The 1200×1600 photo, decoded at most 1000 px on its long side.
+    expect((photoTexture.width, photoTexture.height), (750, 1000));
+    await tapLive(tester, 'alive-continue');
+    await tester.pumpAndSettle();
+
+    // No sheet found: the corners are dragged into place and used.
+    app.processor = (bytes, {lesson, paperCorners}) async {
+      final r = processDrawing(
+        bytes,
+        lesson: lesson,
+        paperCorners: paperCorners,
+      )!;
+      if (paperCorners != null) return r;
+      return ProcessedDrawing(
+        texturePng: r.texturePng,
+        width: r.width,
+        height: r.height,
+        tier: r.tier,
+        paperFound: false,
+        paperCorners: r.paperCorners,
+        photoWidth: r.photoWidth,
+        photoHeight: r.photoHeight,
+        timingsMs: r.timingsMs,
       );
-      await tester.pump();
-    }
-    await screenshot(tester, '8_gallery');
+    };
+    app.processed.clear();
+    await tapKey(tester, 'gallery-add');
+    expect(
+      find.text('Kâğıdı bulamadım. Dört noktayı kâğıdın köşelerine sürükle.'),
+      findsOneWidget,
+    );
+    await letLoad(tester, rounds: 3);
+    await tester.drag(
+      find.byKey(const Key('corner-0')),
+      const Offset(-20, -20),
+    );
+    await tester.pump();
+    await screenshot(tester, '11_corners');
+    await tester.tap(find.byKey(const Key('corners-ok')));
+    await tester.pumpAndSettle();
+    expect(app.processed, hasLength(2));
+    final corners = app.processed.last!;
+    expect(corners, hasLength(8));
+    // Top-left moved up and left of its 12 % starting point; the others
+    // stayed.
+    final r = processDrawing(samplePhoto())!;
+    expect(corners[0], lessThan(0.12 * r.photoWidth));
+    expect(corners[1], lessThan(0.12 * r.photoHeight));
+    expect(corners[4], closeTo(0.88 * r.photoWidth, 1));
+    expect(corners[5], closeTo(0.88 * r.photoHeight, 1));
+    expect(await app.database.loadArtworks(profile.id), hasLength(3));
+    expect(find.text('Çizimin canlandı!'), findsOneWidget);
+    await tapKey(tester, 'alive-continue');
+
+    // "Keep it like this" skips the second pass.
+    app.processed.clear();
+    await tapKey(tester, 'gallery-add');
+    await tapKey(tester, 'corners-skip');
+    expect(app.processed, hasLength(1));
+    expect(await app.database.loadArtworks(profile.id), hasLength(4));
   });
 
   testWidgets('map: paths unlock one lesson at a time, interests first', (
@@ -198,7 +347,7 @@ void main() {
     // First lesson of each path is open, the rest locked.
     expect(find.byKey(const Key('badge-locked')), findsNWidgets(3));
     expect(find.byKey(const Key('badge-done')), findsNothing);
-    await screenshot(tester, '9_map');
+    await screenshot(tester, '12_map');
 
     await tapKey(tester, 'lesson-animals.dog_01');
     expect(find.text('Önce bundan önceki çizimi bitir.'), findsOneWidget);
@@ -220,7 +369,7 @@ void main() {
     await tapKey(tester, 'done-map');
     expect(find.byKey(const Key('badge-done')), findsOneWidget);
     expect(find.byKey(const Key('badge-locked')), findsNWidgets(2));
-    await screenshot(tester, '10_map_progress');
+    await screenshot(tester, '13_map_progress');
 
     // The next lesson is open now.
     await tapKey(tester, 'lesson-animals.dog_01');
@@ -265,7 +414,7 @@ void main() {
 
     // Editing (behind the gate) changes the name.
     await tapKey(tester, 'map-profile');
-    await screenshot(tester, '11_profiles');
+    await screenshot(tester, '14_profiles');
     final ada = (await app.database.loadProfiles()).first;
     await tapKey(tester, 'profile-edit-${ada.id}');
     await passGate(tester);

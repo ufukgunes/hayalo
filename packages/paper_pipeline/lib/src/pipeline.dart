@@ -19,7 +19,7 @@ class PipelineConfig {
   const PipelineConfig({
     this.detectSide = 640,
     this.outputSide = 1000,
-    this.regionsIouThreshold = 0.35,
+    this.regionsIouThreshold = 0.65,
     this.minInkRatio = 0.004,
     this.maxInkRatio = 0.85,
     this.normalizeLight = true,
@@ -32,6 +32,11 @@ class PipelineConfig {
   final int outputSide;
 
   /// Minimum template IoU for [AnimTier.regions].
+  ///
+  /// Any filled blob stretched onto the template's box already overlaps it
+  /// by about 0.6 (a fish aligned back to front scores 0.57–0.6 on the test
+  /// set), so the threshold has to sit above that; correctly aligned test
+  /// drawings score 0.70–0.95. Tuned on synthetic photos only.
   final double regionsIouThreshold;
 
   /// Drawing mask area / paper area outside this range means extraction
@@ -160,6 +165,7 @@ PipelineResult runPipeline(
   cv.Mat photo, {
   TemplateMask? template,
   PipelineConfig config = const PipelineConfig(),
+  List<cv.Point2f>? paperCorners,
 }) {
   final timings = <String, int>{};
   final sw = Stopwatch()..start();
@@ -170,7 +176,10 @@ PipelineResult runPipeline(
       ..start();
   }
 
-  final paper = _detectPaper(photo, config.detectSide);
+  // Corners set by hand (TL, TR, BR, BL) replace detection.
+  final paper = paperCorners != null && paperCorners.length == 4
+      ? _Paper(paperCorners, 'manual')
+      : _detectPaper(photo, config.detectSide);
   lap('detect');
 
   final rect = _rectify(photo, paper.corners, config.outputSide);
@@ -706,6 +715,9 @@ double _principalAngle(cv.Mat mask) {
 /// - `similarity`: uniform scale + translation (bbox to bbox);
 /// - `stretch`: independent x/y scale, forgiving wrong proportions;
 /// - `rotated`: principal-axis rotation first, then `stretch`.
+/// Largest x/y scale ratio the `stretch` and `rotated` candidates may use.
+const double _maxStretch = 2;
+
 Alignment _align(_Filled filled, TemplateMask template) {
   final r = filled.mainRect!;
   final t = template.bbox;
@@ -720,7 +732,16 @@ Alignment _align(_Filled filled, TemplateMask template) {
   }) {
     var sx = t.width / math.max(1, w);
     var sy = t.height / math.max(1, h);
-    if (uniform) sx = sy = (sx + sy) / 2;
+    if (uniform) {
+      sx = sy = (sx + sy) / 2;
+    } else {
+      // A child draws a fish too long or too tall, not five times so: a
+      // drawing that needs more stretch than this is something else.
+      final mean = math.sqrt(sx * sy);
+      final limit = math.sqrt(_maxStretch);
+      sx = sx.clamp(mean / limit, mean * limit);
+      sy = sy.clamp(mean / limit, mean * limit);
+    }
     final tx = t.x + t.width / 2 - sx * (l + w / 2);
     final ty = t.y + t.height / 2 - sy * (top + h / 2);
     return [sx, 0, tx, 0, sy, ty];

@@ -4,6 +4,7 @@ import 'package:path_provider/path_provider.dart';
 
 import 'src/app.dart';
 import 'src/data/database.dart';
+import 'src/data/drawing_processor.dart';
 import 'src/data/narrator.dart';
 import 'src/ui/camera_screen.dart';
 
@@ -19,6 +20,7 @@ Future<void> main() async {
     KalemoApp(
       environment: environment,
       capture: captureWithCamera,
+      processor: processInBackground,
       narrator: JustAudioNarrator(),
     ),
   );

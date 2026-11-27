@@ -7,7 +7,6 @@
   "ok": "Tamam",
   "save": "Kaydet",
   "close": "Kapat",
-
   "onboardingLanguageTitle": "Dilini seç",
   "onboardingPaperTitle": "Kâğıt ve kalemini al!",
   "onboardingPaperBody": "Kalemo gerçek kâğıt ve kalemle kullanılır. Çocuğunuz her adımı ekranda izler ve kâğıda çizer.",
@@ -15,11 +14,9 @@
   "onboardingInterestsTitle": "Ne çizmeyi seversin?",
   "onboardingInterestsHint": "İstediğin kadar seçebilirsin.",
   "onboardingStart": "Çizmeye başla",
-
   "interestSea": "Deniz",
   "interestAnimals": "Hayvanlar",
   "interestCute": "Sevimli şeyler",
-
   "profileName": "Ad",
   "profileAvatar": "Bir arkadaş seç",
   "profileAge": "Yaş",
@@ -29,13 +26,11 @@
   "profileAdd": "Ekle",
   "profileEdit": "Profili düzenle",
   "profileNew": "Yeni profil",
-
   "mapGallery": "Çizimlerim",
   "mapSwitchProfile": "Profil değiştir",
   "mapLessonLocked": "Önce bundan önceki çizimi bitir.",
   "mapComingSoon": "Yeni çizimler çok yakında!",
   "mapEmpty": "Henüz öğrenilecek çizim yok.",
-
   "playerStep": "{current} / {total}",
   "playerPrevious": "Önceki adım",
   "playerNext": "Sonraki adım",
@@ -45,27 +40,30 @@
   "playerSoundOff": "Ses kapalı",
   "playerSpeed": "Hız",
   "playerLessonMissing": "Bu çizim şu anda yok.",
-
   "doneTitle": "Harikasın, {name}!",
-  "doneBody": "Çizimini bitirdin. Fotoğrafını saklayalım mı?",
+  "doneBody": "Çizimini bitirdin. Fotoğrafını çek, canlansın!",
   "doneTakePhoto": "Fotoğraf çek",
   "doneBackToMap": "Haritaya dön",
-
   "galleryTitle": "Çizimlerim",
   "galleryEmpty": "Çizimlerin burada duracak. Birinin fotoğrafını çek!",
   "galleryAdd": "Fotoğraf ekle",
   "galleryFreeDrawing": "Kendi çizimim",
-
   "gateTitle": "Sadece yetişkinler",
   "gateBody": "Lütfen bir yetişkinden bunu çözmesini iste.",
   "gateQuestion": "{a} × {b} = ?",
   "gateAnswer": "Cevap",
   "gateWrong": "Doğru değil. Bunu dene.",
-
   "cameraExplainTitle": "Kamera erişimi",
   "cameraExplainBody": "Kalemo kamerayı yalnızca çocuğunuzun çizimlerinin fotoğrafını çekmek için kullanır. Fotoğraflar bu cihazda kalır, hiçbir yere gönderilmez.",
   "cameraExplainContinue": "Devam",
   "cameraUnavailable": "Kamera açılamadı. Cihaz ayarlarından kamera iznini kontrol edin.",
   "cameraHint": "Kâğıdın tamamını çerçeveye sığdır.",
-  "cameraShutter": "Fotoğraf çek"
+  "cameraShutter": "Fotoğraf çek",
+  "processingTitle": "Çizimin canlanıyor…",
+  "aliveTitle": "Çizimin canlandı!",
+  "alivePraise": "Harika çizmişsin, {name}!",
+  "aliveAgain": "Tekrar çiz",
+  "aliveContinue": "Devam",
+  "cornersHint": "Kâğıdı bulamadım. Dört noktayı kâğıdın köşelerine sürükle.",
+  "cornersSkip": "Böyle kalsın"
 }

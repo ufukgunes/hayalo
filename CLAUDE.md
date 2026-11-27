@@ -9,14 +9,17 @@ Her oturumda önce SPEC.md'yi oku. Fazları sırayla uygula.
 
 ## lesson_core layout
 - `package:lesson_core/lesson_core.dart` — pure Dart (models, JSON parse/validate). Must never import Flutter, so CLI tools (`tools/site_gen`) can use it.
-- `package:lesson_core/lesson_render.dart` — Flutter rendering (stroke painter, later mesh deform).
+- `package:lesson_core/lesson_render.dart` — Flutter rendering (stroke painter, `DrawingPainter` for the mesh).
 
 ## paper_pipeline (SPEC §5)
 - `packages/paper_pipeline`: photo → rectified paper → filled mask → template alignment → tier → BGRA texture, with `opencv_dart` 2.x (runs under `flutter test` on Windows).
 - `test/photo_set_test.dart` checks the §5 acceptance numbers against `test_assets/photos/manifest.json`; debug images + `report.json` land in `build/photo_set/`.
 - `test/swim_preview_test.dart` renders swim frames to `build/swim/`; `python tools/photo_gen/make_gifs.py` turns them into GIFs.
 - Test photos are synthetic (`python tools/photo_gen/gen_photos.py`). Never treat their pass rate as proof for real drawings.
-- Mesh + presets live in `lesson_core` (`src/anim`, pure Dart); `DrawingPainter` is in `lesson_render.dart`.
+- Mesh + presets live in `lesson_core` (`src/anim`, pure Dart); `DrawingPainter` is in `lesson_render.dart`. Always build motion with `buildDeformer` (mobile and Studio share it); every preset must loop in `kAnimLoopSeconds`.
+- `processDrawing(bytes, lesson:, paperCorners:)` is the one entry point apps use; it returns plain data (`ProcessedDrawing`) so it can run in `Isolate.run`.
+- `test/process_test.dart` covers the three tiers; `test/preset_preview_test.dart` writes film strips to `build/presets/` — look at them after changing a preset.
+- The regions threshold is 0.65, not SPEC's first guess of 0.35: any blob stretched onto the template box already scores about 0.6.
 
 ## studio (SPEC §10)
 - `apps/studio`: Flutter web authoring tool. Run with `flutter run -d chrome` from `apps/studio`.
@@ -35,6 +38,18 @@ Her oturumda önce SPEC.md'yi oku. Fazları sırayla uygula.
 - Localization delegates come from `material_ui` / `cupertino_ui`, not from the list gen-l10n generates (those are the deprecated ones and the widgets do not find them).
 - Lessons are bundled from the `content/` package (`kalemo_content`). Every lesson folder must be listed in `content/pubspec.yaml`; a test fails otherwise.
 - In drift, an `integer()` primary key ignores `withDefault` on insert (it is the rowid): write the id explicitly.
+- Changing tables: bump `schemaVersion` and add an `onUpgrade` step (the app has been installed on test devices).
+- Screens with a live drawing animate forever: in tests use `tapLive`/`pump`, not `pumpAndSettle`, and `letLoad` to let image decoding finish.
+- Write multi-line patch scripts to the scratchpad with the Write tool; long bash heredocs have failed here for Python too.
+
+## Android device checks
+- Widget tests cannot see the native OpenCV library or the device renderer. After pipeline, preset or build changes run the on-device test from `apps/mobile`:
+  `flutter drive --driver=test_driver/integration_test.dart --target=integration_test/come_alive_test.dart -d emulator-5554`
+  It writes `build/integration/report.json` (pipeline timings) and `alive.png`.
+- Emulator: `enkido_api35` (x86_64). Start it with `emulator -avd enkido_api35 -no-snapshot` (snapshots cost disk; C: is nearly full) and build only its ABI: `flutter build apk --debug --target-platform android-x64`.
+- `opencv_dart` compiles OpenCV from source for each Android ABI (about 26 min for x86_64 here, cached in `.dart_tool/hooks_runner/shared/dartcv4/`). A real-phone build (arm64) will take that long again the first time.
+- That build once failed with "file RENAME failed … Access is denied" while unpacking OpenCV. Fix: move `_deps/ex-opencv-populate1234/opencv-4.13.0` to `_deps/opencv-src` in that build folder, set `FETCHCONTENT_SOURCE_DIR_OPENCV` to it in the folder's `CMakeCache.txt`, and build again.
+- After adding a package with native code, delete `apps/mobile/.dart_tool/flutter_build` before building: a stale cache once produced an APK without `libdartcv.so` and the pipeline silently returned nothing. Check with `unzip -l build/app/outputs/flutter-apk/app-debug.apk | grep libdartcv`.
 
 ## Commands (from `packages/lesson_core`, `packages/paper_pipeline`, `apps/studio` or `apps/mobile`)
 - `flutter analyze`

@@ -4,6 +4,7 @@ import 'dart:typed_data';
 import '../model/anim_spec.dart';
 import '../model/geometry.dart';
 import 'affine2.dart';
+import 'deformer.dart';
 import 'drawing_mesh.dart';
 
 /// A lesson region (e.g. the tail) bound to the vertices of one drawing.
@@ -60,6 +61,40 @@ class RegionBinding {
 
   /// Per-vertex influence, 0 (rigid body) – 1 (full region motion).
   final Float32List weights;
+
+  /// Region swing at the default amplitude, radians.
+  static const double _flapAngle = 0.38;
+
+  /// Moves vertex [i] (currently at [x], [y]) for this region at [time].
+  /// [flapScale] is the amplitude relative to the default, [amp] the preset's
+  /// displacement in texture pixels.
+  (double, double) move(
+    int i,
+    double x,
+    double y,
+    double time,
+    double flapScale,
+    double amp,
+  ) {
+    final w = weights[i];
+    if (w == 0) return (x, y);
+    final motion = switch (region.motion) {
+      RegionMotion.flap => math.sin(2 * math.pi * 1.5 * time),
+      RegionMotion.swing => math.sin(2 * math.pi * time),
+      RegionMotion.bob => 0.0,
+    };
+    final angle = _flapAngle * flapScale * motion * w;
+    final dx = x - pivotX;
+    final dy = y - pivotY;
+    final c = math.cos(angle);
+    final s = math.sin(angle);
+    final nx = pivotX + dx * c - dy * s;
+    var ny = pivotY + dx * s + dy * c;
+    if (region.motion == RegionMotion.bob) {
+      ny += amp * 0.5 * w * math.sin(2 * math.pi * time);
+    }
+    return (nx, ny);
+  }
 
   static bool _inside(List<LessonPoint> poly, double x, double y) {
     var inside = false;
@@ -122,7 +157,7 @@ class BodyAxis {
 
 /// `swim` preset: a sine wave travelling along the body, stronger toward the
 /// tail, plus optional flapping regions. No rig needed.
-class SwimDeformer {
+class SwimDeformer implements DrawingDeformer {
   SwimDeformer(
     this.mesh, {
     this.params = const AnimParams(),
@@ -148,11 +183,7 @@ class SwimDeformer {
   /// Wave cycles visible along the body at once.
   static const double _waves = 0.9;
 
-  /// Tail swing at the default amplitude, radians.
-  static const double _flapAngle = 0.38;
-
-  /// Writes deformed positions for time [seconds] into [out] (same layout as
-  /// [DrawingMesh.rest]).
+  @override
   void apply(double seconds, Float32List out) {
     final rest = mesh.rest;
     final amp = params.amplitude * axis.thickness;
@@ -165,23 +196,7 @@ class SwimDeformer {
       var y = rest[i * 2 + 1];
 
       for (final r in regions) {
-        final w = r.weights[i];
-        if (w == 0) continue;
-        final motion = switch (r.region.motion) {
-          RegionMotion.flap => math.sin(2 * math.pi * 1.5 * time),
-          RegionMotion.swing => math.sin(2 * math.pi * time),
-          RegionMotion.bob => 0.0,
-        };
-        final angle = _flapAngle * flapScale * motion * w;
-        final dx = x - r.pivotX;
-        final dy = y - r.pivotY;
-        final c = math.cos(angle);
-        final s = math.sin(angle);
-        x = r.pivotX + dx * c - dy * s;
-        y = r.pivotY + dx * s + dy * c;
-        if (r.region.motion == RegionMotion.bob) {
-          y += amp * 0.5 * w * math.sin(2 * math.pi * time);
-        }
+        (x, y) = r.move(i, x, y, time, flapScale, amp);
       }
 
       final u = axis.u[i];

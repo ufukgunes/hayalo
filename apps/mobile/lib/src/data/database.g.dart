@@ -937,6 +937,26 @@ class $ArtworksTable extends Artworks with TableInfo<$ArtworksTable, Artwork> {
     type: DriftSqlType.string,
     requiredDuringInsert: false,
   );
+  static const VerificationMeta _animTierMeta = const VerificationMeta(
+    'animTier',
+  );
+  @override
+  late final GeneratedColumn<String> animTier = GeneratedColumn<String>(
+    'anim_tier',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  @override
+  late final GeneratedColumnWithTypeConverter<List<double>?, String>
+  toTemplate = GeneratedColumn<String>(
+    'to_template',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  ).withConverter<List<double>?>($ArtworksTable.$convertertoTemplaten);
   static const VerificationMeta _createdAtMeta = const VerificationMeta(
     'createdAt',
   );
@@ -958,6 +978,8 @@ class $ArtworksTable extends Artworks with TableInfo<$ArtworksTable, Artwork> {
     maskPath,
     alignScore,
     preset,
+    animTier,
+    toTemplate,
     createdAt,
   ];
   @override
@@ -1024,6 +1046,12 @@ class $ArtworksTable extends Artworks with TableInfo<$ArtworksTable, Artwork> {
         preset.isAcceptableOrUnknown(data['preset']!, _presetMeta),
       );
     }
+    if (data.containsKey('anim_tier')) {
+      context.handle(
+        _animTierMeta,
+        animTier.isAcceptableOrUnknown(data['anim_tier']!, _animTierMeta),
+      );
+    }
     if (data.containsKey('created_at')) {
       context.handle(
         _createdAtMeta,
@@ -1073,6 +1101,16 @@ class $ArtworksTable extends Artworks with TableInfo<$ArtworksTable, Artwork> {
         DriftSqlType.string,
         data['${effectivePrefix}preset'],
       ),
+      animTier: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}anim_tier'],
+      ),
+      toTemplate: $ArtworksTable.$convertertoTemplaten.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.string,
+          data['${effectivePrefix}to_template'],
+        ),
+      ),
       createdAt: attachedDatabase.typeMapping.read(
         DriftSqlType.dateTime,
         data['${effectivePrefix}created_at'],
@@ -1084,6 +1122,11 @@ class $ArtworksTable extends Artworks with TableInfo<$ArtworksTable, Artwork> {
   $ArtworksTable createAlias(String alias) {
     return $ArtworksTable(attachedDatabase, alias);
   }
+
+  static TypeConverter<List<double>, String> $convertertoTemplate =
+      const DoubleListConverter();
+  static TypeConverter<List<double>?, String?> $convertertoTemplaten =
+      NullAwareTypeConverter.wrap($convertertoTemplate);
 }
 
 class Artwork extends DataClass implements Insertable<Artwork> {
@@ -1097,6 +1140,13 @@ class Artwork extends DataClass implements Insertable<Artwork> {
   final String? maskPath;
   final double? alignScore;
   final String? preset;
+
+  /// `regions`, `wholeBody` or `sticker` (SPEC §5 step 9).
+  final String? animTier;
+
+  /// Texture pixels → lesson canvas affine (six numbers) for the `regions`
+  /// tier.
+  final List<double>? toTemplate;
   final DateTime createdAt;
   const Artwork({
     required this.id,
@@ -1107,6 +1157,8 @@ class Artwork extends DataClass implements Insertable<Artwork> {
     this.maskPath,
     this.alignScore,
     this.preset,
+    this.animTier,
+    this.toTemplate,
     required this.createdAt,
   });
   @override
@@ -1129,6 +1181,14 @@ class Artwork extends DataClass implements Insertable<Artwork> {
     }
     if (!nullToAbsent || preset != null) {
       map['preset'] = Variable<String>(preset);
+    }
+    if (!nullToAbsent || animTier != null) {
+      map['anim_tier'] = Variable<String>(animTier);
+    }
+    if (!nullToAbsent || toTemplate != null) {
+      map['to_template'] = Variable<String>(
+        $ArtworksTable.$convertertoTemplaten.toSql(toTemplate),
+      );
     }
     map['created_at'] = Variable<DateTime>(createdAt);
     return map;
@@ -1154,6 +1214,12 @@ class Artwork extends DataClass implements Insertable<Artwork> {
       preset: preset == null && nullToAbsent
           ? const Value.absent()
           : Value(preset),
+      animTier: animTier == null && nullToAbsent
+          ? const Value.absent()
+          : Value(animTier),
+      toTemplate: toTemplate == null && nullToAbsent
+          ? const Value.absent()
+          : Value(toTemplate),
       createdAt: Value(createdAt),
     );
   }
@@ -1172,6 +1238,8 @@ class Artwork extends DataClass implements Insertable<Artwork> {
       maskPath: serializer.fromJson<String?>(json['maskPath']),
       alignScore: serializer.fromJson<double?>(json['alignScore']),
       preset: serializer.fromJson<String?>(json['preset']),
+      animTier: serializer.fromJson<String?>(json['animTier']),
+      toTemplate: serializer.fromJson<List<double>?>(json['toTemplate']),
       createdAt: serializer.fromJson<DateTime>(json['createdAt']),
     );
   }
@@ -1187,6 +1255,8 @@ class Artwork extends DataClass implements Insertable<Artwork> {
       'maskPath': serializer.toJson<String?>(maskPath),
       'alignScore': serializer.toJson<double?>(alignScore),
       'preset': serializer.toJson<String?>(preset),
+      'animTier': serializer.toJson<String?>(animTier),
+      'toTemplate': serializer.toJson<List<double>?>(toTemplate),
       'createdAt': serializer.toJson<DateTime>(createdAt),
     };
   }
@@ -1200,6 +1270,8 @@ class Artwork extends DataClass implements Insertable<Artwork> {
     Value<String?> maskPath = const Value.absent(),
     Value<double?> alignScore = const Value.absent(),
     Value<String?> preset = const Value.absent(),
+    Value<String?> animTier = const Value.absent(),
+    Value<List<double>?> toTemplate = const Value.absent(),
     DateTime? createdAt,
   }) => Artwork(
     id: id ?? this.id,
@@ -1210,6 +1282,8 @@ class Artwork extends DataClass implements Insertable<Artwork> {
     maskPath: maskPath.present ? maskPath.value : this.maskPath,
     alignScore: alignScore.present ? alignScore.value : this.alignScore,
     preset: preset.present ? preset.value : this.preset,
+    animTier: animTier.present ? animTier.value : this.animTier,
+    toTemplate: toTemplate.present ? toTemplate.value : this.toTemplate,
     createdAt: createdAt ?? this.createdAt,
   );
   Artwork copyWithCompanion(ArtworksCompanion data) {
@@ -1226,6 +1300,10 @@ class Artwork extends DataClass implements Insertable<Artwork> {
           ? data.alignScore.value
           : this.alignScore,
       preset: data.preset.present ? data.preset.value : this.preset,
+      animTier: data.animTier.present ? data.animTier.value : this.animTier,
+      toTemplate: data.toTemplate.present
+          ? data.toTemplate.value
+          : this.toTemplate,
       createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
     );
   }
@@ -1241,6 +1319,8 @@ class Artwork extends DataClass implements Insertable<Artwork> {
           ..write('maskPath: $maskPath, ')
           ..write('alignScore: $alignScore, ')
           ..write('preset: $preset, ')
+          ..write('animTier: $animTier, ')
+          ..write('toTemplate: $toTemplate, ')
           ..write('createdAt: $createdAt')
           ..write(')'))
         .toString();
@@ -1256,6 +1336,8 @@ class Artwork extends DataClass implements Insertable<Artwork> {
     maskPath,
     alignScore,
     preset,
+    animTier,
+    toTemplate,
     createdAt,
   );
   @override
@@ -1270,6 +1352,8 @@ class Artwork extends DataClass implements Insertable<Artwork> {
           other.maskPath == this.maskPath &&
           other.alignScore == this.alignScore &&
           other.preset == this.preset &&
+          other.animTier == this.animTier &&
+          other.toTemplate == this.toTemplate &&
           other.createdAt == this.createdAt);
 }
 
@@ -1282,6 +1366,8 @@ class ArtworksCompanion extends UpdateCompanion<Artwork> {
   final Value<String?> maskPath;
   final Value<double?> alignScore;
   final Value<String?> preset;
+  final Value<String?> animTier;
+  final Value<List<double>?> toTemplate;
   final Value<DateTime> createdAt;
   const ArtworksCompanion({
     this.id = const Value.absent(),
@@ -1292,6 +1378,8 @@ class ArtworksCompanion extends UpdateCompanion<Artwork> {
     this.maskPath = const Value.absent(),
     this.alignScore = const Value.absent(),
     this.preset = const Value.absent(),
+    this.animTier = const Value.absent(),
+    this.toTemplate = const Value.absent(),
     this.createdAt = const Value.absent(),
   });
   ArtworksCompanion.insert({
@@ -1303,6 +1391,8 @@ class ArtworksCompanion extends UpdateCompanion<Artwork> {
     this.maskPath = const Value.absent(),
     this.alignScore = const Value.absent(),
     this.preset = const Value.absent(),
+    this.animTier = const Value.absent(),
+    this.toTemplate = const Value.absent(),
     required DateTime createdAt,
   }) : profileId = Value(profileId),
        photoPath = Value(photoPath),
@@ -1316,6 +1406,8 @@ class ArtworksCompanion extends UpdateCompanion<Artwork> {
     Expression<String>? maskPath,
     Expression<double>? alignScore,
     Expression<String>? preset,
+    Expression<String>? animTier,
+    Expression<String>? toTemplate,
     Expression<DateTime>? createdAt,
   }) {
     return RawValuesInsertable({
@@ -1327,6 +1419,8 @@ class ArtworksCompanion extends UpdateCompanion<Artwork> {
       if (maskPath != null) 'mask_path': maskPath,
       if (alignScore != null) 'align_score': alignScore,
       if (preset != null) 'preset': preset,
+      if (animTier != null) 'anim_tier': animTier,
+      if (toTemplate != null) 'to_template': toTemplate,
       if (createdAt != null) 'created_at': createdAt,
     });
   }
@@ -1340,6 +1434,8 @@ class ArtworksCompanion extends UpdateCompanion<Artwork> {
     Value<String?>? maskPath,
     Value<double?>? alignScore,
     Value<String?>? preset,
+    Value<String?>? animTier,
+    Value<List<double>?>? toTemplate,
     Value<DateTime>? createdAt,
   }) {
     return ArtworksCompanion(
@@ -1351,6 +1447,8 @@ class ArtworksCompanion extends UpdateCompanion<Artwork> {
       maskPath: maskPath ?? this.maskPath,
       alignScore: alignScore ?? this.alignScore,
       preset: preset ?? this.preset,
+      animTier: animTier ?? this.animTier,
+      toTemplate: toTemplate ?? this.toTemplate,
       createdAt: createdAt ?? this.createdAt,
     );
   }
@@ -1382,6 +1480,14 @@ class ArtworksCompanion extends UpdateCompanion<Artwork> {
     if (preset.present) {
       map['preset'] = Variable<String>(preset.value);
     }
+    if (animTier.present) {
+      map['anim_tier'] = Variable<String>(animTier.value);
+    }
+    if (toTemplate.present) {
+      map['to_template'] = Variable<String>(
+        $ArtworksTable.$convertertoTemplaten.toSql(toTemplate.value),
+      );
+    }
     if (createdAt.present) {
       map['created_at'] = Variable<DateTime>(createdAt.value);
     }
@@ -1399,6 +1505,8 @@ class ArtworksCompanion extends UpdateCompanion<Artwork> {
           ..write('maskPath: $maskPath, ')
           ..write('alignScore: $alignScore, ')
           ..write('preset: $preset, ')
+          ..write('animTier: $animTier, ')
+          ..write('toTemplate: $toTemplate, ')
           ..write('createdAt: $createdAt')
           ..write(')'))
         .toString();

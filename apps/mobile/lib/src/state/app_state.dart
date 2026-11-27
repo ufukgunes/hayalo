@@ -5,6 +5,9 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart' show BuildContext;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'package:lesson_core/lesson_core.dart';
+import 'package:paper_pipeline/paper_pipeline.dart';
+
 import '../data/content_catalog.dart';
 import '../data/database.dart';
 import '../data/photo_store.dart';
@@ -31,6 +34,15 @@ class SilentNarrator implements Narrator {
 /// Takes a photo of a drawing; returns JPEG bytes or `null` when cancelled.
 typedef PhotoCapture = Future<Uint8List?> Function(BuildContext context);
 
+/// Turns a photo into an animatable drawing (SPEC §5 steps 2–6). Resolves to
+/// `null` when the photo could not be processed at all.
+typedef DrawingProcessor =
+    Future<ProcessedDrawing?> Function(
+      Uint8List photo, {
+      Lesson? lesson,
+      List<double>? paperCorners,
+    });
+
 // Provided by `bootstrap` (see bootstrap.dart).
 final databaseProvider = Provider<AppDatabase>(
   (ref) => throw UnimplementedError('databaseProvider is not overridden'),
@@ -46,6 +58,10 @@ final initialAppStateProvider = Provider<AppState>(
 );
 final photoCaptureProvider = Provider<PhotoCapture>(
   (ref) => throw UnimplementedError('photoCaptureProvider is not overridden'),
+);
+
+final drawingProcessorProvider = Provider<DrawingProcessor>(
+  (ref) => throw UnimplementedError('drawingProcessorProvider not overridden'),
 );
 
 final narratorProvider = Provider<Narrator>((ref) => const SilentNarrator());
@@ -257,12 +273,25 @@ class AppController extends Notifier<AppState> {
     state = state.copyWith(progress: {...state.progress, row.lessonId: row});
   }
 
-  /// Stores a plain photo of a drawing in the active profile's gallery.
-  Future<Artwork?> addPhoto(Uint8List bytes, {String? lessonId}) async {
+  /// Stores a photographed drawing in the active profile's gallery.
+  /// [drawing] is the pipeline result; without it only the photo is kept
+  /// and the artwork is shown as a plain picture.
+  Future<Artwork?> addPhoto(
+    Uint8List bytes, {
+    String? lessonId,
+    ProcessedDrawing? drawing,
+  }) async {
     final profileId = state.activeProfileId;
     if (profileId == null) return null;
     final now = _now();
-    final path = ref.read(photoStoreProvider).save(profileId, bytes, now);
+    final store = ref.read(photoStoreProvider);
+    final path = store.save(profileId, bytes, now);
+    final spec = ref.read(contentProvider).animFor(lessonId);
+    final preset = drawing == null
+        ? null
+        : drawing.tier == AnimTier.sticker
+        ? AnimPreset.sticker
+        : spec.preset;
     final id = await _db
         .into(_db.artworks)
         .insert(
@@ -271,6 +300,20 @@ class AppController extends Notifier<AppState> {
             lessonId: Value(lessonId),
             photoPath: path,
             createdAt: now,
+            texturePath: Value(
+              drawing == null
+                  ? null
+                  : store.save(
+                      profileId,
+                      drawing.texturePng,
+                      now,
+                      suffix: '_tex.png',
+                    ),
+            ),
+            alignScore: Value(drawing?.alignScore),
+            animTier: Value(drawing?.tier.name),
+            toTemplate: Value(drawing?.toTemplate),
+            preset: Value(preset?.name),
           ),
         );
     final artworks = await _db.loadArtworks(profileId);

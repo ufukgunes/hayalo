@@ -139,7 +139,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get doneBody =>
-      'You finished your drawing. Shall we keep a photo of it?';
+      'You finished your drawing. Take a photo and watch it come alive!';
 
   @override
   String get doneTakePhoto => 'Take a photo';
@@ -196,4 +196,28 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get cameraShutter => 'Take photo';
+
+  @override
+  String get processingTitle => 'Bringing your drawing to life…';
+
+  @override
+  String get aliveTitle => 'Your drawing came alive!';
+
+  @override
+  String alivePraise(String name) {
+    return 'What a great drawing, $name!';
+  }
+
+  @override
+  String get aliveAgain => 'Draw again';
+
+  @override
+  String get aliveContinue => 'Continue';
+
+  @override
+  String get cornersHint =>
+      'I could not find the paper. Drag the four dots to its corners.';
+
+  @override
+  String get cornersSkip => 'Keep it like this';
 }

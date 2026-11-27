@@ -347,7 +347,7 @@ abstract class AppLocalizations {
   /// No description provided for @doneBody.
   ///
   /// In en, this message translates to:
-  /// **'You finished your drawing. Shall we keep a photo of it?'**
+  /// **'You finished your drawing. Take a photo and watch it come alive!'**
   String get doneBody;
 
   /// No description provided for @doneTakePhoto.
@@ -451,6 +451,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Take photo'**
   String get cameraShutter;
+
+  /// No description provided for @processingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Bringing your drawing to life…'**
+  String get processingTitle;
+
+  /// No description provided for @aliveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your drawing came alive!'**
+  String get aliveTitle;
+
+  /// No description provided for @alivePraise.
+  ///
+  /// In en, this message translates to:
+  /// **'What a great drawing, {name}!'**
+  String alivePraise(String name);
+
+  /// No description provided for @aliveAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Draw again'**
+  String get aliveAgain;
+
+  /// No description provided for @aliveContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get aliveContinue;
+
+  /// No description provided for @cornersHint.
+  ///
+  /// In en, this message translates to:
+  /// **'I could not find the paper. Drag the four dots to its corners.'**
+  String get cornersHint;
+
+  /// No description provided for @cornersSkip.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep it like this'**
+  String get cornersSkip;
 }
 
 class _AppLocalizationsDelegate

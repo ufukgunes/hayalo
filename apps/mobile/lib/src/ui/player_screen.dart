@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../data/database.dart';
 import '../state/app_state.dart';
+import 'capture_flow.dart';
 import 'theme.dart';
 import 'widgets.dart';
 
@@ -320,19 +321,12 @@ class _StepBar extends StatelessWidget {
   );
 }
 
-/// Shown after "I'm done": praise, then offer to keep a photo of the drawing.
-/// (The come-alive moment replaces this in phase 3.)
+/// Shown after "I'm done": praise, then photograph the drawing so it can
+/// come alive.
 class LessonDoneScreen extends ConsumerWidget {
-  const LessonDoneScreen({
-    required this.lessonId,
-    required this.onTakePhoto,
-    super.key,
-  });
+  const LessonDoneScreen({required this.lessonId, super.key});
 
   final String lessonId;
-
-  /// Runs the photo flow; resolves to `true` when a photo was saved.
-  final Future<bool> Function(BuildContext context, WidgetRef ref) onTakePhoto;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -368,8 +362,14 @@ class LessonDoneScreen extends ConsumerWidget {
           FilledButton.icon(
             key: const Key('done-photo'),
             onPressed: () async {
-              final saved = await onTakePhoto(context, ref);
-              if (saved && context.mounted) context.go('/gallery');
+              final artwork = await addPhotoFlow(
+                context,
+                ref,
+                lessonId: lessonId,
+              );
+              if (artwork != null && context.mounted) {
+                context.go('/alive/${artwork.id}');
+              }
             },
             icon: const Icon(Icons.photo_camera_rounded),
             label: Text(l10n.doneTakePhoto),

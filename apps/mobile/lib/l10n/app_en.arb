@@ -7,7 +7,6 @@
   "ok": "OK",
   "save": "Save",
   "close": "Close",
-
   "onboardingLanguageTitle": "Choose your language",
   "onboardingPaperTitle": "Grab paper and a pencil!",
   "onboardingPaperBody": "Kalemo is used with real paper and a real pencil. Your child watches each step on the screen and draws it on paper.",
@@ -15,11 +14,9 @@
   "onboardingInterestsTitle": "What do you like to draw?",
   "onboardingInterestsHint": "Pick as many as you like.",
   "onboardingStart": "Start drawing",
-
   "interestSea": "Sea",
   "interestAnimals": "Animals",
   "interestCute": "Cute things",
-
   "profileName": "Name",
   "profileAvatar": "Pick a friend",
   "profileAge": "Age",
@@ -29,18 +26,20 @@
   "profileAdd": "Add",
   "profileEdit": "Edit profile",
   "profileNew": "New profile",
-
   "mapGallery": "My drawings",
   "mapSwitchProfile": "Switch profile",
   "mapLessonLocked": "Finish the drawing before this one first.",
   "mapComingSoon": "New drawings are coming soon!",
   "mapEmpty": "No drawings to learn yet.",
-
   "playerStep": "{current} / {total}",
   "@playerStep": {
     "placeholders": {
-      "current": { "type": "int" },
-      "total": { "type": "int" }
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
     }
   },
   "playerPrevious": "Previous step",
@@ -51,38 +50,54 @@
   "playerSoundOff": "Sound off",
   "playerSpeed": "Speed",
   "playerLessonMissing": "This drawing is not available.",
-
   "doneTitle": "Great job, {name}!",
   "@doneTitle": {
     "placeholders": {
-      "name": { "type": "String" }
+      "name": {
+        "type": "String"
+      }
     }
   },
-  "doneBody": "You finished your drawing. Shall we keep a photo of it?",
+  "doneBody": "You finished your drawing. Take a photo and watch it come alive!",
   "doneTakePhoto": "Take a photo",
   "doneBackToMap": "Back to the map",
-
   "galleryTitle": "My drawings",
   "galleryEmpty": "Your drawings will live here. Take a photo of one!",
   "galleryAdd": "Add a photo",
   "galleryFreeDrawing": "My own drawing",
-
   "gateTitle": "Grown-ups only",
   "gateBody": "Please ask a grown-up to solve this.",
   "gateQuestion": "{a} × {b} = ?",
   "@gateQuestion": {
     "placeholders": {
-      "a": { "type": "int" },
-      "b": { "type": "int" }
+      "a": {
+        "type": "int"
+      },
+      "b": {
+        "type": "int"
+      }
     }
   },
   "gateAnswer": "Answer",
   "gateWrong": "That is not right. Try this one.",
-
   "cameraExplainTitle": "Camera access",
   "cameraExplainBody": "Kalemo uses the camera only to take photos of your child's drawings. Photos stay on this device and are never sent anywhere.",
   "cameraExplainContinue": "Continue",
   "cameraUnavailable": "The camera could not be opened. Check the camera permission in the device settings.",
   "cameraHint": "Fit the whole paper inside the frame.",
-  "cameraShutter": "Take photo"
+  "cameraShutter": "Take photo",
+  "processingTitle": "Bringing your drawing to life…",
+  "aliveTitle": "Your drawing came alive!",
+  "alivePraise": "What a great drawing, {name}!",
+  "aliveAgain": "Draw again",
+  "aliveContinue": "Continue",
+  "cornersHint": "I could not find the paper. Drag the four dots to its corners.",
+  "cornersSkip": "Keep it like this",
+  "@alivePraise": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  }
 }

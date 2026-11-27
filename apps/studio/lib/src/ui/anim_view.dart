@@ -531,7 +531,6 @@ class _AnimPreviewState extends State<AnimPreview>
   Widget build(BuildContext context) {
     final sample = _sample;
     final doc = c.doc;
-    final swims = doc.preset == AnimPreset.swim;
     Widget content;
     if (sample == null || sample.mesh.isEmpty) {
       content = const Center(
@@ -541,28 +540,21 @@ class _AnimPreviewState extends State<AnimPreview>
         ),
       );
     } else {
-      final regions = [
-        for (final r in doc.regions)
-          ?RegionBinding.bind(r, sample.mesh, sample.toTemplate),
-      ];
-      final swim = SwimDeformer(
-        sample.mesh,
+      // The same deformer the mobile app builds for an aligned drawing.
+      final deformer = buildDeformer(
+        mesh: sample.mesh,
+        preset: doc.preset,
         params: AnimParams(amplitude: doc.amplitude, speed: doc.speed),
-        regions: regions,
-        axis: BodyAxis.fromTemplate(sample.mesh, sample.toTemplate, sample.box),
+        regions: doc.regions,
+        toTemplate: sample.toTemplate,
+        templateBox: sample.box,
       );
       content = CustomPaint(
         painter: _PreviewPainter(
           sample: sample,
           positions: _positions,
           repaint: _repaint,
-          deform: () {
-            if (swims) {
-              swim.apply(_seconds, _positions);
-            } else {
-              _positions.setAll(0, sample.mesh.rest);
-            }
-          },
+          deform: () => deformer.apply(_seconds, _positions),
         ),
       );
     }
@@ -580,13 +572,18 @@ class _AnimPreviewState extends State<AnimPreview>
           fit: StackFit.expand,
           children: [
             content,
-            if (!swims)
+            // walk, fly and spin have no motion of their own yet.
+            if (const {
+              AnimPreset.walk,
+              AnimPreset.fly,
+              AnimPreset.spin,
+            }.contains(doc.preset))
               const Align(
                 alignment: Alignment.bottomCenter,
                 child: Padding(
                   padding: EdgeInsets.all(6),
                   child: Text(
-                    'Live motion: swim only for now (others in Phase 3).',
+                    'Shown as wiggle for now (walk, fly, spin come in Phase 5).',
                     textAlign: TextAlign.center,
                     style: TextStyle(color: Color(0xFFFFFFFF), fontSize: 12),
                   ),

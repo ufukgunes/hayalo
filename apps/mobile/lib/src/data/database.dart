@@ -21,6 +21,18 @@ class StringListConverter extends TypeConverter<List<String>, String> {
   String toSql(List<String> value) => jsonEncode(value);
 }
 
+class DoubleListConverter extends TypeConverter<List<double>, String> {
+  const DoubleListConverter();
+
+  @override
+  List<double> fromSql(String fromDb) => [
+    for (final v in jsonDecode(fromDb) as List<Object?>) (v! as num).toDouble(),
+  ];
+
+  @override
+  String toSql(List<double> value) => jsonEncode(value);
+}
+
 class ChildProfiles extends Table {
   IntColumn get id => integer().autoIncrement()();
   TextColumn get name => text()();
@@ -58,6 +70,14 @@ class Artworks extends Table {
   TextColumn get maskPath => text().nullable()();
   RealColumn get alignScore => real().nullable()();
   TextColumn get preset => text().nullable()();
+
+  /// `regions`, `wholeBody` or `sticker` (SPEC §5 step 9).
+  TextColumn get animTier => text().nullable()();
+
+  /// Texture pixels → lesson canvas affine (six numbers) for the `regions`
+  /// tier.
+  TextColumn get toTemplate =>
+      text().map(const DoubleListConverter()).nullable()();
   DateTimeColumn get createdAt => dateTime()();
 }
 
@@ -89,10 +109,16 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase(super.e);
 
   @override
-  int get schemaVersion => 1;
+  int get schemaVersion => 2;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
+    onUpgrade: (m, from, to) async {
+      if (from < 2) {
+        await m.addColumn(artworks, artworks.animTier);
+        await m.addColumn(artworks, artworks.toTemplate);
+      }
+    },
     beforeOpen: (details) async {
       await customStatement('PRAGMA foreign_keys = ON');
     },

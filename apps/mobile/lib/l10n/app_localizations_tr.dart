@@ -138,7 +138,7 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get doneBody => 'Çizimini bitirdin. Fotoğrafını saklayalım mı?';
+  String get doneBody => 'Çizimini bitirdin. Fotoğrafını çek, canlansın!';
 
   @override
   String get doneTakePhoto => 'Fotoğraf çek';
@@ -195,4 +195,28 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get cameraShutter => 'Fotoğraf çek';
+
+  @override
+  String get processingTitle => 'Çizimin canlanıyor…';
+
+  @override
+  String get aliveTitle => 'Çizimin canlandı!';
+
+  @override
+  String alivePraise(String name) {
+    return 'Harika çizmişsin, $name!';
+  }
+
+  @override
+  String get aliveAgain => 'Tekrar çiz';
+
+  @override
+  String get aliveContinue => 'Devam';
+
+  @override
+  String get cornersHint =>
+      'Kâğıdı bulamadım. Dört noktayı kâğıdın köşelerine sürükle.';
+
+  @override
+  String get cornersSkip => 'Böyle kalsın';
 }

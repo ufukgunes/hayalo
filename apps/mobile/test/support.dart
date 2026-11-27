@@ -11,6 +11,7 @@ import 'package:kalemo/src/data/content_catalog.dart';
 import 'package:kalemo/src/data/database.dart';
 import 'package:kalemo/src/state/app_state.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:paper_pipeline/paper_pipeline.dart';
 
 const String fishDir = '../../content/lessons/sea/fish_01';
 
@@ -59,6 +60,11 @@ ContentCatalog testCatalog() {
       ],
     }),
     sources,
+    // Every test lesson animates like the fish (swim + flapping tail).
+    animSources: {
+      for (final id in sources.keys)
+        id: File('$fishDir/anim.json').readAsStringSync(),
+    },
   );
 }
 
@@ -77,6 +83,10 @@ class FakeNarrator implements Narrator {
 Uint8List samplePhoto() =>
     File('../../test_assets/photos/fish_01_marker_clean.jpg').readAsBytesSync();
 
+/// An empty sheet of paper on a desk: nothing to cut out.
+Uint8List blankSheetPhoto() =>
+    File('../../test_assets/other/blank_sheet.jpg').readAsBytesSync();
+
 class TestApp {
   TestApp(this.database, this.photoRoot, this.content);
 
@@ -85,6 +95,12 @@ class TestApp {
   final ContentCatalog content;
   final FakeNarrator narrator = FakeNarrator();
   int captures = 0;
+
+  /// Photos handed to the pipeline, with the corners set by hand (if any).
+  final List<List<double>?> processed = [];
+
+  /// Replaces the real pipeline, e.g. to simulate a failure.
+  DrawingProcessor? processor;
 
   /// Logical screen size (a phone by default).
   Size screen = const Size(390, 844);
@@ -113,6 +129,19 @@ class TestApp {
             captures++;
             return photo;
           },
+          // The real pipeline, run inline (it is synchronous FFI).
+          processor: (bytes, {lesson, paperCorners}) async {
+            processed.add(paperCorners);
+            final custom = processor;
+            if (custom != null) {
+              return custom(bytes, lesson: lesson, paperCorners: paperCorners);
+            }
+            return processDrawing(
+              bytes,
+              lesson: lesson,
+              paperCorners: paperCorners,
+            );
+          },
         ),
       ),
     );
@@ -140,6 +169,25 @@ Future<void> tapKey(WidgetTester tester, String key) async {
   await tester.pumpAndSettle();
   await tester.tap(finder);
   await tester.pumpAndSettle();
+}
+
+/// Lets real asynchronous work (file I/O, image decoding) finish, which the
+/// fake clock of a widget test does not do on its own.
+Future<void> letLoad(WidgetTester tester, {int rounds = 10}) async {
+  for (var i = 0; i < rounds; i++) {
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 100)),
+    );
+    await tester.pump();
+  }
+}
+
+/// Taps without waiting for animations to end: for screens that animate
+/// forever (a live drawing).
+Future<void> tapLive(WidgetTester tester, String key) async {
+  await tester.tap(find.byKey(Key(key)));
+  await tester.pump();
+  await tester.pump(const Duration(milliseconds: 400));
 }
 
 /// Solves the parental gate that is currently on screen.

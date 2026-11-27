@@ -16,12 +16,17 @@ class PhotoStore {
   ///
   /// Synchronous on purpose: one photo is a few MB, and it keeps the save
   /// atomic with the database insert that follows.
-  String save(int profileId, Uint8List bytes, DateTime now) {
+  String save(
+    int profileId,
+    Uint8List bytes,
+    DateTime now, {
+    String suffix = '.jpg',
+  }) {
     final stamp = now.toUtc().toIso8601String().replaceAll(
       RegExp('[^0-9]'),
       '',
     );
-    final relative = 'photos/p$profileId/$stamp.jpg';
+    final relative = 'photos/p$profileId/$stamp$suffix';
     final file = this.file(relative);
     file.parent.createSync(recursive: true);
     file.writeAsBytesSync(bytes, flush: true);

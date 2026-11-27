@@ -150,9 +150,10 @@ Tamamı cihazda, `opencv_dart` ile. Hedef süre: orta seviye bir telefonda < 2 s
 7. **Mesh:** **çocuğun kendi dolu maskesi** içinde üçgenlenmiş grid (≈ 20×20) — şablon silüeti değil. Bölgeler `anim.json`'dan, hizalama dönüşümüyle çocuğun çizimine taşınır.
 8. **Oynatma:** preset her karede vertex'leri deforme eder. `Canvas.drawVertices` + `ImageShader(texture)`.
 9. **Kademeli yedek (çocuğa asla hata gösterilmez):**
-   - IoU ≥ eşik (başlangıç 0.35) → preset + bölgeler (ör. kuyruk ayrıca çırpar).
+   - IoU ≥ eşik (0.65; başlangıçtaki 0.35 tahmini neden yetmedi: Faz 3 notları) → preset + bölgeler (ör. kuyruk ayrıca çırpar).
    - IoU < eşik ama maske sağlıklı → **aynı preset, bölgesiz** (tüm gövdeye uygulanır; hizalama gerektirmez).
-   - Maske yok/çok küçük → `sticker`.
+   - Maske yok/çok küçük → `sticker` (kâğıdın tamamı doku olur).
+   - İşleme hiç sonuç vermezse fotoğrafın kendisi `sticker` olarak sallanır.
 10. **Serbest çizim:** ders dışı çizimlerde 2–4, 6–8 aynen çalışır; şablon yoktur, varsayılan preset `wiggle` (Benim Dünyam'da `room`). Ders içeriği olmadan da her çizim canlanır.
 
 Kabul kriteri: `test_assets/photos` içindeki en az 20 örnek fotoğrafta (farklı ışık, açı, kalem, boyalı/boyasız) pipeline çökmez; ≥ %70'inde bölgeli preset, ≥ %90'ında en az bölgesiz preset çalışır.
@@ -302,16 +303,29 @@ Faz 2 notları:
 - Ebeveyn kapısı (iki basamaklı çarpma) öne çekildi: kamera izni ve profil ekleme/düzenleme şimdiden kapının arkasında (§9). Kapının "sayıyı yazıyla gir" çeşidi ve ayarlar ekranı Faz 5'te.
 - Kamera ilk kullanımda: açıklama → ebeveyn kapısı → sistem izni. Fotoğraflar belgeler dizininde, veritabanında göreli yol saklanır.
 - İlgi alanları sabit üç kart (`sea`, `animals`, `cute`): planlanan yolların kimlikleri. Seçilen yollar haritada üstte gelir; ilk ders seçilen ilk yoldan açılır.
-- "Bitirdim" şimdilik tebrik + fotoğraf çekme ekranına gider; canlanma ekranı Faz 3'te bunun yerini alır. "AR modu" butonu Faz 4'te eklenir.
+- "Bitirdim" tebrik + fotoğraf çekme ekranına gider; fotoğraftan sonra canlanma ekranı açılır (Faz 3). "AR modu" butonu Faz 4'te eklenir.
 - Tablolar: §7'den yalnızca bu fazda kullanılanlar (`ChildProfile`, `LessonProgress`, `Artwork`, `AppSettings` + `cameraExplained`). Diğerleri kendi fazlarında, drift migration ile.
 - İçerik `content/` klasöründen Flutter asset paketi (`kalemo_content`) olarak gömülür; kopya yok. Her ders klasörü `content/pubspec.yaml`'a eklenir (test denetler).
 - Avatarlar ve ilgi kartları emoji, maskot kodla çizilmiş yer tutucu (§13).
 - Dil seçimi onboarding'de; sonradan değiştirme Faz 5 ayarlarında.
 
 **Faz 3 — Canlanma pipeline'ı (hafta 5–8)**
-- [ ] §5 adım 1–9. `swim`, `hop`, `wiggle`, `sticker` presetleri.
-- [ ] §5 kabul kriteri (20 fotoğraf).
-- [ ] Canlanma ekranı (wow anı).
+- [x] §5 adım 1–9. `swim`, `hop`, `wiggle`, `sticker` presetleri.
+- [x] §5 kabul kriteri (20 fotoğraf): sentetik sette 20/20 bölgeli preset (IoU 0,70–0,95). **Gerçek çocuk çizimleriyle ölçüm hâlâ açık** (Faz 0.5).
+- [x] Canlanma ekranı (wow anı): konfeti, hareket eden çizim, maskot övgüsü, "Tekrar çiz", "Devam".
+
+Faz 3 notları:
+- Doğrulama: birim/widget testleri (Windows'ta gerçek OpenCV ile) + Android emülatöründe cihaz üstü test (`integration_test/come_alive_test.dart`): yerel kütüphane yükleniyor, işleme arka plan isolate'inde çalışıyor, çizim ekranda gerçekten hareket ediyor (piksel farkıyla ölçülür). **Gerçek telefonda ve iOS'ta denenmedi.**
+- Süre (emülatör, masaüstü işlemci, 1600×1200 foto): ilk işleme 688 ms (kütüphane yükleme dahil), sonrakiler ~230 ms. < 2 sn hedefi orta seviye telefonda ölçülmedi.
+- Hizalama eşiği 0.35 → 0.65: kâğıttaki herhangi bir şekil şablon kutusuna gerilince zaten ~0,6 IoU alıyor (ters hizalanmış balık bile 0,57–0,60). 0,35 ile her çizim "bölgeli" sayılıyor ve ör. bir roketin ucunda kuyruk çırpıyordu. Yanlış "bölgeli", yanlış "bölgesiz"den kötü: bölgesiz çizim yine aynı preset ile hareket eder. Sentetik setteki en düşük doğru hizalama 0,70; pay dar, gerçek fotoğraflarla yeniden ayarlanmalı.
+- `stretch`/`rotated` hizalama adayları en fazla 2 kat en-boy esnetebilir (aksi halde uzun ince her şekil balığa "uyuyordu").
+- `walk`, `fly`, `spin` Faz 5'e kadar `wiggle` olarak oynar (bilinmeyen preset çökertmez). Studio önizlemesi artık bütün presetleri oynatır (mobil ile aynı `buildDeformer`).
+- Her preset 2 sn'de kusursuz döner (`kAnimLoopSeconds`): video/GIF dışa aktarma için.
+- İşleme `Isolate.run` ile arka planda; bu sürede "çizimin canlanıyor" ekranı. Kâğıt bulunamazsa çocuk/ebeveyn dört köşeyi sürükler ("Böyle kalsın" ile atlanabilir). Telefonun EXIF yönü uygulanıyor (test var).
+- Veritabanı: `Artwork`'e `animTier` ve `toTemplate` eklendi (şema 2, migration ile; Faz 2 kurulumu emülatörde sorunsuz yükseldi). Doku PNG olarak fotoğrafın yanında saklanır.
+- Canlanma ekranındaki "Dünyama ekle" Benim Dünyam ile (Faz 5), ebeveyn kapılı "Paylaş" GIF/video dışa aktarmayla gelecek. Ücretli içerik ve paywall Faz 5.
+- Android: `opencv_dart` OpenCV'yi her ABI için kaynaktan derliyor (x86_64 için ~26 dk). Fazın ilk APK'sı bu kütüphane olmadan derlendi ve işleme sessizce boş döndü; çocuk hata görmediği için uygulama çalışıyor gibi görünüyordu. Cihaz üstü test artık bunu yakalıyor. Hata ayıklama derlemesinde işleme hatası loga yazılıyor.
+- Yayın derlemesi için açık: arm64/armeabi-v7a derlemeleri (ilk sefer uzun sürecek), `treeshake` ile `libdartcv.so` boyutunun küçültülmesi (şu an ABI başına 13,8 MB).
 
 **Faz 4 — AR iz modu (hafta 8–9)**
 - [ ] Kamera + katman + opaklık + adım kontrolü. 60 fps hedefi.
