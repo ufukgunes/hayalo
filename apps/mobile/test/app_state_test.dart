@@ -277,7 +277,10 @@ void main() {
     final tr = arb('tr');
     expect(keys(tr), keys(en));
     for (final k in keys(en)) {
-      expect((tr[k]! as String).trim(), isNotEmpty, reason: k);
+      // Only the tens/ones joiner may be a lone space (Turkish).
+      if (k != 'gateTensJoin') {
+        expect((tr[k]! as String).trim(), isNotEmpty, reason: k);
+      }
       // Same placeholders in both languages.
       Set<String> holes(Object? v) => {
         for (final m in RegExp(r'\{(\w+)\}').allMatches(v! as String))

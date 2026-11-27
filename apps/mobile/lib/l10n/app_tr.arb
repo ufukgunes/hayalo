@@ -120,5 +120,11 @@
   "paywallMonthly": "Aylık",
   "paywallLifetime": "Ömür boyu (tek ödeme)",
   "paywallTrial": "3 gün ücretsiz, sonra yıllık",
-  "paywallLegal": "Abonelikler otomatik yenilenir; mağaza hesabı ayarlarından istediğiniz zaman iptal edilebilir."
+  "paywallLegal": "Abonelikler otomatik yenilenir; mağaza hesabı ayarlarından istediğiniz zaman iptal edilebilir.",
+  "gateWords": "Bu sayıyı rakamla yaz: {words}",
+  "gateHundreds": "yüz, iki yüz, üç yüz, dört yüz, beş yüz, altı yüz, yedi yüz, sekiz yüz, dokuz yüz",
+  "gateTens": "on, yirmi, otuz, kırk, elli, altmış, yetmiş, seksen, doksan",
+  "gateTeens": "on bir, on iki, on üç, on dört, on beş, on altı, on yedi, on sekiz, on dokuz",
+  "gateOnes": "bir, iki, üç, dört, beş, altı, yedi, sekiz, dokuz",
+  "gateTensJoin": " "
 }

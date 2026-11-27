@@ -340,11 +340,26 @@ Faz 4 notları:
 - iOS tarafı (AppDelegate kanalı) derlenmedi; Mac yok.
 
 **Faz 5 — Dünya, ebeveyn, para (hafta 9–11)**
-- [ ] Benim Dünyam (okyanus + orman sahneleri), gölge koleksiyonu.
-- [ ] Ebeveyn paneli "o zaman / şimdi".
-- [ ] Ebeveyn kapısı, ebeveyn paneli, ayarlar.
-- [ ] IAP (§8), paywall, ücretsiz içerik kuralları, geri yükleme. StoreKit config ile test.
-- [ ] `walk`, `fly` presetleri.
+- [x] Benim Dünyam (okyanus + orman sahneleri; gökyüzü ve oda da var), gölge koleksiyonu.
+- [x] Ebeveyn paneli "o zaman / şimdi".
+- [x] Ebeveyn kapısı (iki çeşit), ebeveyn paneli, ayarlar.
+- [x] IAP (§8), paywall, ücretsiz içerik kuralları, geri yükleme. **StoreKit config dosyası yazıldı ama Mac olmadığı için Xcode'da açılmadı ve satın alma hiç denenmedi** (Play tarafı da: mağaza kaydı yok).
+- [x] `walk`, `fly` presetleri.
+
+Faz 5 notları:
+- Doğrulama: widget testleri (sahte mağaza ile satın alma, paywall, dünya, panel, ayarlar) + birim testleri (ISO hafta, ücretsiz ders seçimi, abonelik süresi, istatistik, kapı sayıları). Cihazda yalnızca emülatörde açılış ve şema yükseltmesi denendi (aşağıda).
+- Benim Dünyam: canlanma ekranındaki "Dünyama ekle" çizimi kendi sahnesine koyar (`anim.json` `scene`; serbest çizim → oda). Çizimler preset'leriyle hareket eder; `swim`/`walk`/`fly` olanlar sahnede gezinir (dersle hizalanmışsa dönerken yüzü döner), dokununca zıplar, sürüklenerek yeri değişir (kalıcı). Sahne arka planları kodla çizilmiş yer tutucu.
+- Gölge koleksiyonu: o sahneye ait, çocuğun henüz çizmediği dersler siluet olarak sahnenin altında durur; dokununca ders açılır, sırası gelmemişse uyarı, ücretliyse kapı + paywall.
+- Ücretsiz içerik: her yolun ilk dersi + JSON'da `free: true` olan dersler + her ISO haftasında bir ücretli ders (yol sırasında dönen, haftanın anahtarına göre sabit seçim; seçildiği an `FreeLessonGrant`'a yazılır, içerik güncellemesi hafta ortasında geri almaz). Haftanın hediye dersi sıra kilidine takılmaz.
+- Haritada rozetler: kilit (sıra), yıldız (ücretli), hediye (haftanın dersi), tik (bitti), "tekrar dene" (≥ 30 gün önce bitti, §6.9).
+- Paywall: ebeveyne yönelik metin; yalnızca kapıdan geçilerek açılır, her zaman kapatılabilir. İlk dersin canlanma ekranından çıkarken bir kez sunulur (`paywallShown`); çocuk kapıyı geçemezse oyuna devam eder. Ürünler mağazadan yerelleştirilmiş fiyatla gelir; yıllık (3 gün deneme) üstte. Mağazaya ulaşılamazsa bunu söyler, ücretsiz dersler açık kalır.
+- Satın alma doğrulaması cihazda: iOS'ta StoreKit 2 `currentEntitlements` (doğrulanmamış işlemler zaten düşer), Android'de Play `purchased` durumu + acknowledge. Açılışta ve geri yüklemede mağazanın güncel durumu sorulur; süresi biten/iade edilen abonelik kilidi geri getirir. Mağazaya ulaşılamazsa önbellek (`Entitlement`) korunur. Korsanlık riski §8'deki gibi kabul.
+- `in_app_purchase` (+ `_android`, `_storekit`) eklendi: §2'de seçili, ağ trafiği yalnız mağaza (kural 2). Arkasından başka ağ paketi gelmiyor. Uygulama içi değerlendirme (`in_app_review`) ve dış linkler (gizlilik sayfası) Faz 6'ya kaldı; ayarlarda gizlilik özeti uygulama içinde gösteriliyor.
+- Ebeveyn paneli: profil seçimi, bu haftaki çizim dakikası (oynatıcıda geçen süre; tek seferde en fazla 1 saat sayılır), öğrenilen ders sayısı, beceriler (ders `skills`), "o zaman / şimdi" (aynı ders ≥ 30 gün arayla çizildiyse ilk ve son çizim yan yana), son çizimler. Portföy kartı (§11) diğer uygulamalar olmadığı için yok.
+- Ayarlar: dil, ses, günlük hatırlatma anahtarı (şimdilik yalnız saklanıyor, bildirim v1.1), çocuklar (düzenle/ekle), satın almaları geri yükle, gizlilik.
+- Ebeveyn kapısı: çarpma ya da yazıyla verilen 3 basamaklı sayı, rastgele. Sayı kelimeleri ARB'de (tr/en); dili kelime listesi olmayan bir yerel ayar çarpmaya düşer.
+- `walk`: bacak bölgeleri pivot etrafında salınır, gövde ayaktan ayağa sallanıp her adımda hafifçe kalkar. `fly`: kanat bölgeleri çırpar, gövde süzülüp eğilir; bölgesiz çizimde gövde kanat gibi atar. `spin` hâlâ `wiggle`.
+- Şema 3 (migration ile): `WorldItem`, `ParentStats`, `Entitlement`, `FreeLessonGrant`, `AppSettings.paywallShown`.
 
 **Faz 6 — İçerik ve yumuşak lansman (hafta 11–12)**
 - [ ] Deniz yolu: 15 ders, tr+en, seslendirmeli.

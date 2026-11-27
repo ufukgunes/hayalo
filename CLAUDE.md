@@ -50,6 +50,8 @@ Her oturumda önce SPEC.md'yi oku. Fazları sırayla uygula.
 - `opencv_dart` compiles OpenCV from source for each Android ABI (about 26 min for x86_64 here, cached in `.dart_tool/hooks_runner/shared/dartcv4/`). A real-phone build (arm64) will take that long again the first time.
 - That build once failed with "file RENAME failed … Access is denied" while unpacking OpenCV. Fix: move `_deps/ex-opencv-populate1234/opencv-4.13.0` to `_deps/opencv-src` in that build folder, set `FETCHCONTENT_SOURCE_DIR_OPENCV` to it in the folder's `CMakeCache.txt`, and build again.
 - Frame times: `flutter drive --no-dds --driver=test_driver/integration_test.dart --target=integration_test/trace_perf_test.dart -d emulator-5554`, with the camera permission granted by `adb shell pm grant com.guneslabs.kalemo android.permission.CAMERA` (a loop works, since the install resets it). `--profile` needs its own OpenCV build (~26 min, ~3 GB): only worth it on a real phone.
+- Store access only through `PurchaseService` (`lib/src/data/purchases.dart`); tests use `FakeStore` from `test/support.dart`. `StorePurchases` is the real one and has never run against a store.
+- The parental gate randomly asks a multiplication or a number in words; `passGate` in `test/support.dart` solves both.
 - Trace mode is opened with `Navigator.push`, not a go_router route: step changes refresh the router, which dropped the pushed route's result.
 - After adding a package with native code, delete `apps/mobile/.dart_tool/flutter_build` before building: a stale cache once produced an APK without `libdartcv.so` and the pipeline silently returned nothing. Check with `unzip -l build/app/outputs/flutter-apk/app-debug.apk | grep libdartcv`.
 

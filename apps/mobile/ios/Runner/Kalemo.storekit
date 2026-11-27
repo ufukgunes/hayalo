@@ -1,0 +1,116 @@
+{
+  "identifier" : "6C1A2F3B",
+  "nonRenewingSubscriptions" : [
+
+  ],
+  "products" : [
+    {
+      "displayPrice" : "79.99",
+      "familyShareable" : true,
+      "internalID" : "6C1A2F40",
+      "localizations" : [
+        {
+          "description" : "Every drawing in Kalemo, forever, for the whole family.",
+          "displayName" : "Kalemo forever",
+          "locale" : "en_US"
+        },
+        {
+          "description" : "Kalemo'daki bütün çizimler, ömür boyu, bütün aile için.",
+          "displayName" : "Kalemo ömür boyu",
+          "locale" : "tr"
+        }
+      ],
+      "productID" : "family_lifetime",
+      "referenceName" : "Family lifetime",
+      "type" : "NonConsumable"
+    }
+  ],
+  "settings" : {
+    "_applicationInternalID" : "6C1A2F41",
+    "_developerTeamID" : "",
+    "_failTransactionsEnabled" : false,
+    "_locale" : "en_US",
+    "_storefront" : "USA",
+    "_storeKitErrors" : [
+
+    ]
+  },
+  "subscriptionGroups" : [
+    {
+      "id" : "6C1A2F42",
+      "localizations" : [
+
+      ],
+      "name" : "Family",
+      "subscriptions" : [
+        {
+          "adHocOffers" : [
+
+          ],
+          "codeOffers" : [
+
+          ],
+          "displayPrice" : "39.99",
+          "familyShareable" : true,
+          "groupNumber" : 1,
+          "internalID" : "6C1A2F43",
+          "introductoryOffer" : {
+            "internalID" : "6C1A2F44",
+            "paymentMode" : "free",
+            "subscriptionPeriod" : "P3D"
+          },
+          "localizations" : [
+            {
+              "description" : "Every drawing in Kalemo for the whole family. 3 days free.",
+              "displayName" : "Kalemo yearly",
+              "locale" : "en_US"
+            },
+            {
+              "description" : "Kalemo'daki bütün çizimler, bütün aile için. 3 gün ücretsiz.",
+              "displayName" : "Kalemo yıllık",
+              "locale" : "tr"
+            }
+          ],
+          "productID" : "family_yearly",
+          "recurringSubscriptionPeriod" : "P1Y",
+          "referenceName" : "Family yearly",
+          "subscriptionGroupID" : "6C1A2F42",
+          "type" : "RecurringSubscription"
+        },
+        {
+          "adHocOffers" : [
+
+          ],
+          "codeOffers" : [
+
+          ],
+          "displayPrice" : "7.99",
+          "familyShareable" : true,
+          "groupNumber" : 2,
+          "internalID" : "6C1A2F45",
+          "localizations" : [
+            {
+              "description" : "Every drawing in Kalemo for the whole family.",
+              "displayName" : "Kalemo monthly",
+              "locale" : "en_US"
+            },
+            {
+              "description" : "Kalemo'daki bütün çizimler, bütün aile için.",
+              "displayName" : "Kalemo aylık",
+              "locale" : "tr"
+            }
+          ],
+          "productID" : "family_monthly",
+          "recurringSubscriptionPeriod" : "P1M",
+          "referenceName" : "Family monthly",
+          "subscriptionGroupID" : "6C1A2F42",
+          "type" : "RecurringSubscription"
+        }
+      ]
+    }
+  ],
+  "version" : {
+    "major" : 3,
+    "minor" : 0
+  }
+}

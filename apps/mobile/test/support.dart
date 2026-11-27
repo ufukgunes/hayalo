@@ -7,11 +7,13 @@ import 'package:drift/native.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:kalemo/l10n/app_localizations.dart';
 import 'package:kalemo/src/app.dart';
 import 'package:kalemo/src/data/content_catalog.dart';
 import 'package:kalemo/src/data/database.dart';
 import 'package:kalemo/src/data/purchases.dart';
 import 'package:kalemo/src/state/app_state.dart';
+import 'package:kalemo/src/ui/parent_gate.dart';
 import 'package:lesson_core/lesson_render.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:paper_pipeline/paper_pipeline.dart';
@@ -311,11 +313,19 @@ Future<void> tapLive(WidgetTester tester, String key) async {
 
 /// Solves the parental gate that is currently on screen.
 Future<void> passGate(WidgetTester tester) async {
-  final question = tester
-      .widget<Text>(find.byKey(const Key('gate-question')))
-      .data!;
-  final m = RegExp(r'(\d+) × (\d+)').firstMatch(question)!;
-  final answer = int.parse(m.group(1)!) * int.parse(m.group(2)!);
+  final finder = find.byKey(const Key('gate-question'));
+  final question = tester.widget<Text>(finder).data!;
+  final m = RegExp(r'(\d+) × (\d+)').firstMatch(question);
+  final int answer;
+  if (m != null) {
+    answer = int.parse(m.group(1)!) * int.parse(m.group(2)!);
+  } else {
+    // The words variant: find the number written that way.
+    final l10n = AppLocalizations.of(tester.element(finder));
+    answer = [
+      for (var n = 100; n < 1000; n++) n,
+    ].firstWhere((n) => question == l10n.gateWords(numberInWords(l10n, n)!));
+  }
   await tester.enterText(find.byKey(const Key('gate-answer')), '$answer');
   await tester.tap(find.byKey(const Key('gate-ok')));
   await tester.pumpAndSettle();

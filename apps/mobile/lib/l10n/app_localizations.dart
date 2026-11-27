@@ -823,6 +823,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Subscriptions renew automatically and can be cancelled any time in the store account settings.'**
   String get paywallLegal;
+
+  /// No description provided for @gateWords.
+  ///
+  /// In en, this message translates to:
+  /// **'Type this number in digits: {words}'**
+  String gateWords(String words);
+
+  /// No description provided for @gateHundreds.
+  ///
+  /// In en, this message translates to:
+  /// **'one hundred, two hundred, three hundred, four hundred, five hundred, six hundred, seven hundred, eight hundred, nine hundred'**
+  String get gateHundreds;
+
+  /// No description provided for @gateTens.
+  ///
+  /// In en, this message translates to:
+  /// **'ten, twenty, thirty, forty, fifty, sixty, seventy, eighty, ninety'**
+  String get gateTens;
+
+  /// No description provided for @gateTeens.
+  ///
+  /// In en, this message translates to:
+  /// **'eleven, twelve, thirteen, fourteen, fifteen, sixteen, seventeen, eighteen, nineteen'**
+  String get gateTeens;
+
+  /// No description provided for @gateOnes.
+  ///
+  /// In en, this message translates to:
+  /// **'one, two, three, four, five, six, seven, eight, nine'**
+  String get gateOnes;
+
+  /// Between tens and ones: "forty-seven" (en), "kırk yedi" (tr).
+  ///
+  /// In en, this message translates to:
+  /// **'-'**
+  String get gateTensJoin;
 }
 
 class _AppLocalizationsDelegate

@@ -3,10 +3,38 @@ import 'dart:math';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../l10n/app_localizations.dart';
+
 import 'theme.dart';
 
-/// Parental gate (SPEC §6): a two-digit multiplication a young child cannot
-/// solve. Resolves to `true` only when it was answered correctly.
+/// [number] (100–999) written in words, from the word lists in the ARB
+/// files; `null` when the current language does not provide them.
+String? numberInWords(AppLocalizations l10n, int number) {
+  List<String> list(String csv) => [for (final w in csv.split(',')) w.trim()];
+  final hundreds = list(l10n.gateHundreds);
+  final tens = list(l10n.gateTens);
+  final teens = list(l10n.gateTeens);
+  final ones = list(l10n.gateOnes);
+  if ([hundreds, tens, teens, ones].any((l) => l.length != 9)) return null;
+  if (number < 100 || number > 999) return null;
+  final h = number ~/ 100;
+  final t = number ~/ 10 % 10;
+  final o = number % 10;
+  final String rest;
+  if (t == 1 && o > 0) {
+    rest = teens[o - 1];
+  } else if (t == 0) {
+    rest = o == 0 ? '' : ones[o - 1];
+  } else {
+    rest = o == 0
+        ? tens[t - 1]
+        : '${tens[t - 1]}${l10n.gateTensJoin}${ones[o - 1]}';
+  }
+  return rest.isEmpty ? hundreds[h - 1] : '${hundreds[h - 1]} $rest';
+}
+
+/// Parental gate (SPEC §6): a two-digit multiplication, or a three-digit
+/// number written in words to type as digits — both beyond a young child. Resolves to `true` only when it was answered correctly.
 Future<bool> showParentGate(BuildContext context, Random random) async {
   final passed = await showDialog<bool>(
     context: context,
@@ -29,11 +57,20 @@ class _ParentGateDialogState extends State<_ParentGateDialog> {
   final TextEditingController _answer = TextEditingController();
   late int _a;
   late int _b;
+
+  /// Words variant: the number to type, and how it is written.
+  int? _number;
   bool _wrong = false;
 
+  bool _asked = false;
+
   @override
-  void initState() {
-    super.initState();
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    // Needs the language, so not in initState; but only once: this runs
+    // again whenever e.g. the keyboard changes the screen insets.
+    if (_asked) return;
+    _asked = true;
     _ask();
   }
 
@@ -46,10 +83,17 @@ class _ParentGateDialogState extends State<_ParentGateDialog> {
   void _ask() {
     _a = 12 + widget.random.nextInt(8); // 12–19
     _b = 3 + widget.random.nextInt(7); // 3–9
+    final number = 100 + widget.random.nextInt(900);
+    _number =
+        widget.random.nextBool() && numberInWords(context.l10n, number) != null
+        ? number
+        : null;
   }
 
+  int get _expected => _number ?? _a * _b;
+
   void _submit() {
-    if (int.tryParse(_answer.text.trim()) == _a * _b) {
+    if (int.tryParse(_answer.text.trim()) == _expected) {
       Navigator.of(context).pop(true);
       return;
     }
@@ -73,9 +117,14 @@ class _ParentGateDialogState extends State<_ParentGateDialog> {
           const SizedBox(height: 16),
           Center(
             child: Text(
-              l10n.gateQuestion(_a, _b),
+              _number == null
+                  ? l10n.gateQuestion(_a, _b)
+                  : l10n.gateWords(numberInWords(l10n, _number!)!),
               key: const Key('gate-question'),
-              style: Theme.of(context).textTheme.headlineMedium,
+              textAlign: TextAlign.center,
+              style: _number == null
+                  ? Theme.of(context).textTheme.headlineMedium
+                  : Theme.of(context).textTheme.titleLarge,
             ),
           ),
           const SizedBox(height: 12),

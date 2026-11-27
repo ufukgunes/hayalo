@@ -392,4 +392,27 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get paywallLegal =>
       'Abonelikler otomatik yenilenir; mağaza hesabı ayarlarından istediğiniz zaman iptal edilebilir.';
+
+  @override
+  String gateWords(String words) {
+    return 'Bu sayıyı rakamla yaz: $words';
+  }
+
+  @override
+  String get gateHundreds =>
+      'yüz, iki yüz, üç yüz, dört yüz, beş yüz, altı yüz, yedi yüz, sekiz yüz, dokuz yüz';
+
+  @override
+  String get gateTens =>
+      'on, yirmi, otuz, kırk, elli, altmış, yetmiş, seksen, doksan';
+
+  @override
+  String get gateTeens =>
+      'on bir, on iki, on üç, on dört, on beş, on altı, on yedi, on sekiz, on dokuz';
+
+  @override
+  String get gateOnes => 'bir, iki, üç, dört, beş, altı, yedi, sekiz, dokuz';
+
+  @override
+  String get gateTensJoin => ' ';
 }

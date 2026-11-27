@@ -154,5 +154,21 @@
   "paywallMonthly": "Monthly",
   "paywallLifetime": "Forever (one payment)",
   "paywallTrial": "3 days free, then yearly",
-  "paywallLegal": "Subscriptions renew automatically and can be cancelled any time in the store account settings."
+  "paywallLegal": "Subscriptions renew automatically and can be cancelled any time in the store account settings.",
+  "gateWords": "Type this number in digits: {words}",
+  "gateHundreds": "one hundred, two hundred, three hundred, four hundred, five hundred, six hundred, seven hundred, eight hundred, nine hundred",
+  "gateTens": "ten, twenty, thirty, forty, fifty, sixty, seventy, eighty, ninety",
+  "gateTeens": "eleven, twelve, thirteen, fourteen, fifteen, sixteen, seventeen, eighteen, nineteen",
+  "gateOnes": "one, two, three, four, five, six, seven, eight, nine",
+  "gateTensJoin": "-",
+  "@gateWords": {
+    "placeholders": {
+      "words": {
+        "type": "String"
+      }
+    }
+  },
+  "@gateTensJoin": {
+    "description": "Between tens and ones: \"forty-seven\" (en), \"kırk yedi\" (tr)."
+  }
 }

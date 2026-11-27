@@ -1,0 +1,161 @@
+import 'dart:async';
+import 'dart:io';
+
+import 'package:flutter/foundation.dart';
+import 'package:in_app_purchase/in_app_purchase.dart';
+import 'package:in_app_purchase_android/billing_client_wrappers.dart';
+import 'package:in_app_purchase_android/in_app_purchase_android.dart';
+import 'package:in_app_purchase_storekit/store_kit_2_wrappers.dart';
+
+import '../state/access.dart';
+import 'purchases.dart';
+
+/// [PurchaseService] over App Store and Google Play (SPEC §8). No server:
+///
+/// * iOS: StoreKit 2. Only transactions StoreKit verified on the device
+///   count (`Transaction.currentEntitlements` drops unverified ones).
+/// * Android: Play Billing purchase state `purchased`, acknowledged here.
+///
+/// The current state is asked from the store at start and after a restore,
+/// so an expired or refunded purchase relocks the lessons. If the store
+/// cannot be asked (offline), the cached entitlements stay as they are.
+class StorePurchases implements PurchaseService {
+  StorePurchases() {
+    _purchases = _iap.purchaseStream.listen(
+      _onPurchases,
+      onError: (Object e) => debugPrint('purchase stream: $e'),
+    );
+    unawaited(_refresh());
+  }
+
+  final InAppPurchase _iap = InAppPurchase.instance;
+  final StreamController<PurchaseUpdate> _updates =
+      StreamController.broadcast();
+  late final StreamSubscription<List<PurchaseDetails>> _purchases;
+  final Map<String, ProductDetails> _details = {};
+
+  @override
+  Stream<PurchaseUpdate> get updates => _updates.stream;
+
+  @override
+  Future<List<StoreProduct>> loadProducts() async {
+    try {
+      if (!await _iap.isAvailable()) return const [];
+      final response = await _iap.queryProductDetails(Products.all.toSet());
+      for (final d in response.productDetails) {
+        _details[d.id] = d;
+      }
+      return [
+        for (final d in response.productDetails)
+          StoreProduct(id: d.id, title: d.title, price: d.price),
+      ];
+    } on Object catch (e) {
+      debugPrint('store products: $e');
+      return const [];
+    }
+  }
+
+  @override
+  Future<bool> buy(String productId) async {
+    try {
+      if (!_details.containsKey(productId)) await loadProducts();
+      final details = _details[productId];
+      if (details == null) return false;
+      // Subscriptions are bought through the same call in this plugin.
+      return await _iap.buyNonConsumable(
+        purchaseParam: PurchaseParam(productDetails: details),
+      );
+    } on Object catch (e) {
+      debugPrint('store buy: $e');
+      return false;
+    }
+  }
+
+  @override
+  Future<void> restore() async {
+    try {
+      await _iap.restorePurchases();
+    } on Object catch (e) {
+      debugPrint('store restore: $e');
+    }
+    await _refresh();
+  }
+
+  Future<void> _onPurchases(List<PurchaseDetails> purchases) async {
+    for (final p in purchases) {
+      if (p.status == PurchaseStatus.purchased ||
+          p.status == PurchaseStatus.restored) {
+        // StoreKit 2 only reports verified transactions; Play only reports
+        // this state once the payment went through.
+        _updates.add(PurchaseUpdate(productId: p.productID, active: true));
+      }
+      if (p.pendingCompletePurchase) {
+        // Finishes the transaction (iOS) / acknowledges it (Android);
+        // unacknowledged Play purchases are refunded after three days.
+        try {
+          await _iap.completePurchase(p);
+        } on Object catch (e) {
+          debugPrint('store complete: $e');
+        }
+      }
+    }
+    if (purchases.any((p) => p.status == PurchaseStatus.restored)) {
+      unawaited(_refresh());
+    }
+  }
+
+  /// Reports every product as active or not, as the store sees it now.
+  Future<void> _refresh() async {
+    try {
+      final Map<String, DateTime?> active;
+      if (Platform.isIOS || Platform.isMacOS) {
+        active = {
+          for (final t in await SK2Transaction.currentEntitlements())
+            t.productId: _millis(t.expirationDate),
+        };
+      } else if (Platform.isAndroid) {
+        final android = _iap
+            .getPlatformAddition<InAppPurchaseAndroidPlatformAddition>();
+        final response = await android.queryPastPurchases();
+        if (response.error != null) return; // Unknown: keep the cache.
+        active = {};
+        for (final p in response.pastPurchases) {
+          final purchase = p.billingClientPurchase;
+          if (purchase.purchaseState != PurchaseStateWrapper.purchased) {
+            continue;
+          }
+          for (final id in purchase.products) {
+            active[id] = null; // Play renews or cancels on its own.
+          }
+          if (!purchase.isAcknowledged) {
+            await _iap.completePurchase(p);
+          }
+        }
+      } else {
+        return;
+      }
+      for (final id in Products.all) {
+        _updates.add(
+          PurchaseUpdate(
+            productId: id,
+            active: active.containsKey(id),
+            expiresAt: active[id],
+          ),
+        );
+      }
+    } on Object catch (e) {
+      debugPrint('store refresh: $e');
+    }
+  }
+
+  static DateTime? _millis(String? value) {
+    final ms = int.tryParse(value ?? '');
+    return ms == null ? null : DateTime.fromMillisecondsSinceEpoch(ms);
+  }
+
+  @override
+  void dispose() {
+    unawaited(_purchases.cancel());
+    unawaited(_updates.close());
+  }
+}

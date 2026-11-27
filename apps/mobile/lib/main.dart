@@ -6,6 +6,7 @@ import 'src/app.dart';
 import 'src/data/database.dart';
 import 'src/data/drawing_processor.dart';
 import 'src/data/narrator.dart';
+import 'src/data/store_purchases.dart';
 import 'src/ui/camera_screen.dart';
 
 Future<void> main() async {
@@ -22,6 +23,7 @@ Future<void> main() async {
       capture: captureWithCamera,
       processor: processInBackground,
       narrator: JustAudioNarrator(),
+      purchases: StorePurchases(),
     ),
   );
 }

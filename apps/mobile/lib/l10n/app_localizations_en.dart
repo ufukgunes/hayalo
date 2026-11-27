@@ -393,4 +393,27 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get paywallLegal =>
       'Subscriptions renew automatically and can be cancelled any time in the store account settings.';
+
+  @override
+  String gateWords(String words) {
+    return 'Type this number in digits: $words';
+  }
+
+  @override
+  String get gateHundreds =>
+      'one hundred, two hundred, three hundred, four hundred, five hundred, six hundred, seven hundred, eight hundred, nine hundred';
+
+  @override
+  String get gateTens =>
+      'ten, twenty, thirty, forty, fifty, sixty, seventy, eighty, ninety';
+
+  @override
+  String get gateTeens =>
+      'eleven, twelve, thirteen, fourteen, fifteen, sixteen, seventeen, eighteen, nineteen';
+
+  @override
+  String get gateOnes => 'one, two, three, four, five, six, seven, eight, nine';
+
+  @override
+  String get gateTensJoin => '-';
 }
