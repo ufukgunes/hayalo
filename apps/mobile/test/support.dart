@@ -10,6 +10,7 @@ import 'package:kalemo/src/app.dart';
 import 'package:kalemo/src/data/content_catalog.dart';
 import 'package:kalemo/src/data/database.dart';
 import 'package:kalemo/src/state/app_state.dart';
+import 'package:lesson_core/lesson_render.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:paper_pipeline/paper_pipeline.dart';
 
@@ -125,6 +126,7 @@ class TestApp {
           key: UniqueKey(),
           environment: environment,
           narrator: narrator,
+          cameraView: (_) => const FakeCameraView(),
           capture: (_) async {
             captures++;
             return photo;
@@ -169,6 +171,66 @@ Future<void> tapKey(WidgetTester tester, String key) async {
   await tester.pumpAndSettle();
   await tester.tap(finder);
   await tester.pumpAndSettle();
+}
+
+/// Goes through first-launch onboarding; ends in the first lesson.
+Future<void> onboard(
+  WidgetTester tester, {
+  String language = 'tr',
+  String name = 'Ada',
+  bool leftHanded = false,
+  List<String> interests = const ['sea'],
+}) async {
+  await tapKey(tester, 'language-$language');
+  await tapKey(tester, 'onboarding-next');
+  await tester.enterText(find.byKey(const Key('profile-name')), name);
+  await tester.pumpAndSettle();
+  await tapKey(tester, 'avatar-octopus');
+  if (leftHanded) await tapKey(tester, 'profile-left-handed');
+  await tapKey(tester, 'onboarding-next');
+  for (final id in interests) {
+    await tapKey(tester, 'interest-$id');
+  }
+  await tapKey(tester, 'onboarding-start');
+}
+
+LessonPainter playerPainter(WidgetTester tester) =>
+    tester.widget<CustomPaint>(find.byKey(const Key('player-canvas'))).painter!
+        as LessonPainter;
+
+/// Stands in for the camera: a sheet of paper lying on a desk.
+class FakeCameraView extends StatelessWidget {
+  const FakeCameraView({super.key});
+
+  @override
+  Widget build(BuildContext context) => const CustomPaint(
+    key: Key('fake-camera'),
+    painter: _DeskPainter(),
+    child: SizedBox.expand(),
+  );
+}
+
+class _DeskPainter extends CustomPainter {
+  const _DeskPainter();
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    canvas
+      ..drawRect(Offset.zero & size, Paint()..color = const Color(0xFF7A5A40))
+      ..translate(size.width / 2, size.height / 2)
+      ..rotate(0.05)
+      ..drawRect(
+        Rect.fromCenter(
+          center: Offset.zero,
+          width: size.width * 0.86,
+          height: size.width * 1.2,
+        ),
+        Paint()..color = const Color(0xFFF4F1EA),
+      );
+  }
+
+  @override
+  bool shouldRepaint(_DeskPainter oldDelegate) => false;
 }
 
 /// Lets real asynchronous work (file I/O, image decoding) finish, which the

@@ -65,5 +65,10 @@
   "aliveAgain": "Tekrar çiz",
   "aliveContinue": "Devam",
   "cornersHint": "Kâğıdı bulamadım. Dört noktayı kâğıdın köşelerine sürükle.",
-  "cornersSkip": "Böyle kalsın"
+  "cornersSkip": "Böyle kalsın",
+  "playerTrace": "Kamerayla kâğıtta iz sür",
+  "traceHint": "Telefonu bir bardağa yasla, kamera kâğıdına baksın. Çizgileri parmaklarınla kaydırıp kâğıda göre büyüt.",
+  "traceOpacity": "Çizgi koyuluğu",
+  "traceLock": "Ekranı kilitle",
+  "traceUnlock": "Açmak için basılı tut"
 }

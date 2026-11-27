@@ -220,4 +220,20 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get cornersSkip => 'Keep it like this';
+
+  @override
+  String get playerTrace => 'Trace on paper with the camera';
+
+  @override
+  String get traceHint =>
+      'Lean the phone on a glass so the camera looks down at your paper. Drag and pinch the lines to fit it.';
+
+  @override
+  String get traceOpacity => 'Line strength';
+
+  @override
+  String get traceLock => 'Lock the screen';
+
+  @override
+  String get traceUnlock => 'Hold to unlock';
 }

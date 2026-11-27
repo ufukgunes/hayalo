@@ -219,4 +219,20 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get cornersSkip => 'Böyle kalsın';
+
+  @override
+  String get playerTrace => 'Kamerayla kâğıtta iz sür';
+
+  @override
+  String get traceHint =>
+      'Telefonu bir bardağa yasla, kamera kâğıdına baksın. Çizgileri parmaklarınla kaydırıp kâğıda göre büyüt.';
+
+  @override
+  String get traceOpacity => 'Çizgi koyuluğu';
+
+  @override
+  String get traceLock => 'Ekranı kilitle';
+
+  @override
+  String get traceUnlock => 'Açmak için basılı tut';
 }

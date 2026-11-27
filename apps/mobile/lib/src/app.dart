@@ -15,6 +15,7 @@ import 'data/database.dart';
 import 'data/photo_store.dart';
 import 'state/app_state.dart';
 import 'ui/alive_screen.dart';
+import 'ui/camera_view.dart';
 import 'ui/gallery_screen.dart';
 import 'ui/map_screen.dart';
 import 'ui/onboarding_screen.dart';
@@ -57,6 +58,7 @@ class KalemoApp extends StatelessWidget {
     required this.capture,
     required this.processor,
     this.narrator = const SilentNarrator(),
+    this.cameraView,
     super.key,
   });
 
@@ -64,6 +66,9 @@ class KalemoApp extends StatelessWidget {
   final PhotoCapture capture;
   final DrawingProcessor processor;
   final Narrator narrator;
+
+  /// Live camera picture for the trace mode; the device camera by default.
+  final CameraViewBuilder? cameraView;
 
   @override
   Widget build(BuildContext context) => ProviderScope(
@@ -75,6 +80,7 @@ class KalemoApp extends StatelessWidget {
       photoCaptureProvider.overrideWithValue(capture),
       drawingProcessorProvider.overrideWithValue(processor),
       narratorProvider.overrideWithValue(narrator),
+      if (cameraView != null) cameraViewProvider.overrideWithValue(cameraView!),
     ],
     child: const _KalemoRoot(),
   );

@@ -99,5 +99,10 @@
         "type": "String"
       }
     }
-  }
+  },
+  "playerTrace": "Trace on paper with the camera",
+  "traceHint": "Lean the phone on a glass so the camera looks down at your paper. Drag and pinch the lines to fit it.",
+  "traceOpacity": "Line strength",
+  "traceLock": "Lock the screen",
+  "traceUnlock": "Hold to unlock"
 }

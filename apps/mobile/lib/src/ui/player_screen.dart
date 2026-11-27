@@ -8,6 +8,7 @@ import 'package:material_ui/material_ui.dart';
 import '../data/database.dart';
 import '../state/app_state.dart';
 import 'capture_flow.dart';
+import 'trace_screen.dart';
 import 'theme.dart';
 import 'widgets.dart';
 
@@ -117,6 +118,30 @@ class _LessonPlayerState extends ConsumerState<LessonPlayerScreen>
     if (mounted) context.go('/done/${lesson.id}');
   }
 
+  /// Trace mode: the lesson over the camera picture. The child can step
+  /// through it there; the player continues from where they left off.
+  Future<void> _openTrace() async {
+    final lesson = _lesson!;
+    if (!await ensureCameraAllowed(context, ref) || !mounted) return;
+    _anim.stop();
+    unawaited(ref.read(narratorProvider).stop());
+    // A plain route, not a go_router one: the step changes made there
+    // refresh the router, which would drop a pushed route's result.
+    final result = await Navigator.of(context).push<int>(
+      MaterialPageRoute(
+        builder: (_) => TraceScreen(lessonId: lesson.id, initialStep: _step),
+      ),
+    );
+    if (!mounted) return;
+    if (result == kTraceFinished) {
+      await _finish();
+    } else if (result != null && result != _step) {
+      _goTo(result);
+    } else {
+      _anim.value = 1;
+    }
+  }
+
   void _close() {
     unawaited(ref.read(narratorProvider).stop());
     context.go('/');
@@ -155,6 +180,12 @@ class _LessonPlayerState extends ConsumerState<LessonPlayerScreen>
           ),
           title: Text(lesson.title.resolve(context.lang)),
           actions: [
+            IconButton(
+              key: const Key('player-trace'),
+              tooltip: l10n.playerTrace,
+              onPressed: _openTrace,
+              icon: const Icon(Icons.center_focus_strong_rounded),
+            ),
             IconButton(
               key: const Key('player-sound'),
               tooltip: soundOn ? l10n.playerSoundOn : l10n.playerSoundOff,

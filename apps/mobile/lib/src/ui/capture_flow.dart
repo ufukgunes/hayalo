@@ -13,42 +13,46 @@ import 'parent_gate.dart';
 import 'theme.dart';
 import 'widgets.dart';
 
+/// Makes sure the camera may be used. The first time, a parent has to read
+/// why the camera is needed and pass the gate before the system permission
+/// prompt can appear (SPEC §9). Resolves to `false` when they backed out.
+Future<bool> ensureCameraAllowed(BuildContext context, WidgetRef ref) async {
+  if (ref.read(appProvider).settings.cameraExplained) return true;
+  final agreed = await showDialog<bool>(
+    context: context,
+    builder: (context) => AlertDialog(
+      icon: const Icon(Icons.photo_camera_rounded, size: 40),
+      title: Text(context.l10n.cameraExplainTitle),
+      content: Text(context.l10n.cameraExplainBody),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.of(context).pop(false),
+          child: Text(context.l10n.cancel),
+        ),
+        FilledButton(
+          key: const Key('camera-explain-continue'),
+          onPressed: () => Navigator.of(context).pop(true),
+          child: Text(context.l10n.cameraExplainContinue),
+        ),
+      ],
+    ),
+  );
+  if (agreed != true || !context.mounted) return false;
+  final passed = await showParentGate(context, ref.read(randomProvider));
+  if (!passed) return false;
+  await ref.read(appProvider.notifier).markCameraExplained();
+  return true;
+}
+
 /// Photographs a drawing, brings it to life and stores it in the gallery.
 /// Resolves to the new artwork, or `null` when nothing was saved.
-///
-/// The first time, a parent has to read why the camera is needed and pass
-/// the gate before the system permission prompt can appear (SPEC §9).
 Future<Artwork?> addPhotoFlow(
   BuildContext context,
   WidgetRef ref, {
   String? lessonId,
 }) async {
   final app = ref.read(appProvider.notifier);
-  if (!ref.read(appProvider).settings.cameraExplained) {
-    final agreed = await showDialog<bool>(
-      context: context,
-      builder: (context) => AlertDialog(
-        icon: const Icon(Icons.photo_camera_rounded, size: 40),
-        title: Text(context.l10n.cameraExplainTitle),
-        content: Text(context.l10n.cameraExplainBody),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(context).pop(false),
-            child: Text(context.l10n.cancel),
-          ),
-          FilledButton(
-            key: const Key('camera-explain-continue'),
-            onPressed: () => Navigator.of(context).pop(true),
-            child: Text(context.l10n.cameraExplainContinue),
-          ),
-        ],
-      ),
-    );
-    if (agreed != true || !context.mounted) return null;
-    final passed = await showParentGate(context, ref.read(randomProvider));
-    if (!passed) return null;
-    await app.markCameraExplained();
-  }
+  if (!await ensureCameraAllowed(context, ref)) return null;
   if (!context.mounted) return null;
   final bytes = await ref.read(photoCaptureProvider)(context);
   if (bytes == null || !context.mounted) return null;

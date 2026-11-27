@@ -10,30 +10,6 @@ import 'package:paper_pipeline/paper_pipeline.dart';
 
 import 'support.dart';
 
-Future<void> onboard(
-  WidgetTester tester, {
-  String language = 'tr',
-  String name = 'Ada',
-  bool leftHanded = false,
-  List<String> interests = const ['sea'],
-}) async {
-  await tapKey(tester, 'language-$language');
-  await tapKey(tester, 'onboarding-next');
-  await tester.enterText(find.byKey(const Key('profile-name')), name);
-  await tester.pumpAndSettle();
-  await tapKey(tester, 'avatar-octopus');
-  if (leftHanded) await tapKey(tester, 'profile-left-handed');
-  await tapKey(tester, 'onboarding-next');
-  for (final id in interests) {
-    await tapKey(tester, 'interest-$id');
-  }
-  await tapKey(tester, 'onboarding-start');
-}
-
-LessonPainter playerPainter(WidgetTester tester) =>
-    tester.widget<CustomPaint>(find.byKey(const Key('player-canvas'))).painter!
-        as LessonPainter;
-
 void main() {
   setUpAll(loadFonts);
 

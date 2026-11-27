@@ -328,7 +328,16 @@ Faz 3 notları:
 - Yayın derlemesi için açık: arm64/armeabi-v7a derlemeleri (ilk sefer uzun sürecek), `treeshake` ile `libdartcv.so` boyutunun küçültülmesi (şu an ABI başına 13,8 MB).
 
 **Faz 4 — AR iz modu (hafta 8–9)**
-- [ ] Kamera + katman + opaklık + adım kontrolü. 60 fps hedefi.
+- [x] Kamera + katman + opaklık + adım kontrolü. 60 fps hedefi: emülatörde sınırda (aşağıda); **telefonda ölçülmedi.**
+
+Faz 4 notları:
+- Oynatıcıdaki kamera düğmesi iz modunu açar: tam ekran arka kamera, üstünde dersin çizgileri (önceki adımlar gri-mavi, yeni adım pembe, yardımcı çizgiler mavi). Adım ileri/geri, tekrar oynat, opaklık kaydırıcısı, "Bitirdim". İz modunda değiştirilen adım oynatıcıya geri taşınır; orada bitirilen ders tamamlanmış sayılır.
+- Çizgiler parmakla kaydırılıp iki parmakla büyütülür (kâğıda oturtmak için). Kilit: düğmeler gizlenir, çizgiler kıpırdamaz; yalnızca "Açmak için basılı tut" uzun basışa yanıt verir.
+- Solak profilde çizgiler aynalanır. İz modunda ekran kararmaz (Android `FLAG_KEEP_SCREEN_ON`, iOS `isIdleTimerDisabled`; birkaç satır platform kodu). `wakelock_plus` reddedildi: ağ paketi (`http`) getiriyor (kural 1).
+- Kamera izni ilk kullanımda yine açıklama → ebeveyn kapısı → sistem izni (fotoğraf çekimiyle ortak).
+- Opaklık renklere işlenir (Opacity katmanı her karede ekran dışı çizim yapardı).
+- Ölçüm (`integration_test/trace_perf_test.dart`, emülatör, **hata ayıklama modu**, sanal kamera, 661 kare): ortalama raster 11,3 ms, %90 17,0 ms, en kötü 20,0 ms; karelerin %27'si 16,7 ms bütçesini aştı. Kare sayısı ~58 fps'e denk. Profil modu emülatörde OpenCV'nin baştan derlenmesini istiyor (AOT ayrı yapılandırma, ~26 dk + ~3 GB) — disk yetmediği için yapılmadı. Gerçek ölçüm telefonda, profil modunda yapılmalı.
+- iOS tarafı (AppDelegate kanalı) derlenmedi; Mac yok.
 
 **Faz 5 — Dünya, ebeveyn, para (hafta 9–11)**
 - [ ] Benim Dünyam (okyanus + orman sahneleri), gölge koleksiyonu.

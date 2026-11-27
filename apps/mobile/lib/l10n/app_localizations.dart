@@ -493,6 +493,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Keep it like this'**
   String get cornersSkip;
+
+  /// No description provided for @playerTrace.
+  ///
+  /// In en, this message translates to:
+  /// **'Trace on paper with the camera'**
+  String get playerTrace;
+
+  /// No description provided for @traceHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Lean the phone on a glass so the camera looks down at your paper. Drag and pinch the lines to fit it.'**
+  String get traceHint;
+
+  /// No description provided for @traceOpacity.
+  ///
+  /// In en, this message translates to:
+  /// **'Line strength'**
+  String get traceOpacity;
+
+  /// No description provided for @traceLock.
+  ///
+  /// In en, this message translates to:
+  /// **'Lock the screen'**
+  String get traceLock;
+
+  /// No description provided for @traceUnlock.
+  ///
+  /// In en, this message translates to:
+  /// **'Hold to unlock'**
+  String get traceUnlock;
 }
 
 class _AppLocalizationsDelegate
