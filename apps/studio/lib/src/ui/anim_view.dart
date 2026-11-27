@@ -572,18 +572,14 @@ class _AnimPreviewState extends State<AnimPreview>
           fit: StackFit.expand,
           children: [
             content,
-            // walk, fly and spin have no motion of their own yet.
-            if (const {
-              AnimPreset.walk,
-              AnimPreset.fly,
-              AnimPreset.spin,
-            }.contains(doc.preset))
+            // spin has no motion of its own yet.
+            if (doc.preset == AnimPreset.spin)
               const Align(
                 alignment: Alignment.bottomCenter,
                 child: Padding(
                   padding: EdgeInsets.all(6),
                   child: Text(
-                    'Shown as wiggle for now (walk, fly, spin come in Phase 5).',
+                    'Spin is shown as wiggle for now.',
                     textAlign: TextAlign.center,
                     style: TextStyle(color: Color(0xFFFFFFFF), fontSize: 12),
                   ),

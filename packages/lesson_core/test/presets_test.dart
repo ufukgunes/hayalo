@@ -69,15 +69,15 @@ void main() {
     }
   });
 
-  test('presets pick their own deformer; later ones wiggle for now', () {
+  test('presets pick their own deformer; spin wiggles for now', () {
     DrawingDeformer of(AnimPreset p) => buildDeformer(mesh: mesh, preset: p);
     expect(of(AnimPreset.swim), isA<SwimDeformer>());
     expect(of(AnimPreset.hop), isA<HopDeformer>());
     expect(of(AnimPreset.wiggle), isA<WiggleDeformer>());
     expect(of(AnimPreset.sticker), isA<StickerDeformer>());
-    for (final later in [AnimPreset.walk, AnimPreset.fly, AnimPreset.spin]) {
-      expect(of(later), isA<WiggleDeformer>());
-    }
+    expect(of(AnimPreset.walk), isA<WalkDeformer>());
+    expect(of(AnimPreset.fly), isA<FlyDeformer>());
+    expect(of(AnimPreset.spin), isA<WiggleDeformer>());
   });
 
   test('hop never sinks below the ground and leaves it in the air', () {
@@ -112,6 +112,35 @@ void main() {
     }
     expect(top, greaterThan(8));
     expect(base, lessThan(0.5));
+  });
+
+  test('walk keeps its feet on the ground line and bobs', () {
+    final d = WalkDeformer(mesh);
+    // Bottom-centre vertex: the point the body waddles around.
+    final i = (mesh.rows * (mesh.columns + 1) + mesh.columns ~/ 2) * 2;
+    var lift = 0.0;
+    var landed = double.infinity;
+    for (var t = 0.0; t < 1; t += 0.01) {
+      final up = mesh.height - frame(d, mesh, t)[i + 1];
+      lift = math.max(lift, up);
+      landed = math.min(landed, up);
+    }
+    expect(landed, closeTo(0, 0.2), reason: 'a foot lands on the ground');
+    expect(lift, closeTo(0.08 * 0.45 * mesh.height, 0.2));
+  });
+
+  test('fly glides up and down by about its amplitude', () {
+    final d = FlyDeformer(mesh);
+    var top = double.infinity;
+    var bottom = double.negativeInfinity;
+    for (var t = 0.0; t < 2; t += 0.02) {
+      final f = frame(d, mesh, t);
+      // Centre vertex.
+      final i = ((mesh.rows ~/ 2) * (mesh.columns + 1) + mesh.columns ~/ 2) * 2;
+      top = math.min(top, f[i + 1]);
+      bottom = math.max(bottom, f[i + 1]);
+    }
+    expect(bottom - top, closeTo(2 * 0.08 * 1.2 * mesh.height, 1.5));
   });
 
   test('sticker only rocks a little', () {

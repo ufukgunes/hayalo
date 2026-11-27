@@ -51,6 +51,8 @@ void main() {
         AnimPreset.swim,
         AnimPreset.hop,
         AnimPreset.wiggle,
+        AnimPreset.walk,
+        AnimPreset.fly,
         AnimPreset.sticker,
       ]) {
         final deformer = buildDeformer(

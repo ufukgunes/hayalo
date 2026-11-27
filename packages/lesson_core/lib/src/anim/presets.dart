@@ -44,11 +44,12 @@ DrawingDeformer buildDeformer({
       return HopDeformer(mesh, params: params, regions: bindings);
     case AnimPreset.sticker:
       return StickerDeformer(mesh, params: params);
-    // walk, fly and spin arrive in a later phase; until then a drawing with
-    // one of them still comes alive as a jelly wiggle.
-    case AnimPreset.wiggle:
     case AnimPreset.walk:
+      return WalkDeformer(mesh, params: params, regions: bindings);
     case AnimPreset.fly:
+      return FlyDeformer(mesh, params: params, regions: bindings);
+    // spin has no motion of its own yet; it comes alive as a jelly wiggle.
+    case AnimPreset.wiggle:
     case AnimPreset.spin:
       return WiggleDeformer(mesh, params: params, regions: bindings);
   }
@@ -173,6 +174,94 @@ class StickerDeformer implements DrawingDeformer {
       final dy = rest[i * 2 + 1] - py;
       out[i * 2] = px + dx * c - dy * s;
       out[i * 2 + 1] = py + dx * s + dy * c;
+    }
+  }
+}
+
+/// `walk` preset: legs (regions) swing around their pivots while the body
+/// waddles from foot to foot and bobs once per step, two steps a second.
+/// Without regions the waddle alone still reads as walking.
+class WalkDeformer implements DrawingDeformer {
+  WalkDeformer(
+    this.mesh, {
+    this.params = const AnimParams(),
+    this.regions = const [],
+  });
+
+  final DrawingMesh mesh;
+  final AnimParams params;
+  final List<RegionBinding> regions;
+
+  @override
+  void apply(double seconds, Float32List out) {
+    final rest = mesh.rest;
+    final time = seconds * params.speed;
+    final k = params.amplitude / 0.08;
+    final amp = params.amplitude * mesh.height;
+    final ground = mesh.height;
+    final cx = mesh.width / 2;
+
+    // Lifted at mid-step, down when a foot lands (twice per second).
+    final bob = amp * 0.45 * math.sin(math.pi * 2 * time).abs();
+    final rock = 0.07 * k * math.sin(2 * math.pi * time);
+    final c = math.cos(rock);
+    final s = math.sin(rock);
+
+    for (var i = 0; i < mesh.vertexCount; i++) {
+      var x = rest[i * 2];
+      var y = rest[i * 2 + 1];
+      for (final r in regions) {
+        (x, y) = r.move(i, x, y, time, k, amp);
+      }
+      final dx = x - cx;
+      final dy = y - ground;
+      out[i * 2] = cx + dx * c - dy * s;
+      out[i * 2 + 1] = ground + dx * s + dy * c - bob;
+    }
+  }
+}
+
+/// `fly` preset: wings (regions) flap while the body glides up and down and
+/// tilts into the glide. Without regions the body beats gently instead.
+class FlyDeformer implements DrawingDeformer {
+  FlyDeformer(
+    this.mesh, {
+    this.params = const AnimParams(),
+    this.regions = const [],
+  });
+
+  final DrawingMesh mesh;
+  final AnimParams params;
+  final List<RegionBinding> regions;
+
+  @override
+  void apply(double seconds, Float32List out) {
+    final rest = mesh.rest;
+    final time = seconds * params.speed;
+    final k = params.amplitude / 0.08;
+    final amp = params.amplitude * mesh.height;
+    final cx = mesh.width / 2;
+    final cy = mesh.height / 2;
+
+    final glide = amp * 1.2 * math.sin(2 * math.pi * 0.5 * time);
+    final tilt = 0.08 * k * math.cos(2 * math.pi * 0.5 * time);
+    final c = math.cos(tilt);
+    final s = math.sin(tilt);
+    // Without wings of its own the whole body "beats" like one.
+    final beat = regions.isEmpty
+        ? 0.06 * k * math.sin(2 * math.pi * 1.5 * time)
+        : 0.0;
+
+    for (var i = 0; i < mesh.vertexCount; i++) {
+      var x = rest[i * 2];
+      var y = rest[i * 2 + 1];
+      for (final r in regions) {
+        (x, y) = r.move(i, x, y, time, k, amp);
+      }
+      final dx = (x - cx) * (1 + beat * 0.5);
+      final dy = (y - cy) * (1 - beat);
+      out[i * 2] = cx + dx * c - dy * s;
+      out[i * 2 + 1] = cy + dx * s + dy * c - glide;
     }
   }
 }
