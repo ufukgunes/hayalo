@@ -883,6 +883,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'-'**
   String get gateTensJoin;
+
+  /// No description provided for @reviewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Enjoying Kalemo?'**
+  String get reviewTitle;
+
+  /// No description provided for @reviewBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your child has brought three drawings to life. A short rating helps other families find Kalemo.'**
+  String get reviewBody;
+
+  /// No description provided for @reviewYes.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate Kalemo'**
+  String get reviewYes;
+
+  /// No description provided for @reviewLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get reviewLater;
 }
 
 class _AppLocalizationsDelegate

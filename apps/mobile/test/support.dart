@@ -155,6 +155,9 @@ class TestApp {
   final FakeStore store = FakeStore();
   int captures = 0;
 
+  /// Times the store's rating sheet was requested.
+  int reviews = 0;
+
   /// Photos handed to the pipeline, with the corners set by hand (if any).
   final List<List<double>?> processed = [];
 
@@ -186,6 +189,7 @@ class TestApp {
           narrator: narrator,
           cameraView: (_) => const FakeCameraView(),
           purchases: store,
+          requestReview: () async => reviews++,
           capture: (_) async {
             captures++;
             return photo;
@@ -311,8 +315,9 @@ Future<void> tapLive(WidgetTester tester, String key) async {
   await tester.pump(const Duration(milliseconds: 400));
 }
 
-/// Solves the parental gate that is currently on screen.
-Future<void> passGate(WidgetTester tester) async {
+/// Solves the parental gate that is currently on screen. [live]: a screen
+/// that animates forever is underneath, so do not wait for it to settle.
+Future<void> passGate(WidgetTester tester, {bool live = false}) async {
   final finder = find.byKey(const Key('gate-question'));
   final question = tester.widget<Text>(finder).data!;
   final m = RegExp(r'(\d+) × (\d+)').firstMatch(question);
@@ -328,7 +333,12 @@ Future<void> passGate(WidgetTester tester) async {
   }
   await tester.enterText(find.byKey(const Key('gate-answer')), '$answer');
   await tester.tap(find.byKey(const Key('gate-ok')));
-  await tester.pumpAndSettle();
+  if (live) {
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
+  } else {
+    await tester.pumpAndSettle();
+  }
 }
 
 /// Real fonts make the screenshots in `build/screens/` readable; without

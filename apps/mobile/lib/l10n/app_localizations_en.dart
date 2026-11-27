@@ -430,4 +430,17 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get gateTensJoin => '-';
+
+  @override
+  String get reviewTitle => 'Enjoying Kalemo?';
+
+  @override
+  String get reviewBody =>
+      'Your child has brought three drawings to life. A short rating helps other families find Kalemo.';
+
+  @override
+  String get reviewYes => 'Rate Kalemo';
+
+  @override
+  String get reviewLater => 'Not now';
 }

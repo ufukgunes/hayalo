@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../data/review.dart';
 import '../state/app_state.dart';
 import 'parent_gate.dart';
 import 'live_drawing.dart';
@@ -58,22 +59,67 @@ class _AliveScreenState extends ConsumerState<AliveScreen>
   /// Goes on to [target]. After the first lesson's drawing a parent is
   /// offered the paywall once, behind the gate (SPEC §8); a child who
   /// cannot pass the gate simply carries on.
+  ///
+  /// Later, once [kReviewAfterDrawings] drawings have come alive, a parent
+  /// is asked once (again behind the gate) whether to rate the app (§11).
   Future<void> _leave(String target, {required bool lessonDrawing}) async {
     final app = ref.read(appProvider);
-    if (widget.fromGallery ||
-        !lessonDrawing ||
-        app.fullAccess ||
-        app.settings.paywallShown) {
+    final controller = ref.read(appProvider.notifier);
+    if (widget.fromGallery) {
       context.go(target);
       return;
     }
-    await ref.read(appProvider.notifier).markPaywallShown();
-    if (!mounted) return;
-    final passed = await showParentGate(context, ref.read(randomProvider));
-    if (!mounted) return;
-    context.go(
-      passed ? '/paywall?first=1&then=${Uri.encodeComponent(target)}' : target,
+    if (lessonDrawing && !app.fullAccess && !app.settings.paywallShown) {
+      await controller.markPaywallShown();
+      if (!mounted) return;
+      final passed = await showParentGate(context, ref.read(randomProvider));
+      if (!mounted) return;
+      context.go(
+        passed
+            ? '/paywall?first=1&then=${Uri.encodeComponent(target)}'
+            : target,
+      );
+      return;
+    }
+    final alive = app.artworks
+        .where((a) => a.animTier == 'regions' || a.animTier == 'wholeBody')
+        .length;
+    if (!app.settings.reviewAsked && alive >= kReviewAfterDrawings) {
+      await controller.markReviewAsked();
+      if (!mounted) return;
+      if (await showParentGate(context, ref.read(randomProvider)) &&
+          mounted &&
+          await _askForReview()) {
+        await ref.read(reviewRequestProvider)();
+      }
+      if (!mounted) return;
+    }
+    context.go(target);
+  }
+
+  /// Parent-facing: why a rating helps, and a way to say no.
+  Future<bool> _askForReview() async {
+    final l10n = context.l10n;
+    final yes = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(l10n.reviewTitle),
+        content: Text(l10n.reviewBody),
+        actions: [
+          TextButton(
+            key: const Key('review-later'),
+            onPressed: () => Navigator.of(context).pop(false),
+            child: Text(l10n.reviewLater),
+          ),
+          FilledButton(
+            key: const Key('review-yes'),
+            onPressed: () => Navigator.of(context).pop(true),
+            child: Text(l10n.reviewYes),
+          ),
+        ],
+      ),
     );
+    return yes ?? false;
   }
 
   @override

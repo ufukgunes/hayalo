@@ -1613,6 +1613,21 @@ class $AppSettingsEntriesTable extends AppSettingsEntries
     ),
     defaultValue: const Constant(false),
   );
+  static const VerificationMeta _reviewAskedMeta = const VerificationMeta(
+    'reviewAsked',
+  );
+  @override
+  late final GeneratedColumn<bool> reviewAsked = GeneratedColumn<bool>(
+    'review_asked',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("review_asked" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -1622,6 +1637,7 @@ class $AppSettingsEntriesTable extends AppSettingsEntries
     onboardingDone,
     cameraExplained,
     paywallShown,
+    reviewAsked,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -1686,6 +1702,15 @@ class $AppSettingsEntriesTable extends AppSettingsEntries
         ),
       );
     }
+    if (data.containsKey('review_asked')) {
+      context.handle(
+        _reviewAskedMeta,
+        reviewAsked.isAcceptableOrUnknown(
+          data['review_asked']!,
+          _reviewAskedMeta,
+        ),
+      );
+    }
     return context;
   }
 
@@ -1723,6 +1748,10 @@ class $AppSettingsEntriesTable extends AppSettingsEntries
         DriftSqlType.bool,
         data['${effectivePrefix}paywall_shown'],
       )!,
+      reviewAsked: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}review_asked'],
+      )!,
     );
   }
 
@@ -1746,6 +1775,9 @@ class AppSettings extends DataClass implements Insertable<AppSettings> {
 
   /// The paywall after the first finished drawing has been offered once.
   final bool paywallShown;
+
+  /// A parent has been asked once to rate the app (SPEC §11).
+  final bool reviewAsked;
   const AppSettings({
     required this.id,
     this.locale,
@@ -1754,6 +1786,7 @@ class AppSettings extends DataClass implements Insertable<AppSettings> {
     required this.onboardingDone,
     required this.cameraExplained,
     required this.paywallShown,
+    required this.reviewAsked,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -1767,6 +1800,7 @@ class AppSettings extends DataClass implements Insertable<AppSettings> {
     map['onboarding_done'] = Variable<bool>(onboardingDone);
     map['camera_explained'] = Variable<bool>(cameraExplained);
     map['paywall_shown'] = Variable<bool>(paywallShown);
+    map['review_asked'] = Variable<bool>(reviewAsked);
     return map;
   }
 
@@ -1781,6 +1815,7 @@ class AppSettings extends DataClass implements Insertable<AppSettings> {
       onboardingDone: Value(onboardingDone),
       cameraExplained: Value(cameraExplained),
       paywallShown: Value(paywallShown),
+      reviewAsked: Value(reviewAsked),
     );
   }
 
@@ -1797,6 +1832,7 @@ class AppSettings extends DataClass implements Insertable<AppSettings> {
       onboardingDone: serializer.fromJson<bool>(json['onboardingDone']),
       cameraExplained: serializer.fromJson<bool>(json['cameraExplained']),
       paywallShown: serializer.fromJson<bool>(json['paywallShown']),
+      reviewAsked: serializer.fromJson<bool>(json['reviewAsked']),
     );
   }
   @override
@@ -1810,6 +1846,7 @@ class AppSettings extends DataClass implements Insertable<AppSettings> {
       'onboardingDone': serializer.toJson<bool>(onboardingDone),
       'cameraExplained': serializer.toJson<bool>(cameraExplained),
       'paywallShown': serializer.toJson<bool>(paywallShown),
+      'reviewAsked': serializer.toJson<bool>(reviewAsked),
     };
   }
 
@@ -1821,6 +1858,7 @@ class AppSettings extends DataClass implements Insertable<AppSettings> {
     bool? onboardingDone,
     bool? cameraExplained,
     bool? paywallShown,
+    bool? reviewAsked,
   }) => AppSettings(
     id: id ?? this.id,
     locale: locale.present ? locale.value : this.locale,
@@ -1829,6 +1867,7 @@ class AppSettings extends DataClass implements Insertable<AppSettings> {
     onboardingDone: onboardingDone ?? this.onboardingDone,
     cameraExplained: cameraExplained ?? this.cameraExplained,
     paywallShown: paywallShown ?? this.paywallShown,
+    reviewAsked: reviewAsked ?? this.reviewAsked,
   );
   AppSettings copyWithCompanion(AppSettingsEntriesCompanion data) {
     return AppSettings(
@@ -1847,6 +1886,9 @@ class AppSettings extends DataClass implements Insertable<AppSettings> {
       paywallShown: data.paywallShown.present
           ? data.paywallShown.value
           : this.paywallShown,
+      reviewAsked: data.reviewAsked.present
+          ? data.reviewAsked.value
+          : this.reviewAsked,
     );
   }
 
@@ -1859,7 +1901,8 @@ class AppSettings extends DataClass implements Insertable<AppSettings> {
           ..write('notificationsOn: $notificationsOn, ')
           ..write('onboardingDone: $onboardingDone, ')
           ..write('cameraExplained: $cameraExplained, ')
-          ..write('paywallShown: $paywallShown')
+          ..write('paywallShown: $paywallShown, ')
+          ..write('reviewAsked: $reviewAsked')
           ..write(')'))
         .toString();
   }
@@ -1873,6 +1916,7 @@ class AppSettings extends DataClass implements Insertable<AppSettings> {
     onboardingDone,
     cameraExplained,
     paywallShown,
+    reviewAsked,
   );
   @override
   bool operator ==(Object other) =>
@@ -1884,7 +1928,8 @@ class AppSettings extends DataClass implements Insertable<AppSettings> {
           other.notificationsOn == this.notificationsOn &&
           other.onboardingDone == this.onboardingDone &&
           other.cameraExplained == this.cameraExplained &&
-          other.paywallShown == this.paywallShown);
+          other.paywallShown == this.paywallShown &&
+          other.reviewAsked == this.reviewAsked);
 }
 
 class AppSettingsEntriesCompanion extends UpdateCompanion<AppSettings> {
@@ -1895,6 +1940,7 @@ class AppSettingsEntriesCompanion extends UpdateCompanion<AppSettings> {
   final Value<bool> onboardingDone;
   final Value<bool> cameraExplained;
   final Value<bool> paywallShown;
+  final Value<bool> reviewAsked;
   const AppSettingsEntriesCompanion({
     this.id = const Value.absent(),
     this.locale = const Value.absent(),
@@ -1903,6 +1949,7 @@ class AppSettingsEntriesCompanion extends UpdateCompanion<AppSettings> {
     this.onboardingDone = const Value.absent(),
     this.cameraExplained = const Value.absent(),
     this.paywallShown = const Value.absent(),
+    this.reviewAsked = const Value.absent(),
   });
   AppSettingsEntriesCompanion.insert({
     this.id = const Value.absent(),
@@ -1912,6 +1959,7 @@ class AppSettingsEntriesCompanion extends UpdateCompanion<AppSettings> {
     this.onboardingDone = const Value.absent(),
     this.cameraExplained = const Value.absent(),
     this.paywallShown = const Value.absent(),
+    this.reviewAsked = const Value.absent(),
   });
   static Insertable<AppSettings> custom({
     Expression<int>? id,
@@ -1921,6 +1969,7 @@ class AppSettingsEntriesCompanion extends UpdateCompanion<AppSettings> {
     Expression<bool>? onboardingDone,
     Expression<bool>? cameraExplained,
     Expression<bool>? paywallShown,
+    Expression<bool>? reviewAsked,
   }) {
     return RawValuesInsertable({
       if (id != null) 'id': id,
@@ -1930,6 +1979,7 @@ class AppSettingsEntriesCompanion extends UpdateCompanion<AppSettings> {
       if (onboardingDone != null) 'onboarding_done': onboardingDone,
       if (cameraExplained != null) 'camera_explained': cameraExplained,
       if (paywallShown != null) 'paywall_shown': paywallShown,
+      if (reviewAsked != null) 'review_asked': reviewAsked,
     });
   }
 
@@ -1941,6 +1991,7 @@ class AppSettingsEntriesCompanion extends UpdateCompanion<AppSettings> {
     Value<bool>? onboardingDone,
     Value<bool>? cameraExplained,
     Value<bool>? paywallShown,
+    Value<bool>? reviewAsked,
   }) {
     return AppSettingsEntriesCompanion(
       id: id ?? this.id,
@@ -1950,6 +2001,7 @@ class AppSettingsEntriesCompanion extends UpdateCompanion<AppSettings> {
       onboardingDone: onboardingDone ?? this.onboardingDone,
       cameraExplained: cameraExplained ?? this.cameraExplained,
       paywallShown: paywallShown ?? this.paywallShown,
+      reviewAsked: reviewAsked ?? this.reviewAsked,
     );
   }
 
@@ -1977,6 +2029,9 @@ class AppSettingsEntriesCompanion extends UpdateCompanion<AppSettings> {
     if (paywallShown.present) {
       map['paywall_shown'] = Variable<bool>(paywallShown.value);
     }
+    if (reviewAsked.present) {
+      map['review_asked'] = Variable<bool>(reviewAsked.value);
+    }
     return map;
   }
 
@@ -1989,7 +2044,8 @@ class AppSettingsEntriesCompanion extends UpdateCompanion<AppSettings> {
           ..write('notificationsOn: $notificationsOn, ')
           ..write('onboardingDone: $onboardingDone, ')
           ..write('cameraExplained: $cameraExplained, ')
-          ..write('paywallShown: $paywallShown')
+          ..write('paywallShown: $paywallShown, ')
+          ..write('reviewAsked: $reviewAsked')
           ..write(')'))
         .toString();
   }

@@ -181,5 +181,9 @@
   },
   "@gateTensJoin": {
     "description": "Between tens and ones: \"forty-seven\" (en), \"kırk yedi\" (tr)."
-  }
+  },
+  "reviewTitle": "Enjoying Kalemo?",
+  "reviewBody": "Your child has brought three drawings to life. A short rating helps other families find Kalemo.",
+  "reviewYes": "Rate Kalemo",
+  "reviewLater": "Not now"
 }

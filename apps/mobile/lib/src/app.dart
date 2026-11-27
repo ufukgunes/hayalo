@@ -15,6 +15,7 @@ import 'data/content_catalog.dart';
 import 'data/database.dart';
 import 'data/photo_store.dart';
 import 'data/purchases.dart';
+import 'data/review.dart';
 import 'state/app_state.dart';
 import 'ui/alive_screen.dart';
 import 'ui/camera_view.dart';
@@ -69,6 +70,7 @@ class KalemoApp extends StatelessWidget {
     this.narrator = const SilentNarrator(),
     this.cameraView,
     this.purchases,
+    this.requestReview,
     super.key,
   });
 
@@ -83,6 +85,9 @@ class KalemoApp extends StatelessWidget {
   /// The stores; none by default (tests, and until store setup).
   final PurchaseService? purchases;
 
+  /// The store's rating sheet; none by default (tests).
+  final ReviewRequest? requestReview;
+
   @override
   Widget build(BuildContext context) => ProviderScope(
     overrides: [
@@ -96,6 +101,8 @@ class KalemoApp extends StatelessWidget {
       if (cameraView != null) cameraViewProvider.overrideWithValue(cameraView!),
       if (purchases != null)
         purchaseServiceProvider.overrideWithValue(purchases!),
+      if (requestReview != null)
+        reviewRequestProvider.overrideWithValue(requestReview!),
     ],
     child: const _KalemoRoot(),
   );

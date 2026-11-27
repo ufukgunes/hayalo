@@ -101,6 +101,9 @@ class AppSettingsEntries extends Table {
   /// The paywall after the first finished drawing has been offered once.
   BoolColumn get paywallShown => boolean().withDefault(const Constant(false))();
 
+  /// A parent has been asked once to rate the app (SPEC §11).
+  BoolColumn get reviewAsked => boolean().withDefault(const Constant(false))();
+
   @override
   Set<Column<Object>> get primaryKey => {id};
 }
@@ -176,7 +179,7 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase(super.e);
 
   @override
-  int get schemaVersion => 3;
+  int get schemaVersion => 4;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -191,6 +194,9 @@ class AppDatabase extends _$AppDatabase {
         await m.createTable(parentStats);
         await m.createTable(entitlements);
         await m.createTable(freeLessonGrants);
+      }
+      if (from < 4) {
+        await m.addColumn(appSettingsEntries, appSettingsEntries.reviewAsked);
       }
     },
     beforeOpen: (details) async {

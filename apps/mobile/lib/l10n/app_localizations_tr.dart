@@ -429,4 +429,17 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get gateTensJoin => ' ';
+
+  @override
+  String get reviewTitle => 'Kalemo\'yu beğendiniz mi?';
+
+  @override
+  String get reviewBody =>
+      'Çocuğunuz üç çizimini canlandırdı. Kısa bir değerlendirme, başka ailelerin Kalemo\'yu bulmasına yardım eder.';
+
+  @override
+  String get reviewYes => 'Değerlendir';
+
+  @override
+  String get reviewLater => 'Şimdi değil';
 }

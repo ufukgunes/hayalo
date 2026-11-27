@@ -130,5 +130,9 @@
   "gateTens": "on, yirmi, otuz, kırk, elli, altmış, yetmiş, seksen, doksan",
   "gateTeens": "on bir, on iki, on üç, on dört, on beş, on altı, on yedi, on sekiz, on dokuz",
   "gateOnes": "bir, iki, üç, dört, beş, altı, yedi, sekiz, dokuz",
-  "gateTensJoin": " "
+  "gateTensJoin": " ",
+  "reviewTitle": "Kalemo'yu beğendiniz mi?",
+  "reviewBody": "Çocuğunuz üç çizimini canlandırdı. Kısa bir değerlendirme, başka ailelerin Kalemo'yu bulmasına yardım eder.",
+  "reviewYes": "Değerlendir",
+  "reviewLater": "Şimdi değil"
 }

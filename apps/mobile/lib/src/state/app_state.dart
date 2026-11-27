@@ -251,6 +251,9 @@ class AppController extends Notifier<AppState> {
   Future<void> markPaywallShown() =>
       _settings(const AppSettingsEntriesCompanion(paywallShown: Value(true)));
 
+  Future<void> markReviewAsked() =>
+      _settings(const AppSettingsEntriesCompanion(reviewAsked: Value(true)));
+
   /// Whether [lesson] needs a purchase before it can be opened.
   bool needsPurchase(Lesson lesson) =>
       !state.fullAccess &&
