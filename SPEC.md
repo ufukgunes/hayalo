@@ -362,10 +362,26 @@ Faz 5 notları:
 - Şema 3 (migration ile): `WorldItem`, `ParentStats`, `Entitlement`, `FreeLessonGrant`, `AppSettings.paywallShown`.
 
 **Faz 6 — İçerik ve yumuşak lansman (hafta 11–12)**
-- [ ] Deniz yolu: 15 ders, tr+en, seslendirmeli.
-- [ ] Mağaza ekran görüntüleri ve metinleri (tr/en), gizlilik politikası sayfası.
-- [ ] TestFlight + Play internal → TR yumuşak lansman.
+- [ ] Deniz yolu: 15 ders, tr+en, seslendirmeli. **15 ders tr+en hazır (14'ü kodla üretilmiş taslak); seslendirme kayıtları yok.**
+- [ ] Mağaza ekran görüntüleri ve metinleri (tr/en), gizlilik politikası sayfası. **Metinler, gizlilik ve destek sayfaları hazır; ekran görüntüleri yok; iletişim e-postası ve URL'ler yer tutucu.**
+- [ ] TestFlight + Play internal → TR yumuşak lansman. (Mağaza hesapları gerekiyor.)
 - **Kapı:** 7. gün tutma ≥ %10 ve indirme→ödeme ≥ %3 (mağaza panellerinden). Geçmezse global lansman bekler.
+
+Faz 6 notları:
+- Dersler: `packages/lesson_core/tool/gen_sea_path.dart` 14 dersi basit parçalardan (elips, yay, yumuşak eğri) üretir. Bunlar Studio'da açılıp düzeltilecek taslaklar. Araç var olan ders klasörlerine dokunmaz (`--force` hariç): Studio'da düzenlenmiş bir dersi yeniden üretme. Sıra ve zorluk: denizyıldızı, kabuk (1); denizanası, balon balığı, yengeç (2); ahtapot, kaplumbağa, balina, yelkenli (3); fok, yunus, denizatı (4); vatoz, köpekbalığı (5). Her derste yardımcı çizgi, silme adımı ve serbest süsleme adımı var.
+- Hareketler: `swim` (balon balığı, kaplumbağa, balina, yunus, köpekbalığı), `walk` (yengeç), `fly` (denizanası, denizatı, vatoz), `hop` (fok), `wiggle` (denizyıldızı, kabuk, ahtapot, yelkenli). Bölgeler: kuyruk, yüzgeç, bacak, kanat, dokunaç. Hepsi okyanus sahnesinde.
+- `apps/mobile/test/content_alignment_test.dart`: her dersin temiz çizimi, gerçek pipeline'da kendi şablonuyla hizalanır (IoU > 0,75, bölge pivotları çizimin üstünde). Gerçek çocuk çizimleri için yine kanıt değildir.
+- Profil silme: ebeveyn alanı → ayarlar → çocuk → "Profili sil" (onaylı). İlerleme, çizimler (dosyalar dahil), Benim Dünyam ve istatistikler silinir. Son profil silinirse uygulama yeni profil ister. Gizlilik politikası veri silme yolu olarak bunu gösterir.
+- `site/`: tr/en ana sayfa, gizlilik politikası, destek (SSS). Script, web fontu ve üçüncü taraf istek yok. `CONTACT_EMAIL` yer tutucu.
+- `store/`: fastlane düzeninde mağaza metinleri (tr/en), uzunluk sınırları içinde. Form cevapları tablosu: Kids yaş bandı önerisi 6–8 (Apple'da 6–10 bandı yok), "Data Not Collected", Families 6–8 + 9–12. `PRIVACY_URL`/`SUPPORT_URL` yer tutucu. Ekran görüntüleri yok: test ekran görüntülerinde emoji kutu çıkıyor, sahne ve maskot çizimleri yer tutucu.
+- Değerlendirme isteği (§11): 3 çizim canlandıktan sonra (çıkartma sayılmaz), canlanma ekranından çıkarken bir kez, kapı arkasında. Önce ebeveyne yönelik bir soru, "Değerlendir" ile mağazanın kendi penceresi (`in_app_review`; yanında `url_launcher` geliyor, ağ paketi yok). İlk dersten sonraki paywall teklifi önceliklidir.
+- Şema 4: `AppSettings.reviewAsked` (migration ve şema 3 dosyasını yükselten test). Emülatörde Faz 5 sürümünün üstüne kuruldu; profil ve yarım ders korundu.
+- Kamera açıklaması artık "Kalemo onları hiçbir yere göndermez" diyor: telefonun kendi yedeği (iCloud/Google, §7) uygulama verisini içerebilir. Gizlilik politikası bunu açıklıyor.
+- Flutter 3.50 Android'de `adb shell am start` ile açılışta "Intent verification failed … IGNORED in release builds" uyarısı çıkar. Bu yalnızca intent ekstralarını etkiler; Kalemo ekstra ve deep link kullanmıyor.
+- Teklif kodu (§8): iOS'ta ayarlarda "Teklif kodu kullan" (StoreKit'in kendi sayfası, `presentCodeRedemptionSheet`); kullanılan kod satın alma akışından gelir. Android'de Play kodları Play Store'da kullanılır, bu yüzden satır orada görünmez. Gerçek mağazada denenmedi.
+- Seslendirme hazırlığı: `dart run packages/lesson_core/tool/narration.dart script` her dil için okunacak metni ve dosya adını yazar (`content/narration/tr.md`, `en.md`; dil başına 124 adım). Kayıtlar `lessons/<yol>/<ders>/audio/<dil>/<adım>.m4a` olarak konup `narration.dart link` çalıştırılınca `lesson.json` ve `content/pubspec.yaml` güncellenir.
+- İkon: `apps/mobile/tool/render_icons.dart` (`flutter test tool/render_icons.dart`) kodla çizilen maskottan yer tutucu ikonları üretir: Android eski ve adaptive ikon, iOS seti (alfa kanalsız), `store/icon_512.png`, `store/icon_1024.png`. Gerçek çizim gelince değiştirilecek.
+- Gerçek telefon (Xiaomi 15 Ultra, Snapdragon 8 Elite; orta seviye değil, üst seviye): arm64 profil derlemesi OpenCV dahil 18 dk sürdü ve önbellekte. Telefon kurulumdan önce bağlantıdan çıktığı için **ölçüm yapılamadı**. Telefonda iş profili var: `flutter drive` için `--device-user 0` gerekir.
 
 **Faz 7 — Büyüme (lansman sonrası)**
 - [ ] MP4 dışa aktarma (platform channel).
