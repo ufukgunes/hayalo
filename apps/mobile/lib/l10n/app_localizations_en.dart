@@ -89,6 +89,20 @@ class AppLocalizationsEn extends AppLocalizations {
   String get profileNew => 'New profile';
 
   @override
+  String get profileDelete => 'Delete profile';
+
+  @override
+  String get profileDeleteTitle => 'Delete this profile?';
+
+  @override
+  String profileDeleteBody(String name) {
+    return '$name\'s drawings, progress and My World will be deleted from this device. This cannot be undone.';
+  }
+
+  @override
+  String get profileDeleteConfirm => 'Delete';
+
+  @override
   String get mapGallery => 'My drawings';
 
   @override
@@ -182,7 +196,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get cameraExplainBody =>
-      'Kalemo uses the camera only to take photos of your child\'s drawings. Photos stay on this device and are never sent anywhere.';
+      'Kalemo uses the camera only to take photos of your child\'s drawings. Photos stay on this device; Kalemo never sends them anywhere.';
 
   @override
   String get cameraExplainContinue => 'Continue';

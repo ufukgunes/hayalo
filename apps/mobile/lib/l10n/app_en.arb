@@ -26,6 +26,17 @@
   "profileAdd": "Add",
   "profileEdit": "Edit profile",
   "profileNew": "New profile",
+  "profileDelete": "Delete profile",
+  "profileDeleteTitle": "Delete this profile?",
+  "profileDeleteBody": "{name}'s drawings, progress and My World will be deleted from this device. This cannot be undone.",
+  "@profileDeleteBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "profileDeleteConfirm": "Delete",
   "mapGallery": "My drawings",
   "mapSwitchProfile": "Switch profile",
   "mapLessonLocked": "Finish the drawing before this one first.",
@@ -81,7 +92,7 @@
   "gateAnswer": "Answer",
   "gateWrong": "That is not right. Try this one.",
   "cameraExplainTitle": "Camera access",
-  "cameraExplainBody": "Kalemo uses the camera only to take photos of your child's drawings. Photos stay on this device and are never sent anywhere.",
+  "cameraExplainBody": "Kalemo uses the camera only to take photos of your child's drawings. Photos stay on this device; Kalemo never sends them anywhere.",
   "cameraExplainContinue": "Continue",
   "cameraUnavailable": "The camera could not be opened. Check the camera permission in the device settings.",
   "cameraHint": "Fit the whole paper inside the frame.",

@@ -89,6 +89,20 @@ class AppLocalizationsTr extends AppLocalizations {
   String get profileNew => 'Yeni profil';
 
   @override
+  String get profileDelete => 'Profili sil';
+
+  @override
+  String get profileDeleteTitle => 'Bu profil silinsin mi?';
+
+  @override
+  String profileDeleteBody(String name) {
+    return '$name adlı profilin çizimleri, ilerlemesi ve Benim Dünyam bu cihazdan silinir. Bu işlem geri alınamaz.';
+  }
+
+  @override
+  String get profileDeleteConfirm => 'Sil';
+
+  @override
   String get mapGallery => 'Çizimlerim';
 
   @override
@@ -181,7 +195,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get cameraExplainBody =>
-      'Kalemo kamerayı yalnızca çocuğunuzun çizimlerinin fotoğrafını çekmek için kullanır. Fotoğraflar bu cihazda kalır, hiçbir yere gönderilmez.';
+      'Kalemo kamerayı yalnızca çocuğunuzun çizimlerinin fotoğrafını çekmek için kullanır. Fotoğraflar bu cihazda kalır; Kalemo onları hiçbir yere göndermez.';
 
   @override
   String get cameraExplainContinue => 'Devam';

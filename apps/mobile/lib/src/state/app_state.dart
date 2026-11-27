@@ -310,6 +310,28 @@ class AppController extends Notifier<AppState> {
     return id;
   }
 
+  /// Deletes a child's profile with everything it made on this device:
+  /// progress, drawings (files too), My World and parent stats. With one
+  /// profile left it becomes the active one; otherwise the child picks.
+  Future<void> deleteProfile(int id) async {
+    // Progress, artworks, world items and stats go with it (foreign keys
+    // cascade).
+    await (_db.delete(_db.childProfiles)..where((p) => p.id.equals(id))).go();
+    ref.read(photoStoreProvider).deleteProfile(id);
+    final profiles = await _db.loadProfiles();
+    final keep = state.activeProfileId != id;
+    state = state.forProfile(
+      keep ? state.activeProfileId : null,
+      progress: keep ? state.progress : const {},
+      artworks: keep ? state.artworks : const [],
+      world: keep ? state.world : const {},
+    );
+    state = state.copyWith(profiles: profiles);
+    if (state.activeProfileId == null && profiles.length == 1) {
+      await selectProfile(profiles.single.id);
+    }
+  }
+
   Future<void> selectProfile(int id) async {
     if (!state.profiles.any((p) => p.id == id)) return;
     state = state.forProfile(

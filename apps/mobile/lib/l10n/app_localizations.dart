@@ -254,6 +254,30 @@ abstract class AppLocalizations {
   /// **'New profile'**
   String get profileNew;
 
+  /// No description provided for @profileDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete profile'**
+  String get profileDelete;
+
+  /// No description provided for @profileDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this profile?'**
+  String get profileDeleteTitle;
+
+  /// No description provided for @profileDeleteBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}\'s drawings, progress and My World will be deleted from this device. This cannot be undone.'**
+  String profileDeleteBody(String name);
+
+  /// No description provided for @profileDeleteConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get profileDeleteConfirm;
+
   /// No description provided for @mapGallery.
   ///
   /// In en, this message translates to:
@@ -425,7 +449,7 @@ abstract class AppLocalizations {
   /// No description provided for @cameraExplainBody.
   ///
   /// In en, this message translates to:
-  /// **'Kalemo uses the camera only to take photos of your child\'s drawings. Photos stay on this device and are never sent anywhere.'**
+  /// **'Kalemo uses the camera only to take photos of your child\'s drawings. Photos stay on this device; Kalemo never sends them anywhere.'**
   String get cameraExplainBody;
 
   /// No description provided for @cameraExplainContinue.

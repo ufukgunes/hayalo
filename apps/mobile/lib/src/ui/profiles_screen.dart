@@ -178,6 +178,35 @@ class _ProfileEditScreenState extends ConsumerState<ProfileEditScreen> {
     context.go(widget.backTo ?? (id == null ? '/profiles' : '/'));
   }
 
+  /// Parents only reach this screen through the gate; deleting asks once
+  /// more, since it cannot be undone.
+  Future<void> _delete() async {
+    final id = widget.profileId;
+    if (id == null) return;
+    final l10n = context.l10n;
+    final sure = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(l10n.profileDeleteTitle),
+        content: Text(l10n.profileDeleteBody(_draft.name.trim())),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(false),
+            child: Text(l10n.cancel),
+          ),
+          FilledButton(
+            key: const Key('profile-delete-confirm'),
+            onPressed: () => Navigator.of(context).pop(true),
+            child: Text(l10n.profileDeleteConfirm),
+          ),
+        ],
+      ),
+    );
+    if (sure != true || !mounted) return;
+    await ref.read(appProvider.notifier).deleteProfile(id);
+    if (mounted) context.go(widget.backTo ?? '/profiles');
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
@@ -204,6 +233,15 @@ class _ProfileEditScreenState extends ConsumerState<ProfileEditScreen> {
             onPressed: _draft.isValid ? _save : null,
             child: Text(l10n.save),
           ),
+          if (widget.profileId != null) ...[
+            const SizedBox(height: 28),
+            TextButton.icon(
+              key: const Key('profile-delete'),
+              onPressed: _delete,
+              icon: const Icon(Icons.delete_outline_rounded),
+              label: Text(l10n.profileDelete),
+            ),
+          ],
         ],
       ),
     );

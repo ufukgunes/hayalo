@@ -34,4 +34,10 @@ class PhotoStore {
   }
 
   File file(String relative) => File(p.join(root.path, relative));
+
+  /// Removes every file of [profileId] (photos and textures).
+  void deleteProfile(int profileId) {
+    final dir = Directory(p.join(root.path, 'photos', 'p$profileId'));
+    if (dir.existsSync()) dir.deleteSync(recursive: true);
+  }
 }
