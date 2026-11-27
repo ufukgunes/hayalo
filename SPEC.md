@@ -347,7 +347,7 @@ Faz 4 notları:
 - [x] `walk`, `fly` presetleri.
 
 Faz 5 notları:
-- Doğrulama: widget testleri (sahte mağaza ile satın alma, paywall, dünya, panel, ayarlar) + birim testleri (ISO hafta, ücretsiz ders seçimi, abonelik süresi, istatistik, kapı sayıları). Cihazda yalnızca emülatörde açılış ve şema yükseltmesi denendi (aşağıda).
+- Doğrulama: widget testleri (sahte mağaza ile satın alma, paywall, dünya, panel, ayarlar) + birim testleri (ISO hafta, ücretsiz ders seçimi, abonelik süresi, istatistik, kapı sayıları). Cihazda (emülatör): Faz 4 sürümü (şema 2) kurulup profil ve yarım ders oluşturuldu, Faz 5 sürümü üstüne kuruldu; veri korundu, yeni düğmeler ve Benim Dünyam çalıştı. Satın alma, panel ve kapı cihazda elle denenmedi.
 - Benim Dünyam: canlanma ekranındaki "Dünyama ekle" çizimi kendi sahnesine koyar (`anim.json` `scene`; serbest çizim → oda). Çizimler preset'leriyle hareket eder; `swim`/`walk`/`fly` olanlar sahnede gezinir (dersle hizalanmışsa dönerken yüzü döner), dokununca zıplar, sürüklenerek yeri değişir (kalıcı). Sahne arka planları kodla çizilmiş yer tutucu.
 - Gölge koleksiyonu: o sahneye ait, çocuğun henüz çizmediği dersler siluet olarak sahnenin altında durur; dokununca ders açılır, sırası gelmemişse uyarı, ücretliyse kapı + paywall.
 - Ücretsiz içerik: her yolun ilk dersi + JSON'da `free: true` olan dersler + her ISO haftasında bir ücretli ders (yol sırasında dönen, haftanın anahtarına göre sabit seçim; seçildiği an `FreeLessonGrant`'a yazılır, içerik güncellemesi hafta ortasında geri almaz). Haftanın hediye dersi sıra kilidine takılmaz.
