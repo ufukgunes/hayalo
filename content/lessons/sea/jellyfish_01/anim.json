@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "preset": "fly",
+  "regions": [
+    {
+      "id": "tentacles",
+      "polygon": [
+        [250, 445],
+        [750, 445],
+        [750, 800],
+        [250, 800]
+      ],
+      "motion": "swing",
+      "pivot": [500, 445]
+    }
+  ],
+  "params": {
+    "amplitude": 0.08,
+    "speed": 1.0
+  },
+  "scene": "ocean"
+}

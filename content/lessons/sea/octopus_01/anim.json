@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "preset": "wiggle",
+  "regions": [
+    {
+      "id": "arms",
+      "polygon": [
+        [290, 505],
+        [710, 505],
+        [730, 820],
+        [270, 820]
+      ],
+      "motion": "swing",
+      "pivot": [500, 505]
+    }
+  ],
+  "params": {
+    "amplitude": 0.08,
+    "speed": 1.0
+  },
+  "scene": "ocean"
+}

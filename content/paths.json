@@ -4,9 +4,28 @@
     {
       "id": "sea",
       "order": 1,
-      "title": { "tr": "Deniz", "en": "Sea" },
+      "title": {
+        "tr": "Deniz",
+        "en": "Sea"
+      },
       "scene": "ocean",
-      "lessons": ["sea.fish_01"]
+      "lessons": [
+        "sea.fish_01",
+        "sea.starfish_01",
+        "sea.shell_01",
+        "sea.jellyfish_01",
+        "sea.pufferfish_01",
+        "sea.crab_01",
+        "sea.octopus_01",
+        "sea.turtle_01",
+        "sea.whale_01",
+        "sea.boat_01",
+        "sea.seal_01",
+        "sea.dolphin_01",
+        "sea.seahorse_01",
+        "sea.ray_01",
+        "sea.shark_01"
+      ]
     }
   ]
 }

@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "preset": "swim",
+  "regions": [
+    {
+      "id": "tail",
+      "polygon": [
+        [765, 280],
+        [910, 280],
+        [910, 640],
+        [765, 640]
+      ],
+      "motion": "flap",
+      "pivot": [770, 478]
+    }
+  ],
+  "params": {
+    "amplitude": 0.08,
+    "speed": 1.0
+  },
+  "scene": "ocean"
+}

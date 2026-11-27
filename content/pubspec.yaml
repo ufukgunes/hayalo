@@ -19,3 +19,17 @@ flutter:
   assets:
     - paths.json
     - lessons/sea/fish_01/
+    - lessons/sea/starfish_01/
+    - lessons/sea/shell_01/
+    - lessons/sea/jellyfish_01/
+    - lessons/sea/pufferfish_01/
+    - lessons/sea/crab_01/
+    - lessons/sea/octopus_01/
+    - lessons/sea/turtle_01/
+    - lessons/sea/whale_01/
+    - lessons/sea/boat_01/
+    - lessons/sea/seal_01/
+    - lessons/sea/dolphin_01/
+    - lessons/sea/seahorse_01/
+    - lessons/sea/ray_01/
+    - lessons/sea/shark_01/

@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "preset": "hop",
+  "regions": [
+    {
+      "id": "tail",
+      "polygon": [
+        [690, 470],
+        [830, 470],
+        [830, 690],
+        [690, 690]
+      ],
+      "motion": "flap",
+      "pivot": [690, 580]
+    }
+  ],
+  "params": {
+    "amplitude": 0.08,
+    "speed": 1.0
+  },
+  "scene": "ocean"
+}

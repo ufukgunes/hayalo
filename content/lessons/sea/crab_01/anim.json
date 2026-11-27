@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "preset": "walk",
+  "regions": [
+    {
+      "id": "legs_left",
+      "polygon": [
+        [180, 590],
+        [430, 590],
+        [430, 820],
+        [180, 820]
+      ],
+      "motion": "swing",
+      "pivot": [390, 620]
+    },
+    {
+      "id": "legs_right",
+      "polygon": [
+        [570, 590],
+        [820, 590],
+        [820, 820],
+        [570, 820]
+      ],
+      "motion": "swing",
+      "pivot": [610, 620]
+    }
+  ],
+  "params": {
+    "amplitude": 0.08,
+    "speed": 1.0
+  },
+  "scene": "ocean"
+}

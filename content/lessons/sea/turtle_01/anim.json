@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "preset": "swim",
+  "regions": [
+    {
+      "id": "flipper_top",
+      "polygon": [
+        [290, 210],
+        [490, 210],
+        [490, 372],
+        [290, 372]
+      ],
+      "motion": "flap",
+      "pivot": [440, 365]
+    },
+    {
+      "id": "flipper_bottom",
+      "polygon": [
+        [290, 628],
+        [490, 628],
+        [490, 790],
+        [290, 790]
+      ],
+      "motion": "flap",
+      "pivot": [440, 635]
+    }
+  ],
+  "params": {
+    "amplitude": 0.08,
+    "speed": 1.0
+  },
+  "scene": "ocean"
+}

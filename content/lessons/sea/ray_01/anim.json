@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "preset": "fly",
+  "regions": [
+    {
+      "id": "wing_left",
+      "polygon": [
+        [140, 370],
+        [385, 370],
+        [385, 630],
+        [140, 630]
+      ],
+      "motion": "flap",
+      "pivot": [385, 480]
+    },
+    {
+      "id": "wing_right",
+      "polygon": [
+        [615, 370],
+        [860, 370],
+        [860, 630],
+        [615, 630]
+      ],
+      "motion": "flap",
+      "pivot": [615, 480]
+    }
+  ],
+  "params": {
+    "amplitude": 0.08,
+    "speed": 1.0
+  },
+  "scene": "ocean"
+}
