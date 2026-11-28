@@ -153,7 +153,7 @@
   "settingsRestoreAsked": "Asked the store for earlier purchases.",
   "settingsRedeem": "Redeem an offer code",
   "settingsPrivacy": "Privacy",
-  "settingsPrivacyBody": "Kalemo collects no data. There is no account, no analytics and no advertising. Photos of drawings stay on this device. The only network traffic is purchases through the App Store or Google Play.",
+  "settingsPrivacyBody": "Kalemo collects no data. There is no account, no analytics and no advertising. Drawings stay on this device; one leaves it only when a parent shares it through the phone's share menu. The only network traffic is purchases through the App Store or Google Play.",
   "paywallTitle": "All of Kalemo for your family",
   "paywallFirstTitle": "Your child finished their first drawing!",
   "paywallThanks": "Thank you! Every drawing is open now.",
@@ -186,5 +186,19 @@
   "reviewTitle": "Enjoying Kalemo?",
   "reviewBody": "Your child has brought three drawings to life. A short rating helps other families find Kalemo.",
   "reviewYes": "Rate Kalemo",
-  "reviewLater": "Not now"
+  "reviewLater": "Not now",
+  "share": "Share",
+  "@share": {
+    "description": "Button on the come-alive screen (behind the parental gate)."
+  },
+  "clipMaking": "Making the video…",
+  "clipTagline": "Draw it. Watch it come alive.",
+  "@clipTagline": {
+    "description": "Under the logo in the corner of a shared video."
+  },
+  "shareText": "Drawn on paper, brought to life with Kalemo.",
+  "@shareText": {
+    "description": "Text sent along with a shared video, from the parent's side."
+  },
+  "clipFailed": "The video could not be made."
 }

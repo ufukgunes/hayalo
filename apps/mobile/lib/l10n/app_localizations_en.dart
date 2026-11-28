@@ -366,7 +366,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsPrivacyBody =>
-      'Kalemo collects no data. There is no account, no analytics and no advertising. Photos of drawings stay on this device. The only network traffic is purchases through the App Store or Google Play.';
+      'Kalemo collects no data. There is no account, no analytics and no advertising. Drawings stay on this device; one leaves it only when a parent shares it through the phone\'s share menu. The only network traffic is purchases through the App Store or Google Play.';
 
   @override
   String get paywallTitle => 'All of Kalemo for your family';
@@ -446,4 +446,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get reviewLater => 'Not now';
+
+  @override
+  String get share => 'Share';
+
+  @override
+  String get clipMaking => 'Making the video…';
+
+  @override
+  String get clipTagline => 'Draw it. Watch it come alive.';
+
+  @override
+  String get shareText => 'Drawn on paper, brought to life with Kalemo.';
+
+  @override
+  String get clipFailed => 'The video could not be made.';
 }

@@ -16,9 +16,11 @@ import 'data/database.dart';
 import 'data/photo_store.dart';
 import 'data/purchases.dart';
 import 'data/review.dart';
+import 'data/share.dart';
 import 'state/app_state.dart';
 import 'ui/alive_screen.dart';
 import 'ui/camera_view.dart';
+import 'ui/clip_maker.dart';
 import 'ui/gallery_screen.dart';
 import 'ui/map_screen.dart';
 import 'ui/onboarding_screen.dart';
@@ -71,6 +73,8 @@ class KalemoApp extends StatelessWidget {
     this.cameraView,
     this.purchases,
     this.requestReview,
+    this.clipMaker,
+    this.shareFile,
     super.key,
   });
 
@@ -88,6 +92,12 @@ class KalemoApp extends StatelessWidget {
   /// The store's rating sheet; none by default (tests).
   final ReviewRequest? requestReview;
 
+  /// Renders shareable clips; on this device by default.
+  final ClipMaker? clipMaker;
+
+  /// The system share sheet by default.
+  final ShareFile? shareFile;
+
   @override
   Widget build(BuildContext context) => ProviderScope(
     overrides: [
@@ -103,6 +113,8 @@ class KalemoApp extends StatelessWidget {
         purchaseServiceProvider.overrideWithValue(purchases!),
       if (requestReview != null)
         reviewRequestProvider.overrideWithValue(requestReview!),
+      if (clipMaker != null) clipMakerProvider.overrideWithValue(clipMaker!),
+      if (shareFile != null) shareFileProvider.overrideWithValue(shareFile!),
     ],
     child: const _KalemoRoot(),
   );

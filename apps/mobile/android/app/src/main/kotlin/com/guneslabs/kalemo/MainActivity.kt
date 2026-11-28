@@ -25,5 +25,8 @@ class MainActivity : FlutterActivity() {
                     else -> result.notImplemented()
                 }
             }
+        // Writes the shareable clip; see lib/src/data/clip_writer.dart.
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "kalemo/clip")
+            .setMethodCallHandler(ClipWriter())
     }
 }

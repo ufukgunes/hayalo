@@ -365,7 +365,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get settingsPrivacyBody =>
-      'Kalemo hiçbir veri toplamaz. Hesap, analiz ve reklam yoktur. Çizim fotoğrafları bu cihazda kalır. Tek ağ trafiği App Store veya Google Play üzerinden yapılan satın almalardır.';
+      'Kalemo hiçbir veri toplamaz. Hesap, analiz ve reklam yoktur. Çizimler bu cihazda kalır; yalnızca bir ebeveyn telefonun paylaşım menüsüyle paylaşırsa cihazdan çıkar. Tek ağ trafiği App Store veya Google Play üzerinden yapılan satın almalardır.';
 
   @override
   String get paywallTitle => 'Kalemo\'nun tamamı ailenize';
@@ -445,4 +445,19 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get reviewLater => 'Şimdi değil';
+
+  @override
+  String get share => 'Paylaş';
+
+  @override
+  String get clipMaking => 'Video hazırlanıyor…';
+
+  @override
+  String get clipTagline => 'Çiz, canlansın.';
+
+  @override
+  String get shareText => 'Kâğıda çizildi, Kalemo ile canlandı.';
+
+  @override
+  String get clipFailed => 'Video hazırlanamadı.';
 }

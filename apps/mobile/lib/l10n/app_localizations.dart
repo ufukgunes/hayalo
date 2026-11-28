@@ -773,7 +773,7 @@ abstract class AppLocalizations {
   /// No description provided for @settingsPrivacyBody.
   ///
   /// In en, this message translates to:
-  /// **'Kalemo collects no data. There is no account, no analytics and no advertising. Photos of drawings stay on this device. The only network traffic is purchases through the App Store or Google Play.'**
+  /// **'Kalemo collects no data. There is no account, no analytics and no advertising. Drawings stay on this device; one leaves it only when a parent shares it through the phone\'s share menu. The only network traffic is purchases through the App Store or Google Play.'**
   String get settingsPrivacyBody;
 
   /// No description provided for @paywallTitle.
@@ -913,6 +913,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Not now'**
   String get reviewLater;
+
+  /// Button on the come-alive screen (behind the parental gate).
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get share;
+
+  /// No description provided for @clipMaking.
+  ///
+  /// In en, this message translates to:
+  /// **'Making the video…'**
+  String get clipMaking;
+
+  /// Under the logo in the corner of a shared video.
+  ///
+  /// In en, this message translates to:
+  /// **'Draw it. Watch it come alive.'**
+  String get clipTagline;
+
+  /// Text sent along with a shared video, from the parent's side.
+  ///
+  /// In en, this message translates to:
+  /// **'Drawn on paper, brought to life with Kalemo.'**
+  String get shareText;
+
+  /// No description provided for @clipFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The video could not be made.'**
+  String get clipFailed;
 }
 
 class _AppLocalizationsDelegate

@@ -8,31 +8,6 @@ import 'package:material_ui/material_ui.dart';
 
 import 'support.dart';
 
-Future<void> addAliveArtwork(AppDatabase db, int profileId, String tier) => db
-    .into(db.artworks)
-    .insert(
-      ArtworksCompanion.insert(
-        profileId: profileId,
-        photoPath: 'photos/missing.jpg',
-        animTier: Value(tier),
-        createdAt: DateTime(2026, 11),
-      ),
-    );
-
-/// From the first lesson's player: finish it and photograph the drawing.
-Future<void> drawFish(WidgetTester tester, {bool firstPhoto = true}) async {
-  for (var i = 1; i < 9; i++) {
-    await tapKey(tester, 'player-next');
-  }
-  await tapKey(tester, 'player-done');
-  await tapKey(tester, 'done-photo');
-  if (firstPhoto) {
-    await tapKey(tester, 'camera-explain-continue');
-    await passGate(tester);
-  }
-  await letLoad(tester);
-}
-
 void main() {
   setUpAll(loadFonts);
 

@@ -4,10 +4,14 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../data/clip_writer.dart';
+import '../data/database.dart';
 import '../data/review.dart';
+import '../data/share.dart';
 import '../state/app_state.dart';
-import 'parent_gate.dart';
+import 'clip_maker.dart';
 import 'live_drawing.dart';
+import 'parent_gate.dart';
 import 'theme.dart';
 import 'widgets.dart';
 
@@ -122,6 +126,49 @@ class _AliveScreenState extends ConsumerState<AliveScreen>
     return yes ?? false;
   }
 
+  /// A parent shares the drawing as a short video (SPEC §11): gate, a
+  /// progress dialog while it renders, then the system share sheet.
+  Future<void> _share(Artwork artwork, String scene, Rect? origin) async {
+    if (!await showParentGate(context, ref.read(randomProvider)) || !mounted) {
+      return;
+    }
+    final l10n = context.l10n;
+    final (top, bottom) = kSceneColors[scene] ?? kSceneColors['room']!;
+    final look = ClipLook(
+      top: top,
+      bottom: bottom,
+      brand: l10n.appTitle,
+      tagline: l10n.clipTagline,
+      textDirection: Directionality.of(context),
+    );
+    final maker = ref.read(clipMakerProvider);
+    final result = await showDialog<_ClipResult>(
+      context: context,
+      barrierDismissible: false,
+      builder: (context) => _ClipProgressDialog(
+        make: (onProgress, cancelled) => maker.make(
+          artwork,
+          look,
+          onProgress: onProgress,
+          cancelled: cancelled,
+        ),
+      ),
+    );
+    if (!mounted || result == null) return; // Cancelled.
+    final file = result.file;
+    if (file == null) {
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(l10n.clipFailed)));
+      return;
+    }
+    await ref.read(shareFileProvider)(
+      file,
+      text: l10n.shareText,
+      origin: origin,
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
@@ -167,14 +214,34 @@ class _AliveScreenState extends ConsumerState<AliveScreen>
                 padding: const EdgeInsets.fromLTRB(20, 4, 20, 16),
                 child: Column(
                   children: [
-                    Align(
-                      alignment: Alignment.centerLeft,
-                      child: IconButton(
-                        key: const Key('alive-close'),
-                        tooltip: l10n.close,
-                        onPressed: () => context.go(back),
-                        icon: const Icon(Icons.close_rounded),
-                      ),
+                    Row(
+                      children: [
+                        IconButton(
+                          key: const Key('alive-close'),
+                          tooltip: l10n.close,
+                          onPressed: () => context.go(back),
+                          icon: const Icon(Icons.close_rounded),
+                        ),
+                        const Spacer(),
+                        Builder(
+                          builder: (context) => IconButton(
+                            key: const Key('alive-share'),
+                            tooltip: l10n.share,
+                            onPressed: () {
+                              final box =
+                                  context.findRenderObject() as RenderBox?;
+                              _share(
+                                artwork,
+                                scene,
+                                box == null
+                                    ? null
+                                    : box.localToGlobal(Offset.zero) & box.size,
+                              );
+                            },
+                            icon: const Icon(Icons.ios_share_rounded),
+                          ),
+                        ),
+                      ],
                     ),
                     Expanded(
                       child: LiveDrawingView(
@@ -278,6 +345,82 @@ class _AliveScreenState extends ConsumerState<AliveScreen>
           ],
         ),
       ),
+    );
+  }
+}
+
+/// How the clip dialog ended: [file] is `null` when nothing could be made.
+class _ClipResult {
+  const _ClipResult(this.file);
+
+  final ClipFile? file;
+}
+
+/// Renders the clip with a progress bar and a way out. Pops a
+/// [_ClipResult], or nothing when cancelled.
+class _ClipProgressDialog extends StatefulWidget {
+  const _ClipProgressDialog({required this.make});
+
+  final Future<ClipFile?> Function(
+    ValueChanged<double> onProgress,
+    bool Function() cancelled,
+  )
+  make;
+
+  @override
+  State<_ClipProgressDialog> createState() => _ClipProgressDialogState();
+}
+
+class _ClipProgressDialogState extends State<_ClipProgressDialog> {
+  final ValueNotifier<double> _progress = ValueNotifier(0);
+  bool _cancelled = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _run();
+  }
+
+  Future<void> _run() async {
+    ClipFile? file;
+    try {
+      file = await widget.make((v) => _progress.value = v, () => _cancelled);
+    } on Object catch (e) {
+      debugPrint('clip: $e');
+    }
+    if (mounted && !_cancelled) Navigator.of(context).pop(_ClipResult(file));
+  }
+
+  @override
+  void dispose() {
+    _progress.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return AlertDialog(
+      title: Text(l10n.clipMaking),
+      content: ValueListenableBuilder<double>(
+        valueListenable: _progress,
+        builder: (context, value, _) => LinearProgressIndicator(
+          key: const Key('clip-progress'),
+          value: value,
+          minHeight: 10,
+          borderRadius: BorderRadius.circular(5),
+        ),
+      ),
+      actions: [
+        TextButton(
+          key: const Key('clip-cancel'),
+          onPressed: () {
+            _cancelled = true;
+            Navigator.of(context).pop();
+          },
+          child: Text(l10n.cancel),
+        ),
+      ],
     );
   }
 }

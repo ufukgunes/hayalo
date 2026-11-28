@@ -3,16 +3,19 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:ui' as ui;
 
+import 'package:drift/drift.dart' show Value;
 import 'package:drift/native.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kalemo/l10n/app_localizations.dart';
 import 'package:kalemo/src/app.dart';
+import 'package:kalemo/src/data/clip_writer.dart';
 import 'package:kalemo/src/data/content_catalog.dart';
 import 'package:kalemo/src/data/database.dart';
 import 'package:kalemo/src/data/purchases.dart';
 import 'package:kalemo/src/state/app_state.dart';
+import 'package:kalemo/src/ui/clip_maker.dart';
 import 'package:kalemo/src/ui/parent_gate.dart';
 import 'package:lesson_core/lesson_render.dart';
 import 'package:material_ui/material_ui.dart';
@@ -155,6 +158,30 @@ Uint8List samplePhoto() =>
 Uint8List blankSheetPhoto() =>
     File('../../test_assets/other/blank_sheet.jpg').readAsBytesSync();
 
+/// Makes no video: hands back [file] at once (or after [gate] completes),
+/// remembering what it was asked for.
+class FakeClipMaker implements ClipMaker {
+  ClipFile? file = const ClipFile('clips/kalemo.mp4', 'video/mp4');
+
+  /// Completes the clip when completed; `null`: at once.
+  Completer<void>? gate;
+  final List<(int, ClipLook)> made = [];
+
+  @override
+  Future<ClipFile?> make(
+    Artwork artwork,
+    ClipLook look, {
+    ValueChanged<double>? onProgress,
+    bool Function()? cancelled,
+  }) async {
+    made.add((artwork.id, look));
+    onProgress?.call(0.5);
+    await gate?.future;
+    if (cancelled?.call() ?? false) return null;
+    return file;
+  }
+}
+
 class TestApp {
   TestApp(this.database, this.photoRoot, this.content);
 
@@ -167,6 +194,11 @@ class TestApp {
 
   /// Times the store's rating sheet was requested.
   int reviews = 0;
+
+  final FakeClipMaker clips = FakeClipMaker();
+
+  /// What reached the system share sheet: the file and its text.
+  final List<(ClipFile, String)> shared = [];
 
   /// Photos handed to the pipeline, with the corners set by hand (if any).
   final List<List<double>?> processed = [];
@@ -200,6 +232,9 @@ class TestApp {
           cameraView: (_) => const FakeCameraView(),
           purchases: store,
           requestReview: () async => reviews++,
+          clipMaker: clips,
+          shareFile: (file, {required text, origin}) async =>
+              shared.add((file, text)),
           capture: (_) async {
             captures++;
             return photo;
@@ -387,4 +422,29 @@ Future<void> screenshot(WidgetTester tester, String name) async {
     File('build/screens/$name.png').writeAsBytesSync(png!.buffer.asUint8List());
     image.dispose();
   });
+}
+
+Future<void> addAliveArtwork(AppDatabase db, int profileId, String tier) => db
+    .into(db.artworks)
+    .insert(
+      ArtworksCompanion.insert(
+        profileId: profileId,
+        photoPath: 'photos/missing.jpg',
+        animTier: Value(tier),
+        createdAt: DateTime(2026, 11),
+      ),
+    );
+
+/// From the first lesson's player: finish it and photograph the drawing.
+Future<void> drawFish(WidgetTester tester, {bool firstPhoto = true}) async {
+  for (var i = 1; i < 9; i++) {
+    await tapKey(tester, 'player-next');
+  }
+  await tapKey(tester, 'player-done');
+  await tapKey(tester, 'done-photo');
+  if (firstPhoto) {
+    await tapKey(tester, 'camera-explain-continue');
+    await passGate(tester);
+  }
+  await letLoad(tester);
 }

@@ -93,12 +93,13 @@ class KalemoMascot extends StatelessWidget {
   Widget build(BuildContext context) => SizedBox(
     width: size * 0.6,
     height: size,
-    child: const CustomPaint(painter: _MascotPainter()),
+    child: const CustomPaint(painter: MascotPainter()),
   );
 }
 
-class _MascotPainter extends CustomPainter {
-  const _MascotPainter();
+/// Kalemo the pencil, in a box 0.6 times as wide as it is tall.
+class MascotPainter extends CustomPainter {
+  const MascotPainter();
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -168,7 +169,7 @@ class _MascotPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_MascotPainter oldDelegate) => false;
+  bool shouldRepaint(MascotPainter oldDelegate) => false;
 }
 
 /// Page body used by the full-screen flows: scrolls on small phones, keeps a

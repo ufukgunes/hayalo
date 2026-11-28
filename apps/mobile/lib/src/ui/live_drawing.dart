@@ -8,7 +8,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lesson_core/lesson_render.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../data/content_catalog.dart';
 import '../data/database.dart';
+import '../data/photo_store.dart';
 import '../state/app_state.dart';
 
 /// A drawing ready to be animated: its texture, mesh and motion.
@@ -18,12 +20,16 @@ class LiveDrawing {
     required this.mesh,
     required this.deformer,
     required this.preset,
+    this.loopSeconds = kAnimLoopSeconds,
   });
 
   final ui.Image image;
   final DrawingMesh mesh;
   final DrawingDeformer deformer;
   final AnimPreset preset;
+
+  /// The motion repeats exactly after this long.
+  final double loopSeconds;
 
   void dispose() => image.dispose();
 }
@@ -54,6 +60,9 @@ Future<LiveDrawing> loadLiveDrawing(
     image: image,
     mesh: mesh,
     preset: preset,
+    loopSeconds: spec.params.speed > 0
+        ? kAnimLoopSeconds / spec.params.speed
+        : kAnimLoopSeconds,
     deformer: buildDeformer(
       mesh: mesh,
       preset: preset,
@@ -100,6 +109,51 @@ Future<LiveDrawing> loadPhotoSticker(Uint8List photo) async {
   );
 }
 
+/// The artwork ready to move: its texture with the lesson's motion, or, when
+/// there is no usable texture, the whole photo as a sticker. `null` only
+/// when not even the photo decodes.
+Future<LiveDrawing?> loadArtworkDrawing(
+  Artwork artwork, {
+  required PhotoStore store,
+  required ContentCatalog content,
+}) async {
+  final texture = artwork.texturePath;
+  if (texture != null) {
+    try {
+      final spec = content.animFor(artwork.lessonId);
+      final lesson = artwork.lessonId == null
+          ? null
+          : content.lesson(artwork.lessonId!);
+      final aligned =
+          artwork.animTier == 'regions' &&
+          artwork.toTemplate?.length == 6 &&
+          lesson != null;
+      final drawing = await loadLiveDrawing(
+        await store.file(texture).readAsBytes(),
+        preset: AnimPreset.tryParse(artwork.preset ?? '') ?? spec.preset,
+        spec: spec,
+        toTemplate: aligned ? Affine2.fromList(artwork.toTemplate!) : null,
+        templateBox: aligned ? lesson.template.bbox : null,
+      );
+      if (!drawing.mesh.isEmpty) return drawing;
+      drawing.dispose();
+    } on Object {
+      // Falls back to the photo.
+    }
+  }
+  try {
+    return await loadPhotoSticker(
+      await store.file(artwork.photoPath).readAsBytes(),
+    );
+  } on Object {
+    return null;
+  }
+}
+
+/// Room around a drawing for its motion (the hop needs the most).
+double drawingPadding(AnimPreset preset) =>
+    preset == AnimPreset.hop ? 0.22 : 0.12;
+
 /// Shows an artwork moving with its preset. Until it is ready the plain
 /// photo is shown; a drawing that could not be processed rocks as a sticker
 /// of the whole photo. The child never sees an error (SPEC §5 step 9).
@@ -126,45 +180,12 @@ class _LiveDrawingViewState extends ConsumerState<LiveDrawingView>
   }
 
   Future<void> _load() async {
-    final artwork = widget.artwork;
-    final store = ref.read(photoStoreProvider);
-    LiveDrawing? drawing;
-    final texture = artwork.texturePath;
-    if (texture != null) {
-      try {
-        final content = ref.read(contentProvider);
-        final spec = content.animFor(artwork.lessonId);
-        final lesson = artwork.lessonId == null
-            ? null
-            : content.lesson(artwork.lessonId!);
-        final aligned =
-            artwork.animTier == 'regions' &&
-            artwork.toTemplate?.length == 6 &&
-            lesson != null;
-        drawing = await loadLiveDrawing(
-          await store.file(texture).readAsBytes(),
-          preset: AnimPreset.tryParse(artwork.preset ?? '') ?? spec.preset,
-          spec: spec,
-          toTemplate: aligned ? Affine2.fromList(artwork.toTemplate!) : null,
-          templateBox: aligned ? lesson.template.bbox : null,
-        );
-        if (drawing.mesh.isEmpty) {
-          drawing.dispose();
-          drawing = null;
-        }
-      } on Object {
-        drawing = null;
-      }
-    }
-    if (drawing == null) {
-      try {
-        drawing = await loadPhotoSticker(
-          await store.file(artwork.photoPath).readAsBytes(),
-        );
-      } on Object {
-        return; // Not even the photo decodes: it stays as it is.
-      }
-    }
+    final drawing = await loadArtworkDrawing(
+      widget.artwork,
+      store: ref.read(photoStoreProvider),
+      content: ref.read(contentProvider),
+    );
+    if (drawing == null) return; // Not even the photo decodes.
     if (!mounted) {
       drawing.dispose();
       return;
@@ -215,8 +236,7 @@ class _LiveDrawingViewState extends ConsumerState<LiveDrawingView>
         image: drawing.image,
         mesh: drawing.mesh,
         positions: _positions!,
-        // Room for the hop.
-        padding: drawing.preset == AnimPreset.hop ? 0.22 : 0.12,
+        padding: drawingPadding(drawing.preset),
         repaint: _seconds,
       ),
       foregroundPainter: drawing.preset == AnimPreset.sticker
@@ -227,36 +247,41 @@ class _LiveDrawingViewState extends ConsumerState<LiveDrawingView>
   }
 }
 
-/// Twinkling stars around a sticker-tier drawing.
-class _SparklePainter extends CustomPainter {
-  _SparklePainter(this.seconds) : super(repaint: seconds);
-
-  final ValueListenable<double> seconds;
-
-  static const List<(double, double, double)> _stars = [
+/// Twinkling stars around a sticker-tier drawing, [seconds] into its loop.
+void paintSparkles(Canvas canvas, Size size, double seconds) {
+  const stars = [
     (0.12, 0.18, 0.0),
     (0.86, 0.14, 0.7),
     (0.92, 0.62, 1.3),
     (0.08, 0.7, 0.4),
     (0.5, 0.05, 1.0),
   ];
+  final paint = Paint();
+  for (final (fx, fy, phase) in stars) {
+    final k = 0.5 + 0.5 * math.sin(math.pi * (seconds + phase));
+    final r = size.shortestSide * 0.035 * (0.4 + 0.6 * k);
+    final c = Offset(fx * size.width, fy * size.height);
+    final path = Path()
+      ..moveTo(c.dx, c.dy - r)
+      ..quadraticBezierTo(c.dx, c.dy, c.dx + r, c.dy)
+      ..quadraticBezierTo(c.dx, c.dy, c.dx, c.dy + r)
+      ..quadraticBezierTo(c.dx, c.dy, c.dx - r, c.dy)
+      ..quadraticBezierTo(c.dx, c.dy, c.dx, c.dy - r);
+    canvas.drawPath(
+      path,
+      paint..color = const Color(0xFFFFD166).withValues(alpha: k),
+    );
+  }
+}
+
+class _SparklePainter extends CustomPainter {
+  _SparklePainter(this.seconds) : super(repaint: seconds);
+
+  final ValueListenable<double> seconds;
 
   @override
-  void paint(Canvas canvas, Size size) {
-    final paint = Paint()..color = const Color(0xFFFFD166);
-    for (final (fx, fy, phase) in _stars) {
-      final k = 0.5 + 0.5 * math.sin(math.pi * (seconds.value + phase));
-      final r = size.shortestSide * 0.035 * (0.4 + 0.6 * k);
-      final c = Offset(fx * size.width, fy * size.height);
-      final path = Path()
-        ..moveTo(c.dx, c.dy - r)
-        ..quadraticBezierTo(c.dx, c.dy, c.dx + r, c.dy)
-        ..quadraticBezierTo(c.dx, c.dy, c.dx, c.dy + r)
-        ..quadraticBezierTo(c.dx, c.dy, c.dx - r, c.dy)
-        ..quadraticBezierTo(c.dx, c.dy, c.dx, c.dy - r);
-      canvas.drawPath(path, paint..color = paint.color.withValues(alpha: k));
-    }
-  }
+  void paint(Canvas canvas, Size size) =>
+      paintSparkles(canvas, size, seconds.value);
 
   @override
   bool shouldRepaint(_SparklePainter oldDelegate) => false;

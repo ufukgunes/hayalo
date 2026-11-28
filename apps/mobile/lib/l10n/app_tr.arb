@@ -112,7 +112,7 @@
   "settingsRestoreAsked": "Önceki satın almalar mağazadan istendi.",
   "settingsRedeem": "Teklif kodu kullan",
   "settingsPrivacy": "Gizlilik",
-  "settingsPrivacyBody": "Kalemo hiçbir veri toplamaz. Hesap, analiz ve reklam yoktur. Çizim fotoğrafları bu cihazda kalır. Tek ağ trafiği App Store veya Google Play üzerinden yapılan satın almalardır.",
+  "settingsPrivacyBody": "Kalemo hiçbir veri toplamaz. Hesap, analiz ve reklam yoktur. Çizimler bu cihazda kalır; yalnızca bir ebeveyn telefonun paylaşım menüsüyle paylaşırsa cihazdan çıkar. Tek ağ trafiği App Store veya Google Play üzerinden yapılan satın almalardır.",
   "paywallTitle": "Kalemo'nun tamamı ailenize",
   "paywallFirstTitle": "Çocuğunuz ilk çizimini bitirdi!",
   "paywallThanks": "Teşekkürler! Bütün çizimler artık açık.",
@@ -135,5 +135,10 @@
   "reviewTitle": "Kalemo'yu beğendiniz mi?",
   "reviewBody": "Çocuğunuz üç çizimini canlandırdı. Kısa bir değerlendirme, başka ailelerin Kalemo'yu bulmasına yardım eder.",
   "reviewYes": "Değerlendir",
-  "reviewLater": "Şimdi değil"
+  "reviewLater": "Şimdi değil",
+  "share": "Paylaş",
+  "clipMaking": "Video hazırlanıyor…",
+  "clipTagline": "Çiz, canlansın.",
+  "shareText": "Kâğıda çizildi, Kalemo ile canlandı.",
+  "clipFailed": "Video hazırlanamadı."
 }
