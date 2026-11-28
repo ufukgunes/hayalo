@@ -478,4 +478,104 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get skillStar => 'Yıldızlar';
+
+  @override
+  String get questTitle => 'Günün görevi';
+
+  @override
+  String questLesson(String title) {
+    return 'Bugünün çizimi: $title';
+  }
+
+  @override
+  String get questOwn => 'Hayalindeki bir şeyi çiz, sonra fotoğrafını çek!';
+
+  @override
+  String get questHint => 'Çizimin canlanınca görev tamamlanır.';
+
+  @override
+  String get questStart => 'Başla';
+
+  @override
+  String get questDone => 'Tamam!';
+
+  @override
+  String questStreak(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count gün üst üste',
+      one: '1 gün üst üste',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get aliveQuestDone => 'Günün görevini tamamladın!';
+
+  @override
+  String aliveNewBadge(String name) {
+    return 'Yeni rozet: $name';
+  }
+
+  @override
+  String get badgesTitle => 'Rozetlerim';
+
+  @override
+  String get mapBadges => 'Rozetlerim';
+
+  @override
+  String get badgeLocked => 'Henüz değil';
+
+  @override
+  String get badgeFirstDrawing => 'İlk çizim';
+
+  @override
+  String get badgeFirstDrawingHow => 'İlk çizimin canlandı.';
+
+  @override
+  String get badgeDrawings5 => 'Beş çizim';
+
+  @override
+  String get badgeDrawings5How => 'Beş çizimin canlandı.';
+
+  @override
+  String get badgeDrawings20 => 'Yirmi çizim';
+
+  @override
+  String get badgeDrawings20How => 'Yirmi çizimin canlandı.';
+
+  @override
+  String get badgeOwn3 => 'Kocaman hayal gücü';
+
+  @override
+  String get badgeOwn3How => 'Kendi hayalinden üç çizimin canlandı.';
+
+  @override
+  String get badgeQuests3 => 'Görev yıldızı';
+
+  @override
+  String get badgeQuests3How => 'Günün görevini üç kez tamamladın.';
+
+  @override
+  String get badgeQuests10 => 'Görev şampiyonu';
+
+  @override
+  String get badgeQuests10How => 'Günün görevini on kez tamamladın.';
+
+  @override
+  String get badgeWorld10 => 'Dünya kurucu';
+
+  @override
+  String get badgeWorld10How => 'Dünyanda on çizim yaşıyor.';
+
+  @override
+  String badgePath(String path) {
+    return '$path ustası';
+  }
+
+  @override
+  String badgePathHow(String path) {
+    return '$path yolunun bütün derslerini bitirdin.';
+  }
 }

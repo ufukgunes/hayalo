@@ -9,6 +9,7 @@ import '../data/database.dart';
 import '../data/review.dart';
 import '../data/share.dart';
 import '../state/app_state.dart';
+import 'badges_screen.dart';
 import 'clip_maker.dart';
 import 'live_drawing.dart';
 import 'parent_gate.dart';
@@ -284,6 +285,44 @@ class _AliveScreenState extends ConsumerState<AliveScreen>
                         ),
                       ],
                     ),
+                    for (final text in celebrations(
+                      l10n,
+                      content,
+                      context.lang,
+                      app,
+                      artwork.id,
+                    ))
+                      Padding(
+                        padding: const EdgeInsets.only(top: 8),
+                        child: Container(
+                          key: const Key('alive-celebration'),
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 14,
+                            vertical: 8,
+                          ),
+                          decoration: BoxDecoration(
+                            color: KalemoColors.sand,
+                            borderRadius: BorderRadius.circular(16),
+                          ),
+                          child: Row(
+                            children: [
+                              const Icon(
+                                Icons.emoji_events_rounded,
+                                color: KalemoColors.pencil,
+                              ),
+                              const SizedBox(width: 8),
+                              Expanded(
+                                child: Text(
+                                  text,
+                                  style: const TextStyle(
+                                    fontWeight: FontWeight.w700,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
                     const SizedBox(height: 16),
                     FilledButton.icon(
                       key: const Key('alive-world'),

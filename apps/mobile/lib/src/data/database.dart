@@ -163,6 +163,38 @@ class FreeLessonGrants extends Table {
   Set<Column<Object>> get primaryKey => {weekKey};
 }
 
+/// The day's drawing task of a child (SPEC Faz 7), fixed once picked.
+@DataClassName('DailyQuest')
+class DailyQuests extends Table {
+  IntColumn get profileId =>
+      integer().references(ChildProfiles, #id, onDelete: KeyAction.cascade)();
+
+  /// Local date, `yyyy-mm-dd`.
+  TextColumn get day => text()();
+
+  /// The lesson to draw; `null`: a drawing of the child's own.
+  TextColumn get lessonId => text().nullable()();
+
+  /// The drawing that came alive and so completed the task.
+  IntColumn get artworkId => integer().nullable()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {profileId, day};
+}
+
+/// A badge a child has earned, and the drawing that earned it.
+@DataClassName('EarnedBadge')
+class EarnedBadges extends Table {
+  IntColumn get profileId =>
+      integer().references(ChildProfiles, #id, onDelete: KeyAction.cascade)();
+  TextColumn get badgeId => text()();
+  IntColumn get artworkId => integer().nullable()();
+  DateTimeColumn get earnedAt => dateTime()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {profileId, badgeId};
+}
+
 @DriftDatabase(
   tables: [
     ChildProfiles,
@@ -173,13 +205,15 @@ class FreeLessonGrants extends Table {
     ParentStats,
     Entitlements,
     FreeLessonGrants,
+    DailyQuests,
+    EarnedBadges,
   ],
 )
 class AppDatabase extends _$AppDatabase {
   AppDatabase(super.e);
 
   @override
-  int get schemaVersion => 4;
+  int get schemaVersion => 5;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -197,6 +231,10 @@ class AppDatabase extends _$AppDatabase {
       }
       if (from < 4) {
         await m.addColumn(appSettingsEntries, appSettingsEntries.reviewAsked);
+      }
+      if (from < 5) {
+        await m.createTable(dailyQuests);
+        await m.createTable(earnedBadges);
       }
     },
     beforeOpen: (details) async {
@@ -262,4 +300,20 @@ class AppDatabase extends _$AppDatabase {
               (a) => OrderingTerm.desc(a.id),
             ]))
           .get();
+
+  /// [profileId]'s daily tasks, by day.
+  Future<Map<String, DailyQuest>> loadQuests(int profileId) async {
+    final rows = await (select(
+      dailyQuests,
+    )..where((q) => q.profileId.equals(profileId))).get();
+    return {for (final r in rows) r.day: r};
+  }
+
+  /// [profileId]'s badges, by badge id.
+  Future<Map<String, EarnedBadge>> loadBadges(int profileId) async {
+    final rows = await (select(
+      earnedBadges,
+    )..where((b) => b.profileId.equals(profileId))).get();
+    return {for (final r in rows) r.badgeId: r};
+  }
 }

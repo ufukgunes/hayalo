@@ -979,6 +979,174 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Stars'**
   String get skillStar;
+
+  /// No description provided for @questTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s task'**
+  String get questTitle;
+
+  /// No description provided for @questLesson.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s drawing: {title}'**
+  String questLesson(String title);
+
+  /// No description provided for @questOwn.
+  ///
+  /// In en, this message translates to:
+  /// **'Draw anything you like, then take a photo of it!'**
+  String get questOwn;
+
+  /// No description provided for @questHint.
+  ///
+  /// In en, this message translates to:
+  /// **'It is done when your drawing comes alive.'**
+  String get questHint;
+
+  /// No description provided for @questStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start'**
+  String get questStart;
+
+  /// No description provided for @questDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done!'**
+  String get questDone;
+
+  /// No description provided for @questStreak.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 day in a row} other{{count} days in a row}}'**
+  String questStreak(int count);
+
+  /// No description provided for @aliveQuestDone.
+  ///
+  /// In en, this message translates to:
+  /// **'You did today\'s task!'**
+  String get aliveQuestDone;
+
+  /// No description provided for @aliveNewBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'New badge: {name}'**
+  String aliveNewBadge(String name);
+
+  /// No description provided for @badgesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'My badges'**
+  String get badgesTitle;
+
+  /// No description provided for @mapBadges.
+  ///
+  /// In en, this message translates to:
+  /// **'My badges'**
+  String get mapBadges;
+
+  /// No description provided for @badgeLocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Not yet'**
+  String get badgeLocked;
+
+  /// No description provided for @badgeFirstDrawing.
+  ///
+  /// In en, this message translates to:
+  /// **'First drawing'**
+  String get badgeFirstDrawing;
+
+  /// No description provided for @badgeFirstDrawingHow.
+  ///
+  /// In en, this message translates to:
+  /// **'Your first drawing came alive.'**
+  String get badgeFirstDrawingHow;
+
+  /// No description provided for @badgeDrawings5.
+  ///
+  /// In en, this message translates to:
+  /// **'Five drawings'**
+  String get badgeDrawings5;
+
+  /// No description provided for @badgeDrawings5How.
+  ///
+  /// In en, this message translates to:
+  /// **'Five of your drawings came alive.'**
+  String get badgeDrawings5How;
+
+  /// No description provided for @badgeDrawings20.
+  ///
+  /// In en, this message translates to:
+  /// **'Twenty drawings'**
+  String get badgeDrawings20;
+
+  /// No description provided for @badgeDrawings20How.
+  ///
+  /// In en, this message translates to:
+  /// **'Twenty of your drawings came alive.'**
+  String get badgeDrawings20How;
+
+  /// No description provided for @badgeOwn3.
+  ///
+  /// In en, this message translates to:
+  /// **'Big imagination'**
+  String get badgeOwn3;
+
+  /// No description provided for @badgeOwn3How.
+  ///
+  /// In en, this message translates to:
+  /// **'Three drawings of your very own came alive.'**
+  String get badgeOwn3How;
+
+  /// No description provided for @badgeQuests3.
+  ///
+  /// In en, this message translates to:
+  /// **'Task star'**
+  String get badgeQuests3;
+
+  /// No description provided for @badgeQuests3How.
+  ///
+  /// In en, this message translates to:
+  /// **'You did the daily task three times.'**
+  String get badgeQuests3How;
+
+  /// No description provided for @badgeQuests10.
+  ///
+  /// In en, this message translates to:
+  /// **'Task champion'**
+  String get badgeQuests10;
+
+  /// No description provided for @badgeQuests10How.
+  ///
+  /// In en, this message translates to:
+  /// **'You did the daily task ten times.'**
+  String get badgeQuests10How;
+
+  /// No description provided for @badgeWorld10.
+  ///
+  /// In en, this message translates to:
+  /// **'World builder'**
+  String get badgeWorld10;
+
+  /// No description provided for @badgeWorld10How.
+  ///
+  /// In en, this message translates to:
+  /// **'Ten drawings live in your world.'**
+  String get badgeWorld10How;
+
+  /// No description provided for @badgePath.
+  ///
+  /// In en, this message translates to:
+  /// **'{path} master'**
+  String badgePath(String path);
+
+  /// No description provided for @badgePathHow.
+  ///
+  /// In en, this message translates to:
+  /// **'You finished every {path} lesson.'**
+  String badgePathHow(String path);
 }
 
 class _AppLocalizationsDelegate

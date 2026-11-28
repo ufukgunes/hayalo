@@ -19,8 +19,7 @@ void main() {
       expect(content.lesson(path.lessons.first)!.free, isTrue);
     }
 
-    final app = createTestApp(content: content)
-      ..screen = const Size(390, 2400);
+    final app = createTestApp(content: content)..screen = const Size(390, 2400);
     await app.pump(tester);
     await onboard(tester, interests: const ['animals']);
     await tapKey(tester, 'player-close');

@@ -4,17 +4,31 @@ import 'package:lesson_core/lesson_render.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../state/app_state.dart';
+import 'badges_screen.dart';
 import 'lesson_access.dart';
 import 'parent_gate.dart';
 import 'theme.dart';
 import 'widgets.dart';
 
-/// Home: every path is a chain of lesson islands, unlocked one at a time.
-class MapScreen extends ConsumerWidget {
+/// Home: today's task, then every path as a chain of lesson islands,
+/// unlocked one at a time.
+class MapScreen extends ConsumerStatefulWidget {
   const MapScreen({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<MapScreen> createState() => _MapScreenState();
+}
+
+class _MapScreenState extends ConsumerState<MapScreen> {
+  @override
+  void initState() {
+    super.initState();
+    // A new day (or a new child) gets its task when the map opens.
+    Future.microtask(() => ref.read(appProvider.notifier).ensureTodayQuest());
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final l10n = context.l10n;
     final app = ref.watch(appProvider);
     final content = ref.watch(contentProvider);
@@ -55,6 +69,13 @@ class MapScreen extends ConsumerWidget {
         ),
         actions: [
           IconButton.filled(
+            key: const Key('map-badges'),
+            tooltip: l10n.mapBadges,
+            onPressed: () => context.go('/badges'),
+            icon: const Icon(Icons.emoji_events_rounded),
+          ),
+          const SizedBox(width: 4),
+          IconButton.filled(
             key: const Key('map-world'),
             tooltip: l10n.mapWorld,
             onPressed: () => context.go('/world?scene=ocean'),
@@ -88,6 +109,7 @@ class MapScreen extends ConsumerWidget {
             : ListView(
                 padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
                 children: [
+                  const QuestCard(),
                   for (final path in paths)
                     if (path.lessons.isNotEmpty) ...[
                       _PathBanner(title: path.title.resolve(context.lang)),

@@ -19,6 +19,7 @@ import 'data/review.dart';
 import 'data/share.dart';
 import 'state/app_state.dart';
 import 'ui/alive_screen.dart';
+import 'ui/badges_screen.dart';
 import 'ui/camera_view.dart';
 import 'ui/clip_maker.dart';
 import 'ui/gallery_screen.dart';
@@ -240,6 +241,7 @@ final routerProvider = Provider<GoRouter>((ref) {
             },
           ),
           GoRoute(path: 'gallery', builder: (_, _) => const GalleryScreen()),
+          GoRoute(path: 'badges', builder: (_, _) => const BadgesScreen()),
           GoRoute(
             path: 'world',
             builder: (_, state) => WorldScreen(

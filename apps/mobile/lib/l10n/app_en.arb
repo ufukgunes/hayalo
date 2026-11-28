@@ -206,5 +206,68 @@
   "skillWavyLine": "Wavy lines",
   "skillZigzag": "Zigzags",
   "skillSpiral": "Spirals",
-  "skillStar": "Stars"
+  "skillStar": "Stars",
+  "questTitle": "Today's task",
+  "questLesson": "Today's drawing: {title}",
+  "@questLesson": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "questOwn": "Draw anything you like, then take a photo of it!",
+  "questHint": "It is done when your drawing comes alive.",
+  "questStart": "Start",
+  "questDone": "Done!",
+  "questStreak": "{count, plural, =1{1 day in a row} other{{count} days in a row}}",
+  "@questStreak": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "aliveQuestDone": "You did today's task!",
+  "aliveNewBadge": "New badge: {name}",
+  "@aliveNewBadge": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "badgesTitle": "My badges",
+  "mapBadges": "My badges",
+  "badgeLocked": "Not yet",
+  "badgeFirstDrawing": "First drawing",
+  "badgeFirstDrawingHow": "Your first drawing came alive.",
+  "badgeDrawings5": "Five drawings",
+  "badgeDrawings5How": "Five of your drawings came alive.",
+  "badgeDrawings20": "Twenty drawings",
+  "badgeDrawings20How": "Twenty of your drawings came alive.",
+  "badgeOwn3": "Big imagination",
+  "badgeOwn3How": "Three drawings of your very own came alive.",
+  "badgeQuests3": "Task star",
+  "badgeQuests3How": "You did the daily task three times.",
+  "badgeQuests10": "Task champion",
+  "badgeQuests10How": "You did the daily task ten times.",
+  "badgeWorld10": "World builder",
+  "badgeWorld10How": "Ten drawings live in your world.",
+  "badgePath": "{path} master",
+  "@badgePath": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "badgePathHow": "You finished every {path} lesson.",
+  "@badgePathHow": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  }
 }

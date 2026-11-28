@@ -3253,6 +3253,654 @@ class FreeLessonGrantsCompanion extends UpdateCompanion<FreeLessonGrant> {
   }
 }
 
+class $DailyQuestsTable extends DailyQuests
+    with TableInfo<$DailyQuestsTable, DailyQuest> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $DailyQuestsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _profileIdMeta = const VerificationMeta(
+    'profileId',
+  );
+  @override
+  late final GeneratedColumn<int> profileId = GeneratedColumn<int>(
+    'profile_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES child_profiles (id) ON DELETE CASCADE',
+    ),
+  );
+  static const VerificationMeta _dayMeta = const VerificationMeta('day');
+  @override
+  late final GeneratedColumn<String> day = GeneratedColumn<String>(
+    'day',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _lessonIdMeta = const VerificationMeta(
+    'lessonId',
+  );
+  @override
+  late final GeneratedColumn<String> lessonId = GeneratedColumn<String>(
+    'lesson_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _artworkIdMeta = const VerificationMeta(
+    'artworkId',
+  );
+  @override
+  late final GeneratedColumn<int> artworkId = GeneratedColumn<int>(
+    'artwork_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [profileId, day, lessonId, artworkId];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'daily_quests';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<DailyQuest> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('profile_id')) {
+      context.handle(
+        _profileIdMeta,
+        profileId.isAcceptableOrUnknown(data['profile_id']!, _profileIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_profileIdMeta);
+    }
+    if (data.containsKey('day')) {
+      context.handle(
+        _dayMeta,
+        day.isAcceptableOrUnknown(data['day']!, _dayMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_dayMeta);
+    }
+    if (data.containsKey('lesson_id')) {
+      context.handle(
+        _lessonIdMeta,
+        lessonId.isAcceptableOrUnknown(data['lesson_id']!, _lessonIdMeta),
+      );
+    }
+    if (data.containsKey('artwork_id')) {
+      context.handle(
+        _artworkIdMeta,
+        artworkId.isAcceptableOrUnknown(data['artwork_id']!, _artworkIdMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {profileId, day};
+  @override
+  DailyQuest map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return DailyQuest(
+      profileId: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}profile_id'],
+      )!,
+      day: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}day'],
+      )!,
+      lessonId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}lesson_id'],
+      ),
+      artworkId: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}artwork_id'],
+      ),
+    );
+  }
+
+  @override
+  $DailyQuestsTable createAlias(String alias) {
+    return $DailyQuestsTable(attachedDatabase, alias);
+  }
+}
+
+class DailyQuest extends DataClass implements Insertable<DailyQuest> {
+  final int profileId;
+
+  /// Local date, `yyyy-mm-dd`.
+  final String day;
+
+  /// The lesson to draw; `null`: a drawing of the child's own.
+  final String? lessonId;
+
+  /// The drawing that came alive and so completed the task.
+  final int? artworkId;
+  const DailyQuest({
+    required this.profileId,
+    required this.day,
+    this.lessonId,
+    this.artworkId,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['profile_id'] = Variable<int>(profileId);
+    map['day'] = Variable<String>(day);
+    if (!nullToAbsent || lessonId != null) {
+      map['lesson_id'] = Variable<String>(lessonId);
+    }
+    if (!nullToAbsent || artworkId != null) {
+      map['artwork_id'] = Variable<int>(artworkId);
+    }
+    return map;
+  }
+
+  DailyQuestsCompanion toCompanion(bool nullToAbsent) {
+    return DailyQuestsCompanion(
+      profileId: Value(profileId),
+      day: Value(day),
+      lessonId: lessonId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(lessonId),
+      artworkId: artworkId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(artworkId),
+    );
+  }
+
+  factory DailyQuest.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return DailyQuest(
+      profileId: serializer.fromJson<int>(json['profileId']),
+      day: serializer.fromJson<String>(json['day']),
+      lessonId: serializer.fromJson<String?>(json['lessonId']),
+      artworkId: serializer.fromJson<int?>(json['artworkId']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'profileId': serializer.toJson<int>(profileId),
+      'day': serializer.toJson<String>(day),
+      'lessonId': serializer.toJson<String?>(lessonId),
+      'artworkId': serializer.toJson<int?>(artworkId),
+    };
+  }
+
+  DailyQuest copyWith({
+    int? profileId,
+    String? day,
+    Value<String?> lessonId = const Value.absent(),
+    Value<int?> artworkId = const Value.absent(),
+  }) => DailyQuest(
+    profileId: profileId ?? this.profileId,
+    day: day ?? this.day,
+    lessonId: lessonId.present ? lessonId.value : this.lessonId,
+    artworkId: artworkId.present ? artworkId.value : this.artworkId,
+  );
+  DailyQuest copyWithCompanion(DailyQuestsCompanion data) {
+    return DailyQuest(
+      profileId: data.profileId.present ? data.profileId.value : this.profileId,
+      day: data.day.present ? data.day.value : this.day,
+      lessonId: data.lessonId.present ? data.lessonId.value : this.lessonId,
+      artworkId: data.artworkId.present ? data.artworkId.value : this.artworkId,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('DailyQuest(')
+          ..write('profileId: $profileId, ')
+          ..write('day: $day, ')
+          ..write('lessonId: $lessonId, ')
+          ..write('artworkId: $artworkId')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(profileId, day, lessonId, artworkId);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is DailyQuest &&
+          other.profileId == this.profileId &&
+          other.day == this.day &&
+          other.lessonId == this.lessonId &&
+          other.artworkId == this.artworkId);
+}
+
+class DailyQuestsCompanion extends UpdateCompanion<DailyQuest> {
+  final Value<int> profileId;
+  final Value<String> day;
+  final Value<String?> lessonId;
+  final Value<int?> artworkId;
+  final Value<int> rowid;
+  const DailyQuestsCompanion({
+    this.profileId = const Value.absent(),
+    this.day = const Value.absent(),
+    this.lessonId = const Value.absent(),
+    this.artworkId = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  DailyQuestsCompanion.insert({
+    required int profileId,
+    required String day,
+    this.lessonId = const Value.absent(),
+    this.artworkId = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : profileId = Value(profileId),
+       day = Value(day);
+  static Insertable<DailyQuest> custom({
+    Expression<int>? profileId,
+    Expression<String>? day,
+    Expression<String>? lessonId,
+    Expression<int>? artworkId,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (profileId != null) 'profile_id': profileId,
+      if (day != null) 'day': day,
+      if (lessonId != null) 'lesson_id': lessonId,
+      if (artworkId != null) 'artwork_id': artworkId,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  DailyQuestsCompanion copyWith({
+    Value<int>? profileId,
+    Value<String>? day,
+    Value<String?>? lessonId,
+    Value<int?>? artworkId,
+    Value<int>? rowid,
+  }) {
+    return DailyQuestsCompanion(
+      profileId: profileId ?? this.profileId,
+      day: day ?? this.day,
+      lessonId: lessonId ?? this.lessonId,
+      artworkId: artworkId ?? this.artworkId,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (profileId.present) {
+      map['profile_id'] = Variable<int>(profileId.value);
+    }
+    if (day.present) {
+      map['day'] = Variable<String>(day.value);
+    }
+    if (lessonId.present) {
+      map['lesson_id'] = Variable<String>(lessonId.value);
+    }
+    if (artworkId.present) {
+      map['artwork_id'] = Variable<int>(artworkId.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('DailyQuestsCompanion(')
+          ..write('profileId: $profileId, ')
+          ..write('day: $day, ')
+          ..write('lessonId: $lessonId, ')
+          ..write('artworkId: $artworkId, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $EarnedBadgesTable extends EarnedBadges
+    with TableInfo<$EarnedBadgesTable, EarnedBadge> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $EarnedBadgesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _profileIdMeta = const VerificationMeta(
+    'profileId',
+  );
+  @override
+  late final GeneratedColumn<int> profileId = GeneratedColumn<int>(
+    'profile_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES child_profiles (id) ON DELETE CASCADE',
+    ),
+  );
+  static const VerificationMeta _badgeIdMeta = const VerificationMeta(
+    'badgeId',
+  );
+  @override
+  late final GeneratedColumn<String> badgeId = GeneratedColumn<String>(
+    'badge_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _artworkIdMeta = const VerificationMeta(
+    'artworkId',
+  );
+  @override
+  late final GeneratedColumn<int> artworkId = GeneratedColumn<int>(
+    'artwork_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _earnedAtMeta = const VerificationMeta(
+    'earnedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> earnedAt = GeneratedColumn<DateTime>(
+    'earned_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    profileId,
+    badgeId,
+    artworkId,
+    earnedAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'earned_badges';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<EarnedBadge> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('profile_id')) {
+      context.handle(
+        _profileIdMeta,
+        profileId.isAcceptableOrUnknown(data['profile_id']!, _profileIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_profileIdMeta);
+    }
+    if (data.containsKey('badge_id')) {
+      context.handle(
+        _badgeIdMeta,
+        badgeId.isAcceptableOrUnknown(data['badge_id']!, _badgeIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_badgeIdMeta);
+    }
+    if (data.containsKey('artwork_id')) {
+      context.handle(
+        _artworkIdMeta,
+        artworkId.isAcceptableOrUnknown(data['artwork_id']!, _artworkIdMeta),
+      );
+    }
+    if (data.containsKey('earned_at')) {
+      context.handle(
+        _earnedAtMeta,
+        earnedAt.isAcceptableOrUnknown(data['earned_at']!, _earnedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_earnedAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {profileId, badgeId};
+  @override
+  EarnedBadge map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return EarnedBadge(
+      profileId: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}profile_id'],
+      )!,
+      badgeId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}badge_id'],
+      )!,
+      artworkId: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}artwork_id'],
+      ),
+      earnedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}earned_at'],
+      )!,
+    );
+  }
+
+  @override
+  $EarnedBadgesTable createAlias(String alias) {
+    return $EarnedBadgesTable(attachedDatabase, alias);
+  }
+}
+
+class EarnedBadge extends DataClass implements Insertable<EarnedBadge> {
+  final int profileId;
+  final String badgeId;
+  final int? artworkId;
+  final DateTime earnedAt;
+  const EarnedBadge({
+    required this.profileId,
+    required this.badgeId,
+    this.artworkId,
+    required this.earnedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['profile_id'] = Variable<int>(profileId);
+    map['badge_id'] = Variable<String>(badgeId);
+    if (!nullToAbsent || artworkId != null) {
+      map['artwork_id'] = Variable<int>(artworkId);
+    }
+    map['earned_at'] = Variable<DateTime>(earnedAt);
+    return map;
+  }
+
+  EarnedBadgesCompanion toCompanion(bool nullToAbsent) {
+    return EarnedBadgesCompanion(
+      profileId: Value(profileId),
+      badgeId: Value(badgeId),
+      artworkId: artworkId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(artworkId),
+      earnedAt: Value(earnedAt),
+    );
+  }
+
+  factory EarnedBadge.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return EarnedBadge(
+      profileId: serializer.fromJson<int>(json['profileId']),
+      badgeId: serializer.fromJson<String>(json['badgeId']),
+      artworkId: serializer.fromJson<int?>(json['artworkId']),
+      earnedAt: serializer.fromJson<DateTime>(json['earnedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'profileId': serializer.toJson<int>(profileId),
+      'badgeId': serializer.toJson<String>(badgeId),
+      'artworkId': serializer.toJson<int?>(artworkId),
+      'earnedAt': serializer.toJson<DateTime>(earnedAt),
+    };
+  }
+
+  EarnedBadge copyWith({
+    int? profileId,
+    String? badgeId,
+    Value<int?> artworkId = const Value.absent(),
+    DateTime? earnedAt,
+  }) => EarnedBadge(
+    profileId: profileId ?? this.profileId,
+    badgeId: badgeId ?? this.badgeId,
+    artworkId: artworkId.present ? artworkId.value : this.artworkId,
+    earnedAt: earnedAt ?? this.earnedAt,
+  );
+  EarnedBadge copyWithCompanion(EarnedBadgesCompanion data) {
+    return EarnedBadge(
+      profileId: data.profileId.present ? data.profileId.value : this.profileId,
+      badgeId: data.badgeId.present ? data.badgeId.value : this.badgeId,
+      artworkId: data.artworkId.present ? data.artworkId.value : this.artworkId,
+      earnedAt: data.earnedAt.present ? data.earnedAt.value : this.earnedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('EarnedBadge(')
+          ..write('profileId: $profileId, ')
+          ..write('badgeId: $badgeId, ')
+          ..write('artworkId: $artworkId, ')
+          ..write('earnedAt: $earnedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(profileId, badgeId, artworkId, earnedAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is EarnedBadge &&
+          other.profileId == this.profileId &&
+          other.badgeId == this.badgeId &&
+          other.artworkId == this.artworkId &&
+          other.earnedAt == this.earnedAt);
+}
+
+class EarnedBadgesCompanion extends UpdateCompanion<EarnedBadge> {
+  final Value<int> profileId;
+  final Value<String> badgeId;
+  final Value<int?> artworkId;
+  final Value<DateTime> earnedAt;
+  final Value<int> rowid;
+  const EarnedBadgesCompanion({
+    this.profileId = const Value.absent(),
+    this.badgeId = const Value.absent(),
+    this.artworkId = const Value.absent(),
+    this.earnedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  EarnedBadgesCompanion.insert({
+    required int profileId,
+    required String badgeId,
+    this.artworkId = const Value.absent(),
+    required DateTime earnedAt,
+    this.rowid = const Value.absent(),
+  }) : profileId = Value(profileId),
+       badgeId = Value(badgeId),
+       earnedAt = Value(earnedAt);
+  static Insertable<EarnedBadge> custom({
+    Expression<int>? profileId,
+    Expression<String>? badgeId,
+    Expression<int>? artworkId,
+    Expression<DateTime>? earnedAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (profileId != null) 'profile_id': profileId,
+      if (badgeId != null) 'badge_id': badgeId,
+      if (artworkId != null) 'artwork_id': artworkId,
+      if (earnedAt != null) 'earned_at': earnedAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  EarnedBadgesCompanion copyWith({
+    Value<int>? profileId,
+    Value<String>? badgeId,
+    Value<int?>? artworkId,
+    Value<DateTime>? earnedAt,
+    Value<int>? rowid,
+  }) {
+    return EarnedBadgesCompanion(
+      profileId: profileId ?? this.profileId,
+      badgeId: badgeId ?? this.badgeId,
+      artworkId: artworkId ?? this.artworkId,
+      earnedAt: earnedAt ?? this.earnedAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (profileId.present) {
+      map['profile_id'] = Variable<int>(profileId.value);
+    }
+    if (badgeId.present) {
+      map['badge_id'] = Variable<String>(badgeId.value);
+    }
+    if (artworkId.present) {
+      map['artwork_id'] = Variable<int>(artworkId.value);
+    }
+    if (earnedAt.present) {
+      map['earned_at'] = Variable<DateTime>(earnedAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('EarnedBadgesCompanion(')
+          ..write('profileId: $profileId, ')
+          ..write('badgeId: $badgeId, ')
+          ..write('artworkId: $artworkId, ')
+          ..write('earnedAt: $earnedAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   late final $ChildProfilesTable childProfiles = $ChildProfilesTable(this);
@@ -3267,6 +3915,8 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $FreeLessonGrantsTable freeLessonGrants = $FreeLessonGrantsTable(
     this,
   );
+  late final $DailyQuestsTable dailyQuests = $DailyQuestsTable(this);
+  late final $EarnedBadgesTable earnedBadges = $EarnedBadgesTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -3280,6 +3930,8 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     parentStats,
     entitlements,
     freeLessonGrants,
+    dailyQuests,
+    earnedBadges,
   ];
   @override
   StreamQueryUpdateRules get streamUpdateRules => const StreamQueryUpdateRules([
@@ -3310,6 +3962,20 @@ abstract class _$AppDatabase extends GeneratedDatabase {
         limitUpdateKind: UpdateKind.delete,
       ),
       result: [TableUpdate('parent_stats', kind: UpdateKind.delete)],
+    ),
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
+        'child_profiles',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [TableUpdate('daily_quests', kind: UpdateKind.delete)],
+    ),
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
+        'child_profiles',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [TableUpdate('earned_badges', kind: UpdateKind.delete)],
     ),
   ]);
 }

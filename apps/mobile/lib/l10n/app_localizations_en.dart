@@ -479,4 +479,104 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get skillStar => 'Stars';
+
+  @override
+  String get questTitle => 'Today\'s task';
+
+  @override
+  String questLesson(String title) {
+    return 'Today\'s drawing: $title';
+  }
+
+  @override
+  String get questOwn => 'Draw anything you like, then take a photo of it!';
+
+  @override
+  String get questHint => 'It is done when your drawing comes alive.';
+
+  @override
+  String get questStart => 'Start';
+
+  @override
+  String get questDone => 'Done!';
+
+  @override
+  String questStreak(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days in a row',
+      one: '1 day in a row',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get aliveQuestDone => 'You did today\'s task!';
+
+  @override
+  String aliveNewBadge(String name) {
+    return 'New badge: $name';
+  }
+
+  @override
+  String get badgesTitle => 'My badges';
+
+  @override
+  String get mapBadges => 'My badges';
+
+  @override
+  String get badgeLocked => 'Not yet';
+
+  @override
+  String get badgeFirstDrawing => 'First drawing';
+
+  @override
+  String get badgeFirstDrawingHow => 'Your first drawing came alive.';
+
+  @override
+  String get badgeDrawings5 => 'Five drawings';
+
+  @override
+  String get badgeDrawings5How => 'Five of your drawings came alive.';
+
+  @override
+  String get badgeDrawings20 => 'Twenty drawings';
+
+  @override
+  String get badgeDrawings20How => 'Twenty of your drawings came alive.';
+
+  @override
+  String get badgeOwn3 => 'Big imagination';
+
+  @override
+  String get badgeOwn3How => 'Three drawings of your very own came alive.';
+
+  @override
+  String get badgeQuests3 => 'Task star';
+
+  @override
+  String get badgeQuests3How => 'You did the daily task three times.';
+
+  @override
+  String get badgeQuests10 => 'Task champion';
+
+  @override
+  String get badgeQuests10How => 'You did the daily task ten times.';
+
+  @override
+  String get badgeWorld10 => 'World builder';
+
+  @override
+  String get badgeWorld10How => 'Ten drawings live in your world.';
+
+  @override
+  String badgePath(String path) {
+    return '$path master';
+  }
+
+  @override
+  String badgePathHow(String path) {
+    return 'You finished every $path lesson.';
+  }
 }

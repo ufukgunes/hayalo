@@ -12,6 +12,7 @@ import '../data/content_catalog.dart';
 import '../data/database.dart';
 import '../data/photo_store.dart';
 import 'access.dart';
+import 'quests.dart';
 
 /// SPEC §6: at most five child profiles.
 const int kMaxProfiles = 5;
@@ -81,6 +82,8 @@ class AppState {
     this.entitlements = const [],
     this.fullAccess = false,
     this.weeklyFree,
+    this.quests = const {},
+    this.badges = const {},
   });
 
   final AppSettings settings;
@@ -105,6 +108,12 @@ class AppState {
   /// This week's free lesson (SPEC §8).
   final String? weeklyFree;
 
+  /// The active profile's daily tasks, by day (`yyyy-mm-dd`).
+  final Map<String, DailyQuest> quests;
+
+  /// The active profile's badges, by badge id.
+  final Map<String, EarnedBadge> badges;
+
   ChildProfile? get activeProfile {
     for (final p in profiles) {
       if (p.id == activeProfileId) return p;
@@ -121,6 +130,8 @@ class AppState {
     Map<int, WorldItem>? world,
     List<Entitlement>? entitlements,
     bool? fullAccess,
+    Map<String, DailyQuest>? quests,
+    Map<String, EarnedBadge>? badges,
   }) => AppState(
     settings: settings ?? this.settings,
     profiles: profiles ?? this.profiles,
@@ -131,6 +142,8 @@ class AppState {
     entitlements: entitlements ?? this.entitlements,
     fullAccess: fullAccess ?? this.fullAccess,
     weeklyFree: weeklyFree,
+    quests: quests ?? this.quests,
+    badges: badges ?? this.badges,
   );
 
   /// Same device-wide data, another (or no) active profile.
@@ -139,6 +152,8 @@ class AppState {
     Map<String, LessonProgress> progress = const {},
     List<Artwork> artworks = const [],
     Map<int, WorldItem> world = const {},
+    Map<String, DailyQuest> quests = const {},
+    Map<String, EarnedBadge> badges = const {},
   }) => AppState(
     settings: settings,
     profiles: profiles,
@@ -149,6 +164,8 @@ class AppState {
     entitlements: entitlements,
     fullAccess: fullAccess,
     weeklyFree: weeklyFree,
+    quests: quests,
+    badges: badges,
   );
 }
 
@@ -196,6 +213,8 @@ Future<AppState> loadAppState(
     progress: await db.loadProgress(id),
     artworks: await db.loadArtworks(id),
     world: await db.loadWorld(id),
+    quests: await db.loadQuests(id),
+    badges: await db.loadBadges(id),
   );
 }
 
@@ -328,6 +347,8 @@ class AppController extends Notifier<AppState> {
       progress: keep ? state.progress : const {},
       artworks: keep ? state.artworks : const [],
       world: keep ? state.world : const {},
+      quests: keep ? state.quests : const {},
+      badges: keep ? state.badges : const {},
     );
     state = state.copyWith(profiles: profiles);
     if (state.activeProfileId == null && profiles.length == 1) {
@@ -342,6 +363,8 @@ class AppController extends Notifier<AppState> {
       progress: await _db.loadProgress(id),
       artworks: await _db.loadArtworks(id),
       world: await _db.loadWorld(id),
+      quests: await _db.loadQuests(id),
+      badges: await _db.loadBadges(id),
     );
   }
 
@@ -428,7 +451,90 @@ class AppController extends Notifier<AppState> {
         );
     final artworks = await _db.loadArtworks(profileId);
     state = state.copyWith(artworks: artworks);
-    return artworks.firstWhere((a) => a.id == id);
+    final artwork = artworks.firstWhere((a) => a.id == id);
+    await _afterDrawing(profileId, artwork);
+    return artwork;
+  }
+
+  /// Picks today's task for the active profile, once a day (SPEC Faz 7).
+  Future<void> ensureTodayQuest() async {
+    final profile = state.activeProfile;
+    if (profile == null) return;
+    final day = dateKey(_now());
+    if (state.quests.containsKey(day)) return;
+    final content = ref.read(contentProvider);
+    final statuses = lessonStatuses(
+      content,
+      state.progress,
+      weeklyFree: state.weeklyFree,
+    );
+    final lessonId = pickQuestLesson(
+      content: content,
+      paths: [
+        ...content.paths.where((p) => profile.interests.contains(p.id)),
+        ...content.paths.where((p) => !profile.interests.contains(p.id)),
+      ],
+      profileId: profile.id,
+      day: day,
+      open: (l) => statuses[l.id] != LessonStatus.locked && !needsPurchase(l),
+      done: {
+        for (final e in statuses.entries)
+          if (e.value == LessonStatus.done) e.key,
+      },
+    );
+    await _db
+        .into(_db.dailyQuests)
+        .insert(
+          DailyQuestsCompanion.insert(
+            profileId: profile.id,
+            day: day,
+            lessonId: Value(lessonId),
+          ),
+          mode: InsertMode.insertOrIgnore,
+        );
+    state = state.copyWith(quests: await _db.loadQuests(profile.id));
+  }
+
+  /// After a drawing is saved: the completion check of today's task, then
+  /// any badge it earned (both remember the drawing, so its come-alive
+  /// screen can celebrate them).
+  Future<void> _afterDrawing(int profileId, Artwork artwork) async {
+    final quest = state.quests[dateKey(artwork.createdAt)];
+    if (quest != null &&
+        quest.artworkId == null &&
+        questDoneBy(quest, artwork)) {
+      await (_db.update(_db.dailyQuests)..where(
+            (q) => q.profileId.equals(profileId) & q.day.equals(quest.day),
+          ))
+          .write(DailyQuestsCompanion(artworkId: Value(artwork.id)));
+      state = state.copyWith(quests: await _db.loadQuests(profileId));
+    }
+    await _awardBadges(profileId, artworkId: artwork.id);
+  }
+
+  Future<void> _awardBadges(int profileId, {int? artworkId}) async {
+    final earned = earnedBadges(
+      content: ref.read(contentProvider),
+      artworks: state.artworks,
+      quests: state.quests,
+      progress: state.progress,
+      worldItems: state.world.length,
+    ).difference(state.badges.keys.toSet());
+    if (earned.isEmpty) return;
+    for (final id in earned) {
+      await _db
+          .into(_db.earnedBadges)
+          .insert(
+            EarnedBadgesCompanion.insert(
+              profileId: profileId,
+              badgeId: id,
+              artworkId: Value(artworkId),
+              earnedAt: _now(),
+            ),
+            mode: InsertMode.insertOrIgnore,
+          );
+    }
+    state = state.copyWith(badges: await _db.loadBadges(profileId));
   }
 
   /// Adds time spent drawing along to today's parent stats.
@@ -476,6 +582,8 @@ class AppController extends Notifier<AppState> {
     );
     await _db.into(_db.worldItems).insertOnConflictUpdate(item);
     state = state.copyWith(world: {...state.world, artworkId: item});
+    final profileId = state.activeProfileId;
+    if (profileId != null) await _awardBadges(profileId);
     return item;
   }
 
