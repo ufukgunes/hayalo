@@ -52,8 +52,14 @@ String? pickWeeklyFree(ContentCatalog content, String weekKey) {
   return paid[hash % paid.length];
 }
 
+/// Test builds only: `flutter build apk --dart-define=HAYALO_UNLOCK_ALL=true`
+/// opens every lesson without a store (products are not set up yet). Store
+/// builds never pass it, so it is always false there.
+const bool kUnlockAllForTesting = bool.fromEnvironment('HAYALO_UNLOCK_ALL');
+
 /// Whether a purchase the store confirmed is still in force.
 bool hasFullAccess(List<Entitlement> entitlements, DateTime now) =>
+    kUnlockAllForTesting ||
     entitlements.any(
       (e) =>
           e.state == 'active' &&

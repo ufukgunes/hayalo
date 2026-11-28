@@ -59,13 +59,8 @@ class SettingsScreen extends ConsumerWidget {
             value: settings.soundOn,
             onChanged: (v) => unawaited(controller.setSoundOn(v)),
           ),
-          SwitchListTile(
-            key: const Key('settings-notifications'),
-            title: Text(l10n.settingsNotifications),
-            subtitle: Text(l10n.settingsNotificationsHint),
-            value: settings.notificationsOn,
-            onChanged: (v) => unawaited(controller.setNotificationsOn(v)),
-          ),
+          // The daily reminder (settings.notificationsOn) comes back with
+          // notifications (SPEC v1.1); a switch that does nothing is hidden.
           const Divider(),
           ListTile(title: Text(l10n.settingsProfiles)),
           for (final p in app.profiles)

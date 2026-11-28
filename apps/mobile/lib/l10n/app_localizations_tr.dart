@@ -58,7 +58,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get interestAnimals => 'Hayvanlar';
 
   @override
-  String get interestCute => 'Sevimli şeyler';
+  String get interestCute => 'Sevimli nesneler';
 
   @override
   String get profileName => 'Ad';

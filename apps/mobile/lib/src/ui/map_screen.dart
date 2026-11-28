@@ -78,7 +78,10 @@ class _MapScreenState extends ConsumerState<MapScreen> {
           IconButton.filled(
             key: const Key('map-world'),
             tooltip: l10n.mapWorld,
-            onPressed: () => context.go('/world?scene=ocean'),
+            // The scene of the path the child likes most.
+            onPressed: () => context.go(
+              '/world?scene=${paths.firstOrNull?.scene ?? 'ocean'}',
+            ),
             icon: const Icon(Icons.public_rounded),
           ),
           const SizedBox(width: 4),

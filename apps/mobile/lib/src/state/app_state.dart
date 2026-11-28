@@ -477,7 +477,11 @@ class AppController extends Notifier<AppState> {
       ],
       profileId: profile.id,
       day: day,
-      open: (l) => statuses[l.id] != LessonStatus.locked && !needsPurchase(l),
+      // Never a lesson finished today: "draw it again" means another day.
+      open: (l) =>
+          statuses[l.id] != LessonStatus.locked &&
+          !needsPurchase(l) &&
+          !_doneOn(l.id, day),
       done: {
         for (final e in statuses.entries)
           if (e.value == LessonStatus.done) e.key,
@@ -494,6 +498,11 @@ class AppController extends Notifier<AppState> {
           mode: InsertMode.insertOrIgnore,
         );
     state = state.copyWith(quests: await _db.loadQuests(profile.id));
+  }
+
+  bool _doneOn(String lessonId, String day) {
+    final at = state.progress[lessonId]?.completedAt;
+    return at != null && dateKey(at) == day;
   }
 
   /// After a drawing is saved: the completion check of today's task, then

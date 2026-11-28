@@ -199,14 +199,17 @@ class _LessonPlayerState extends ConsumerState<LessonPlayerScreen>
               onPressed: _openTrace,
               icon: const Icon(Icons.center_focus_strong_rounded),
             ),
-            IconButton(
-              key: const Key('player-sound'),
-              tooltip: soundOn ? l10n.playerSoundOn : l10n.playerSoundOff,
-              onPressed: _toggleSound,
-              icon: Icon(
-                soundOn ? Icons.volume_up_rounded : Icons.volume_off_rounded,
+            // Only where there is narration to hear (recordings are added
+            // per lesson and language).
+            if (lesson.steps.any((s) => s.audio[context.lang] != null))
+              IconButton(
+                key: const Key('player-sound'),
+                tooltip: soundOn ? l10n.playerSoundOn : l10n.playerSoundOff,
+                onPressed: _toggleSound,
+                icon: Icon(
+                  soundOn ? Icons.volume_up_rounded : Icons.volume_off_rounded,
+                ),
               ),
-            ),
             const SizedBox(width: 8),
           ],
         ),
@@ -248,6 +251,9 @@ class _LessonPlayerState extends ConsumerState<LessonPlayerScreen>
                               style: LessonPaintStyle(
                                 activeColor: HayaloColors.deepSea,
                                 mirrored: mirrored,
+                                // The drawing fills the card, not a corner
+                                // of the paper.
+                                fitToLines: true,
                               ),
                             ),
                             child: const SizedBox.expand(),

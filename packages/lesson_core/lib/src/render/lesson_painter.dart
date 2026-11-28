@@ -52,6 +52,7 @@ class LessonPaintStyle {
     this.guideColor = const Color(0xFFD6DEE8),
     this.widthScale = 1,
     this.mirrored = false,
+    this.fitToLines = false,
   });
 
   final Color pastColor;
@@ -67,6 +68,11 @@ class LessonPaintStyle {
   /// the drawing hand does not cover or smudge earlier lines.
   final bool mirrored;
 
+  /// Show only the part of the canvas the lesson's lines use (with a margin),
+  /// so a small drawing fills the space; otherwise the whole 1000×1000
+  /// canvas, as on paper (trace mode).
+  final bool fitToLines;
+
   @override
   bool operator ==(Object other) =>
       other is LessonPaintStyle &&
@@ -74,18 +80,26 @@ class LessonPaintStyle {
       other.activeColor == activeColor &&
       other.guideColor == guideColor &&
       other.widthScale == widthScale &&
-      other.mirrored == mirrored;
+      other.mirrored == mirrored &&
+      other.fitToLines == fitToLines;
 
   @override
-  int get hashCode =>
-      Object.hash(pastColor, activeColor, guideColor, widthScale, mirrored);
+  int get hashCode => Object.hash(
+    pastColor,
+    activeColor,
+    guideColor,
+    widthScale,
+    mirrored,
+    fitToLines,
+  );
 }
 
 /// Opacity of guide strokes drawn while their own step is active.
 const double _activeGuideOpacity = 0.55;
 
-/// Paints a lesson at a given [frame], fitting the 1000×1000 canvas into the
-/// center of the available size.
+/// Paints a lesson at a given [frame], fitting the 1000×1000 canvas (or only
+/// its lines, [LessonPaintStyle.fitToLines]) into the center of the
+/// available size.
 class LessonPainter extends CustomPainter {
   LessonPainter({
     required this.geometry,
@@ -97,14 +111,39 @@ class LessonPainter extends CustomPainter {
   final LessonFrame frame;
   final LessonPaintStyle style;
 
+  /// The part of the canvas to show (see [LessonPaintStyle.fitToLines]).
+  Rect _viewport() {
+    const full = Rect.fromLTWH(0, 0, kCanvasSize, kCanvasSize);
+    if (!style.fitToLines) return full;
+    Rect? lines;
+    for (final step in geometry.steps) {
+      for (final g in step.strokes) {
+        final b = g.path.getBounds().inflate(g.stroke.width / 2);
+        lines = lines == null ? b : lines.expandToInclude(b);
+      }
+    }
+    if (lines == null || lines.isEmpty) return full;
+    final margin = math.max(lines.width, lines.height) * 0.08;
+    return lines.inflate(margin).intersect(full);
+  }
+
   @override
   void paint(Canvas canvas, Size size) {
-    final scale = math.min(size.width, size.height) / kCanvasSize;
-    if (scale <= 0 || geometry.steps.isEmpty) return;
+    var view = _viewport();
+    if (style.mirrored) {
+      view = Rect.fromLTRB(
+        kCanvasSize - view.right,
+        view.top,
+        kCanvasSize - view.left,
+        view.bottom,
+      );
+    }
+    final scale = math.min(size.width / view.width, size.height / view.height);
+    if (scale <= 0 || !scale.isFinite || geometry.steps.isEmpty) return;
     canvas.save();
     canvas.translate(
-      (size.width - kCanvasSize * scale) / 2,
-      (size.height - kCanvasSize * scale) / 2,
+      size.width / 2 - view.center.dx * scale,
+      size.height / 2 - view.center.dy * scale,
     );
     canvas.scale(scale);
     if (style.mirrored) {

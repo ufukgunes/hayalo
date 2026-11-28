@@ -83,7 +83,13 @@ class _ParentGateDialogState extends State<_ParentGateDialog> {
   void _ask() {
     _a = 12 + widget.random.nextInt(8); // 12–19
     _b = 3 + widget.random.nextInt(7); // 3–9
-    final number = 100 + widget.random.nextInt(900);
+    // 200–999 with no zero digit: "dört yüz yetmiş sekiz", never an easy
+    // "yüz altı".
+    final number =
+        (2 + widget.random.nextInt(8)) * 100 +
+        (2 + widget.random.nextInt(8)) * 10 +
+        1 +
+        widget.random.nextInt(9);
     _number =
         widget.random.nextBool() && numberInWords(context.l10n, number) != null
         ? number
