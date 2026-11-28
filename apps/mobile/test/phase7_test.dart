@@ -1,6 +1,10 @@
 import 'dart:async';
+import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:kalemo/l10n/app_localizations.dart';
+import 'package:kalemo/src/ui/parent_screen.dart';
+import 'package:lesson_core/lesson_core.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'support.dart';
@@ -78,5 +82,23 @@ void main() {
       expect(find.text('Video hazırlanamadı.'), findsOneWidget);
       expect(app.shared, isEmpty);
     });
+  });
+
+  test('every skill of every lesson has a name in every language', () {
+    for (final dir in Directory('../../content/lessons').listSync()) {
+      for (final lesson
+          in (dir as Directory).listSync().whereType<Directory>()) {
+        final parsed = decodeLesson(
+          File('${lesson.path}/lesson.json').readAsStringSync(),
+        ).value!;
+        expect(kSkills, containsAll(parsed.skills), reason: parsed.id);
+      }
+    }
+    for (final locale in AppLocalizations.supportedLocales) {
+      final l10n = lookupAppLocalizations(locale);
+      for (final id in kSkills) {
+        expect(skillName(l10n, id), isNot(id), reason: '$id in $locale');
+      }
+    }
   });
 }

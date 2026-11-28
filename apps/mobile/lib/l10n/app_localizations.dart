@@ -943,6 +943,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The video could not be made.'**
   String get clipFailed;
+
+  /// No description provided for @skillSquare.
+  ///
+  /// In en, this message translates to:
+  /// **'Squares'**
+  String get skillSquare;
+
+  /// No description provided for @skillArc.
+  ///
+  /// In en, this message translates to:
+  /// **'Arcs'**
+  String get skillArc;
+
+  /// No description provided for @skillWavyLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Wavy lines'**
+  String get skillWavyLine;
+
+  /// No description provided for @skillZigzag.
+  ///
+  /// In en, this message translates to:
+  /// **'Zigzags'**
+  String get skillZigzag;
+
+  /// No description provided for @skillSpiral.
+  ///
+  /// In en, this message translates to:
+  /// **'Spirals'**
+  String get skillSpiral;
+
+  /// No description provided for @skillStar.
+  ///
+  /// In en, this message translates to:
+  /// **'Stars'**
+  String get skillStar;
 }
 
 class _AppLocalizationsDelegate

@@ -460,4 +460,22 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get clipFailed => 'Video hazırlanamadı.';
+
+  @override
+  String get skillSquare => 'Kareler';
+
+  @override
+  String get skillArc => 'Yaylar';
+
+  @override
+  String get skillWavyLine => 'Dalgalı çizgiler';
+
+  @override
+  String get skillZigzag => 'Zikzaklar';
+
+  @override
+  String get skillSpiral => 'Sarmallar';
+
+  @override
+  String get skillStar => 'Yıldızlar';
 }

@@ -461,4 +461,22 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get clipFailed => 'The video could not be made.';
+
+  @override
+  String get skillSquare => 'Squares';
+
+  @override
+  String get skillArc => 'Arcs';
+
+  @override
+  String get skillWavyLine => 'Wavy lines';
+
+  @override
+  String get skillZigzag => 'Zigzags';
+
+  @override
+  String get skillSpiral => 'Spirals';
+
+  @override
+  String get skillStar => 'Stars';
 }

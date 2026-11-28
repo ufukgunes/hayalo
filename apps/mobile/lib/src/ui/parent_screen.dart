@@ -246,13 +246,20 @@ class _ParentScreenState extends ConsumerState<ParentScreen> {
   }
 }
 
-/// Display name of a lesson skill id; unknown ids are shown as they are.
+/// Display name of a lesson skill id (`kSkills`). An unknown id (content
+/// newer than the app) is shown as it is rather than hidden.
 String skillName(AppLocalizations l10n, String id) => switch (id) {
+  'circle' => l10n.skillCircle,
   'oval' => l10n.skillOval,
   'triangle' => l10n.skillTriangle,
-  'circle' => l10n.skillCircle,
+  'square' => l10n.skillSquare,
   'line' => l10n.skillLine,
   'curve' => l10n.skillCurve,
+  'arc' => l10n.skillArc,
+  'wavy_line' => l10n.skillWavyLine,
+  'zigzag' => l10n.skillZigzag,
+  'spiral' => l10n.skillSpiral,
+  'star' => l10n.skillStar,
   'pattern' => l10n.skillPattern,
   'symmetry' => l10n.skillSymmetry,
   _ => id,

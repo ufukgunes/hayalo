@@ -200,5 +200,11 @@
   "@shareText": {
     "description": "Text sent along with a shared video, from the parent's side."
   },
-  "clipFailed": "The video could not be made."
+  "clipFailed": "The video could not be made.",
+  "skillSquare": "Squares",
+  "skillArc": "Arcs",
+  "skillWavyLine": "Wavy lines",
+  "skillZigzag": "Zigzags",
+  "skillSpiral": "Spirals",
+  "skillStar": "Stars"
 }

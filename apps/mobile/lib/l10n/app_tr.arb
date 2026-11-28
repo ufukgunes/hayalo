@@ -140,5 +140,11 @@
   "clipMaking": "Video hazırlanıyor…",
   "clipTagline": "Çiz, canlansın.",
   "shareText": "Kâğıda çizildi, Kalemo ile canlandı.",
-  "clipFailed": "Video hazırlanamadı."
+  "clipFailed": "Video hazırlanamadı.",
+  "skillSquare": "Kareler",
+  "skillArc": "Yaylar",
+  "skillWavyLine": "Dalgalı çizgiler",
+  "skillZigzag": "Zikzaklar",
+  "skillSpiral": "Sarmallar",
+  "skillStar": "Yıldızlar"
 }

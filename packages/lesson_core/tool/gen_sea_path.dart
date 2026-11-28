@@ -84,7 +84,7 @@ final List<LessonDraft> drafts = [
     difficulty: 1,
     titleTr: 'Deniz Kabuğu',
     titleEn: 'Seashell',
-    skills: ['lines', 'arc', 'pattern'],
+    skills: ['line', 'arc', 'pattern'],
     preset: AnimPreset.wiggle,
     steps: (s) {
       // Five bumps along the top arc, from 195 to 345 degrees.
@@ -341,7 +341,7 @@ final List<LessonDraft> drafts = [
     difficulty: 2,
     titleTr: 'Yengeç',
     titleEn: 'Crab',
-    skills: ['oval', 'lines', 'symmetry'],
+    skills: ['oval', 'line', 'symmetry'],
     preset: AnimPreset.walk,
     regions: [
       region(
@@ -478,7 +478,7 @@ final List<LessonDraft> drafts = [
     difficulty: 3,
     titleTr: 'Ahtapot',
     titleEn: 'Octopus',
-    skills: ['oval', 'wavy_line', 'curl'],
+    skills: ['oval', 'wavy_line', 'spiral'],
     preset: AnimPreset.wiggle,
     regions: [
       region(
@@ -589,7 +589,7 @@ final List<LessonDraft> drafts = [
     difficulty: 3,
     titleTr: 'Deniz Kaplumbağası',
     titleEn: 'Sea Turtle',
-    skills: ['oval', 'hexagon', 'symmetry'],
+    skills: ['oval', 'pattern', 'symmetry'],
     preset: AnimPreset.swim,
     regions: [
       region(
@@ -719,7 +719,7 @@ final List<LessonDraft> drafts = [
     difficulty: 3,
     titleTr: 'Balina',
     titleEn: 'Whale',
-    skills: ['curve', 'arc', 'lines'],
+    skills: ['curve', 'arc', 'line'],
     preset: AnimPreset.swim,
     regions: [
       region(
@@ -867,7 +867,7 @@ final List<LessonDraft> drafts = [
     difficulty: 3,
     titleTr: 'Yelkenli',
     titleEn: 'Sailboat',
-    skills: ['triangle', 'trapezoid', 'wavy_line'],
+    skills: ['triangle', 'line', 'wavy_line'],
     preset: AnimPreset.wiggle,
     amplitude: 0.06,
     steps: (s) {
@@ -1126,7 +1126,7 @@ final List<LessonDraft> drafts = [
     difficulty: 4,
     titleTr: 'Yunus',
     titleEn: 'Dolphin',
-    skills: ['curve', 'triangle', 'lines'],
+    skills: ['curve', 'triangle', 'line'],
     preset: AnimPreset.swim,
     regions: [
       region(
@@ -1270,7 +1270,7 @@ final List<LessonDraft> drafts = [
     difficulty: 4,
     titleTr: 'Denizatı',
     titleEn: 'Seahorse',
-    skills: ['s_curve', 'spiral', 'pattern'],
+    skills: ['curve', 'spiral', 'pattern'],
     preset: AnimPreset.fly,
     regions: [
       region(
