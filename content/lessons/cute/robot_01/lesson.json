@@ -34,6 +34,10 @@
         "ko": "종이 가운데에 위에서 아래로 연하게 선을 그어요.",
         "pl": "Narysuj lekko linię z góry na dół przez środek kartki."
       },
+      "audio": {
+        "tr": "audio/tr/s1.mp3",
+        "en": "audio/en/s1.mp3"
+      },
       "strokes": [
         {
           "points": [
@@ -58,6 +62,10 @@
         "ja": "上に四角い頭をかこう。",
         "ko": "위에 네모난 머리를 그려요.",
         "pl": "Narysuj u góry kwadratową głowę."
+      },
+      "audio": {
+        "tr": "audio/tr/s2.mp3",
+        "en": "audio/en/s2.mp3"
       },
       "strokes": [
         {
@@ -85,6 +93,10 @@
         "ja": "頭の上に、先がまるいアンテナをつけよう。",
         "ko": "머리 위에 끝이 둥근 안테나를 붙여요.",
         "pl": "Dodaj na głowie antenkę z okrągłym końcem."
+      },
+      "audio": {
+        "tr": "audio/tr/s3.mp3",
+        "en": "audio/en/s3.mp3"
       },
       "strokes": [
         {
@@ -153,6 +165,10 @@
         "ko": "짧은 목과 커다란 네모 몸을 그려요.",
         "pl": "Narysuj krótką szyję i duży kwadratowy korpus."
       },
+      "audio": {
+        "tr": "audio/tr/s4.mp3",
+        "en": "audio/en/s4.mp3"
+      },
       "strokes": [
         {
           "points": [
@@ -195,6 +211,10 @@
         "ja": "顔をかこう。まるい目を2つと、四角い口。",
         "ko": "얼굴을 그려요. 동그란 눈 두 개와 네모난 입.",
         "pl": "Narysuj twarz: dwoje okrągłych oczu i kwadratowe usta."
+      },
+      "audio": {
+        "tr": "audio/tr/s5.mp3",
+        "en": "audio/en/s5.mp3"
       },
       "strokes": [
         {
@@ -325,6 +345,10 @@
         "ko": "양쪽에 동그란 손이 달린 팔을 그려요.",
         "pl": "Narysuj po bokach ręce z okrągłymi dłońmi."
       },
+      "audio": {
+        "tr": "audio/tr/s6.mp3",
+        "en": "audio/en/s6.mp3"
+      },
       "strokes": [
         {
           "points": [
@@ -447,6 +471,10 @@
         "ko": "아래에 다리 두 개와 발을 그려요.",
         "pl": "Narysuj pod spodem dwie nogi i stopy."
       },
+      "audio": {
+        "tr": "audio/tr/s7.mp3",
+        "en": "audio/en/s7.mp3"
+      },
       "strokes": [
         {
           "points": [
@@ -504,6 +532,10 @@
         "ja": "からだにボタンを2つと、画面をかこう。",
         "ko": "몸에 버튼 두 개와 화면을 그려요.",
         "pl": "Narysuj na korpusie dwa przyciski i ekran."
+      },
+      "audio": {
+        "tr": "audio/tr/s8.mp3",
+        "en": "audio/en/s8.mp3"
       },
       "strokes": [
         {
@@ -619,6 +651,10 @@
         "ko": "도움선을 지우개로 살살 지워요.",
         "pl": "Delikatnie zetrzyj linię pomocniczą."
       },
+      "audio": {
+        "tr": "audio/tr/s9.mp3",
+        "en": "audio/en/s9.mp3"
+      },
       "strokes": [],
       "durationMs": 1500
     },
@@ -634,6 +670,10 @@
         "ja": "きみのばん！ロボットにライトやねじをつけよう。",
         "ko": "이제 네 차례! 로봇에 불빛과 나사를 붙여요.",
         "pl": "Teraz ty! Dodaj robotowi światełka i śrubki."
+      },
+      "audio": {
+        "tr": "audio/tr/s10.mp3",
+        "en": "audio/en/s10.mp3"
       },
       "strokes": [],
       "durationMs": 3000

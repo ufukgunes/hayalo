@@ -22,6 +22,9 @@
         "tr": "Hafifçe büyük bir daire çiz. Simit bu dairenin içine sığacak.",
         "en": "Lightly draw a big circle. The simit will fit inside it."
       },
+      "audio": {
+        "tr": "audio/tr/s1.mp3"
+      },
       "strokes": [
         {
           "points": [
@@ -76,6 +79,9 @@
         "tr": "Büyük, yuvarlak bir halka çiz.",
         "en": "Draw a big round ring."
       },
+      "audio": {
+        "tr": "audio/tr/s2.mp3"
+      },
       "strokes": [
         {
           "points": [
@@ -129,6 +135,9 @@
         "tr": "Ortasına küçük bir delik çiz.",
         "en": "Draw a small hole in the middle."
       },
+      "audio": {
+        "tr": "audio/tr/s3.mp3"
+      },
       "strokes": [
         {
           "points": [
@@ -181,6 +190,9 @@
       "instruction": {
         "tr": "Halkanın üstüne burgu gibi eğik çizgiler çiz.",
         "en": "Draw slanted lines around the ring, like a twist."
+      },
+      "audio": {
+        "tr": "audio/tr/s4.mp3"
       },
       "strokes": [
         {
@@ -287,6 +299,9 @@
       "instruction": {
         "tr": "Her yerine minik susamlar serp.",
         "en": "Sprinkle tiny sesame seeds all over it."
+      },
+      "audio": {
+        "tr": "audio/tr/s5.mp3"
       },
       "strokes": [
         {
@@ -987,6 +1002,9 @@
         "tr": "Yardımcı çizgiyi silgiyle hafifçe sil.",
         "en": "Gently erase the helper line."
       },
+      "audio": {
+        "tr": "audio/tr/s6.mp3"
+      },
       "strokes": [],
       "durationMs": 1500
     },
@@ -996,6 +1014,9 @@
       "instruction": {
         "tr": "Şimdi sıra sende! Simidinin yanına bir bardak çay çiz.",
         "en": "Your turn! Draw a glass of tea next to your simit."
+      },
+      "audio": {
+        "tr": "audio/tr/s7.mp3"
       },
       "strokes": [],
       "durationMs": 3000

@@ -34,6 +34,10 @@
         "ko": "아래쪽에 연하게 선을 그어요. 여기에 철로가 있어요.",
         "pl": "Narysuj lekko linię przy dole kartki: tu biegną tory."
       },
+      "audio": {
+        "tr": "audio/tr/s1.mp3",
+        "en": "audio/en/s1.mp3"
+      },
       "strokes": [
         {
           "points": [
@@ -58,6 +62,10 @@
         "ja": "左に長い四角をかこう。これがきゃくしゃ。",
         "ko": "왼쪽에 긴 네모를 그려요. 객차예요.",
         "pl": "Narysuj po lewej długi prostokąt: wagon."
+      },
+      "audio": {
+        "tr": "audio/tr/s2.mp3",
+        "en": "audio/en/s2.mp3"
       },
       "strokes": [
         {
@@ -85,6 +93,10 @@
         "ja": "まんなかに、上にひろいやねのある、たての長い四角をかこう。",
         "ko": "가운데에 넓은 지붕이 있는 높은 네모를 그려요.",
         "pl": "Narysuj na środku wysoki prostokąt z szerokim dachem."
+      },
+      "audio": {
+        "tr": "audio/tr/s3.mp3",
+        "en": "audio/en/s3.mp3"
       },
       "strokes": [
         {
@@ -120,6 +132,10 @@
         "ja": "その右に、前がまるいきかんしゃをかこう。",
         "ko": "그 오른쪽에 앞이 둥근 기관차를 그려요.",
         "pl": "Narysuj po prawej lokomotywę z okrągłym przodem."
+      },
+      "audio": {
+        "tr": "audio/tr/s4.mp3",
+        "en": "audio/en/s4.mp3"
       },
       "strokes": [
         {
@@ -165,6 +181,10 @@
         "ko": "기관차 위에 굴뚝을 그려요.",
         "pl": "Narysuj komin na lokomotywie."
       },
+      "audio": {
+        "tr": "audio/tr/s5.mp3",
+        "en": "audio/en/s5.mp3"
+      },
       "strokes": [
         {
           "points": [
@@ -199,6 +219,10 @@
         "ko": "운전실에 네모난 창문을 그려요.",
         "pl": "Narysuj kwadratowe okienko w kabinie."
       },
+      "audio": {
+        "tr": "audio/tr/s6.mp3",
+        "en": "audio/en/s6.mp3"
+      },
       "strokes": [
         {
           "points": [
@@ -225,6 +249,10 @@
         "ja": "下に、まるいしゃりんをかこう。",
         "ko": "아래에 동그란 바퀴를 그려요.",
         "pl": "Narysuj pod spodem okrągłe koła."
+      },
+      "audio": {
+        "tr": "audio/tr/s7.mp3",
+        "en": "audio/en/s7.mp3"
       },
       "strokes": [
         {
@@ -457,6 +485,10 @@
         "ko": "객차와 기관차를 짧은 선으로 이어요.",
         "pl": "Połącz wagon z lokomotywą krótką linią."
       },
+      "audio": {
+        "tr": "audio/tr/s8.mp3",
+        "en": "audio/en/s8.mp3"
+      },
       "strokes": [
         {
           "points": [
@@ -480,6 +512,10 @@
         "ja": "えんとつから出るけむりを2つかこう。",
         "ko": "굴뚝에서 나오는 연기 두 뭉치를 그려요.",
         "pl": "Narysuj dwa obłoczki dymu z komina."
+      },
+      "audio": {
+        "tr": "audio/tr/s9.mp3",
+        "en": "audio/en/s9.mp3"
       },
       "strokes": [
         {
@@ -584,6 +620,10 @@
         "ko": "도움선을 지우개로 살살 지워요.",
         "pl": "Delikatnie zetrzyj linię pomocniczą."
       },
+      "audio": {
+        "tr": "audio/tr/s10.mp3",
+        "en": "audio/en/s10.mp3"
+      },
       "strokes": [],
       "durationMs": 1500
     },
@@ -599,6 +639,10 @@
         "ja": "きみのばん！きゃくしゃにのる人やおもちゃをかこう。",
         "ko": "이제 네 차례! 객차에 승객이나 장난감을 그려요.",
         "pl": "Teraz ty! Narysuj w wagonie pasażerów albo zabawki."
+      },
+      "audio": {
+        "tr": "audio/tr/s11.mp3",
+        "en": "audio/en/s11.mp3"
       },
       "strokes": [],
       "durationMs": 3000

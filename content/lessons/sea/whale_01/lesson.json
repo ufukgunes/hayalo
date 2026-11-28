@@ -34,6 +34,10 @@
         "ko": "종이 가운데에 가로로 연하게 선을 그어요.",
         "pl": "Narysuj lekko poziomą linię przez środek kartki."
       },
+      "audio": {
+        "tr": "audio/tr/s1.mp3",
+        "en": "audio/en/s1.mp3"
+      },
       "strokes": [
         {
           "points": [
@@ -58,6 +62,10 @@
         "ja": "前がまるくて、うしろが細い、とても大きなからだをかこう。",
         "ko": "앞은 둥글고 뒤는 가는 아주 큰 몸을 그려요.",
         "pl": "Narysuj ogromne ciało, okrągłe z przodu i cienkie z tyłu."
+      },
+      "audio": {
+        "tr": "audio/tr/s2.mp3",
+        "en": "audio/en/s2.mp3"
       },
       "strokes": [
         {
@@ -132,6 +140,10 @@
         "ko": "뒤에 끝이 두 갈래인 큰 꼬리를 그려요.",
         "pl": "Narysuj z tyłu duży ogon z dwoma końcami."
       },
+      "audio": {
+        "tr": "audio/tr/s3.mp3",
+        "en": "audio/en/s3.mp3"
+      },
       "strokes": [
         {
           "points": [
@@ -184,6 +196,10 @@
         "ja": "目と、長いにっこり口をかこう。",
         "ko": "눈과 길게 웃는 입을 그려요.",
         "pl": "Narysuj oko i długą uśmiechniętą buzię."
+      },
+      "audio": {
+        "tr": "audio/tr/s4.mp3",
+        "en": "audio/en/s4.mp3"
       },
       "strokes": [
         {
@@ -261,6 +277,10 @@
         "ko": "배에 긴 선 두 개를 그려요.",
         "pl": "Narysuj dwie długie linie na brzuchu."
       },
+      "audio": {
+        "tr": "audio/tr/s5.mp3",
+        "en": "audio/en/s5.mp3"
+      },
       "strokes": [
         {
           "points": [
@@ -310,6 +330,10 @@
         "ja": "頭のてっぺんから、しおふきの水をかこう。",
         "ko": "머리 꼭대기에서 뿜어 나오는 물줄기를 그려요.",
         "pl": "Narysuj fontannę wody tryskającą z czubka głowy."
+      },
+      "audio": {
+        "tr": "audio/tr/s6.mp3",
+        "en": "audio/en/s6.mp3"
       },
       "strokes": [
         {
@@ -389,6 +413,10 @@
         "ko": "도움선을 지우개로 살살 지워요.",
         "pl": "Delikatnie zetrzyj linię pomocniczą."
       },
+      "audio": {
+        "tr": "audio/tr/s7.mp3",
+        "en": "audio/en/s7.mp3"
+      },
       "strokes": [],
       "durationMs": 1500
     },
@@ -404,6 +432,10 @@
         "ja": "きみのばん！クジラのまわりにあわやなみをかこう。",
         "ko": "이제 네 차례! 고래 주위에 방울과 물결을 그려요.",
         "pl": "Teraz ty! Narysuj bąbelki i fale wokół wieloryba."
+      },
+      "audio": {
+        "tr": "audio/tr/s8.mp3",
+        "en": "audio/en/s8.mp3"
       },
       "strokes": [],
       "durationMs": 3000

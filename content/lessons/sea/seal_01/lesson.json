@@ -34,6 +34,10 @@
         "ko": "옆으로 누운 긴 타원을 연하게 그려요. 물범의 몸이 그 안에 들어가요.",
         "pl": "Narysuj lekko długi, leżący owal. Ciało foki zmieści się w środku."
       },
+      "audio": {
+        "tr": "audio/tr/s1.mp3",
+        "en": "audio/en/s1.mp3"
+      },
       "strokes": [
         {
           "points": [
@@ -94,6 +98,10 @@
         "ko": "타원의 왼쪽 위에 둥근 머리를 그려요.",
         "pl": "Narysuj okrągłą głowę w lewym górnym rogu owalu."
       },
+      "audio": {
+        "tr": "audio/tr/s2.mp3",
+        "en": "audio/en/s2.mp3"
+      },
       "strokes": [
         {
           "points": [
@@ -152,6 +160,10 @@
         "ja": "右へのびるせなか、それからまるいおなかをかこう。",
         "ko": "오른쪽으로 길게 뻗은 등을 그리고, 둥근 배를 그려요.",
         "pl": "Narysuj grzbiet ciągnący się w prawo, a potem okrągły brzuch."
+      },
+      "audio": {
+        "tr": "audio/tr/s3.mp3",
+        "en": "audio/en/s3.mp3"
       },
       "strokes": [
         {
@@ -228,6 +240,10 @@
         "ko": "뒤에 끝이 두 갈래인 꼬리지느러미를 그려요.",
         "pl": "Narysuj z tyłu płetwę ogonową z dwoma końcami."
       },
+      "audio": {
+        "tr": "audio/tr/s4.mp3",
+        "en": "audio/en/s4.mp3"
+      },
       "strokes": [
         {
           "points": [
@@ -281,6 +297,10 @@
         "ko": "배 아래에 작은 앞지느러미를 그려요.",
         "pl": "Narysuj małą przednią płetwę pod brzuchem."
       },
+      "audio": {
+        "tr": "audio/tr/s5.mp3",
+        "en": "audio/en/s5.mp3"
+      },
       "strokes": [
         {
           "points": [
@@ -318,6 +338,10 @@
         "ja": "顔をかこう。目を2つ、小さな鼻、それにひげ。",
         "ko": "얼굴을 그려요. 눈 두 개, 작은 코, 수염.",
         "pl": "Narysuj pyszczek: dwoje oczu, mały nosek i wąsy."
+      },
+      "audio": {
+        "tr": "audio/tr/s6.mp3",
+        "en": "audio/en/s6.mp3"
       },
       "strokes": [
         {
@@ -496,6 +520,10 @@
         "ko": "코 위에서 균형을 잡는 공을 그려요.",
         "pl": "Narysuj piłkę balansującą na nosie."
       },
+      "audio": {
+        "tr": "audio/tr/s7.mp3",
+        "en": "audio/en/s7.mp3"
+      },
       "strokes": [
         {
           "points": [
@@ -590,6 +618,10 @@
         "ko": "도움선을 지우개로 살살 지워요.",
         "pl": "Delikatnie zetrzyj linię pomocniczą."
       },
+      "audio": {
+        "tr": "audio/tr/s8.mp3",
+        "en": "audio/en/s8.mp3"
+      },
       "strokes": [],
       "durationMs": 1500
     },
@@ -605,6 +637,10 @@
         "ja": "きみのばん！ボールにカラフルなしまを、アザラシにもようをつけよう。",
         "ko": "이제 네 차례! 공에는 알록달록 줄무늬를, 물범에는 점무늬를 그려요.",
         "pl": "Teraz ty! Daj piłce kolorowe paski, a foce kilka plamek."
+      },
+      "audio": {
+        "tr": "audio/tr/s9.mp3",
+        "en": "audio/en/s9.mp3"
       },
       "strokes": [],
       "durationMs": 3000

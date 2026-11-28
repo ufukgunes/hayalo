@@ -34,6 +34,10 @@
         "ko": "종이 가운데에 가로로 연하게 선을 그어요.",
         "pl": "Narysuj lekko poziomą linię przez środek kartki."
       },
+      "audio": {
+        "tr": "audio/tr/s1.mp3",
+        "en": "audio/en/s1.mp3"
+      },
       "strokes": [
         {
           "points": [
@@ -58,6 +62,10 @@
         "ja": "線の上に、まるくてふっくらしたからだをかこう。",
         "ko": "선 위에 둥글고 통통한 몸을 그려요.",
         "pl": "Narysuj na linii pulchny okrągły brzuszek czajniczka."
+      },
+      "audio": {
+        "tr": "audio/tr/s2.mp3",
+        "en": "audio/en/s2.mp3"
       },
       "strokes": [
         {
@@ -117,6 +125,10 @@
         "ja": "上に、まるいつまみのあるふたをかこう。",
         "ko": "위에 동그란 손잡이가 달린 뚜껑을 그려요.",
         "pl": "Narysuj na górze pokrywkę z okrągłą gałką."
+      },
+      "audio": {
+        "tr": "audio/tr/s3.mp3",
+        "en": "audio/en/s3.mp3"
       },
       "strokes": [
         {
@@ -202,6 +214,10 @@
         "ko": "오른쪽에 위로 휜 주둥이를 그려요.",
         "pl": "Narysuj po prawej dzióbek wygięty do góry."
       },
+      "audio": {
+        "tr": "audio/tr/s4.mp3",
+        "en": "audio/en/s4.mp3"
+      },
       "strokes": [
         {
           "points": [
@@ -260,6 +276,10 @@
         "ko": "왼쪽에 손잡이를 그려요.",
         "pl": "Narysuj uchwyt po lewej."
       },
+      "audio": {
+        "tr": "audio/tr/s5.mp3",
+        "en": "audio/en/s5.mp3"
+      },
       "strokes": [
         {
           "points": [
@@ -302,6 +322,10 @@
         "ja": "からだににっこり顔をかこう。",
         "ko": "몸에 웃는 얼굴을 그려요.",
         "pl": "Narysuj na brzuszku uśmiechniętą buzię."
+      },
+      "audio": {
+        "tr": "audio/tr/s6.mp3",
+        "en": "audio/en/s6.mp3"
       },
       "strokes": [
         {
@@ -427,6 +451,10 @@
         "ko": "도움선을 지우개로 살살 지워요.",
         "pl": "Delikatnie zetrzyj linię pomocniczą."
       },
+      "audio": {
+        "tr": "audio/tr/s7.mp3",
+        "en": "audio/en/s7.mp3"
+      },
       "strokes": [],
       "durationMs": 1500
     },
@@ -442,6 +470,10 @@
         "ja": "きみのばん！ティーポットを花でかざろう。",
         "ko": "이제 네 차례! 찻주전자를 꽃으로 꾸며요.",
         "pl": "Teraz ty! Ozdób czajniczek kwiatami."
+      },
+      "audio": {
+        "tr": "audio/tr/s8.mp3",
+        "en": "audio/en/s8.mp3"
       },
       "strokes": [],
       "durationMs": 3000

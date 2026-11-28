@@ -34,6 +34,10 @@
         "ko": "물결 모양 선을 연하게 그려요. 애벌레가 그 위에 앉아요.",
         "pl": "Narysuj lekko falistą linię. Gąsienica na niej usiądzie."
       },
+      "audio": {
+        "tr": "audio/tr/s1.mp3",
+        "en": "audio/en/s1.mp3"
+      },
       "strokes": [
         {
           "points": [
@@ -73,6 +77,10 @@
         "ja": "右のはしに大きなまるをかこう。これが頭。",
         "ko": "오른쪽 끝에 커다란 동그라미를 그려요. 머리예요.",
         "pl": "Narysuj duże koło na prawym końcu: głowę."
+      },
+      "audio": {
+        "tr": "audio/tr/s2.mp3",
+        "en": "audio/en/s2.mp3"
       },
       "strokes": [
         {
@@ -132,6 +140,10 @@
         "ja": "頭のうしろに、くっついたまるを4つかこう。",
         "ko": "머리 뒤에 서로 붙은 동그라미 네 개를 그려요.",
         "pl": "Narysuj za głową cztery koła, które się stykają."
+      },
+      "audio": {
+        "tr": "audio/tr/s3.mp3",
+        "en": "audio/en/s3.mp3"
       },
       "strokes": [
         {
@@ -320,6 +332,10 @@
         "ja": "頭に目を2つと、大きなえがおをかこう。",
         "ko": "머리에 눈 두 개와 커다란 미소를 그려요.",
         "pl": "Narysuj na głowie dwoje oczu i wielki uśmiech."
+      },
+      "audio": {
+        "tr": "audio/tr/s4.mp3",
+        "en": "audio/en/s4.mp3"
       },
       "strokes": [
         {
@@ -530,6 +546,10 @@
         "ko": "머리 위에 끝이 둥근 더듬이 두 개를 붙여요.",
         "pl": "Dodaj na głowie dwa czułki z okrągłymi końcami."
       },
+      "audio": {
+        "tr": "audio/tr/s5.mp3",
+        "en": "audio/en/s5.mp3"
+      },
       "strokes": [
         {
           "points": [
@@ -666,6 +686,10 @@
         "ko": "동그라미마다 아래에 작은 다리 두 개를 그려요.",
         "pl": "Narysuj dwie nóżki pod każdym kołem."
       },
+      "audio": {
+        "tr": "audio/tr/s6.mp3",
+        "en": "audio/en/s6.mp3"
+      },
       "strokes": [
         {
           "points": [
@@ -747,6 +771,10 @@
         "ko": "도움선을 지우개로 살살 지워요.",
         "pl": "Delikatnie zetrzyj linię pomocniczą."
       },
+      "audio": {
+        "tr": "audio/tr/s7.mp3",
+        "en": "audio/en/s7.mp3"
+      },
       "strokes": [],
       "durationMs": 1500
     },
@@ -762,6 +790,10 @@
         "ja": "きみのばん！いもむしにカラフルな点やしまをつけよう。",
         "ko": "이제 네 차례! 애벌레에게 알록달록 점과 줄무늬를 그려 줘요.",
         "pl": "Teraz ty! Narysuj gąsienicy kolorowe kropki i paski."
+      },
+      "audio": {
+        "tr": "audio/tr/s8.mp3",
+        "en": "audio/en/s8.mp3"
       },
       "strokes": [],
       "durationMs": 3000

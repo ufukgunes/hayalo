@@ -7,169 +7,532 @@ Then run `dart run packages/lesson_core/tool/narration.dart link`.
 
 ## Fish (`sea.fish_01`)
 
-- [ ] `lessons/sea/fish_01/audio/en/s1.m4a`: First draw a light line across the middle. It shows how long your fish will be.
-- [ ] `lessons/sea/fish_01/audio/en/s2.m4a`: Draw a big egg shape on the line. This will be the fish's body.
-- [ ] `lessons/sea/fish_01/audio/en/s3.m4a`: Add a tail with two pointy tips on the right.
-- [ ] `lessons/sea/fish_01/audio/en/s4.m4a`: Draw the eye: a circle with a small dot inside.
-- [ ] `lessons/sea/fish_01/audio/en/s5.m4a`: Draw a smiling mouth.
-- [ ] `lessons/sea/fish_01/audio/en/s6.m4a`: Add a fin on top and one at the bottom.
-- [ ] `lessons/sea/fish_01/audio/en/s7.m4a`: Gently erase the helper line.
-- [ ] `lessons/sea/fish_01/audio/en/s8.m4a`: Draw scales on the body with curved lines.
-- [ ] `lessons/sea/fish_01/audio/en/s9.m4a`: Your turn! Decorate your fish with your own patterns: bubbles, dots, stripes...
+- [x] `lessons/sea/fish_01/audio/en/s1.m4a`: First draw a light line across the middle. It shows how long your fish will be.
+- [x] `lessons/sea/fish_01/audio/en/s2.m4a`: Draw a big egg shape on the line. This will be the fish's body.
+- [x] `lessons/sea/fish_01/audio/en/s3.m4a`: Add a tail with two pointy tips on the right.
+- [x] `lessons/sea/fish_01/audio/en/s4.m4a`: Draw the eye: a circle with a small dot inside.
+- [x] `lessons/sea/fish_01/audio/en/s5.m4a`: Draw a smiling mouth.
+- [x] `lessons/sea/fish_01/audio/en/s6.m4a`: Add a fin on top and one at the bottom.
+- [x] `lessons/sea/fish_01/audio/en/s7.m4a`: Gently erase the helper line.
+- [x] `lessons/sea/fish_01/audio/en/s8.m4a`: Draw scales on the body with curved lines.
+- [x] `lessons/sea/fish_01/audio/en/s9.m4a`: Your turn! Decorate your fish with your own patterns: bubbles, dots, stripes...
 
 ## Starfish (`sea.starfish_01`)
 
-- [ ] `lessons/sea/starfish_01/audio/en/s1.m4a`: Lightly draw a big circle. Your starfish will fit inside it.
-- [ ] `lessons/sea/starfish_01/audio/en/s2.m4a`: Draw a chubby star with five arms that touch the circle. Make the tips round.
-- [ ] `lessons/sea/starfish_01/audio/en/s3.m4a`: Draw two eyes in the middle: two small circles with a dot in each.
-- [ ] `lessons/sea/starfish_01/audio/en/s4.m4a`: Draw a smiling mouth under the eyes.
-- [ ] `lessons/sea/starfish_01/audio/en/s5.m4a`: Gently erase the helper line.
-- [ ] `lessons/sea/starfish_01/audio/en/s6.m4a`: Draw a little circle on each arm.
-- [ ] `lessons/sea/starfish_01/audio/en/s7.m4a`: Your turn! Decorate your starfish with dots and lines.
+- [x] `lessons/sea/starfish_01/audio/en/s1.m4a`: Lightly draw a big circle. Your starfish will fit inside it.
+- [x] `lessons/sea/starfish_01/audio/en/s2.m4a`: Draw a chubby star with five arms that touch the circle. Make the tips round.
+- [x] `lessons/sea/starfish_01/audio/en/s3.m4a`: Draw two eyes in the middle: two small circles with a dot in each.
+- [x] `lessons/sea/starfish_01/audio/en/s4.m4a`: Draw a smiling mouth under the eyes.
+- [x] `lessons/sea/starfish_01/audio/en/s5.m4a`: Gently erase the helper line.
+- [x] `lessons/sea/starfish_01/audio/en/s6.m4a`: Draw a little circle on each arm.
+- [x] `lessons/sea/starfish_01/audio/en/s7.m4a`: Your turn! Decorate your starfish with dots and lines.
 
 ## Seashell (`sea.shell_01`)
 
-- [ ] `lessons/sea/shell_01/audio/en/s1.m4a`: Lightly draw a line down the middle of the paper.
-- [ ] `lessons/sea/shell_01/audio/en/s2.m4a`: Draw two slanted lines that meet at the bottom, like a letter V.
-- [ ] `lessons/sea/shell_01/audio/en/s3.m4a`: Join the two tips of the V with a wavy dome over the top.
-- [ ] `lessons/sea/shell_01/audio/en/s4.m4a`: Draw lines from the bottom point up to where the waves meet.
-- [ ] `lessons/sea/shell_01/audio/en/s5.m4a`: Draw the little ears of the shell at the very bottom.
-- [ ] `lessons/sea/shell_01/audio/en/s6.m4a`: Gently erase the helper line.
-- [ ] `lessons/sea/shell_01/audio/en/s7.m4a`: Your turn! Decorate your shell with stripes and dots.
+- [x] `lessons/sea/shell_01/audio/en/s1.m4a`: Lightly draw a line down the middle of the paper.
+- [x] `lessons/sea/shell_01/audio/en/s2.m4a`: Draw two slanted lines that meet at the bottom, like a letter V.
+- [x] `lessons/sea/shell_01/audio/en/s3.m4a`: Join the two tips of the V with a wavy dome over the top.
+- [x] `lessons/sea/shell_01/audio/en/s4.m4a`: Draw lines from the bottom point up to where the waves meet.
+- [x] `lessons/sea/shell_01/audio/en/s5.m4a`: Draw the little ears of the shell at the very bottom.
+- [x] `lessons/sea/shell_01/audio/en/s6.m4a`: Gently erase the helper line.
+- [x] `lessons/sea/shell_01/audio/en/s7.m4a`: Your turn! Decorate your shell with stripes and dots.
 
 ## Jellyfish (`sea.jellyfish_01`)
 
-- [ ] `lessons/sea/jellyfish_01/audio/en/s1.m4a`: Lightly draw a line across the middle of the paper.
-- [ ] `lessons/sea/jellyfish_01/audio/en/s2.m4a`: Draw a big dome on the line, like an umbrella.
-- [ ] `lessons/sea/jellyfish_01/audio/en/s3.m4a`: Close the bottom of the dome with four little waves.
-- [ ] `lessons/sea/jellyfish_01/audio/en/s4.m4a`: Draw four long, wiggly tentacles hanging down.
-- [ ] `lessons/sea/jellyfish_01/audio/en/s5.m4a`: Draw two eyes and a smiling mouth on the dome.
-- [ ] `lessons/sea/jellyfish_01/audio/en/s6.m4a`: Gently erase the helper line.
-- [ ] `lessons/sea/jellyfish_01/audio/en/s7.m4a`: Your turn! Decorate your jellyfish with spots and bubbles.
+- [x] `lessons/sea/jellyfish_01/audio/en/s1.m4a`: Lightly draw a line across the middle of the paper.
+- [x] `lessons/sea/jellyfish_01/audio/en/s2.m4a`: Draw a big dome on the line, like an umbrella.
+- [x] `lessons/sea/jellyfish_01/audio/en/s3.m4a`: Close the bottom of the dome with four little waves.
+- [x] `lessons/sea/jellyfish_01/audio/en/s4.m4a`: Draw four long, wiggly tentacles hanging down.
+- [x] `lessons/sea/jellyfish_01/audio/en/s5.m4a`: Draw two eyes and a smiling mouth on the dome.
+- [x] `lessons/sea/jellyfish_01/audio/en/s6.m4a`: Gently erase the helper line.
+- [x] `lessons/sea/jellyfish_01/audio/en/s7.m4a`: Your turn! Decorate your jellyfish with spots and bubbles.
 
 ## Pufferfish (`sea.pufferfish_01`)
 
-- [ ] `lessons/sea/pufferfish_01/audio/en/s1.m4a`: Lightly draw a line across the middle of the paper.
-- [ ] `lessons/sea/pufferfish_01/audio/en/s2.m4a`: Draw a big round circle on the line. That's the fish's puffed-up body.
-- [ ] `lessons/sea/pufferfish_01/audio/en/s3.m4a`: Add a small tail on the right.
-- [ ] `lessons/sea/pufferfish_01/audio/en/s4.m4a`: Draw small pointy spikes around the circle.
-- [ ] `lessons/sea/pufferfish_01/audio/en/s5.m4a`: Draw a big eye and a small round mouth.
-- [ ] `lessons/sea/pufferfish_01/audio/en/s6.m4a`: Draw a little fin in the middle of the body.
-- [ ] `lessons/sea/pufferfish_01/audio/en/s7.m4a`: Gently erase the helper line.
-- [ ] `lessons/sea/pufferfish_01/audio/en/s8.m4a`: Your turn! Decorate your pufferfish with spots and stripes.
+- [x] `lessons/sea/pufferfish_01/audio/en/s1.m4a`: Lightly draw a line across the middle of the paper.
+- [x] `lessons/sea/pufferfish_01/audio/en/s2.m4a`: Draw a big round circle on the line. That's the fish's puffed-up body.
+- [x] `lessons/sea/pufferfish_01/audio/en/s3.m4a`: Add a small tail on the right.
+- [x] `lessons/sea/pufferfish_01/audio/en/s4.m4a`: Draw small pointy spikes around the circle.
+- [x] `lessons/sea/pufferfish_01/audio/en/s5.m4a`: Draw a big eye and a small round mouth.
+- [x] `lessons/sea/pufferfish_01/audio/en/s6.m4a`: Draw a little fin in the middle of the body.
+- [x] `lessons/sea/pufferfish_01/audio/en/s7.m4a`: Gently erase the helper line.
+- [x] `lessons/sea/pufferfish_01/audio/en/s8.m4a`: Your turn! Decorate your pufferfish with spots and stripes.
 
 ## Crab (`sea.crab_01`)
 
-- [ ] `lessons/sea/crab_01/audio/en/s1.m4a`: Lightly draw a line across the middle of the paper.
-- [ ] `lessons/sea/crab_01/audio/en/s2.m4a`: Draw a wide oval on the line. That's the crab's body.
-- [ ] `lessons/sea/crab_01/audio/en/s3.m4a`: Draw two short stalks on top with an eye at each end.
-- [ ] `lessons/sea/crab_01/audio/en/s4.m4a`: Draw arms on both sides with big open claws.
-- [ ] `lessons/sea/crab_01/audio/en/s5.m4a`: Draw three legs on each side.
-- [ ] `lessons/sea/crab_01/audio/en/s6.m4a`: Draw a smiling mouth on the body.
-- [ ] `lessons/sea/crab_01/audio/en/s7.m4a`: Gently erase the helper line.
-- [ ] `lessons/sea/crab_01/audio/en/s8.m4a`: Your turn! Decorate the crab's shell with dots.
+- [x] `lessons/sea/crab_01/audio/en/s1.m4a`: Lightly draw a line across the middle of the paper.
+- [x] `lessons/sea/crab_01/audio/en/s2.m4a`: Draw a wide oval on the line. That's the crab's body.
+- [x] `lessons/sea/crab_01/audio/en/s3.m4a`: Draw two short stalks on top with an eye at each end.
+- [x] `lessons/sea/crab_01/audio/en/s4.m4a`: Draw arms on both sides with big open claws.
+- [x] `lessons/sea/crab_01/audio/en/s5.m4a`: Draw three legs on each side.
+- [x] `lessons/sea/crab_01/audio/en/s6.m4a`: Draw a smiling mouth on the body.
+- [x] `lessons/sea/crab_01/audio/en/s7.m4a`: Gently erase the helper line.
+- [x] `lessons/sea/crab_01/audio/en/s8.m4a`: Your turn! Decorate the crab's shell with dots.
 
 ## Octopus (`sea.octopus_01`)
 
-- [ ] `lessons/sea/octopus_01/audio/en/s1.m4a`: Lightly draw a line across the middle of the paper.
-- [ ] `lessons/sea/octopus_01/audio/en/s2.m4a`: Draw a big round head on the line.
-- [ ] `lessons/sea/octopus_01/audio/en/s3.m4a`: Draw five wiggly arms side by side under the head.
-- [ ] `lessons/sea/octopus_01/audio/en/s4.m4a`: Draw two big eyes with a dot inside each.
-- [ ] `lessons/sea/octopus_01/audio/en/s5.m4a`: Draw a smiling mouth under the eyes.
-- [ ] `lessons/sea/octopus_01/audio/en/s6.m4a`: Gently erase the helper line.
-- [ ] `lessons/sea/octopus_01/audio/en/s7.m4a`: Draw little suckers on the arms: tiny circles.
-- [ ] `lessons/sea/octopus_01/audio/en/s8.m4a`: Your turn! Decorate your octopus with spots and patterns.
+- [x] `lessons/sea/octopus_01/audio/en/s1.m4a`: Lightly draw a line across the middle of the paper.
+- [x] `lessons/sea/octopus_01/audio/en/s2.m4a`: Draw a big round head on the line.
+- [x] `lessons/sea/octopus_01/audio/en/s3.m4a`: Draw five wiggly arms side by side under the head.
+- [x] `lessons/sea/octopus_01/audio/en/s4.m4a`: Draw two big eyes with a dot inside each.
+- [x] `lessons/sea/octopus_01/audio/en/s5.m4a`: Draw a smiling mouth under the eyes.
+- [x] `lessons/sea/octopus_01/audio/en/s6.m4a`: Gently erase the helper line.
+- [x] `lessons/sea/octopus_01/audio/en/s7.m4a`: Draw little suckers on the arms: tiny circles.
+- [x] `lessons/sea/octopus_01/audio/en/s8.m4a`: Your turn! Decorate your octopus with spots and patterns.
 
 ## Sea Turtle (`sea.turtle_01`)
 
-- [ ] `lessons/sea/turtle_01/audio/en/s1.m4a`: Lightly draw a line across the middle of the paper.
-- [ ] `lessons/sea/turtle_01/audio/en/s2.m4a`: Draw a big oval on the line. That's the turtle's shell.
-- [ ] `lessons/sea/turtle_01/audio/en/s3.m4a`: Draw a round head on the left, touching the shell.
-- [ ] `lessons/sea/turtle_01/audio/en/s4.m4a`: Draw four flippers: two big ones at the front, two small ones at the back.
-- [ ] `lessons/sea/turtle_01/audio/en/s5.m4a`: Add a tiny pointy tail at the back.
-- [ ] `lessons/sea/turtle_01/audio/en/s6.m4a`: Gently erase the helper line.
-- [ ] `lessons/sea/turtle_01/audio/en/s7.m4a`: Draw a hexagon in the middle of the shell and lines from its corners to the edge.
-- [ ] `lessons/sea/turtle_01/audio/en/s8.m4a`: Draw an eye and a little smile on the head.
-- [ ] `lessons/sea/turtle_01/audio/en/s9.m4a`: Your turn! Give each part of the shell its own pattern.
+- [x] `lessons/sea/turtle_01/audio/en/s1.m4a`: Lightly draw a line across the middle of the paper.
+- [x] `lessons/sea/turtle_01/audio/en/s2.m4a`: Draw a big oval on the line. That's the turtle's shell.
+- [x] `lessons/sea/turtle_01/audio/en/s3.m4a`: Draw a round head on the left, touching the shell.
+- [x] `lessons/sea/turtle_01/audio/en/s4.m4a`: Draw four flippers: two big ones at the front, two small ones at the back.
+- [x] `lessons/sea/turtle_01/audio/en/s5.m4a`: Add a tiny pointy tail at the back.
+- [x] `lessons/sea/turtle_01/audio/en/s6.m4a`: Gently erase the helper line.
+- [x] `lessons/sea/turtle_01/audio/en/s7.m4a`: Draw a hexagon in the middle of the shell and lines from its corners to the edge.
+- [x] `lessons/sea/turtle_01/audio/en/s8.m4a`: Draw an eye and a little smile on the head.
+- [x] `lessons/sea/turtle_01/audio/en/s9.m4a`: Your turn! Give each part of the shell its own pattern.
 
 ## Whale (`sea.whale_01`)
 
-- [ ] `lessons/sea/whale_01/audio/en/s1.m4a`: Lightly draw a line across the middle of the paper.
-- [ ] `lessons/sea/whale_01/audio/en/s2.m4a`: Draw a huge body that is round at the front and thin at the back.
-- [ ] `lessons/sea/whale_01/audio/en/s3.m4a`: Draw a big tail with two tips at the back.
-- [ ] `lessons/sea/whale_01/audio/en/s4.m4a`: Draw an eye and a long smiling mouth.
-- [ ] `lessons/sea/whale_01/audio/en/s5.m4a`: Draw two long lines on its belly.
-- [ ] `lessons/sea/whale_01/audio/en/s6.m4a`: Draw a fountain of water spraying from the top of its head.
-- [ ] `lessons/sea/whale_01/audio/en/s7.m4a`: Gently erase the helper line.
-- [ ] `lessons/sea/whale_01/audio/en/s8.m4a`: Your turn! Draw bubbles and waves around your whale.
+- [x] `lessons/sea/whale_01/audio/en/s1.m4a`: Lightly draw a line across the middle of the paper.
+- [x] `lessons/sea/whale_01/audio/en/s2.m4a`: Draw a huge body that is round at the front and thin at the back.
+- [x] `lessons/sea/whale_01/audio/en/s3.m4a`: Draw a big tail with two tips at the back.
+- [x] `lessons/sea/whale_01/audio/en/s4.m4a`: Draw an eye and a long smiling mouth.
+- [x] `lessons/sea/whale_01/audio/en/s5.m4a`: Draw two long lines on its belly.
+- [x] `lessons/sea/whale_01/audio/en/s6.m4a`: Draw a fountain of water spraying from the top of its head.
+- [x] `lessons/sea/whale_01/audio/en/s7.m4a`: Gently erase the helper line.
+- [x] `lessons/sea/whale_01/audio/en/s8.m4a`: Your turn! Draw bubbles and waves around your whale.
 
 ## Sailboat (`sea.boat_01`)
 
-- [ ] `lessons/sea/boat_01/audio/en/s1.m4a`: Lightly draw a line across the paper, a little below the middle.
-- [ ] `lessons/sea/boat_01/audio/en/s2.m4a`: Draw the boat under the line: wide at the top, narrow at the bottom.
-- [ ] `lessons/sea/boat_01/audio/en/s3.m4a`: Draw a tall straight mast up from the middle of the boat.
-- [ ] `lessons/sea/boat_01/audio/en/s4.m4a`: Draw two triangle sails, one on each side of the mast.
-- [ ] `lessons/sea/boat_01/audio/en/s5.m4a`: Draw a little flag at the top of the mast.
-- [ ] `lessons/sea/boat_01/audio/en/s6.m4a`: Gently erase the helper line.
-- [ ] `lessons/sea/boat_01/audio/en/s7.m4a`: Draw three round windows on the boat.
-- [ ] `lessons/sea/boat_01/audio/en/s8.m4a`: Draw waves under the boat.
-- [ ] `lessons/sea/boat_01/audio/en/s9.m4a`: Your turn! Decorate the sails and the flag with your own patterns.
+- [x] `lessons/sea/boat_01/audio/en/s1.m4a`: Lightly draw a line across the paper, a little below the middle.
+- [x] `lessons/sea/boat_01/audio/en/s2.m4a`: Draw the boat under the line: wide at the top, narrow at the bottom.
+- [x] `lessons/sea/boat_01/audio/en/s3.m4a`: Draw a tall straight mast up from the middle of the boat.
+- [x] `lessons/sea/boat_01/audio/en/s4.m4a`: Draw two triangle sails, one on each side of the mast.
+- [x] `lessons/sea/boat_01/audio/en/s5.m4a`: Draw a little flag at the top of the mast.
+- [x] `lessons/sea/boat_01/audio/en/s6.m4a`: Gently erase the helper line.
+- [x] `lessons/sea/boat_01/audio/en/s7.m4a`: Draw three round windows on the boat.
+- [x] `lessons/sea/boat_01/audio/en/s8.m4a`: Draw waves under the boat.
+- [x] `lessons/sea/boat_01/audio/en/s9.m4a`: Your turn! Decorate the sails and the flag with your own patterns.
 
 ## Seal (`sea.seal_01`)
 
-- [ ] `lessons/sea/seal_01/audio/en/s1.m4a`: Lightly draw a long oval lying down. The seal's body will fit inside.
-- [ ] `lessons/sea/seal_01/audio/en/s2.m4a`: Draw a round head at the top left of the oval.
-- [ ] `lessons/sea/seal_01/audio/en/s3.m4a`: Draw its back stretching to the right, then its round belly.
-- [ ] `lessons/sea/seal_01/audio/en/s4.m4a`: Draw a tail flipper with two tips at the back.
-- [ ] `lessons/sea/seal_01/audio/en/s5.m4a`: Draw a small front flipper under its belly.
-- [ ] `lessons/sea/seal_01/audio/en/s6.m4a`: Draw its face: two eyes, a little nose and whiskers.
-- [ ] `lessons/sea/seal_01/audio/en/s7.m4a`: Draw a ball balancing on its nose.
-- [ ] `lessons/sea/seal_01/audio/en/s8.m4a`: Gently erase the helper line.
-- [ ] `lessons/sea/seal_01/audio/en/s9.m4a`: Your turn! Give the ball colorful stripes and the seal some spots.
+- [x] `lessons/sea/seal_01/audio/en/s1.m4a`: Lightly draw a long oval lying down. The seal's body will fit inside.
+- [x] `lessons/sea/seal_01/audio/en/s2.m4a`: Draw a round head at the top left of the oval.
+- [x] `lessons/sea/seal_01/audio/en/s3.m4a`: Draw its back stretching to the right, then its round belly.
+- [x] `lessons/sea/seal_01/audio/en/s4.m4a`: Draw a tail flipper with two tips at the back.
+- [x] `lessons/sea/seal_01/audio/en/s5.m4a`: Draw a small front flipper under its belly.
+- [x] `lessons/sea/seal_01/audio/en/s6.m4a`: Draw its face: two eyes, a little nose and whiskers.
+- [x] `lessons/sea/seal_01/audio/en/s7.m4a`: Draw a ball balancing on its nose.
+- [x] `lessons/sea/seal_01/audio/en/s8.m4a`: Gently erase the helper line.
+- [x] `lessons/sea/seal_01/audio/en/s9.m4a`: Your turn! Give the ball colorful stripes and the seal some spots.
 
 ## Dolphin (`sea.dolphin_01`)
 
-- [ ] `lessons/sea/dolphin_01/audio/en/s1.m4a`: Lightly draw a long curved line, like a bridge.
-- [ ] `lessons/sea/dolphin_01/audio/en/s2.m4a`: Draw a long curved body around the line, with a thin snout at the front.
-- [ ] `lessons/sea/dolphin_01/audio/en/s3.m4a`: Draw a fin on its back that leans backwards.
-- [ ] `lessons/sea/dolphin_01/audio/en/s4.m4a`: Draw a tail with two tips at the back.
-- [ ] `lessons/sea/dolphin_01/audio/en/s5.m4a`: Draw a small fin under its belly.
-- [ ] `lessons/sea/dolphin_01/audio/en/s6.m4a`: Draw an eye and a smiling mouth under the snout.
-- [ ] `lessons/sea/dolphin_01/audio/en/s7.m4a`: Gently erase the helper line.
-- [ ] `lessons/sea/dolphin_01/audio/en/s8.m4a`: Draw a long soft line that marks its belly.
-- [ ] `lessons/sea/dolphin_01/audio/en/s9.m4a`: Your turn! Draw the waves your dolphin jumps over.
+- [x] `lessons/sea/dolphin_01/audio/en/s1.m4a`: Lightly draw a long curved line, like a bridge.
+- [x] `lessons/sea/dolphin_01/audio/en/s2.m4a`: Draw a long curved body around the line, with a thin snout at the front.
+- [x] `lessons/sea/dolphin_01/audio/en/s3.m4a`: Draw a fin on its back that leans backwards.
+- [x] `lessons/sea/dolphin_01/audio/en/s4.m4a`: Draw a tail with two tips at the back.
+- [x] `lessons/sea/dolphin_01/audio/en/s5.m4a`: Draw a small fin under its belly.
+- [x] `lessons/sea/dolphin_01/audio/en/s6.m4a`: Draw an eye and a smiling mouth under the snout.
+- [x] `lessons/sea/dolphin_01/audio/en/s7.m4a`: Gently erase the helper line.
+- [x] `lessons/sea/dolphin_01/audio/en/s8.m4a`: Draw a long soft line that marks its belly.
+- [x] `lessons/sea/dolphin_01/audio/en/s9.m4a`: Your turn! Draw the waves your dolphin jumps over.
 
 ## Seahorse (`sea.seahorse_01`)
 
-- [ ] `lessons/sea/seahorse_01/audio/en/s1.m4a`: Lightly draw a curvy S line from top to bottom.
-- [ ] `lessons/sea/seahorse_01/audio/en/s2.m4a`: Around the S, draw the head, the long snout and the round belly.
-- [ ] `lessons/sea/seahorse_01/audio/en/s3.m4a`: Draw a tail at the bottom that curls inwards.
-- [ ] `lessons/sea/seahorse_01/audio/en/s4.m4a`: Draw a round eye on the head.
-- [ ] `lessons/sea/seahorse_01/audio/en/s5.m4a`: Gently erase the helper line.
-- [ ] `lessons/sea/seahorse_01/audio/en/s6.m4a`: Draw small pointy spikes along its back.
-- [ ] `lessons/sea/seahorse_01/audio/en/s7.m4a`: Draw a fin like a little fan in the middle of its back.
-- [ ] `lessons/sea/seahorse_01/audio/en/s8.m4a`: Draw short lines across its belly.
-- [ ] `lessons/sea/seahorse_01/audio/en/s9.m4a`: Your turn! Draw some seaweed next to your seahorse.
+- [x] `lessons/sea/seahorse_01/audio/en/s1.m4a`: Lightly draw a curvy S line from top to bottom.
+- [x] `lessons/sea/seahorse_01/audio/en/s2.m4a`: Around the S, draw the head, the long snout and the round belly.
+- [x] `lessons/sea/seahorse_01/audio/en/s3.m4a`: Draw a tail at the bottom that curls inwards.
+- [x] `lessons/sea/seahorse_01/audio/en/s4.m4a`: Draw a round eye on the head.
+- [x] `lessons/sea/seahorse_01/audio/en/s5.m4a`: Gently erase the helper line.
+- [x] `lessons/sea/seahorse_01/audio/en/s6.m4a`: Draw small pointy spikes along its back.
+- [x] `lessons/sea/seahorse_01/audio/en/s7.m4a`: Draw a fin like a little fan in the middle of its back.
+- [x] `lessons/sea/seahorse_01/audio/en/s8.m4a`: Draw short lines across its belly.
+- [x] `lessons/sea/seahorse_01/audio/en/s9.m4a`: Your turn! Draw some seaweed next to your seahorse.
 
 ## Manta Ray (`sea.ray_01`)
 
-- [ ] `lessons/sea/ray_01/audio/en/s1.m4a`: Lightly draw a plus: a long line across and a line down the middle.
-- [ ] `lessons/sea/ray_01/audio/en/s2.m4a`: Draw the ray with two wide wings that reach the ends of the line, and two little horns at the front.
-- [ ] `lessons/sea/ray_01/audio/en/s3.m4a`: Draw a long thin tail at the back.
-- [ ] `lessons/sea/ray_01/audio/en/s4.m4a`: Draw two eyes and a little smile.
-- [ ] `lessons/sea/ray_01/audio/en/s5.m4a`: Gently erase the helper line.
-- [ ] `lessons/sea/ray_01/audio/en/s6.m4a`: Draw a curved line on each wing.
-- [ ] `lessons/sea/ray_01/audio/en/s7.m4a`: Draw spots on the wings.
-- [ ] `lessons/sea/ray_01/audio/en/s8.m4a`: Your turn! Decorate your ray with your own patterns.
+- [x] `lessons/sea/ray_01/audio/en/s1.m4a`: Lightly draw a plus: a long line across and a line down the middle.
+- [x] `lessons/sea/ray_01/audio/en/s2.m4a`: Draw the ray with two wide wings that reach the ends of the line, and two little horns at the front.
+- [x] `lessons/sea/ray_01/audio/en/s3.m4a`: Draw a long thin tail at the back.
+- [x] `lessons/sea/ray_01/audio/en/s4.m4a`: Draw two eyes and a little smile.
+- [x] `lessons/sea/ray_01/audio/en/s5.m4a`: Gently erase the helper line.
+- [x] `lessons/sea/ray_01/audio/en/s6.m4a`: Draw a curved line on each wing.
+- [x] `lessons/sea/ray_01/audio/en/s7.m4a`: Draw spots on the wings.
+- [x] `lessons/sea/ray_01/audio/en/s8.m4a`: Your turn! Decorate your ray with your own patterns.
 
 ## Shark (`sea.shark_01`)
 
-- [ ] `lessons/sea/shark_01/audio/en/s1.m4a`: Lightly draw a line across the middle of the paper.
-- [ ] `lessons/sea/shark_01/audio/en/s2.m4a`: Draw a long body with a pointed nose that gets thin at the back.
-- [ ] `lessons/sea/shark_01/audio/en/s3.m4a`: Draw a big triangle fin on its back.
-- [ ] `lessons/sea/shark_01/audio/en/s4.m4a`: Draw a big moon-shaped tail at the back, with a longer top tip.
-- [ ] `lessons/sea/shark_01/audio/en/s5.m4a`: Draw a fin under its belly.
-- [ ] `lessons/sea/shark_01/audio/en/s6.m4a`: Draw an eye and three gill lines next to it.
-- [ ] `lessons/sea/shark_01/audio/en/s7.m4a`: Draw a smiling mouth with little zigzag teeth.
-- [ ] `lessons/sea/shark_01/audio/en/s8.m4a`: Gently erase the helper line.
-- [ ] `lessons/sea/shark_01/audio/en/s9.m4a`: Your turn! Draw some fish and bubbles around your shark.
+- [x] `lessons/sea/shark_01/audio/en/s1.m4a`: Lightly draw a line across the middle of the paper.
+- [x] `lessons/sea/shark_01/audio/en/s2.m4a`: Draw a long body with a pointed nose that gets thin at the back.
+- [x] `lessons/sea/shark_01/audio/en/s3.m4a`: Draw a big triangle fin on its back.
+- [x] `lessons/sea/shark_01/audio/en/s4.m4a`: Draw a big moon-shaped tail at the back, with a longer top tip.
+- [x] `lessons/sea/shark_01/audio/en/s5.m4a`: Draw a fin under its belly.
+- [x] `lessons/sea/shark_01/audio/en/s6.m4a`: Draw an eye and three gill lines next to it.
+- [x] `lessons/sea/shark_01/audio/en/s7.m4a`: Draw a smiling mouth with little zigzag teeth.
+- [x] `lessons/sea/shark_01/audio/en/s8.m4a`: Gently erase the helper line.
+- [x] `lessons/sea/shark_01/audio/en/s9.m4a`: Your turn! Draw some fish and bubbles around your shark.
+
+## Cat (`animals.cat_01`)
+
+- [x] `lessons/animals/cat_01/audio/en/s1.m4a`: Lightly draw a line down the middle of the paper.
+- [x] `lessons/animals/cat_01/audio/en/s2.m4a`: Draw a big round head near the top.
+- [x] `lessons/animals/cat_01/audio/en/s3.m4a`: Add two pointy ears on top of the head.
+- [x] `lessons/animals/cat_01/audio/en/s4.m4a`: Draw a body like a pear under the head.
+- [x] `lessons/animals/cat_01/audio/en/s5.m4a`: Draw two front paws on the body.
+- [x] `lessons/animals/cat_01/audio/en/s6.m4a`: Add a long tail curling up at the side.
+- [x] `lessons/animals/cat_01/audio/en/s7.m4a`: Draw the face: two eyes, a little nose and a mouth.
+- [x] `lessons/animals/cat_01/audio/en/s8.m4a`: Draw three whiskers on each cheek.
+- [x] `lessons/animals/cat_01/audio/en/s9.m4a`: Gently erase the helper line.
+- [x] `lessons/animals/cat_01/audio/en/s10.m4a`: Your turn! Give your cat stripes or spots.
+
+## Caterpillar (`animals.caterpillar_01`)
+
+- [x] `lessons/animals/caterpillar_01/audio/en/s1.m4a`: Lightly draw a wavy line. The caterpillar will sit on it.
+- [x] `lessons/animals/caterpillar_01/audio/en/s2.m4a`: Draw a big circle at the right end: the head.
+- [x] `lessons/animals/caterpillar_01/audio/en/s3.m4a`: Draw four circles behind the head, all touching.
+- [x] `lessons/animals/caterpillar_01/audio/en/s4.m4a`: Give the head two eyes and a big smile.
+- [x] `lessons/animals/caterpillar_01/audio/en/s5.m4a`: Add two antennae with round tips on top of the head.
+- [x] `lessons/animals/caterpillar_01/audio/en/s6.m4a`: Draw two little legs under each circle.
+- [x] `lessons/animals/caterpillar_01/audio/en/s7.m4a`: Gently erase the helper line.
+- [x] `lessons/animals/caterpillar_01/audio/en/s8.m4a`: Your turn! Give your caterpillar colourful spots and stripes.
+
+## Snail (`animals.snail_01`)
+
+- [x] `lessons/animals/snail_01/audio/en/s1.m4a`: Lightly draw a line near the bottom: the ground.
+- [x] `lessons/animals/snail_01/audio/en/s2.m4a`: Draw a big circle: the snail's shell.
+- [x] `lessons/animals/snail_01/audio/en/s3.m4a`: Inside the shell, draw a curl that winds inward.
+- [x] `lessons/animals/snail_01/audio/en/s4.m4a`: Draw a soft body under the shell, stretching to the front.
+- [x] `lessons/animals/snail_01/audio/en/s5.m4a`: Add two long eye stalks with round tips on its head.
+- [x] `lessons/animals/snail_01/audio/en/s6.m4a`: Draw a little smile on its face.
+- [x] `lessons/animals/snail_01/audio/en/s7.m4a`: Gently erase the helper line.
+- [x] `lessons/animals/snail_01/audio/en/s8.m4a`: Your turn! Decorate the shell with patterns.
+
+## Ladybug (`animals.ladybug_01`)
+
+- [x] `lessons/animals/ladybug_01/audio/en/s1.m4a`: Lightly draw a line down the middle of the paper.
+- [x] `lessons/animals/ladybug_01/audio/en/s2.m4a`: Draw a big circle on the line: the ladybug's back.
+- [x] `lessons/animals/ladybug_01/audio/en/s3.m4a`: Draw a half-circle head on top of the circle.
+- [x] `lessons/animals/ladybug_01/audio/en/s4.m4a`: Draw a line down the middle of the back, where the wings meet.
+- [x] `lessons/animals/ladybug_01/audio/en/s5.m4a`: Draw six round spots on the wings.
+- [x] `lessons/animals/ladybug_01/audio/en/s6.m4a`: Give the head two eyes and two curly antennae.
+- [x] `lessons/animals/ladybug_01/audio/en/s7.m4a`: Draw three legs on each side.
+- [x] `lessons/animals/ladybug_01/audio/en/s8.m4a`: Gently erase the helper line.
+- [x] `lessons/animals/ladybug_01/audio/en/s9.m4a`: Your turn! Draw more spots on your ladybug.
+
+## Butterfly (`animals.butterfly_01`)
+
+- [x] `lessons/animals/butterfly_01/audio/en/s1.m4a`: Lightly draw a line down the middle of the paper.
+- [x] `lessons/animals/butterfly_01/audio/en/s2.m4a`: Draw a long thin body on the line.
+- [x] `lessons/animals/butterfly_01/audio/en/s3.m4a`: Draw a round head on top of the body.
+- [x] `lessons/animals/butterfly_01/audio/en/s4.m4a`: Draw two big upper wings, one on each side.
+- [x] `lessons/animals/butterfly_01/audio/en/s5.m4a`: Add two smaller wings below them.
+- [x] `lessons/animals/butterfly_01/audio/en/s6.m4a`: Give the head two antennae, two eyes and a smile.
+- [x] `lessons/animals/butterfly_01/audio/en/s7.m4a`: Draw round patterns on the wings. Make both sides the same.
+- [x] `lessons/animals/butterfly_01/audio/en/s8.m4a`: Gently erase the helper line.
+- [x] `lessons/animals/butterfly_01/audio/en/s9.m4a`: Your turn! Decorate the wings with your own patterns.
+
+## Rabbit (`animals.rabbit_01`)
+
+- [x] `lessons/animals/rabbit_01/audio/en/s1.m4a`: Lightly draw a line down the middle of the paper.
+- [x] `lessons/animals/rabbit_01/audio/en/s2.m4a`: Draw a round head.
+- [x] `lessons/animals/rabbit_01/audio/en/s3.m4a`: Draw two long ears on top of the head.
+- [x] `lessons/animals/rabbit_01/audio/en/s4.m4a`: Draw another line inside each ear.
+- [x] `lessons/animals/rabbit_01/audio/en/s5.m4a`: Draw a chubby body under the head.
+- [x] `lessons/animals/rabbit_01/audio/en/s6.m4a`: Add two round feet under the body.
+- [x] `lessons/animals/rabbit_01/audio/en/s7.m4a`: Draw the face: two eyes, a little nose and a mouth.
+- [x] `lessons/animals/rabbit_01/audio/en/s8.m4a`: Draw a round tummy on the body.
+- [x] `lessons/animals/rabbit_01/audio/en/s9.m4a`: Gently erase the helper line.
+- [x] `lessons/animals/rabbit_01/audio/en/s10.m4a`: Your turn! Draw your rabbit a carrot or a bow.
+
+## Frog (`animals.frog_01`)
+
+- [x] `lessons/animals/frog_01/audio/en/s1.m4a`: Lightly draw a line across the middle of the paper.
+- [x] `lessons/animals/frog_01/audio/en/s2.m4a`: Draw a wide oval on the line: the frog's body.
+- [x] `lessons/animals/frog_01/audio/en/s3.m4a`: Draw two big eyes on top, poking out of the oval.
+- [x] `lessons/animals/frog_01/audio/en/s4.m4a`: Draw a pupil inside each eye.
+- [x] `lessons/animals/frog_01/audio/en/s5.m4a`: Draw a huge smile and two cheeks.
+- [x] `lessons/animals/frog_01/audio/en/s6.m4a`: Draw two legs underneath with three toes each.
+- [x] `lessons/animals/frog_01/audio/en/s7.m4a`: Gently erase the helper line.
+- [x] `lessons/animals/frog_01/audio/en/s8.m4a`: Your turn! Give your frog spots or a crown.
+
+## Mouse (`animals.mouse_01`)
+
+- [x] `lessons/animals/mouse_01/audio/en/s1.m4a`: Lightly draw a line near the bottom: the ground.
+- [x] `lessons/animals/mouse_01/audio/en/s2.m4a`: Draw a body like a drop, pointing to the left.
+- [x] `lessons/animals/mouse_01/audio/en/s3.m4a`: Draw a big round ear on top of the body.
+- [x] `lessons/animals/mouse_01/audio/en/s4.m4a`: Draw an eye, and a round nose at the tip.
+- [x] `lessons/animals/mouse_01/audio/en/s5.m4a`: Add whiskers by the nose.
+- [x] `lessons/animals/mouse_01/audio/en/s6.m4a`: Draw two little feet under the body.
+- [x] `lessons/animals/mouse_01/audio/en/s7.m4a`: Draw a long thin tail curling behind it.
+- [x] `lessons/animals/mouse_01/audio/en/s8.m4a`: Gently erase the helper line.
+- [x] `lessons/animals/mouse_01/audio/en/s9.m4a`: Your turn! Draw a piece of cheese for your mouse.
+
+## Owl (`animals.owl_01`)
+
+- [x] `lessons/animals/owl_01/audio/en/s1.m4a`: Lightly draw a line down the middle of the paper.
+- [x] `lessons/animals/owl_01/audio/en/s2.m4a`: Draw a huge egg on the line: the owl's body.
+- [x] `lessons/animals/owl_01/audio/en/s3.m4a`: Add two pointy feather ears on top.
+- [x] `lessons/animals/owl_01/audio/en/s4.m4a`: Draw two huge eyes with a pupil in each.
+- [x] `lessons/animals/owl_01/audio/en/s5.m4a`: Draw a little triangle beak between the eyes.
+- [x] `lessons/animals/owl_01/audio/en/s6.m4a`: Draw a wing on each side.
+- [x] `lessons/animals/owl_01/audio/en/s7.m4a`: Draw little U-shaped feathers on its tummy.
+- [x] `lessons/animals/owl_01/audio/en/s8.m4a`: Draw two feet with three toes each.
+- [x] `lessons/animals/owl_01/audio/en/s9.m4a`: Gently erase the helper line.
+- [x] `lessons/animals/owl_01/audio/en/s10.m4a`: Your turn! Decorate your owl's feathers.
+
+## Bird (`animals.bird_01`)
+
+- [x] `lessons/animals/bird_01/audio/en/s1.m4a`: Lightly draw a big circle. The bird will fit inside it.
+- [x] `lessons/animals/bird_01/audio/en/s2.m4a`: Draw a plump oval body.
+- [x] `lessons/animals/bird_01/audio/en/s3.m4a`: Draw a round head at the top right of the body.
+- [x] `lessons/animals/bird_01/audio/en/s4.m4a`: Add a pointy beak and an eye to the head.
+- [x] `lessons/animals/bird_01/audio/en/s5.m4a`: Draw a wing rising up from its back.
+- [x] `lessons/animals/bird_01/audio/en/s6.m4a`: Draw a tail like a fan at the back.
+- [x] `lessons/animals/bird_01/audio/en/s7.m4a`: Draw two thin legs underneath.
+- [x] `lessons/animals/bird_01/audio/en/s8.m4a`: Gently erase the helper line.
+- [x] `lessons/animals/bird_01/audio/en/s9.m4a`: Your turn! Colour in your bird's feathers.
+
+## Bear (`animals.bear_01`)
+
+- [x] `lessons/animals/bear_01/audio/en/s1.m4a`: Lightly draw a line near the bottom: the ground.
+- [x] `lessons/animals/bear_01/audio/en/s2.m4a`: Draw a big oval: the bear's body.
+- [x] `lessons/animals/bear_01/audio/en/s3.m4a`: Draw a round head at the top right of the body.
+- [x] `lessons/animals/bear_01/audio/en/s4.m4a`: Add two round ears on top of the head.
+- [x] `lessons/animals/bear_01/audio/en/s5.m4a`: Draw a snout at the front with a round nose on the tip.
+- [x] `lessons/animals/bear_01/audio/en/s6.m4a`: Draw an eye and a little mouth.
+- [x] `lessons/animals/bear_01/audio/en/s7.m4a`: Draw four thick legs under the body.
+- [x] `lessons/animals/bear_01/audio/en/s8.m4a`: Add a tiny round tail at the back.
+- [x] `lessons/animals/bear_01/audio/en/s9.m4a`: Gently erase the helper line.
+- [x] `lessons/animals/bear_01/audio/en/s10.m4a`: Your turn! Draw fur or a hat on your bear.
+
+## Fox (`animals.fox_01`)
+
+- [x] `lessons/animals/fox_01/audio/en/s1.m4a`: Lightly draw a line near the bottom: the ground.
+- [x] `lessons/animals/fox_01/audio/en/s2.m4a`: Draw a flat oval: the fox's body.
+- [x] `lessons/animals/fox_01/audio/en/s3.m4a`: Draw a head with a pointy snout at the top right.
+- [x] `lessons/animals/fox_01/audio/en/s4.m4a`: Add two big triangle ears on top of the head.
+- [x] `lessons/animals/fox_01/audio/en/s5.m4a`: Draw an eye, and a round nose at the tip of the snout.
+- [x] `lessons/animals/fox_01/audio/en/s6.m4a`: Draw four thin legs under the body.
+- [x] `lessons/animals/fox_01/audio/en/s7.m4a`: Draw a huge fluffy tail at the back.
+- [x] `lessons/animals/fox_01/audio/en/s8.m4a`: Mark off the tip of the tail and the chest: they are white.
+- [x] `lessons/animals/fox_01/audio/en/s9.m4a`: Gently erase the helper line.
+- [x] `lessons/animals/fox_01/audio/en/s10.m4a`: Your turn! Draw trees or flowers around your fox.
+
+## Dog (`animals.dog_01`)
+
+- [x] `lessons/animals/dog_01/audio/en/s1.m4a`: Lightly draw a line near the bottom: the ground.
+- [x] `lessons/animals/dog_01/audio/en/s2.m4a`: Draw a long body with round corners.
+- [x] `lessons/animals/dog_01/audio/en/s3.m4a`: Draw a round head at the front, a little higher up.
+- [x] `lessons/animals/dog_01/audio/en/s4.m4a`: Draw an oval snout at the front of the head.
+- [x] `lessons/animals/dog_01/audio/en/s5.m4a`: Draw a long floppy ear hanging down the side of the head.
+- [x] `lessons/animals/dog_01/audio/en/s6.m4a`: Draw an eye, a round nose and a mouth.
+- [x] `lessons/animals/dog_01/audio/en/s7.m4a`: Draw four legs under the body.
+- [x] `lessons/animals/dog_01/audio/en/s8.m4a`: Draw a tail sticking up at the back.
+- [x] `lessons/animals/dog_01/audio/en/s9.m4a`: Gently erase the helper line.
+- [x] `lessons/animals/dog_01/audio/en/s10.m4a`: Your turn! Give your dog spots or a collar.
+
+## Elephant (`animals.elephant_01`)
+
+- [x] `lessons/animals/elephant_01/audio/en/s1.m4a`: Lightly draw a line near the bottom: the ground.
+- [x] `lessons/animals/elephant_01/audio/en/s2.m4a`: Draw a huge oval: the elephant's body.
+- [x] `lessons/animals/elephant_01/audio/en/s3.m4a`: Draw a round head at the top right of the body.
+- [x] `lessons/animals/elephant_01/audio/en/s4.m4a`: Draw a huge floppy ear on the side of the head.
+- [x] `lessons/animals/elephant_01/audio/en/s5.m4a`: Draw a long trunk curling down from the front of the head.
+- [x] `lessons/animals/elephant_01/audio/en/s6.m4a`: Draw an eye.
+- [x] `lessons/animals/elephant_01/audio/en/s7.m4a`: Draw four thick legs under the body.
+- [x] `lessons/animals/elephant_01/audio/en/s8.m4a`: Add a thin tail with a tuft at the end.
+- [x] `lessons/animals/elephant_01/audio/en/s9.m4a`: Gently erase the helper line.
+- [x] `lessons/animals/elephant_01/audio/en/s10.m4a`: Your turn! Draw a blanket or flowers on your elephant.
+
+## Giraffe (`animals.giraffe_01`)
+
+- [x] `lessons/animals/giraffe_01/audio/en/s1.m4a`: Lightly draw two lines: the ground, and the neck going up.
+- [x] `lessons/animals/giraffe_01/audio/en/s2.m4a`: Draw a flat oval: the giraffe's body.
+- [x] `lessons/animals/giraffe_01/audio/en/s3.m4a`: Draw two lines going up on both sides of the helper line: the neck.
+- [x] `lessons/animals/giraffe_01/audio/en/s4.m4a`: Draw a longish head on top of the neck.
+- [x] `lessons/animals/giraffe_01/audio/en/s5.m4a`: Add two little horns and an ear to the head.
+- [x] `lessons/animals/giraffe_01/audio/en/s6.m4a`: Draw an eye and a nostril.
+- [x] `lessons/animals/giraffe_01/audio/en/s7.m4a`: Draw four long thin legs under the body.
+- [x] `lessons/animals/giraffe_01/audio/en/s8.m4a`: Add a tail with a tuft at the end.
+- [x] `lessons/animals/giraffe_01/audio/en/s9.m4a`: Draw round patches on its body and neck.
+- [x] `lessons/animals/giraffe_01/audio/en/s10.m4a`: Gently erase the helper line.
+- [x] `lessons/animals/giraffe_01/audio/en/s11.m4a`: Your turn! Draw a tall tree next to your giraffe.
+
+## Apple (`cute.apple_01`)
+
+- [x] `lessons/cute/apple_01/audio/en/s1.m4a`: Lightly draw a big circle. The apple will fit inside it.
+- [x] `lessons/cute/apple_01/audio/en/s2.m4a`: Draw a round apple with a little dip at the top.
+- [x] `lessons/cute/apple_01/audio/en/s3.m4a`: Draw a short stem on top.
+- [x] `lessons/cute/apple_01/audio/en/s4.m4a`: Add a leaf next to the stem.
+- [x] `lessons/cute/apple_01/audio/en/s5.m4a`: Draw a smiling face on the apple.
+- [x] `lessons/cute/apple_01/audio/en/s6.m4a`: Gently erase the helper line.
+- [x] `lessons/cute/apple_01/audio/en/s7.m4a`: Draw a small curved shine line near one edge.
+- [x] `lessons/cute/apple_01/audio/en/s8.m4a`: Your turn! Colour your apple or draw a little worm friend.
+
+## Balloon (`cute.balloon_01`)
+
+- [x] `lessons/cute/balloon_01/audio/en/s1.m4a`: Lightly draw a line down the middle of the paper.
+- [x] `lessons/cute/balloon_01/audio/en/s2.m4a`: Draw a balloon like an egg on the line.
+- [x] `lessons/cute/balloon_01/audio/en/s3.m4a`: Draw a little triangle knot at the bottom.
+- [x] `lessons/cute/balloon_01/audio/en/s4.m4a`: Draw a wiggly string down from the knot.
+- [x] `lessons/cute/balloon_01/audio/en/s5.m4a`: Draw a smiling face on the balloon.
+- [x] `lessons/cute/balloon_01/audio/en/s6.m4a`: Draw a curved shine line near one edge.
+- [x] `lessons/cute/balloon_01/audio/en/s7.m4a`: Gently erase the helper line.
+- [x] `lessons/cute/balloon_01/audio/en/s8.m4a`: Your turn! Draw patterns on your balloon or add another one.
+
+## Sun (`cute.sun_01`)
+
+- [x] `lessons/cute/sun_01/audio/en/s1.m4a`: Lightly draw a big circle: the rays will reach out to it.
+- [x] `lessons/cute/sun_01/audio/en/s2.m4a`: Draw a round sun in the middle.
+- [x] `lessons/cute/sun_01/audio/en/s3.m4a`: Draw four rays: up, down, left and right.
+- [x] `lessons/cute/sun_01/audio/en/s4.m4a`: Draw four more rays in between.
+- [x] `lessons/cute/sun_01/audio/en/s5.m4a`: Draw happy closed eyes and a big smile.
+- [x] `lessons/cute/sun_01/audio/en/s6.m4a`: Gently erase the helper line.
+- [x] `lessons/cute/sun_01/audio/en/s7.m4a`: Your turn! Give your sun sunglasses or decorate its rays.
+
+## Ice Cream (`cute.icecream_01`)
+
+- [x] `lessons/cute/icecream_01/audio/en/s1.m4a`: Lightly draw a line down the middle of the paper.
+- [x] `lessons/cute/icecream_01/audio/en/s2.m4a`: Draw a long triangle pointing down: the cone.
+- [x] `lessons/cute/icecream_01/audio/en/s3.m4a`: Draw a fluffy scoop of ice cream on top of the cone.
+- [x] `lessons/cute/icecream_01/audio/en/s4.m4a`: Close the bottom of the scoop with a wavy line: it is melting!
+- [x] `lessons/cute/icecream_01/audio/en/s5.m4a`: Draw criss-cross lines on the cone.
+- [x] `lessons/cute/icecream_01/audio/en/s6.m4a`: Put a cherry with a stem on top.
+- [x] `lessons/cute/icecream_01/audio/en/s7.m4a`: Draw a smiling face on the ice cream.
+- [x] `lessons/cute/icecream_01/audio/en/s8.m4a`: Gently erase the helper line.
+- [x] `lessons/cute/icecream_01/audio/en/s9.m4a`: Your turn! Add colourful sprinkles to your ice cream.
+
+## Cupcake (`cute.cupcake_01`)
+
+- [x] `lessons/cute/cupcake_01/audio/en/s1.m4a`: Lightly draw a line across the middle of the paper.
+- [x] `lessons/cute/cupcake_01/audio/en/s2.m4a`: Draw a cup under the line that gets narrower at the bottom.
+- [x] `lessons/cute/cupcake_01/audio/en/s3.m4a`: Draw straight lines down the cup.
+- [x] `lessons/cute/cupcake_01/audio/en/s4.m4a`: Draw a wavy line on top of the cup: the edge of the icing.
+- [x] `lessons/cute/cupcake_01/audio/en/s5.m4a`: Draw a round heap of icing over the wavy line.
+- [x] `lessons/cute/cupcake_01/audio/en/s6.m4a`: Put a round cherry on the very top.
+- [x] `lessons/cute/cupcake_01/audio/en/s7.m4a`: Draw a smiling face on the icing.
+- [x] `lessons/cute/cupcake_01/audio/en/s8.m4a`: Gently erase the helper line.
+- [x] `lessons/cute/cupcake_01/audio/en/s9.m4a`: Your turn! Add colourful sprinkles to your cupcake.
+
+## House (`cute.house_01`)
+
+- [x] `lessons/cute/house_01/audio/en/s1.m4a`: Lightly draw a line across the middle of the paper.
+- [x] `lessons/cute/house_01/audio/en/s2.m4a`: Draw a big square under the line: the walls.
+- [x] `lessons/cute/house_01/audio/en/s3.m4a`: Draw a triangle roof on top of the walls.
+- [x] `lessons/cute/house_01/audio/en/s4.m4a`: Draw a door with a round top in the middle, and a handle.
+- [x] `lessons/cute/house_01/audio/en/s5.m4a`: Draw a square window on each side.
+- [x] `lessons/cute/house_01/audio/en/s6.m4a`: Draw a plus sign in the middle of each window.
+- [x] `lessons/cute/house_01/audio/en/s7.m4a`: Draw a chimney on the right side of the roof.
+- [x] `lessons/cute/house_01/audio/en/s8.m4a`: Gently erase the helper line.
+- [x] `lessons/cute/house_01/audio/en/s9.m4a`: Your turn! Draw flowers or a path in front of your house.
+
+## Potted Flower (`cute.flower_01`)
+
+- [x] `lessons/cute/flower_01/audio/en/s1.m4a`: Lightly draw a line down the middle of the paper.
+- [x] `lessons/cute/flower_01/audio/en/s2.m4a`: Draw a round flower centre near the top.
+- [x] `lessons/cute/flower_01/audio/en/s3.m4a`: Draw six petals around the centre.
+- [x] `lessons/cute/flower_01/audio/en/s4.m4a`: Draw a stem going down.
+- [x] `lessons/cute/flower_01/audio/en/s5.m4a`: Add a leaf on each side of the stem.
+- [x] `lessons/cute/flower_01/audio/en/s6.m4a`: Draw a flower pot with a rim underneath.
+- [x] `lessons/cute/flower_01/audio/en/s7.m4a`: Draw a little face on the flower centre.
+- [x] `lessons/cute/flower_01/audio/en/s8.m4a`: Gently erase the helper line.
+- [x] `lessons/cute/flower_01/audio/en/s9.m4a`: Your turn! Draw patterns on your flower pot.
+
+## Mushroom (`cute.mushroom_01`)
+
+- [x] `lessons/cute/mushroom_01/audio/en/s1.m4a`: Lightly draw a line across the middle of the paper.
+- [x] `lessons/cute/mushroom_01/audio/en/s2.m4a`: Draw a big dome on the line: the mushroom's cap.
+- [x] `lessons/cute/mushroom_01/audio/en/s3.m4a`: Close the bottom of the cap with a gently curved line.
+- [x] `lessons/cute/mushroom_01/audio/en/s4.m4a`: Draw a chubby stalk under the cap.
+- [x] `lessons/cute/mushroom_01/audio/en/s5.m4a`: Draw round spots on the cap.
+- [x] `lessons/cute/mushroom_01/audio/en/s6.m4a`: Draw a smiling face on the stalk.
+- [x] `lessons/cute/mushroom_01/audio/en/s7.m4a`: Gently erase the helper line.
+- [x] `lessons/cute/mushroom_01/audio/en/s8.m4a`: Your turn! Draw grass and little bugs around your mushroom.
+
+## Rainbow (`cute.rainbow_01`)
+
+- [x] `lessons/cute/rainbow_01/audio/en/s1.m4a`: Lightly draw a line across the bottom of the paper.
+- [x] `lessons/cute/rainbow_01/audio/en/s2.m4a`: Draw a fluffy cloud on the left of the line.
+- [x] `lessons/cute/rainbow_01/audio/en/s3.m4a`: Draw another cloud on the right.
+- [x] `lessons/cute/rainbow_01/audio/en/s4.m4a`: Draw a huge arch from one cloud to the other.
+- [x] `lessons/cute/rainbow_01/audio/en/s5.m4a`: Draw two slightly smaller arches inside it.
+- [x] `lessons/cute/rainbow_01/audio/en/s6.m4a`: Add one last arch on the inside.
+- [x] `lessons/cute/rainbow_01/audio/en/s7.m4a`: Draw smiling faces on the clouds.
+- [x] `lessons/cute/rainbow_01/audio/en/s8.m4a`: Gently erase the helper line.
+- [x] `lessons/cute/rainbow_01/audio/en/s9.m4a`: Your turn! Colour the rainbow or add a sun.
+
+## Rocket (`cute.rocket_01`)
+
+- [x] `lessons/cute/rocket_01/audio/en/s1.m4a`: Lightly draw a line down the middle of the paper.
+- [x] `lessons/cute/rocket_01/audio/en/s2.m4a`: Draw a tall rocket body with a pointy tip.
+- [x] `lessons/cute/rocket_01/audio/en/s3.m4a`: Draw a round window in the middle.
+- [x] `lessons/cute/rocket_01/audio/en/s4.m4a`: Draw a fin on each side.
+- [x] `lessons/cute/rocket_01/audio/en/s5.m4a`: Draw a stripe across the body.
+- [x] `lessons/cute/rocket_01/audio/en/s6.m4a`: Draw a zigzag flame underneath.
+- [x] `lessons/cute/rocket_01/audio/en/s7.m4a`: Gently erase the helper line.
+- [x] `lessons/cute/rocket_01/audio/en/s8.m4a`: Your turn! Draw stars and planets around your rocket.
+
+## Car (`cute.car_01`)
+
+- [x] `lessons/cute/car_01/audio/en/s1.m4a`: Lightly draw a line near the bottom: the road.
+- [x] `lessons/cute/car_01/audio/en/s2.m4a`: Draw a long car body with round corners.
+- [x] `lessons/cute/car_01/audio/en/s3.m4a`: Draw a roof like a dome on top.
+- [x] `lessons/cute/car_01/audio/en/s4.m4a`: Draw two windows inside the roof.
+- [x] `lessons/cute/car_01/audio/en/s5.m4a`: Draw two big wheels underneath.
+- [x] `lessons/cute/car_01/audio/en/s6.m4a`: Draw small circles in the wheels and a headlight at the front.
+- [x] `lessons/cute/car_01/audio/en/s7.m4a`: Gently erase the helper line.
+- [x] `lessons/cute/car_01/audio/en/s8.m4a`: Your turn! Draw stripes and a number on your car.
+
+## Teapot (`cute.teapot_01`)
+
+- [x] `lessons/cute/teapot_01/audio/en/s1.m4a`: Lightly draw a line across the middle of the paper.
+- [x] `lessons/cute/teapot_01/audio/en/s2.m4a`: Draw a chubby round body on the line.
+- [x] `lessons/cute/teapot_01/audio/en/s3.m4a`: Draw a lid on top with a round knob.
+- [x] `lessons/cute/teapot_01/audio/en/s4.m4a`: Draw a spout curving up on the right.
+- [x] `lessons/cute/teapot_01/audio/en/s5.m4a`: Draw a handle on the left.
+- [x] `lessons/cute/teapot_01/audio/en/s6.m4a`: Draw a smiling face on the body.
+- [x] `lessons/cute/teapot_01/audio/en/s7.m4a`: Gently erase the helper line.
+- [x] `lessons/cute/teapot_01/audio/en/s8.m4a`: Your turn! Decorate your teapot with flowers.
+
+## Robot (`cute.robot_01`)
+
+- [x] `lessons/cute/robot_01/audio/en/s1.m4a`: Lightly draw a line down the middle of the paper.
+- [x] `lessons/cute/robot_01/audio/en/s2.m4a`: Draw a square head at the top.
+- [x] `lessons/cute/robot_01/audio/en/s3.m4a`: Add an antenna with a round tip on top of the head.
+- [x] `lessons/cute/robot_01/audio/en/s4.m4a`: Draw a short neck and a big square body.
+- [x] `lessons/cute/robot_01/audio/en/s5.m4a`: Draw the face: two round eyes and a square mouth.
+- [x] `lessons/cute/robot_01/audio/en/s6.m4a`: Draw arms on both sides with round hands.
+- [x] `lessons/cute/robot_01/audio/en/s7.m4a`: Draw two legs and feet underneath.
+- [x] `lessons/cute/robot_01/audio/en/s8.m4a`: Draw two buttons and a screen on the body.
+- [x] `lessons/cute/robot_01/audio/en/s9.m4a`: Gently erase the helper line.
+- [x] `lessons/cute/robot_01/audio/en/s10.m4a`: Your turn! Add lights and bolts to your robot.
+
+## Teddy Bear (`cute.teddy_01`)
+
+- [x] `lessons/cute/teddy_01/audio/en/s1.m4a`: Lightly draw a line down the middle of the paper.
+- [x] `lessons/cute/teddy_01/audio/en/s2.m4a`: Draw a round head at the top.
+- [x] `lessons/cute/teddy_01/audio/en/s3.m4a`: Draw round ears on both sides of the head.
+- [x] `lessons/cute/teddy_01/audio/en/s4.m4a`: Draw an oval snout in the middle with a little nose.
+- [x] `lessons/cute/teddy_01/audio/en/s5.m4a`: Draw two eyes and a smiling mouth.
+- [x] `lessons/cute/teddy_01/audio/en/s6.m4a`: Draw a round body under the head.
+- [x] `lessons/cute/teddy_01/audio/en/s7.m4a`: Draw an oval tummy in the middle of the body.
+- [x] `lessons/cute/teddy_01/audio/en/s8.m4a`: Draw short round arms on both sides.
+- [x] `lessons/cute/teddy_01/audio/en/s9.m4a`: Draw two oval feet with round paw pads underneath.
+- [x] `lessons/cute/teddy_01/audio/en/s10.m4a`: Gently erase the helper line.
+- [x] `lessons/cute/teddy_01/audio/en/s11.m4a`: Your turn! Give your teddy bear a bow or some patches.
+
+## Train (`cute.train_01`)
+
+- [x] `lessons/cute/train_01/audio/en/s1.m4a`: Lightly draw a line near the bottom: the tracks go here.
+- [x] `lessons/cute/train_01/audio/en/s2.m4a`: Draw a long rectangle on the left: the wagon.
+- [x] `lessons/cute/train_01/audio/en/s3.m4a`: Draw a tall rectangle in the middle with a wide roof on top.
+- [x] `lessons/cute/train_01/audio/en/s4.m4a`: Draw the engine to its right, with a round front.
+- [x] `lessons/cute/train_01/audio/en/s5.m4a`: Draw a chimney on top of the engine.
+- [x] `lessons/cute/train_01/audio/en/s6.m4a`: Draw a square window in the cab.
+- [x] `lessons/cute/train_01/audio/en/s7.m4a`: Draw round wheels underneath.
+- [x] `lessons/cute/train_01/audio/en/s8.m4a`: Join the wagon to the engine with a short line.
+- [x] `lessons/cute/train_01/audio/en/s9.m4a`: Draw two puffs of smoke coming out of the chimney.
+- [x] `lessons/cute/train_01/audio/en/s10.m4a`: Gently erase the helper line.
+- [x] `lessons/cute/train_01/audio/en/s11.m4a`: Your turn! Draw passengers or toys in the wagon.

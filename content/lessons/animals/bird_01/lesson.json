@@ -34,6 +34,10 @@
         "ko": "커다란 동그라미를 연하게 그려요. 새가 그 안에 쏙 들어가요.",
         "pl": "Narysuj lekko duże koło. Ptaszek zmieści się w środku."
       },
+      "audio": {
+        "tr": "audio/tr/s1.mp3",
+        "en": "audio/en/s1.mp3"
+      },
       "strokes": [
         {
           "points": [
@@ -94,6 +98,10 @@
         "ko": "통통한 타원 몸을 그려요.",
         "pl": "Narysuj pulchne owalne ciało."
       },
+      "audio": {
+        "tr": "audio/tr/s2.mp3",
+        "en": "audio/en/s2.mp3"
+      },
       "strokes": [
         {
           "points": [
@@ -153,6 +161,10 @@
         "ko": "몸의 오른쪽 위에 둥근 머리를 그려요.",
         "pl": "Narysuj okrągłą głowę w prawym górnym rogu ciała."
       },
+      "audio": {
+        "tr": "audio/tr/s3.mp3",
+        "en": "audio/en/s3.mp3"
+      },
       "strokes": [
         {
           "points": [
@@ -211,6 +223,10 @@
         "ja": "頭に、とがったくちばしと目をつけよう。",
         "ko": "머리에 뾰족한 부리와 눈을 붙여요.",
         "pl": "Dodaj na głowie spiczasty dziób i oko."
+      },
+      "audio": {
+        "tr": "audio/tr/s4.mp3",
+        "en": "audio/en/s4.mp3"
       },
       "strokes": [
         {
@@ -323,6 +339,10 @@
         "ko": "등에서 위로 솟은 날개를 그려요.",
         "pl": "Narysuj skrzydło uniesione z grzbietu."
       },
+      "audio": {
+        "tr": "audio/tr/s5.mp3",
+        "en": "audio/en/s5.mp3"
+      },
       "strokes": [
         {
           "points": [
@@ -371,6 +391,10 @@
         "ko": "뒤에 부채 같은 꼬리를 그려요.",
         "pl": "Narysuj z tyłu ogon jak wachlarz."
       },
+      "audio": {
+        "tr": "audio/tr/s6.mp3",
+        "en": "audio/en/s6.mp3"
+      },
       "strokes": [
         {
           "points": [
@@ -397,6 +421,10 @@
         "ja": "下に、細い足を2本かこう。",
         "ko": "아래에 가는 다리 두 개를 그려요.",
         "pl": "Narysuj pod spodem dwie cienkie nóżki."
+      },
+      "audio": {
+        "tr": "audio/tr/s7.mp3",
+        "en": "audio/en/s7.mp3"
       },
       "strokes": [
         {
@@ -449,6 +477,10 @@
         "ko": "도움선을 지우개로 살살 지워요.",
         "pl": "Delikatnie zetrzyj linię pomocniczą."
       },
+      "audio": {
+        "tr": "audio/tr/s8.mp3",
+        "en": "audio/en/s8.mp3"
+      },
       "strokes": [],
       "durationMs": 1500
     },
@@ -464,6 +496,10 @@
         "ja": "きみのばん！ことりの羽に色をぬろう。",
         "ko": "이제 네 차례! 새의 깃털을 색칠해요.",
         "pl": "Teraz ty! Pokoloruj piórka ptaszka."
+      },
+      "audio": {
+        "tr": "audio/tr/s9.mp3",
+        "en": "audio/en/s9.mp3"
       },
       "strokes": [],
       "durationMs": 3000

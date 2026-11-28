@@ -34,6 +34,10 @@
         "ko": "종이 가운데에 위에서 아래로 연하게 선을 그어요.",
         "pl": "Narysuj lekko linię z góry na dół przez środek kartki."
       },
+      "audio": {
+        "tr": "audio/tr/s1.mp3",
+        "en": "audio/en/s1.mp3"
+      },
       "strokes": [
         {
           "points": [
@@ -58,6 +62,10 @@
         "ja": "線の上に大きなまるをかこう。テントウムシのせなかだよ。",
         "ko": "선 위에 커다란 동그라미를 그려요. 무당벌레의 등이에요.",
         "pl": "Narysuj na linii duże koło: grzbiet biedronki."
+      },
+      "audio": {
+        "tr": "audio/tr/s2.mp3",
+        "en": "audio/en/s2.mp3"
       },
       "strokes": [
         {
@@ -118,6 +126,10 @@
         "ko": "동그라미 위에 반원 모양의 머리를 그려요.",
         "pl": "Narysuj na kole główkę w kształcie półkola."
       },
+      "audio": {
+        "tr": "audio/tr/s3.mp3",
+        "en": "audio/en/s3.mp3"
+      },
       "strokes": [
         {
           "points": [
@@ -159,6 +171,10 @@
         "ko": "날개가 만나는 등 한가운데에 선을 그려요.",
         "pl": "Narysuj linię przez środek grzbietu, tam gdzie stykają się skrzydła."
       },
+      "audio": {
+        "tr": "audio/tr/s4.mp3",
+        "en": "audio/en/s4.mp3"
+      },
       "strokes": [
         {
           "points": [
@@ -182,6 +198,10 @@
         "ja": "はねにまるい点を6つかこう。",
         "ko": "날개에 동그란 점 여섯 개를 그려요.",
         "pl": "Narysuj sześć okrągłych kropek na skrzydłach."
+      },
+      "audio": {
+        "tr": "audio/tr/s5.mp3",
+        "en": "audio/en/s5.mp3"
       },
       "strokes": [
         {
@@ -457,6 +477,10 @@
         "ko": "머리에 눈 두 개와 꼬불꼬불한 더듬이 두 개를 그려요.",
         "pl": "Narysuj na główce dwoje oczu i dwa zakręcone czułki."
       },
+      "audio": {
+        "tr": "audio/tr/s6.mp3",
+        "en": "audio/en/s6.mp3"
+      },
       "strokes": [
         {
           "points": [
@@ -679,6 +703,10 @@
         "ko": "양쪽에 다리를 세 개씩 그려요.",
         "pl": "Narysuj po trzy nogi z każdej strony."
       },
+      "audio": {
+        "tr": "audio/tr/s7.mp3",
+        "en": "audio/en/s7.mp3"
+      },
       "strokes": [
         {
           "points": [
@@ -744,6 +772,10 @@
         "ko": "도움선을 지우개로 살살 지워요.",
         "pl": "Delikatnie zetrzyj linię pomocniczą."
       },
+      "audio": {
+        "tr": "audio/tr/s8.mp3",
+        "en": "audio/en/s8.mp3"
+      },
       "strokes": [],
       "durationMs": 1500
     },
@@ -759,6 +791,10 @@
         "ja": "きみのばん！テントウムシに点をもっとかこう。",
         "ko": "이제 네 차례! 무당벌레에 점을 더 그려요.",
         "pl": "Teraz ty! Narysuj biedronce więcej kropek."
+      },
+      "audio": {
+        "tr": "audio/tr/s9.mp3",
+        "en": "audio/en/s9.mp3"
       },
       "strokes": [],
       "durationMs": 3000

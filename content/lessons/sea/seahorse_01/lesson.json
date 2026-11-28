@@ -34,6 +34,10 @@
         "ko": "위에서 아래로 구불구불한 S자 선을 연하게 그려요.",
         "pl": "Narysuj lekko falistą literę S z góry na dół."
       },
+      "audio": {
+        "tr": "audio/tr/s1.mp3",
+        "en": "audio/en/s1.mp3"
+      },
       "strokes": [
         {
           "points": [
@@ -72,6 +76,10 @@
         "ja": "Sのまわりに、頭、長い口先、まるいおなかをかこう。",
         "ko": "S자 둘레에 머리, 긴 주둥이, 둥근 배를 그려요.",
         "pl": "Wokół litery S narysuj głowę, długi pyszczek i okrągły brzuch."
+      },
+      "audio": {
+        "tr": "audio/tr/s2.mp3",
+        "en": "audio/en/s2.mp3"
       },
       "strokes": [
         {
@@ -191,6 +199,10 @@
         "ko": "아래에 안쪽으로 돌돌 말린 꼬리를 그려요.",
         "pl": "Narysuj na dole ogon, który zwija się do środka."
       },
+      "audio": {
+        "tr": "audio/tr/s3.mp3",
+        "en": "audio/en/s3.mp3"
+      },
       "strokes": [
         {
           "points": [
@@ -243,6 +255,10 @@
         "ja": "頭にまるい目をかこう。",
         "ko": "머리에 동그란 눈을 그려요.",
         "pl": "Narysuj okrągłe oko na głowie."
+      },
+      "audio": {
+        "tr": "audio/tr/s4.mp3",
+        "en": "audio/en/s4.mp3"
       },
       "strokes": [
         {
@@ -347,6 +363,10 @@
         "ko": "도움선을 지우개로 살살 지워요.",
         "pl": "Delikatnie zetrzyj linię pomocniczą."
       },
+      "audio": {
+        "tr": "audio/tr/s5.mp3",
+        "en": "audio/en/s5.mp3"
+      },
       "strokes": [],
       "durationMs": 1500
     },
@@ -361,6 +381,10 @@
         "ja": "せなかにそって、小さなとげとげをかこう。",
         "ko": "등을 따라 작고 뾰족한 가시를 그려요.",
         "pl": "Narysuj małe kolce wzdłuż grzbietu."
+      },
+      "audio": {
+        "tr": "audio/tr/s6.mp3",
+        "en": "audio/en/s6.mp3"
       },
       "strokes": [
         {
@@ -390,6 +414,10 @@
         "ja": "せなかのまんなかに、小さなせんすみたいなひれをかこう。",
         "ko": "등 한가운데에 작은 부채 같은 지느러미를 그려요.",
         "pl": "Narysuj na środku grzbietu płetwę jak mały wachlarz."
+      },
+      "audio": {
+        "tr": "audio/tr/s7.mp3",
+        "en": "audio/en/s7.mp3"
       },
       "strokes": [
         {
@@ -433,6 +461,10 @@
         "ja": "おなかに短いよこ線をかこう。",
         "ko": "배에 짧은 가로선을 그려요.",
         "pl": "Narysuj krótkie kreski w poprzek brzucha."
+      },
+      "audio": {
+        "tr": "audio/tr/s8.mp3",
+        "en": "audio/en/s8.mp3"
       },
       "strokes": [
         {
@@ -482,6 +514,10 @@
         "ja": "きみのばん！タツノオトシゴのとなりに海そうをかこう。",
         "ko": "이제 네 차례! 해마 옆에 해초를 그려요.",
         "pl": "Teraz ty! Narysuj wodorosty obok konika morskiego."
+      },
+      "audio": {
+        "tr": "audio/tr/s9.mp3",
+        "en": "audio/en/s9.mp3"
       },
       "strokes": [],
       "durationMs": 3000

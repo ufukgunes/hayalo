@@ -34,6 +34,10 @@
         "ko": "종이 가운데에 위에서 아래로 연하게 선을 그어요.",
         "pl": "Narysuj lekko linię z góry na dół przez środek kartki."
       },
+      "audio": {
+        "tr": "audio/tr/s1.mp3",
+        "en": "audio/en/s1.mp3"
+      },
       "strokes": [
         {
           "points": [
@@ -58,6 +62,10 @@
         "ja": "上のほうに、まるい花のまんなかをかこう。",
         "ko": "위쪽에 둥근 꽃 가운데를 그려요.",
         "pl": "Narysuj u góry okrągły środek kwiatka."
+      },
+      "audio": {
+        "tr": "audio/tr/s2.mp3",
+        "en": "audio/en/s2.mp3"
       },
       "strokes": [
         {
@@ -117,6 +125,10 @@
         "ja": "まんなかのまわりに花びらを6まいかこう。",
         "ko": "가운데 둘레에 꽃잎 여섯 장을 그려요.",
         "pl": "Narysuj sześć płatków wokół środka."
+      },
+      "audio": {
+        "tr": "audio/tr/s3.mp3",
+        "en": "audio/en/s3.mp3"
       },
       "strokes": [
         {
@@ -296,6 +308,10 @@
         "ko": "아래로 뻗은 줄기를 그려요.",
         "pl": "Narysuj łodyżkę w dół."
       },
+      "audio": {
+        "tr": "audio/tr/s4.mp3",
+        "en": "audio/en/s4.mp3"
+      },
       "strokes": [
         {
           "points": [
@@ -328,6 +344,10 @@
         "ja": "くきのりょうがわに葉っぱを1まいずつつけよう。",
         "ko": "줄기 양쪽에 잎을 하나씩 붙여요.",
         "pl": "Dodaj listek po każdej stronie łodyżki."
+      },
+      "audio": {
+        "tr": "audio/tr/s5.mp3",
+        "en": "audio/en/s5.mp3"
       },
       "strokes": [
         {
@@ -399,6 +419,10 @@
         "ko": "아래에 테두리가 있는 화분을 그려요.",
         "pl": "Narysuj pod spodem doniczkę z brzegiem."
       },
+      "audio": {
+        "tr": "audio/tr/s6.mp3",
+        "en": "audio/en/s6.mp3"
+      },
       "strokes": [
         {
           "points": [
@@ -435,6 +459,10 @@
         "ja": "花のまんなかに小さな顔をかこう。",
         "ko": "꽃 가운데에 작은 얼굴을 그려요.",
         "pl": "Narysuj buzię na środku kwiatka."
+      },
+      "audio": {
+        "tr": "audio/tr/s7.mp3",
+        "en": "audio/en/s7.mp3"
       },
       "strokes": [
         {
@@ -560,6 +588,10 @@
         "ko": "도움선을 지우개로 살살 지워요.",
         "pl": "Delikatnie zetrzyj linię pomocniczą."
       },
+      "audio": {
+        "tr": "audio/tr/s8.mp3",
+        "en": "audio/en/s8.mp3"
+      },
       "strokes": [],
       "durationMs": 1500
     },
@@ -575,6 +607,10 @@
         "ja": "きみのばん！うえきばちにもようをかこう。",
         "ko": "이제 네 차례! 화분에 무늬를 그려요.",
         "pl": "Teraz ty! Narysuj wzory na doniczce."
+      },
+      "audio": {
+        "tr": "audio/tr/s9.mp3",
+        "en": "audio/en/s9.mp3"
       },
       "strokes": [],
       "durationMs": 3000

@@ -7,169 +7,610 @@ Then run `dart run packages/lesson_core/tool/narration.dart link`.
 
 ## Balık (`sea.fish_01`)
 
-- [ ] `lessons/sea/fish_01/audio/tr/s1.m4a`: Önce ortadan hafifçe yatay bir çizgi çiz. Balığın ne kadar uzun olacağını gösterir.
-- [ ] `lessons/sea/fish_01/audio/tr/s2.m4a`: Çizginin üstüne büyük bir yumurta şekli çiz. Bu balığın gövdesi olacak.
-- [ ] `lessons/sea/fish_01/audio/tr/s3.m4a`: Sağ tarafa iki sivri ucu olan bir kuyruk ekle.
-- [ ] `lessons/sea/fish_01/audio/tr/s4.m4a`: Gözü çiz: bir daire, içine küçük bir nokta.
-- [ ] `lessons/sea/fish_01/audio/tr/s5.m4a`: Gülümseyen bir ağız çiz.
-- [ ] `lessons/sea/fish_01/audio/tr/s6.m4a`: Üste ve alta birer yüzgeç ekle.
-- [ ] `lessons/sea/fish_01/audio/tr/s7.m4a`: Yardımcı çizgiyi silgiyle hafifçe sil.
-- [ ] `lessons/sea/fish_01/audio/tr/s8.m4a`: Gövdeye kavisli çizgilerle pullar çiz.
-- [ ] `lessons/sea/fish_01/audio/tr/s9.m4a`: Şimdi sıra sende! Balığını kendi desenlerinle süsle: kabarcıklar, noktalar, çizgiler...
+- [x] `lessons/sea/fish_01/audio/tr/s1.m4a`: Önce ortadan hafifçe yatay bir çizgi çiz. Balığın ne kadar uzun olacağını gösterir.
+- [x] `lessons/sea/fish_01/audio/tr/s2.m4a`: Çizginin üstüne büyük bir yumurta şekli çiz. Bu balığın gövdesi olacak.
+- [x] `lessons/sea/fish_01/audio/tr/s3.m4a`: Sağ tarafa iki sivri ucu olan bir kuyruk ekle.
+- [x] `lessons/sea/fish_01/audio/tr/s4.m4a`: Gözü çiz: bir daire, içine küçük bir nokta.
+- [x] `lessons/sea/fish_01/audio/tr/s5.m4a`: Gülümseyen bir ağız çiz.
+- [x] `lessons/sea/fish_01/audio/tr/s6.m4a`: Üste ve alta birer yüzgeç ekle.
+- [x] `lessons/sea/fish_01/audio/tr/s7.m4a`: Yardımcı çizgiyi silgiyle hafifçe sil.
+- [x] `lessons/sea/fish_01/audio/tr/s8.m4a`: Gövdeye kavisli çizgilerle pullar çiz.
+- [x] `lessons/sea/fish_01/audio/tr/s9.m4a`: Şimdi sıra sende! Balığını kendi desenlerinle süsle: kabarcıklar, noktalar, çizgiler...
 
 ## Denizyıldızı (`sea.starfish_01`)
 
-- [ ] `lessons/sea/starfish_01/audio/tr/s1.m4a`: Hafifçe büyük bir daire çiz. Denizyıldızı bu dairenin içine sığacak.
-- [ ] `lessons/sea/starfish_01/audio/tr/s2.m4a`: Daireye değen beş kollu tombul bir yıldız çiz. Kolların uçları yuvarlak olsun.
-- [ ] `lessons/sea/starfish_01/audio/tr/s3.m4a`: Ortaya iki göz çiz: iki küçük daire, içlerine birer nokta.
-- [ ] `lessons/sea/starfish_01/audio/tr/s4.m4a`: Gözlerin altına gülümseyen bir ağız çiz.
-- [ ] `lessons/sea/starfish_01/audio/tr/s5.m4a`: Yardımcı çizgiyi silgiyle hafifçe sil.
-- [ ] `lessons/sea/starfish_01/audio/tr/s6.m4a`: Her kolun üstüne küçük bir daire çiz.
-- [ ] `lessons/sea/starfish_01/audio/tr/s7.m4a`: Şimdi sıra sende! Denizyıldızını noktalar ve çizgilerle süsle.
+- [x] `lessons/sea/starfish_01/audio/tr/s1.m4a`: Hafifçe büyük bir daire çiz. Denizyıldızı bu dairenin içine sığacak.
+- [x] `lessons/sea/starfish_01/audio/tr/s2.m4a`: Daireye değen beş kollu tombul bir yıldız çiz. Kolların uçları yuvarlak olsun.
+- [x] `lessons/sea/starfish_01/audio/tr/s3.m4a`: Ortaya iki göz çiz: iki küçük daire, içlerine birer nokta.
+- [x] `lessons/sea/starfish_01/audio/tr/s4.m4a`: Gözlerin altına gülümseyen bir ağız çiz.
+- [x] `lessons/sea/starfish_01/audio/tr/s5.m4a`: Yardımcı çizgiyi silgiyle hafifçe sil.
+- [x] `lessons/sea/starfish_01/audio/tr/s6.m4a`: Her kolun üstüne küçük bir daire çiz.
+- [x] `lessons/sea/starfish_01/audio/tr/s7.m4a`: Şimdi sıra sende! Denizyıldızını noktalar ve çizgilerle süsle.
 
 ## Deniz Kabuğu (`sea.shell_01`)
 
-- [ ] `lessons/sea/shell_01/audio/tr/s1.m4a`: Kâğıdın ortasından yukarıdan aşağıya hafif bir çizgi çiz.
-- [ ] `lessons/sea/shell_01/audio/tr/s2.m4a`: Aşağıda birleşen iki eğik çizgi çiz, bir V harfi gibi.
-- [ ] `lessons/sea/shell_01/audio/tr/s3.m4a`: V'nin iki ucunu tepeden dalgalı bir kubbeyle birleştir.
-- [ ] `lessons/sea/shell_01/audio/tr/s4.m4a`: Alttaki noktadan dalgaların arasına doğru çizgiler çiz.
-- [ ] `lessons/sea/shell_01/audio/tr/s5.m4a`: En alta kabuğun küçük kulaklarını çiz.
-- [ ] `lessons/sea/shell_01/audio/tr/s6.m4a`: Yardımcı çizgiyi silgiyle hafifçe sil.
-- [ ] `lessons/sea/shell_01/audio/tr/s7.m4a`: Şimdi sıra sende! Kabuğunu çizgiler ve noktalarla süsle.
+- [x] `lessons/sea/shell_01/audio/tr/s1.m4a`: Kâğıdın ortasından yukarıdan aşağıya hafif bir çizgi çiz.
+- [x] `lessons/sea/shell_01/audio/tr/s2.m4a`: Aşağıda birleşen iki eğik çizgi çiz, bir V harfi gibi.
+- [x] `lessons/sea/shell_01/audio/tr/s3.m4a`: V'nin iki ucunu tepeden dalgalı bir kubbeyle birleştir.
+- [x] `lessons/sea/shell_01/audio/tr/s4.m4a`: Alttaki noktadan dalgaların arasına doğru çizgiler çiz.
+- [x] `lessons/sea/shell_01/audio/tr/s5.m4a`: En alta kabuğun küçük kulaklarını çiz.
+- [x] `lessons/sea/shell_01/audio/tr/s6.m4a`: Yardımcı çizgiyi silgiyle hafifçe sil.
+- [x] `lessons/sea/shell_01/audio/tr/s7.m4a`: Şimdi sıra sende! Kabuğunu çizgiler ve noktalarla süsle.
 
 ## Denizanası (`sea.jellyfish_01`)
 
-- [ ] `lessons/sea/jellyfish_01/audio/tr/s1.m4a`: Kâğıdın ortasına hafifçe yatay bir çizgi çiz.
-- [ ] `lessons/sea/jellyfish_01/audio/tr/s2.m4a`: Çizginin üstüne büyük bir kubbe çiz, şemsiye gibi.
-- [ ] `lessons/sea/jellyfish_01/audio/tr/s3.m4a`: Kubbenin altını dört küçük dalgayla kapat.
-- [ ] `lessons/sea/jellyfish_01/audio/tr/s4.m4a`: Aşağıya doğru dört uzun, kıvrık dokunaç çiz.
-- [ ] `lessons/sea/jellyfish_01/audio/tr/s5.m4a`: Kubbeye iki göz ve gülümseyen bir ağız çiz.
-- [ ] `lessons/sea/jellyfish_01/audio/tr/s6.m4a`: Yardımcı çizgiyi silgiyle hafifçe sil.
-- [ ] `lessons/sea/jellyfish_01/audio/tr/s7.m4a`: Şimdi sıra sende! Denizanasını benekler ve kabarcıklarla süsle.
+- [x] `lessons/sea/jellyfish_01/audio/tr/s1.m4a`: Kâğıdın ortasına hafifçe yatay bir çizgi çiz.
+- [x] `lessons/sea/jellyfish_01/audio/tr/s2.m4a`: Çizginin üstüne büyük bir kubbe çiz, şemsiye gibi.
+- [x] `lessons/sea/jellyfish_01/audio/tr/s3.m4a`: Kubbenin altını dört küçük dalgayla kapat.
+- [x] `lessons/sea/jellyfish_01/audio/tr/s4.m4a`: Aşağıya doğru dört uzun, kıvrık dokunaç çiz.
+- [x] `lessons/sea/jellyfish_01/audio/tr/s5.m4a`: Kubbeye iki göz ve gülümseyen bir ağız çiz.
+- [x] `lessons/sea/jellyfish_01/audio/tr/s6.m4a`: Yardımcı çizgiyi silgiyle hafifçe sil.
+- [x] `lessons/sea/jellyfish_01/audio/tr/s7.m4a`: Şimdi sıra sende! Denizanasını benekler ve kabarcıklarla süsle.
 
 ## Balon Balığı (`sea.pufferfish_01`)
 
-- [ ] `lessons/sea/pufferfish_01/audio/tr/s1.m4a`: Kâğıdın ortasına hafifçe yatay bir çizgi çiz.
-- [ ] `lessons/sea/pufferfish_01/audio/tr/s2.m4a`: Çizginin üstüne kocaman, yuvarlak bir daire çiz. Balığın şişmiş gövdesi bu.
-- [ ] `lessons/sea/pufferfish_01/audio/tr/s3.m4a`: Sağ tarafa küçük bir kuyruk ekle.
-- [ ] `lessons/sea/pufferfish_01/audio/tr/s4.m4a`: Dairenin çevresine küçük sivri dikenler çiz.
-- [ ] `lessons/sea/pufferfish_01/audio/tr/s5.m4a`: Büyük bir göz ve yuvarlak küçük bir ağız çiz.
-- [ ] `lessons/sea/pufferfish_01/audio/tr/s6.m4a`: Gövdenin ortasına küçük bir yüzgeç çiz.
-- [ ] `lessons/sea/pufferfish_01/audio/tr/s7.m4a`: Yardımcı çizgiyi silgiyle hafifçe sil.
-- [ ] `lessons/sea/pufferfish_01/audio/tr/s8.m4a`: Şimdi sıra sende! Balon balığını benekler ve çizgilerle süsle.
+- [x] `lessons/sea/pufferfish_01/audio/tr/s1.m4a`: Kâğıdın ortasına hafifçe yatay bir çizgi çiz.
+- [x] `lessons/sea/pufferfish_01/audio/tr/s2.m4a`: Çizginin üstüne kocaman, yuvarlak bir daire çiz. Balığın şişmiş gövdesi bu.
+- [x] `lessons/sea/pufferfish_01/audio/tr/s3.m4a`: Sağ tarafa küçük bir kuyruk ekle.
+- [x] `lessons/sea/pufferfish_01/audio/tr/s4.m4a`: Dairenin çevresine küçük sivri dikenler çiz.
+- [x] `lessons/sea/pufferfish_01/audio/tr/s5.m4a`: Büyük bir göz ve yuvarlak küçük bir ağız çiz.
+- [x] `lessons/sea/pufferfish_01/audio/tr/s6.m4a`: Gövdenin ortasına küçük bir yüzgeç çiz.
+- [x] `lessons/sea/pufferfish_01/audio/tr/s7.m4a`: Yardımcı çizgiyi silgiyle hafifçe sil.
+- [x] `lessons/sea/pufferfish_01/audio/tr/s8.m4a`: Şimdi sıra sende! Balon balığını benekler ve çizgilerle süsle.
 
 ## Yengeç (`sea.crab_01`)
 
-- [ ] `lessons/sea/crab_01/audio/tr/s1.m4a`: Kâğıdın ortasına hafifçe yatay bir çizgi çiz.
-- [ ] `lessons/sea/crab_01/audio/tr/s2.m4a`: Çizginin üstüne yayvan bir oval çiz. Yengecin gövdesi bu.
-- [ ] `lessons/sea/crab_01/audio/tr/s3.m4a`: Üste iki kısa sap çiz, uçlarına birer göz koy.
-- [ ] `lessons/sea/crab_01/audio/tr/s4.m4a`: İki yana kollar ve büyük, ağzı açık kıskaçlar çiz.
-- [ ] `lessons/sea/crab_01/audio/tr/s5.m4a`: Her iki yana üçer bacak çiz.
-- [ ] `lessons/sea/crab_01/audio/tr/s6.m4a`: Gövdeye gülümseyen bir ağız çiz.
-- [ ] `lessons/sea/crab_01/audio/tr/s7.m4a`: Yardımcı çizgiyi silgiyle hafifçe sil.
-- [ ] `lessons/sea/crab_01/audio/tr/s8.m4a`: Şimdi sıra sende! Yengecin kabuğunu noktalarla süsle.
+- [x] `lessons/sea/crab_01/audio/tr/s1.m4a`: Kâğıdın ortasına hafifçe yatay bir çizgi çiz.
+- [x] `lessons/sea/crab_01/audio/tr/s2.m4a`: Çizginin üstüne yayvan bir oval çiz. Yengecin gövdesi bu.
+- [x] `lessons/sea/crab_01/audio/tr/s3.m4a`: Üste iki kısa sap çiz, uçlarına birer göz koy.
+- [x] `lessons/sea/crab_01/audio/tr/s4.m4a`: İki yana kollar ve büyük, ağzı açık kıskaçlar çiz.
+- [x] `lessons/sea/crab_01/audio/tr/s5.m4a`: Her iki yana üçer bacak çiz.
+- [x] `lessons/sea/crab_01/audio/tr/s6.m4a`: Gövdeye gülümseyen bir ağız çiz.
+- [x] `lessons/sea/crab_01/audio/tr/s7.m4a`: Yardımcı çizgiyi silgiyle hafifçe sil.
+- [x] `lessons/sea/crab_01/audio/tr/s8.m4a`: Şimdi sıra sende! Yengecin kabuğunu noktalarla süsle.
 
 ## Ahtapot (`sea.octopus_01`)
 
-- [ ] `lessons/sea/octopus_01/audio/tr/s1.m4a`: Kâğıdın ortasına hafifçe yatay bir çizgi çiz.
-- [ ] `lessons/sea/octopus_01/audio/tr/s2.m4a`: Çizginin üstüne büyük, yuvarlak bir kafa çiz.
-- [ ] `lessons/sea/octopus_01/audio/tr/s3.m4a`: Kafanın altına beş kıvrık kol çiz, yan yana.
-- [ ] `lessons/sea/octopus_01/audio/tr/s4.m4a`: İki büyük göz çiz, içlerine birer nokta koy.
-- [ ] `lessons/sea/octopus_01/audio/tr/s5.m4a`: Gözlerin altına gülümseyen bir ağız çiz.
-- [ ] `lessons/sea/octopus_01/audio/tr/s6.m4a`: Yardımcı çizgiyi silgiyle hafifçe sil.
-- [ ] `lessons/sea/octopus_01/audio/tr/s7.m4a`: Kolların üstüne küçük vantuzlar çiz: minik daireler.
-- [ ] `lessons/sea/octopus_01/audio/tr/s8.m4a`: Şimdi sıra sende! Ahtapotunu benekler ve desenlerle süsle.
+- [x] `lessons/sea/octopus_01/audio/tr/s1.m4a`: Kâğıdın ortasına hafifçe yatay bir çizgi çiz.
+- [x] `lessons/sea/octopus_01/audio/tr/s2.m4a`: Çizginin üstüne büyük, yuvarlak bir kafa çiz.
+- [x] `lessons/sea/octopus_01/audio/tr/s3.m4a`: Kafanın altına beş kıvrık kol çiz, yan yana.
+- [x] `lessons/sea/octopus_01/audio/tr/s4.m4a`: İki büyük göz çiz, içlerine birer nokta koy.
+- [x] `lessons/sea/octopus_01/audio/tr/s5.m4a`: Gözlerin altına gülümseyen bir ağız çiz.
+- [x] `lessons/sea/octopus_01/audio/tr/s6.m4a`: Yardımcı çizgiyi silgiyle hafifçe sil.
+- [x] `lessons/sea/octopus_01/audio/tr/s7.m4a`: Kolların üstüne küçük vantuzlar çiz: minik daireler.
+- [x] `lessons/sea/octopus_01/audio/tr/s8.m4a`: Şimdi sıra sende! Ahtapotunu benekler ve desenlerle süsle.
 
 ## Deniz Kaplumbağası (`sea.turtle_01`)
 
-- [ ] `lessons/sea/turtle_01/audio/tr/s1.m4a`: Kâğıdın ortasına hafifçe yatay bir çizgi çiz.
-- [ ] `lessons/sea/turtle_01/audio/tr/s2.m4a`: Çizginin üstüne büyük bir oval çiz. Bu kaplumbağanın kabuğu.
-- [ ] `lessons/sea/turtle_01/audio/tr/s3.m4a`: Sol tarafa kabuğa değen yuvarlak bir kafa çiz.
-- [ ] `lessons/sea/turtle_01/audio/tr/s4.m4a`: Dört yüzgeç çiz: önde iki büyük, arkada iki küçük.
-- [ ] `lessons/sea/turtle_01/audio/tr/s5.m4a`: Arkaya minik, sivri bir kuyruk ekle.
-- [ ] `lessons/sea/turtle_01/audio/tr/s6.m4a`: Yardımcı çizgiyi silgiyle hafifçe sil.
-- [ ] `lessons/sea/turtle_01/audio/tr/s7.m4a`: Kabuğun ortasına altıgen çiz, köşelerinden kenara çizgiler uzat.
-- [ ] `lessons/sea/turtle_01/audio/tr/s8.m4a`: Kafaya bir göz ve küçük bir gülümseme çiz.
-- [ ] `lessons/sea/turtle_01/audio/tr/s9.m4a`: Şimdi sıra sende! Kabuğun her parçasını farklı bir desenle süsle.
+- [x] `lessons/sea/turtle_01/audio/tr/s1.m4a`: Kâğıdın ortasına hafifçe yatay bir çizgi çiz.
+- [x] `lessons/sea/turtle_01/audio/tr/s2.m4a`: Çizginin üstüne büyük bir oval çiz. Bu kaplumbağanın kabuğu.
+- [x] `lessons/sea/turtle_01/audio/tr/s3.m4a`: Sol tarafa kabuğa değen yuvarlak bir kafa çiz.
+- [x] `lessons/sea/turtle_01/audio/tr/s4.m4a`: Dört yüzgeç çiz: önde iki büyük, arkada iki küçük.
+- [x] `lessons/sea/turtle_01/audio/tr/s5.m4a`: Arkaya minik, sivri bir kuyruk ekle.
+- [x] `lessons/sea/turtle_01/audio/tr/s6.m4a`: Yardımcı çizgiyi silgiyle hafifçe sil.
+- [x] `lessons/sea/turtle_01/audio/tr/s7.m4a`: Kabuğun ortasına altıgen çiz, köşelerinden kenara çizgiler uzat.
+- [x] `lessons/sea/turtle_01/audio/tr/s8.m4a`: Kafaya bir göz ve küçük bir gülümseme çiz.
+- [x] `lessons/sea/turtle_01/audio/tr/s9.m4a`: Şimdi sıra sende! Kabuğun her parçasını farklı bir desenle süsle.
 
 ## Balina (`sea.whale_01`)
 
-- [ ] `lessons/sea/whale_01/audio/tr/s1.m4a`: Kâğıdın ortasına hafifçe yatay bir çizgi çiz.
-- [ ] `lessons/sea/whale_01/audio/tr/s2.m4a`: Önü yuvarlak, arkası incelen kocaman bir gövde çiz.
-- [ ] `lessons/sea/whale_01/audio/tr/s3.m4a`: Arkaya iki ucu olan büyük bir kuyruk çiz.
-- [ ] `lessons/sea/whale_01/audio/tr/s4.m4a`: Bir göz ve uzun, gülümseyen bir ağız çiz.
-- [ ] `lessons/sea/whale_01/audio/tr/s5.m4a`: Karnına iki uzun çizgi çiz.
-- [ ] `lessons/sea/whale_01/audio/tr/s6.m4a`: Başının üstünden fışkıran bir su çeşmesi çiz.
-- [ ] `lessons/sea/whale_01/audio/tr/s7.m4a`: Yardımcı çizgiyi silgiyle hafifçe sil.
-- [ ] `lessons/sea/whale_01/audio/tr/s8.m4a`: Şimdi sıra sende! Balinanın etrafına kabarcıklar ve dalgalar çiz.
+- [x] `lessons/sea/whale_01/audio/tr/s1.m4a`: Kâğıdın ortasına hafifçe yatay bir çizgi çiz.
+- [x] `lessons/sea/whale_01/audio/tr/s2.m4a`: Önü yuvarlak, arkası incelen kocaman bir gövde çiz.
+- [x] `lessons/sea/whale_01/audio/tr/s3.m4a`: Arkaya iki ucu olan büyük bir kuyruk çiz.
+- [x] `lessons/sea/whale_01/audio/tr/s4.m4a`: Bir göz ve uzun, gülümseyen bir ağız çiz.
+- [x] `lessons/sea/whale_01/audio/tr/s5.m4a`: Karnına iki uzun çizgi çiz.
+- [x] `lessons/sea/whale_01/audio/tr/s6.m4a`: Başının üstünden fışkıran bir su çeşmesi çiz.
+- [x] `lessons/sea/whale_01/audio/tr/s7.m4a`: Yardımcı çizgiyi silgiyle hafifçe sil.
+- [x] `lessons/sea/whale_01/audio/tr/s8.m4a`: Şimdi sıra sende! Balinanın etrafına kabarcıklar ve dalgalar çiz.
 
 ## Yelkenli (`sea.boat_01`)
 
-- [ ] `lessons/sea/boat_01/audio/tr/s1.m4a`: Kâğıdın ortasının biraz altına hafifçe yatay bir çizgi çiz.
-- [ ] `lessons/sea/boat_01/audio/tr/s2.m4a`: Çizginin altına teknenin gövdesini çiz: üstü geniş, altı dar.
-- [ ] `lessons/sea/boat_01/audio/tr/s3.m4a`: Teknenin ortasından yukarı uzun, dik bir direk çiz.
-- [ ] `lessons/sea/boat_01/audio/tr/s4.m4a`: Direğin iki yanına iki üçgen yelken çiz.
-- [ ] `lessons/sea/boat_01/audio/tr/s5.m4a`: Direğin tepesine küçük bir bayrak çiz.
-- [ ] `lessons/sea/boat_01/audio/tr/s6.m4a`: Yardımcı çizgiyi silgiyle hafifçe sil.
-- [ ] `lessons/sea/boat_01/audio/tr/s7.m4a`: Teknenin gövdesine üç yuvarlak pencere çiz.
-- [ ] `lessons/sea/boat_01/audio/tr/s8.m4a`: Teknenin altına dalgalar çiz.
-- [ ] `lessons/sea/boat_01/audio/tr/s9.m4a`: Şimdi sıra sende! Yelkenleri ve bayrağı kendi desenlerinle süsle.
+- [x] `lessons/sea/boat_01/audio/tr/s1.m4a`: Kâğıdın ortasının biraz altına hafifçe yatay bir çizgi çiz.
+- [x] `lessons/sea/boat_01/audio/tr/s2.m4a`: Çizginin altına teknenin gövdesini çiz: üstü geniş, altı dar.
+- [x] `lessons/sea/boat_01/audio/tr/s3.m4a`: Teknenin ortasından yukarı uzun, dik bir direk çiz.
+- [x] `lessons/sea/boat_01/audio/tr/s4.m4a`: Direğin iki yanına iki üçgen yelken çiz.
+- [x] `lessons/sea/boat_01/audio/tr/s5.m4a`: Direğin tepesine küçük bir bayrak çiz.
+- [x] `lessons/sea/boat_01/audio/tr/s6.m4a`: Yardımcı çizgiyi silgiyle hafifçe sil.
+- [x] `lessons/sea/boat_01/audio/tr/s7.m4a`: Teknenin gövdesine üç yuvarlak pencere çiz.
+- [x] `lessons/sea/boat_01/audio/tr/s8.m4a`: Teknenin altına dalgalar çiz.
+- [x] `lessons/sea/boat_01/audio/tr/s9.m4a`: Şimdi sıra sende! Yelkenleri ve bayrağı kendi desenlerinle süsle.
 
 ## Fok (`sea.seal_01`)
 
-- [ ] `lessons/sea/seal_01/audio/tr/s1.m4a`: Hafifçe yatık, uzun bir oval çiz. Fokun gövdesi buraya sığacak.
-- [ ] `lessons/sea/seal_01/audio/tr/s2.m4a`: Ovalin sol üstüne yuvarlak bir kafa çiz.
-- [ ] `lessons/sea/seal_01/audio/tr/s3.m4a`: Kafadan sağa doğru uzanan sırtını ve tombul karnını çiz.
-- [ ] `lessons/sea/seal_01/audio/tr/s4.m4a`: Arkaya iki ucu olan bir kuyruk yüzgeci çiz.
-- [ ] `lessons/sea/seal_01/audio/tr/s5.m4a`: Karnının altına küçük bir ön yüzgeç çiz.
-- [ ] `lessons/sea/seal_01/audio/tr/s6.m4a`: Yüzünü çiz: iki göz, küçük bir burun ve bıyıklar.
-- [ ] `lessons/sea/seal_01/audio/tr/s7.m4a`: Burnunun üstünde dengede duran bir top çiz.
-- [ ] `lessons/sea/seal_01/audio/tr/s8.m4a`: Yardımcı çizgiyi silgiyle hafifçe sil.
-- [ ] `lessons/sea/seal_01/audio/tr/s9.m4a`: Şimdi sıra sende! Topu renkli çizgilerle, foku beneklerle süsle.
+- [x] `lessons/sea/seal_01/audio/tr/s1.m4a`: Hafifçe yatık, uzun bir oval çiz. Fokun gövdesi buraya sığacak.
+- [x] `lessons/sea/seal_01/audio/tr/s2.m4a`: Ovalin sol üstüne yuvarlak bir kafa çiz.
+- [x] `lessons/sea/seal_01/audio/tr/s3.m4a`: Kafadan sağa doğru uzanan sırtını ve tombul karnını çiz.
+- [x] `lessons/sea/seal_01/audio/tr/s4.m4a`: Arkaya iki ucu olan bir kuyruk yüzgeci çiz.
+- [x] `lessons/sea/seal_01/audio/tr/s5.m4a`: Karnının altına küçük bir ön yüzgeç çiz.
+- [x] `lessons/sea/seal_01/audio/tr/s6.m4a`: Yüzünü çiz: iki göz, küçük bir burun ve bıyıklar.
+- [x] `lessons/sea/seal_01/audio/tr/s7.m4a`: Burnunun üstünde dengede duran bir top çiz.
+- [x] `lessons/sea/seal_01/audio/tr/s8.m4a`: Yardımcı çizgiyi silgiyle hafifçe sil.
+- [x] `lessons/sea/seal_01/audio/tr/s9.m4a`: Şimdi sıra sende! Topu renkli çizgilerle, foku beneklerle süsle.
 
 ## Yunus (`sea.dolphin_01`)
 
-- [ ] `lessons/sea/dolphin_01/audio/tr/s1.m4a`: Hafifçe kavisli, uzun bir çizgi çiz: tepesi yukarıda bir köprü gibi.
-- [ ] `lessons/sea/dolphin_01/audio/tr/s2.m4a`: Çizginin çevresine uzun, kavisli bir gövde çiz. Önde ince bir burun olsun.
-- [ ] `lessons/sea/dolphin_01/audio/tr/s3.m4a`: Sırtına geriye yatık bir yüzgeç çiz.
-- [ ] `lessons/sea/dolphin_01/audio/tr/s4.m4a`: Arkaya iki ucu olan bir kuyruk çiz.
-- [ ] `lessons/sea/dolphin_01/audio/tr/s5.m4a`: Karnının altına küçük bir yüzgeç çiz.
-- [ ] `lessons/sea/dolphin_01/audio/tr/s6.m4a`: Bir göz ve burnunun altına gülümseyen bir ağız çiz.
-- [ ] `lessons/sea/dolphin_01/audio/tr/s7.m4a`: Yardımcı çizgiyi silgiyle hafifçe sil.
-- [ ] `lessons/sea/dolphin_01/audio/tr/s8.m4a`: Karnını ayıran uzun, yumuşak bir çizgi çiz.
-- [ ] `lessons/sea/dolphin_01/audio/tr/s9.m4a`: Şimdi sıra sende! Yunusun etrafına zıpladığı dalgaları çiz.
+- [x] `lessons/sea/dolphin_01/audio/tr/s1.m4a`: Hafifçe kavisli, uzun bir çizgi çiz: tepesi yukarıda bir köprü gibi.
+- [x] `lessons/sea/dolphin_01/audio/tr/s2.m4a`: Çizginin çevresine uzun, kavisli bir gövde çiz. Önde ince bir burun olsun.
+- [x] `lessons/sea/dolphin_01/audio/tr/s3.m4a`: Sırtına geriye yatık bir yüzgeç çiz.
+- [x] `lessons/sea/dolphin_01/audio/tr/s4.m4a`: Arkaya iki ucu olan bir kuyruk çiz.
+- [x] `lessons/sea/dolphin_01/audio/tr/s5.m4a`: Karnının altına küçük bir yüzgeç çiz.
+- [x] `lessons/sea/dolphin_01/audio/tr/s6.m4a`: Bir göz ve burnunun altına gülümseyen bir ağız çiz.
+- [x] `lessons/sea/dolphin_01/audio/tr/s7.m4a`: Yardımcı çizgiyi silgiyle hafifçe sil.
+- [x] `lessons/sea/dolphin_01/audio/tr/s8.m4a`: Karnını ayıran uzun, yumuşak bir çizgi çiz.
+- [x] `lessons/sea/dolphin_01/audio/tr/s9.m4a`: Şimdi sıra sende! Yunusun etrafına zıpladığı dalgaları çiz.
 
 ## Denizatı (`sea.seahorse_01`)
 
-- [ ] `lessons/sea/seahorse_01/audio/tr/s1.m4a`: Yukarıdan aşağıya hafifçe kıvrık bir S çizgisi çiz.
-- [ ] `lessons/sea/seahorse_01/audio/tr/s2.m4a`: S çizgisinin çevresine kafayı, uzun burnu ve tombul karnı çiz.
-- [ ] `lessons/sea/seahorse_01/audio/tr/s3.m4a`: Aşağıya, içe doğru kıvrılan bir kuyruk çiz.
-- [ ] `lessons/sea/seahorse_01/audio/tr/s4.m4a`: Kafaya yuvarlak bir göz çiz.
-- [ ] `lessons/sea/seahorse_01/audio/tr/s5.m4a`: Yardımcı çizgiyi silgiyle hafifçe sil.
-- [ ] `lessons/sea/seahorse_01/audio/tr/s6.m4a`: Sırtına küçük, sivri dikenler çiz.
-- [ ] `lessons/sea/seahorse_01/audio/tr/s7.m4a`: Sırtının ortasına yelpaze gibi bir yüzgeç çiz.
-- [ ] `lessons/sea/seahorse_01/audio/tr/s8.m4a`: Karnına kısa çizgiler çiz.
-- [ ] `lessons/sea/seahorse_01/audio/tr/s9.m4a`: Şimdi sıra sende! Denizatının yanına deniz yosunları çiz.
+- [x] `lessons/sea/seahorse_01/audio/tr/s1.m4a`: Yukarıdan aşağıya hafifçe kıvrık bir S çizgisi çiz.
+- [x] `lessons/sea/seahorse_01/audio/tr/s2.m4a`: S çizgisinin çevresine kafayı, uzun burnu ve tombul karnı çiz.
+- [x] `lessons/sea/seahorse_01/audio/tr/s3.m4a`: Aşağıya, içe doğru kıvrılan bir kuyruk çiz.
+- [x] `lessons/sea/seahorse_01/audio/tr/s4.m4a`: Kafaya yuvarlak bir göz çiz.
+- [x] `lessons/sea/seahorse_01/audio/tr/s5.m4a`: Yardımcı çizgiyi silgiyle hafifçe sil.
+- [x] `lessons/sea/seahorse_01/audio/tr/s6.m4a`: Sırtına küçük, sivri dikenler çiz.
+- [x] `lessons/sea/seahorse_01/audio/tr/s7.m4a`: Sırtının ortasına yelpaze gibi bir yüzgeç çiz.
+- [x] `lessons/sea/seahorse_01/audio/tr/s8.m4a`: Karnına kısa çizgiler çiz.
+- [x] `lessons/sea/seahorse_01/audio/tr/s9.m4a`: Şimdi sıra sende! Denizatının yanına deniz yosunları çiz.
 
 ## Vatoz (`sea.ray_01`)
 
-- [ ] `lessons/sea/ray_01/audio/tr/s1.m4a`: Hafifçe bir artı çiz: uzun yatay bir çizgi ve ortasından dikey bir çizgi.
-- [ ] `lessons/sea/ray_01/audio/tr/s2.m4a`: Yatay çizginin uçlarına değen iki geniş kanatla vatozun gövdesini çiz. Önde iki küçük boynuz olsun.
-- [ ] `lessons/sea/ray_01/audio/tr/s3.m4a`: Arkaya ince, uzun bir kuyruk çiz.
-- [ ] `lessons/sea/ray_01/audio/tr/s4.m4a`: İki göz ve küçük bir gülümseme çiz.
-- [ ] `lessons/sea/ray_01/audio/tr/s5.m4a`: Yardımcı çizgiyi silgiyle hafifçe sil.
-- [ ] `lessons/sea/ray_01/audio/tr/s6.m4a`: Her kanada kavisli bir çizgi çiz.
-- [ ] `lessons/sea/ray_01/audio/tr/s7.m4a`: Kanatlara benekler çiz.
-- [ ] `lessons/sea/ray_01/audio/tr/s8.m4a`: Şimdi sıra sende! Vatozunu kendi desenlerinle süsle.
+- [x] `lessons/sea/ray_01/audio/tr/s1.m4a`: Hafifçe bir artı çiz: uzun yatay bir çizgi ve ortasından dikey bir çizgi.
+- [x] `lessons/sea/ray_01/audio/tr/s2.m4a`: Yatay çizginin uçlarına değen iki geniş kanatla vatozun gövdesini çiz. Önde iki küçük boynuz olsun.
+- [x] `lessons/sea/ray_01/audio/tr/s3.m4a`: Arkaya ince, uzun bir kuyruk çiz.
+- [x] `lessons/sea/ray_01/audio/tr/s4.m4a`: İki göz ve küçük bir gülümseme çiz.
+- [x] `lessons/sea/ray_01/audio/tr/s5.m4a`: Yardımcı çizgiyi silgiyle hafifçe sil.
+- [x] `lessons/sea/ray_01/audio/tr/s6.m4a`: Her kanada kavisli bir çizgi çiz.
+- [x] `lessons/sea/ray_01/audio/tr/s7.m4a`: Kanatlara benekler çiz.
+- [x] `lessons/sea/ray_01/audio/tr/s8.m4a`: Şimdi sıra sende! Vatozunu kendi desenlerinle süsle.
 
 ## Köpekbalığı (`sea.shark_01`)
 
-- [ ] `lessons/sea/shark_01/audio/tr/s1.m4a`: Kâğıdın ortasına hafifçe yatay bir çizgi çiz.
-- [ ] `lessons/sea/shark_01/audio/tr/s2.m4a`: Önü sivri, arkası incelen uzun bir gövde çiz.
-- [ ] `lessons/sea/shark_01/audio/tr/s3.m4a`: Sırtına büyük, üçgen bir yüzgeç çiz.
-- [ ] `lessons/sea/shark_01/audio/tr/s4.m4a`: Arkaya ay şeklinde büyük bir kuyruk çiz: üst ucu daha uzun.
-- [ ] `lessons/sea/shark_01/audio/tr/s5.m4a`: Karnının altına bir yüzgeç çiz.
-- [ ] `lessons/sea/shark_01/audio/tr/s6.m4a`: Bir göz ve yanına üç solungaç çizgisi çiz.
-- [ ] `lessons/sea/shark_01/audio/tr/s7.m4a`: Gülümseyen bir ağız ve küçük zikzak dişler çiz.
-- [ ] `lessons/sea/shark_01/audio/tr/s8.m4a`: Yardımcı çizgiyi silgiyle hafifçe sil.
-- [ ] `lessons/sea/shark_01/audio/tr/s9.m4a`: Şimdi sıra sende! Köpekbalığının etrafına balıklar ve kabarcıklar çiz.
+- [x] `lessons/sea/shark_01/audio/tr/s1.m4a`: Kâğıdın ortasına hafifçe yatay bir çizgi çiz.
+- [x] `lessons/sea/shark_01/audio/tr/s2.m4a`: Önü sivri, arkası incelen uzun bir gövde çiz.
+- [x] `lessons/sea/shark_01/audio/tr/s3.m4a`: Sırtına büyük, üçgen bir yüzgeç çiz.
+- [x] `lessons/sea/shark_01/audio/tr/s4.m4a`: Arkaya ay şeklinde büyük bir kuyruk çiz: üst ucu daha uzun.
+- [x] `lessons/sea/shark_01/audio/tr/s5.m4a`: Karnının altına bir yüzgeç çiz.
+- [x] `lessons/sea/shark_01/audio/tr/s6.m4a`: Bir göz ve yanına üç solungaç çizgisi çiz.
+- [x] `lessons/sea/shark_01/audio/tr/s7.m4a`: Gülümseyen bir ağız ve küçük zikzak dişler çiz.
+- [x] `lessons/sea/shark_01/audio/tr/s8.m4a`: Yardımcı çizgiyi silgiyle hafifçe sil.
+- [x] `lessons/sea/shark_01/audio/tr/s9.m4a`: Şimdi sıra sende! Köpekbalığının etrafına balıklar ve kabarcıklar çiz.
+
+## Kedi (`animals.cat_01`)
+
+- [x] `lessons/animals/cat_01/audio/tr/s1.m4a`: Kâğıdın ortasından aşağı hafifçe bir çizgi çiz.
+- [x] `lessons/animals/cat_01/audio/tr/s2.m4a`: Üst tarafa kocaman yuvarlak bir kafa çiz.
+- [x] `lessons/animals/cat_01/audio/tr/s3.m4a`: Kafanın üstüne iki sivri kulak ekle.
+- [x] `lessons/animals/cat_01/audio/tr/s4.m4a`: Kafanın altına armut gibi bir gövde çiz.
+- [x] `lessons/animals/cat_01/audio/tr/s5.m4a`: Gövdenin önüne iki ön ayak çiz.
+- [x] `lessons/animals/cat_01/audio/tr/s6.m4a`: Yana doğru kıvrılan uzun bir kuyruk ekle.
+- [x] `lessons/animals/cat_01/audio/tr/s7.m4a`: Yüzünü çiz: iki göz, küçük bir burun ve ağız.
+- [x] `lessons/animals/cat_01/audio/tr/s8.m4a`: Her yanağa üç bıyık çiz.
+- [x] `lessons/animals/cat_01/audio/tr/s9.m4a`: Yardımcı çizgiyi silgiyle hafifçe sil.
+- [x] `lessons/animals/cat_01/audio/tr/s10.m4a`: Şimdi sıra sende! Kedine çizgiler ya da benekler çiz.
+
+## Tırtıl (`animals.caterpillar_01`)
+
+- [x] `lessons/animals/caterpillar_01/audio/tr/s1.m4a`: Hafifçe dalgalı bir çizgi çiz. Tırtıl bu çizginin üstünde duracak.
+- [x] `lessons/animals/caterpillar_01/audio/tr/s2.m4a`: Sağ uca kocaman bir daire çiz: bu tırtılın kafası.
+- [x] `lessons/animals/caterpillar_01/audio/tr/s3.m4a`: Kafanın arkasına birbirine değen dört daire çiz.
+- [x] `lessons/animals/caterpillar_01/audio/tr/s4.m4a`: Kafaya iki göz ve kocaman bir gülümseme çiz.
+- [x] `lessons/animals/caterpillar_01/audio/tr/s5.m4a`: Kafanın üstüne ucu yuvarlak iki anten ekle.
+- [x] `lessons/animals/caterpillar_01/audio/tr/s6.m4a`: Her dairenin altına iki küçük bacak çiz.
+- [x] `lessons/animals/caterpillar_01/audio/tr/s7.m4a`: Yardımcı çizgiyi silgiyle hafifçe sil.
+- [x] `lessons/animals/caterpillar_01/audio/tr/s8.m4a`: Şimdi sıra sende! Tırtılına renkli benekler ve çizgiler çiz.
+
+## Salyangoz (`animals.snail_01`)
+
+- [x] `lessons/animals/snail_01/audio/tr/s1.m4a`: Kâğıdın altına hafifçe yatay bir çizgi çiz: yer burası.
+- [x] `lessons/animals/snail_01/audio/tr/s2.m4a`: Büyük bir daire çiz: salyangozun kabuğu.
+- [x] `lessons/animals/snail_01/audio/tr/s3.m4a`: Kabuğun içine, dıştan içe dönen bir sarmal çiz.
+- [x] `lessons/animals/snail_01/audio/tr/s4.m4a`: Kabuğun altına, öne doğru uzanan yumuşak bir gövde çiz.
+- [x] `lessons/animals/snail_01/audio/tr/s5.m4a`: Başına ucu yuvarlak iki uzun göz sapı ekle.
+- [x] `lessons/animals/snail_01/audio/tr/s6.m4a`: Yüzüne küçük bir gülümseme çiz.
+- [x] `lessons/animals/snail_01/audio/tr/s7.m4a`: Yardımcı çizgiyi silgiyle hafifçe sil.
+- [x] `lessons/animals/snail_01/audio/tr/s8.m4a`: Şimdi sıra sende! Kabuğunu desenlerle süsle.
+
+## Uğur Böceği (`animals.ladybug_01`)
+
+- [x] `lessons/animals/ladybug_01/audio/tr/s1.m4a`: Kâğıdın ortasından aşağı hafifçe bir çizgi çiz.
+- [x] `lessons/animals/ladybug_01/audio/tr/s2.m4a`: Çizginin üstüne kocaman bir daire çiz: uğur böceğinin sırtı.
+- [x] `lessons/animals/ladybug_01/audio/tr/s3.m4a`: Dairenin üstüne yarım daire şeklinde bir kafa çiz.
+- [x] `lessons/animals/ladybug_01/audio/tr/s4.m4a`: Sırtın ortasından aşağı bir çizgi çiz: kanatların ayrıldığı yer.
+- [x] `lessons/animals/ladybug_01/audio/tr/s5.m4a`: Kanatlara altı yuvarlak benek çiz.
+- [x] `lessons/animals/ladybug_01/audio/tr/s6.m4a`: Kafaya iki göz ve iki kıvrık anten ekle.
+- [x] `lessons/animals/ladybug_01/audio/tr/s7.m4a`: Her yana üç bacak çiz.
+- [x] `lessons/animals/ladybug_01/audio/tr/s8.m4a`: Yardımcı çizgiyi silgiyle hafifçe sil.
+- [x] `lessons/animals/ladybug_01/audio/tr/s9.m4a`: Şimdi sıra sende! Uğur böceğine daha çok benek çiz.
+
+## Kelebek (`animals.butterfly_01`)
+
+- [x] `lessons/animals/butterfly_01/audio/tr/s1.m4a`: Kâğıdın ortasından aşağı hafifçe bir çizgi çiz.
+- [x] `lessons/animals/butterfly_01/audio/tr/s2.m4a`: Çizginin üstüne ince uzun bir gövde çiz.
+- [x] `lessons/animals/butterfly_01/audio/tr/s3.m4a`: Gövdenin tepesine yuvarlak bir kafa çiz.
+- [x] `lessons/animals/butterfly_01/audio/tr/s4.m4a`: İki yana kocaman üst kanatlar çiz.
+- [x] `lessons/animals/butterfly_01/audio/tr/s5.m4a`: Altlarına daha küçük iki kanat ekle.
+- [x] `lessons/animals/butterfly_01/audio/tr/s6.m4a`: Kafaya iki anten, iki göz ve bir gülümseme çiz.
+- [x] `lessons/animals/butterfly_01/audio/tr/s7.m4a`: Kanatlara yuvarlak desenler çiz. İki taraf aynı olsun.
+- [x] `lessons/animals/butterfly_01/audio/tr/s8.m4a`: Yardımcı çizgiyi silgiyle hafifçe sil.
+- [x] `lessons/animals/butterfly_01/audio/tr/s9.m4a`: Şimdi sıra sende! Kanatları kendi desenlerinle süsle.
+
+## Tavşan (`animals.rabbit_01`)
+
+- [x] `lessons/animals/rabbit_01/audio/tr/s1.m4a`: Kâğıdın ortasından aşağı hafifçe bir çizgi çiz.
+- [x] `lessons/animals/rabbit_01/audio/tr/s2.m4a`: Yuvarlak bir kafa çiz.
+- [x] `lessons/animals/rabbit_01/audio/tr/s3.m4a`: Kafanın üstüne iki uzun kulak çiz.
+- [x] `lessons/animals/rabbit_01/audio/tr/s4.m4a`: Kulakların içine birer çizgi daha çiz.
+- [x] `lessons/animals/rabbit_01/audio/tr/s5.m4a`: Kafanın altına tombul bir gövde çiz.
+- [x] `lessons/animals/rabbit_01/audio/tr/s6.m4a`: Gövdenin altına iki yuvarlak ayak ekle.
+- [x] `lessons/animals/rabbit_01/audio/tr/s7.m4a`: Yüzünü çiz: iki göz, küçük bir burun ve ağız.
+- [x] `lessons/animals/rabbit_01/audio/tr/s8.m4a`: Gövdeye yuvarlak bir karın çiz.
+- [x] `lessons/animals/rabbit_01/audio/tr/s9.m4a`: Yardımcı çizgiyi silgiyle hafifçe sil.
+- [x] `lessons/animals/rabbit_01/audio/tr/s10.m4a`: Şimdi sıra sende! Tavşanına bir havuç ya da bir fiyonk çiz.
+
+## Kurbağa (`animals.frog_01`)
+
+- [x] `lessons/animals/frog_01/audio/tr/s1.m4a`: Kâğıdın ortasına hafifçe yatay bir çizgi çiz.
+- [x] `lessons/animals/frog_01/audio/tr/s2.m4a`: Çizginin üstüne geniş bir oval çiz: kurbağanın gövdesi.
+- [x] `lessons/animals/frog_01/audio/tr/s3.m4a`: Tepeye, ovalin kenarından taşan iki büyük göz çiz.
+- [x] `lessons/animals/frog_01/audio/tr/s4.m4a`: Gözlerin içine birer göz bebeği çiz.
+- [x] `lessons/animals/frog_01/audio/tr/s5.m4a`: Kocaman bir gülümseme ve iki yanak çiz.
+- [x] `lessons/animals/frog_01/audio/tr/s6.m4a`: Altına iki bacak ve üçer parmak çiz.
+- [x] `lessons/animals/frog_01/audio/tr/s7.m4a`: Yardımcı çizgiyi silgiyle hafifçe sil.
+- [x] `lessons/animals/frog_01/audio/tr/s8.m4a`: Şimdi sıra sende! Kurbağana benekler ya da bir taç çiz.
+
+## Fare (`animals.mouse_01`)
+
+- [x] `lessons/animals/mouse_01/audio/tr/s1.m4a`: Kâğıdın altına hafifçe yatay bir çizgi çiz: yer burası.
+- [x] `lessons/animals/mouse_01/audio/tr/s2.m4a`: Sola doğru sivrilen, damla gibi bir gövde çiz.
+- [x] `lessons/animals/mouse_01/audio/tr/s3.m4a`: Gövdenin tepesine büyük, yuvarlak bir kulak çiz.
+- [x] `lessons/animals/mouse_01/audio/tr/s4.m4a`: Bir göz ve burnun ucuna yuvarlak bir burun çiz.
+- [x] `lessons/animals/mouse_01/audio/tr/s5.m4a`: Burnun yanına bıyıklar ekle.
+- [x] `lessons/animals/mouse_01/audio/tr/s6.m4a`: Gövdenin altına iki küçük ayak çiz.
+- [x] `lessons/animals/mouse_01/audio/tr/s7.m4a`: Arkasına kıvrılan uzun ince bir kuyruk çiz.
+- [x] `lessons/animals/mouse_01/audio/tr/s8.m4a`: Yardımcı çizgiyi silgiyle hafifçe sil.
+- [x] `lessons/animals/mouse_01/audio/tr/s9.m4a`: Şimdi sıra sende! Faren için bir parça peynir çiz.
+
+## Baykuş (`animals.owl_01`)
+
+- [x] `lessons/animals/owl_01/audio/tr/s1.m4a`: Kâğıdın ortasından aşağı hafifçe bir çizgi çiz.
+- [x] `lessons/animals/owl_01/audio/tr/s2.m4a`: Çizginin üstüne kocaman bir yumurta çiz: baykuşun gövdesi.
+- [x] `lessons/animals/owl_01/audio/tr/s3.m4a`: Tepesine iki sivri tüy kulak ekle.
+- [x] `lessons/animals/owl_01/audio/tr/s4.m4a`: İki kocaman göz çiz, içlerine birer göz bebeği.
+- [x] `lessons/animals/owl_01/audio/tr/s5.m4a`: Gözlerin arasına küçük üçgen bir gaga çiz.
+- [x] `lessons/animals/owl_01/audio/tr/s6.m4a`: İki yana birer kanat çiz.
+- [x] `lessons/animals/owl_01/audio/tr/s7.m4a`: Karnına küçük U harfleri gibi tüyler çiz.
+- [x] `lessons/animals/owl_01/audio/tr/s8.m4a`: Altına üçer parmaklı iki ayak çiz.
+- [x] `lessons/animals/owl_01/audio/tr/s9.m4a`: Yardımcı çizgiyi silgiyle hafifçe sil.
+- [x] `lessons/animals/owl_01/audio/tr/s10.m4a`: Şimdi sıra sende! Baykuşunun tüylerini süsle.
+
+## Kuş (`animals.bird_01`)
+
+- [x] `lessons/animals/bird_01/audio/tr/s1.m4a`: Hafifçe büyük bir daire çiz. Kuş bu dairenin içine sığacak.
+- [x] `lessons/animals/bird_01/audio/tr/s2.m4a`: Tombul, oval bir gövde çiz.
+- [x] `lessons/animals/bird_01/audio/tr/s3.m4a`: Gövdenin sağ üstüne yuvarlak bir kafa çiz.
+- [x] `lessons/animals/bird_01/audio/tr/s4.m4a`: Kafaya sivri bir gaga ve bir göz ekle.
+- [x] `lessons/animals/bird_01/audio/tr/s5.m4a`: Sırtından yukarı kalkmış bir kanat çiz.
+- [x] `lessons/animals/bird_01/audio/tr/s6.m4a`: Arkasına yelpaze gibi bir kuyruk çiz.
+- [x] `lessons/animals/bird_01/audio/tr/s7.m4a`: Altına iki ince bacak çiz.
+- [x] `lessons/animals/bird_01/audio/tr/s8.m4a`: Yardımcı çizgiyi silgiyle hafifçe sil.
+- [x] `lessons/animals/bird_01/audio/tr/s9.m4a`: Şimdi sıra sende! Kuşunun tüylerini renklendir.
+
+## Ayı (`animals.bear_01`)
+
+- [x] `lessons/animals/bear_01/audio/tr/s1.m4a`: Kâğıdın altına hafifçe yatay bir çizgi çiz: yer burası.
+- [x] `lessons/animals/bear_01/audio/tr/s2.m4a`: Büyük bir oval çiz: ayının gövdesi.
+- [x] `lessons/animals/bear_01/audio/tr/s3.m4a`: Gövdenin sağ üstüne yuvarlak bir kafa çiz.
+- [x] `lessons/animals/bear_01/audio/tr/s4.m4a`: Kafanın üstüne iki yuvarlak kulak ekle.
+- [x] `lessons/animals/bear_01/audio/tr/s5.m4a`: Öne doğru bir burun çiz, ucuna da yuvarlak bir burun ekle.
+- [x] `lessons/animals/bear_01/audio/tr/s6.m4a`: Bir göz ve küçük bir ağız çiz.
+- [x] `lessons/animals/bear_01/audio/tr/s7.m4a`: Gövdenin altına dört kalın bacak çiz.
+- [x] `lessons/animals/bear_01/audio/tr/s8.m4a`: Arkasına minik, yuvarlak bir kuyruk ekle.
+- [x] `lessons/animals/bear_01/audio/tr/s9.m4a`: Yardımcı çizgiyi silgiyle hafifçe sil.
+- [x] `lessons/animals/bear_01/audio/tr/s10.m4a`: Şimdi sıra sende! Ayına tüyler ya da bir şapka çiz.
+
+## Tilki (`animals.fox_01`)
+
+- [x] `lessons/animals/fox_01/audio/tr/s1.m4a`: Kâğıdın altına hafifçe yatay bir çizgi çiz: yer burası.
+- [x] `lessons/animals/fox_01/audio/tr/s2.m4a`: Yatay bir oval çiz: tilkinin gövdesi.
+- [x] `lessons/animals/fox_01/audio/tr/s3.m4a`: Sağ üste, sivri burunlu bir kafa çiz.
+- [x] `lessons/animals/fox_01/audio/tr/s4.m4a`: Kafanın üstüne iki büyük üçgen kulak ekle.
+- [x] `lessons/animals/fox_01/audio/tr/s5.m4a`: Bir göz ve burnun ucuna yuvarlak bir burun çiz.
+- [x] `lessons/animals/fox_01/audio/tr/s6.m4a`: Gövdenin altına dört ince bacak çiz.
+- [x] `lessons/animals/fox_01/audio/tr/s7.m4a`: Arkasına kocaman, kabarık bir kuyruk çiz.
+- [x] `lessons/animals/fox_01/audio/tr/s8.m4a`: Kuyruğun ucunu ve göğsünü bir çizgiyle ayır: oralar beyaz.
+- [x] `lessons/animals/fox_01/audio/tr/s9.m4a`: Yardımcı çizgiyi silgiyle hafifçe sil.
+- [x] `lessons/animals/fox_01/audio/tr/s10.m4a`: Şimdi sıra sende! Tilkinin etrafına ağaçlar ya da çiçekler çiz.
+
+## Köpek (`animals.dog_01`)
+
+- [x] `lessons/animals/dog_01/audio/tr/s1.m4a`: Kâğıdın altına hafifçe yatay bir çizgi çiz: yer burası.
+- [x] `lessons/animals/dog_01/audio/tr/s2.m4a`: Köşeleri yuvarlak, uzun bir gövde çiz.
+- [x] `lessons/animals/dog_01/audio/tr/s3.m4a`: Gövdenin önüne, biraz yukarıya yuvarlak bir kafa çiz.
+- [x] `lessons/animals/dog_01/audio/tr/s4.m4a`: Kafanın önüne oval bir burun çiz.
+- [x] `lessons/animals/dog_01/audio/tr/s5.m4a`: Kafanın yanına aşağı sarkan uzun bir kulak çiz.
+- [x] `lessons/animals/dog_01/audio/tr/s6.m4a`: Bir göz, yuvarlak bir burun ve bir ağız çiz.
+- [x] `lessons/animals/dog_01/audio/tr/s7.m4a`: Gövdenin altına dört bacak çiz.
+- [x] `lessons/animals/dog_01/audio/tr/s8.m4a`: Arkasına yukarı kalkmış bir kuyruk çiz.
+- [x] `lessons/animals/dog_01/audio/tr/s9.m4a`: Yardımcı çizgiyi silgiyle hafifçe sil.
+- [x] `lessons/animals/dog_01/audio/tr/s10.m4a`: Şimdi sıra sende! Köpeğine benekler ya da bir tasma çiz.
+
+## Fil (`animals.elephant_01`)
+
+- [x] `lessons/animals/elephant_01/audio/tr/s1.m4a`: Kâğıdın altına hafifçe yatay bir çizgi çiz: yer burası.
+- [x] `lessons/animals/elephant_01/audio/tr/s2.m4a`: Kocaman bir oval çiz: filin gövdesi.
+- [x] `lessons/animals/elephant_01/audio/tr/s3.m4a`: Gövdenin sağ üstüne yuvarlak bir kafa çiz.
+- [x] `lessons/animals/elephant_01/audio/tr/s4.m4a`: Kafanın yanına kocaman, sarkık bir kulak çiz.
+- [x] `lessons/animals/elephant_01/audio/tr/s5.m4a`: Kafanın önünden aşağı kıvrılan uzun bir hortum çiz.
+- [x] `lessons/animals/elephant_01/audio/tr/s6.m4a`: Bir göz çiz.
+- [x] `lessons/animals/elephant_01/audio/tr/s7.m4a`: Gövdenin altına dört kalın bacak çiz.
+- [x] `lessons/animals/elephant_01/audio/tr/s8.m4a`: Arkasına ucu püsküllü ince bir kuyruk ekle.
+- [x] `lessons/animals/elephant_01/audio/tr/s9.m4a`: Yardımcı çizgiyi silgiyle hafifçe sil.
+- [x] `lessons/animals/elephant_01/audio/tr/s10.m4a`: Şimdi sıra sende! Filine bir battaniye ya da çiçekler çiz.
+
+## Zürafa (`animals.giraffe_01`)
+
+- [x] `lessons/animals/giraffe_01/audio/tr/s1.m4a`: Hafifçe iki çizgi çiz: altta yer, ortada yukarı uzanan boyun.
+- [x] `lessons/animals/giraffe_01/audio/tr/s2.m4a`: Yatay bir oval çiz: zürafanın gövdesi.
+- [x] `lessons/animals/giraffe_01/audio/tr/s3.m4a`: Yardımcı çizginin iki yanına, yukarı uzanan iki çizgi çiz: boyun.
+- [x] `lessons/animals/giraffe_01/audio/tr/s4.m4a`: Boynun tepesine uzunca bir kafa çiz.
+- [x] `lessons/animals/giraffe_01/audio/tr/s5.m4a`: Kafaya iki küçük boynuz ve bir kulak ekle.
+- [x] `lessons/animals/giraffe_01/audio/tr/s6.m4a`: Bir göz ve bir burun deliği çiz.
+- [x] `lessons/animals/giraffe_01/audio/tr/s7.m4a`: Gövdenin altına dört uzun ince bacak çiz.
+- [x] `lessons/animals/giraffe_01/audio/tr/s8.m4a`: Arkasına ucu püsküllü bir kuyruk ekle.
+- [x] `lessons/animals/giraffe_01/audio/tr/s9.m4a`: Gövdesine ve boynuna yuvarlak lekeler çiz.
+- [x] `lessons/animals/giraffe_01/audio/tr/s10.m4a`: Yardımcı çizgiyi silgiyle hafifçe sil.
+- [x] `lessons/animals/giraffe_01/audio/tr/s11.m4a`: Şimdi sıra sende! Zürafanın yanına uzun bir ağaç çiz.
+
+## Elma (`cute.apple_01`)
+
+- [x] `lessons/cute/apple_01/audio/tr/s1.m4a`: Hafifçe büyük bir daire çiz. Elma bu dairenin içine sığacak.
+- [x] `lessons/cute/apple_01/audio/tr/s2.m4a`: Tepesi hafifçe içe giren yuvarlak bir elma çiz.
+- [x] `lessons/cute/apple_01/audio/tr/s3.m4a`: Tepesine kısa bir sap çiz.
+- [x] `lessons/cute/apple_01/audio/tr/s4.m4a`: Sapın yanına bir yaprak ekle.
+- [x] `lessons/cute/apple_01/audio/tr/s5.m4a`: Elmaya gülen bir yüz çiz.
+- [x] `lessons/cute/apple_01/audio/tr/s6.m4a`: Yardımcı çizgiyi silgiyle hafifçe sil.
+- [x] `lessons/cute/apple_01/audio/tr/s7.m4a`: Bir kenarına küçük, eğri bir parıltı çizgisi çiz.
+- [x] `lessons/cute/apple_01/audio/tr/s8.m4a`: Şimdi sıra sende! Elmana renk ver ya da bir solucan arkadaş çiz.
+
+## Balon (`cute.balloon_01`)
+
+- [x] `lessons/cute/balloon_01/audio/tr/s1.m4a`: Kâğıdın ortasından aşağı hafifçe bir çizgi çiz.
+- [x] `lessons/cute/balloon_01/audio/tr/s2.m4a`: Çizginin üstüne yumurta gibi bir balon çiz.
+- [x] `lessons/cute/balloon_01/audio/tr/s3.m4a`: Altına küçük bir üçgen düğüm çiz.
+- [x] `lessons/cute/balloon_01/audio/tr/s4.m4a`: Düğümden aşağı kıvrık bir ip çiz.
+- [x] `lessons/cute/balloon_01/audio/tr/s5.m4a`: Balona gülen bir yüz çiz.
+- [x] `lessons/cute/balloon_01/audio/tr/s6.m4a`: Bir kenarına eğri bir parıltı çizgisi çiz.
+- [x] `lessons/cute/balloon_01/audio/tr/s7.m4a`: Yardımcı çizgiyi silgiyle hafifçe sil.
+- [x] `lessons/cute/balloon_01/audio/tr/s8.m4a`: Şimdi sıra sende! Balonuna desenler çiz ya da yanına bir balon daha ekle.
+
+## Güneş (`cute.sun_01`)
+
+- [x] `lessons/cute/sun_01/audio/tr/s1.m4a`: Hafifçe büyük bir daire çiz: ışınlar buraya kadar uzanacak.
+- [x] `lessons/cute/sun_01/audio/tr/s2.m4a`: Ortaya yuvarlak bir güneş çiz.
+- [x] `lessons/cute/sun_01/audio/tr/s3.m4a`: Yukarı, aşağı, sağa ve sola dört ışın çiz.
+- [x] `lessons/cute/sun_01/audio/tr/s4.m4a`: Aralarına dört ışın daha çiz.
+- [x] `lessons/cute/sun_01/audio/tr/s5.m4a`: Mutlu, kapalı gözler ve kocaman bir gülümseme çiz.
+- [x] `lessons/cute/sun_01/audio/tr/s6.m4a`: Yardımcı çizgiyi silgiyle hafifçe sil.
+- [x] `lessons/cute/sun_01/audio/tr/s7.m4a`: Şimdi sıra sende! Güneşine gözlük çiz ya da ışınlarını süsle.
+
+## Dondurma (`cute.icecream_01`)
+
+- [x] `lessons/cute/icecream_01/audio/tr/s1.m4a`: Kâğıdın ortasından aşağı hafifçe bir çizgi çiz.
+- [x] `lessons/cute/icecream_01/audio/tr/s2.m4a`: Ucu aşağıda olan uzun bir üçgen çiz: külah.
+- [x] `lessons/cute/icecream_01/audio/tr/s3.m4a`: Külahın üstüne kabarık bir top dondurma çiz.
+- [x] `lessons/cute/icecream_01/audio/tr/s4.m4a`: Dondurmanın altını dalgalı bir çizgiyle kapat: eriyor!
+- [x] `lessons/cute/icecream_01/audio/tr/s5.m4a`: Külahın üstüne çapraz çizgiler çiz.
+- [x] `lessons/cute/icecream_01/audio/tr/s6.m4a`: Tepesine saplı bir kiraz koy.
+- [x] `lessons/cute/icecream_01/audio/tr/s7.m4a`: Dondurmaya gülen bir yüz çiz.
+- [x] `lessons/cute/icecream_01/audio/tr/s8.m4a`: Yardımcı çizgiyi silgiyle hafifçe sil.
+- [x] `lessons/cute/icecream_01/audio/tr/s9.m4a`: Şimdi sıra sende! Dondurmana renkli şekerler serp.
+
+## Kek (`cute.cupcake_01`)
+
+- [x] `lessons/cute/cupcake_01/audio/tr/s1.m4a`: Kâğıdın ortasına hafifçe yatay bir çizgi çiz.
+- [x] `lessons/cute/cupcake_01/audio/tr/s2.m4a`: Çizginin altına aşağı doğru daralan bir kap çiz.
+- [x] `lessons/cute/cupcake_01/audio/tr/s3.m4a`: Kabın üstüne dik çizgiler çiz.
+- [x] `lessons/cute/cupcake_01/audio/tr/s4.m4a`: Kabın üstüne dalgalı bir çizgi çiz: kremanın kenarı.
+- [x] `lessons/cute/cupcake_01/audio/tr/s5.m4a`: Dalgalı çizginin üstüne yuvarlak bir krema tepesi çiz.
+- [x] `lessons/cute/cupcake_01/audio/tr/s6.m4a`: En tepeye yuvarlak bir kiraz koy.
+- [x] `lessons/cute/cupcake_01/audio/tr/s7.m4a`: Kremaya gülen bir yüz çiz.
+- [x] `lessons/cute/cupcake_01/audio/tr/s8.m4a`: Yardımcı çizgiyi silgiyle hafifçe sil.
+- [x] `lessons/cute/cupcake_01/audio/tr/s9.m4a`: Şimdi sıra sende! Kekine renkli şekerler serp.
+
+## Ev (`cute.house_01`)
+
+- [x] `lessons/cute/house_01/audio/tr/s1.m4a`: Kâğıdın ortasına hafifçe yatay bir çizgi çiz.
+- [x] `lessons/cute/house_01/audio/tr/s2.m4a`: Çizginin altına büyük bir kare çiz: evin duvarları.
+- [x] `lessons/cute/house_01/audio/tr/s3.m4a`: Duvarların üstüne üçgen bir çatı çiz.
+- [x] `lessons/cute/house_01/audio/tr/s4.m4a`: Ortaya, tepesi yuvarlak bir kapı ve kapı kolu çiz.
+- [x] `lessons/cute/house_01/audio/tr/s5.m4a`: İki yana birer kare pencere çiz.
+- [x] `lessons/cute/house_01/audio/tr/s6.m4a`: Pencerelerin ortasına artı şeklinde çizgiler çiz.
+- [x] `lessons/cute/house_01/audio/tr/s7.m4a`: Çatının sağına bir baca çiz.
+- [x] `lessons/cute/house_01/audio/tr/s8.m4a`: Yardımcı çizgiyi silgiyle hafifçe sil.
+- [x] `lessons/cute/house_01/audio/tr/s9.m4a`: Şimdi sıra sende! Evinin önüne çiçekler ya da bir yol çiz.
+
+## Saksıda Çiçek (`cute.flower_01`)
+
+- [x] `lessons/cute/flower_01/audio/tr/s1.m4a`: Kâğıdın ortasından aşağı hafifçe bir çizgi çiz.
+- [x] `lessons/cute/flower_01/audio/tr/s2.m4a`: Üst tarafa yuvarlak bir çiçek göbeği çiz.
+- [x] `lessons/cute/flower_01/audio/tr/s3.m4a`: Göbeğin etrafına altı yaprak çiz.
+- [x] `lessons/cute/flower_01/audio/tr/s4.m4a`: Aşağı doğru bir sap çiz.
+- [x] `lessons/cute/flower_01/audio/tr/s5.m4a`: Sapın iki yanına birer yaprak ekle.
+- [x] `lessons/cute/flower_01/audio/tr/s6.m4a`: Altına kenarlı bir saksı çiz.
+- [x] `lessons/cute/flower_01/audio/tr/s7.m4a`: Çiçeğin göbeğine küçük bir yüz çiz.
+- [x] `lessons/cute/flower_01/audio/tr/s8.m4a`: Yardımcı çizgiyi silgiyle hafifçe sil.
+- [x] `lessons/cute/flower_01/audio/tr/s9.m4a`: Şimdi sıra sende! Saksına desenler çiz.
+
+## Mantar (`cute.mushroom_01`)
+
+- [x] `lessons/cute/mushroom_01/audio/tr/s1.m4a`: Kâğıdın ortasına hafifçe yatay bir çizgi çiz.
+- [x] `lessons/cute/mushroom_01/audio/tr/s2.m4a`: Çizginin üstüne büyük bir kubbe çiz: mantarın şapkası.
+- [x] `lessons/cute/mushroom_01/audio/tr/s3.m4a`: Şapkanın altını hafif kavisli bir çizgiyle kapat.
+- [x] `lessons/cute/mushroom_01/audio/tr/s4.m4a`: Şapkanın altına tombul bir sap çiz.
+- [x] `lessons/cute/mushroom_01/audio/tr/s5.m4a`: Şapkaya yuvarlak benekler çiz.
+- [x] `lessons/cute/mushroom_01/audio/tr/s6.m4a`: Sapın üstüne gülen bir yüz çiz.
+- [x] `lessons/cute/mushroom_01/audio/tr/s7.m4a`: Yardımcı çizgiyi silgiyle hafifçe sil.
+- [x] `lessons/cute/mushroom_01/audio/tr/s8.m4a`: Şimdi sıra sende! Mantarının yanına çimenler ve böcekler çiz.
+
+## Gökkuşağı (`cute.rainbow_01`)
+
+- [x] `lessons/cute/rainbow_01/audio/tr/s1.m4a`: Kâğıdın altına hafifçe yatay bir çizgi çiz.
+- [x] `lessons/cute/rainbow_01/audio/tr/s2.m4a`: Çizginin solunda kabarık bir bulut çiz.
+- [x] `lessons/cute/rainbow_01/audio/tr/s3.m4a`: Sağ tarafa da bir bulut çiz.
+- [x] `lessons/cute/rainbow_01/audio/tr/s4.m4a`: Bir buluttan ötekine kocaman bir yay çiz.
+- [x] `lessons/cute/rainbow_01/audio/tr/s5.m4a`: İçine biraz daha küçük iki yay çiz.
+- [x] `lessons/cute/rainbow_01/audio/tr/s6.m4a`: En içe son bir yay ekle.
+- [x] `lessons/cute/rainbow_01/audio/tr/s7.m4a`: Bulutlara gülen yüzler çiz.
+- [x] `lessons/cute/rainbow_01/audio/tr/s8.m4a`: Yardımcı çizgiyi silgiyle hafifçe sil.
+- [x] `lessons/cute/rainbow_01/audio/tr/s9.m4a`: Şimdi sıra sende! Gökkuşağını renklendir ya da güneş ekle.
+
+## Roket (`cute.rocket_01`)
+
+- [x] `lessons/cute/rocket_01/audio/tr/s1.m4a`: Kâğıdın ortasından aşağı hafifçe bir çizgi çiz.
+- [x] `lessons/cute/rocket_01/audio/tr/s2.m4a`: Ucu sivri, uzun bir roket gövdesi çiz.
+- [x] `lessons/cute/rocket_01/audio/tr/s3.m4a`: Ortasına yuvarlak bir pencere çiz.
+- [x] `lessons/cute/rocket_01/audio/tr/s4.m4a`: İki yanına birer kanat çiz.
+- [x] `lessons/cute/rocket_01/audio/tr/s5.m4a`: Gövdenin üstüne yatay bir şerit çiz.
+- [x] `lessons/cute/rocket_01/audio/tr/s6.m4a`: Altına zikzak bir alev çiz.
+- [x] `lessons/cute/rocket_01/audio/tr/s7.m4a`: Yardımcı çizgiyi silgiyle hafifçe sil.
+- [x] `lessons/cute/rocket_01/audio/tr/s8.m4a`: Şimdi sıra sende! Roketinin etrafına yıldızlar ve gezegenler çiz.
+
+## Araba (`cute.car_01`)
+
+- [x] `lessons/cute/car_01/audio/tr/s1.m4a`: Kâğıdın altına hafifçe yatay bir çizgi çiz: yol burası.
+- [x] `lessons/cute/car_01/audio/tr/s2.m4a`: Köşeleri yuvarlak, uzun bir araba gövdesi çiz.
+- [x] `lessons/cute/car_01/audio/tr/s3.m4a`: Üstüne kubbe gibi bir tavan çiz.
+- [x] `lessons/cute/car_01/audio/tr/s4.m4a`: Tavanın içine iki pencere çiz.
+- [x] `lessons/cute/car_01/audio/tr/s5.m4a`: Altına iki büyük tekerlek çiz.
+- [x] `lessons/cute/car_01/audio/tr/s6.m4a`: Tekerleklerin ortasına küçük daireler ve öne bir far çiz.
+- [x] `lessons/cute/car_01/audio/tr/s7.m4a`: Yardımcı çizgiyi silgiyle hafifçe sil.
+- [x] `lessons/cute/car_01/audio/tr/s8.m4a`: Şimdi sıra sende! Arabana çizgiler ve bir numara çiz.
+
+## Çaydanlık (`cute.teapot_01`)
+
+- [x] `lessons/cute/teapot_01/audio/tr/s1.m4a`: Kâğıdın ortasına hafifçe yatay bir çizgi çiz.
+- [x] `lessons/cute/teapot_01/audio/tr/s2.m4a`: Çizginin üstüne tombul, yuvarlak bir gövde çiz.
+- [x] `lessons/cute/teapot_01/audio/tr/s3.m4a`: Tepesine bir kapak ve yuvarlak bir tutamak çiz.
+- [x] `lessons/cute/teapot_01/audio/tr/s4.m4a`: Sağ tarafa yukarı kıvrılan bir ağız çiz.
+- [x] `lessons/cute/teapot_01/audio/tr/s5.m4a`: Sol tarafa bir kulp çiz.
+- [x] `lessons/cute/teapot_01/audio/tr/s6.m4a`: Gövdeye gülen bir yüz çiz.
+- [x] `lessons/cute/teapot_01/audio/tr/s7.m4a`: Yardımcı çizgiyi silgiyle hafifçe sil.
+- [x] `lessons/cute/teapot_01/audio/tr/s8.m4a`: Şimdi sıra sende! Çaydanlığını çiçeklerle süsle.
+
+## Robot (`cute.robot_01`)
+
+- [x] `lessons/cute/robot_01/audio/tr/s1.m4a`: Kâğıdın ortasından aşağı hafifçe bir çizgi çiz.
+- [x] `lessons/cute/robot_01/audio/tr/s2.m4a`: Üste kare bir kafa çiz.
+- [x] `lessons/cute/robot_01/audio/tr/s3.m4a`: Kafanın tepesine ucu yuvarlak bir anten ekle.
+- [x] `lessons/cute/robot_01/audio/tr/s4.m4a`: Kısa bir boyun ve büyük, kare bir gövde çiz.
+- [x] `lessons/cute/robot_01/audio/tr/s5.m4a`: Yüzünü çiz: iki yuvarlak göz ve kare bir ağız.
+- [x] `lessons/cute/robot_01/audio/tr/s6.m4a`: İki yana kollar ve yuvarlak eller çiz.
+- [x] `lessons/cute/robot_01/audio/tr/s7.m4a`: Altına iki bacak ve ayak çiz.
+- [x] `lessons/cute/robot_01/audio/tr/s8.m4a`: Gövdeye iki düğme ve bir ekran çiz.
+- [x] `lessons/cute/robot_01/audio/tr/s9.m4a`: Yardımcı çizgiyi silgiyle hafifçe sil.
+- [x] `lessons/cute/robot_01/audio/tr/s10.m4a`: Şimdi sıra sende! Robotuna ışıklar ve vidalar ekle.
+
+## Oyuncak Ayı (`cute.teddy_01`)
+
+- [x] `lessons/cute/teddy_01/audio/tr/s1.m4a`: Kâğıdın ortasından aşağı hafifçe bir çizgi çiz.
+- [x] `lessons/cute/teddy_01/audio/tr/s2.m4a`: Üste yuvarlak bir kafa çiz.
+- [x] `lessons/cute/teddy_01/audio/tr/s3.m4a`: Kafanın iki yanına yuvarlak kulaklar çiz.
+- [x] `lessons/cute/teddy_01/audio/tr/s4.m4a`: Ortaya oval bir burun bölgesi ve küçük bir burun çiz.
+- [x] `lessons/cute/teddy_01/audio/tr/s5.m4a`: İki göz ve gülen bir ağız çiz.
+- [x] `lessons/cute/teddy_01/audio/tr/s6.m4a`: Kafanın altına yuvarlak bir gövde çiz.
+- [x] `lessons/cute/teddy_01/audio/tr/s7.m4a`: Gövdenin ortasına oval bir karın çiz.
+- [x] `lessons/cute/teddy_01/audio/tr/s8.m4a`: İki yana kısa, yuvarlak kollar çiz.
+- [x] `lessons/cute/teddy_01/audio/tr/s9.m4a`: Altına iki oval ayak ve tabanlarına yuvarlak patiler çiz.
+- [x] `lessons/cute/teddy_01/audio/tr/s10.m4a`: Yardımcı çizgiyi silgiyle hafifçe sil.
+- [x] `lessons/cute/teddy_01/audio/tr/s11.m4a`: Şimdi sıra sende! Ayıcığına bir fiyonk ya da yamalar çiz.
+
+## Tren (`cute.train_01`)
+
+- [x] `lessons/cute/train_01/audio/tr/s1.m4a`: Kâğıdın altına hafifçe yatay bir çizgi çiz: raylar burada.
+- [x] `lessons/cute/train_01/audio/tr/s2.m4a`: Sol tarafa uzun bir dikdörtgen çiz: vagon.
+- [x] `lessons/cute/train_01/audio/tr/s3.m4a`: Ortaya uzun, dik bir dikdörtgen ve üstüne geniş bir dam çiz.
+- [x] `lessons/cute/train_01/audio/tr/s4.m4a`: Sağına, ucu yuvarlak bir lokomotif gövdesi çiz.
+- [x] `lessons/cute/train_01/audio/tr/s5.m4a`: Lokomotifin üstüne bir baca çiz.
+- [x] `lessons/cute/train_01/audio/tr/s6.m4a`: Kabine kare bir pencere çiz.
+- [x] `lessons/cute/train_01/audio/tr/s7.m4a`: Altına yuvarlak tekerlekler çiz.
+- [x] `lessons/cute/train_01/audio/tr/s8.m4a`: Vagonu lokomotife kısa bir çizgiyle bağla.
+- [x] `lessons/cute/train_01/audio/tr/s9.m4a`: Bacadan çıkan iki duman bulutu çiz.
+- [x] `lessons/cute/train_01/audio/tr/s10.m4a`: Yardımcı çizgiyi silgiyle hafifçe sil.
+- [x] `lessons/cute/train_01/audio/tr/s11.m4a`: Şimdi sıra sende! Vagona yolcular ya da oyuncaklar çiz.
+
+## Lale (`turkiye.tulip_01`)
+
+- [x] `lessons/turkiye/tulip_01/audio/tr/s1.m4a`: Kâğıdın ortasından aşağı hafifçe bir çizgi çiz.
+- [x] `lessons/turkiye/tulip_01/audio/tr/s2.m4a`: Üst tarafa bir fincan gibi, altı yuvarlak bir çiçek çiz.
+- [x] `lessons/turkiye/tulip_01/audio/tr/s3.m4a`: Tepesine üç sivri taç yaprak çiz.
+- [x] `lessons/turkiye/tulip_01/audio/tr/s4.m4a`: Ortadaki yaprağı bir çizgiyle belirt.
+- [x] `lessons/turkiye/tulip_01/audio/tr/s5.m4a`: Aşağı uzun, ince bir sap çiz: yan yana iki çizgi.
+- [x] `lessons/turkiye/tulip_01/audio/tr/s6.m4a`: Sapın iki yanına uzun, sivri yapraklar ekle.
+- [x] `lessons/turkiye/tulip_01/audio/tr/s7.m4a`: Yardımcı çizgiyi silgiyle hafifçe sil.
+- [x] `lessons/turkiye/tulip_01/audio/tr/s8.m4a`: Şimdi sıra sende! Laleni renklendir ya da yanına bir lale daha çiz.
+
+## Simit (`turkiye.simit_01`)
+
+- [x] `lessons/turkiye/simit_01/audio/tr/s1.m4a`: Hafifçe büyük bir daire çiz. Simit bu dairenin içine sığacak.
+- [x] `lessons/turkiye/simit_01/audio/tr/s2.m4a`: Büyük, yuvarlak bir halka çiz.
+- [x] `lessons/turkiye/simit_01/audio/tr/s3.m4a`: Ortasına küçük bir delik çiz.
+- [x] `lessons/turkiye/simit_01/audio/tr/s4.m4a`: Halkanın üstüne burgu gibi eğik çizgiler çiz.
+- [x] `lessons/turkiye/simit_01/audio/tr/s5.m4a`: Her yerine minik susamlar serp.
+- [x] `lessons/turkiye/simit_01/audio/tr/s6.m4a`: Yardımcı çizgiyi silgiyle hafifçe sil.
+- [x] `lessons/turkiye/simit_01/audio/tr/s7.m4a`: Şimdi sıra sende! Simidinin yanına bir bardak çay çiz.
+
+## Çay Bardağı (`turkiye.tea_glass_01`)
+
+- [x] `lessons/turkiye/tea_glass_01/audio/tr/s1.m4a`: Kâğıdın ortasından aşağı hafifçe bir çizgi çiz.
+- [x] `lessons/turkiye/tea_glass_01/audio/tr/s2.m4a`: Altta yassı bir oval çiz: tabak.
+- [x] `lessons/turkiye/tea_glass_01/audio/tr/s3.m4a`: Tabağın üstüne, ortası ince, üstü ve altı geniş bir bardak çiz. Bir lale gibi!
+- [x] `lessons/turkiye/tea_glass_01/audio/tr/s4.m4a`: Bardağın ağzına bir oval, dibine bir yay çiz.
+- [x] `lessons/turkiye/tea_glass_01/audio/tr/s5.m4a`: Bardağın içine çayın yüzeyini çiz.
+- [x] `lessons/turkiye/tea_glass_01/audio/tr/s6.m4a`: Bardaktan yükselen iki kıvrık buhar çiz.
+- [x] `lessons/turkiye/tea_glass_01/audio/tr/s7.m4a`: Yardımcı çizgiyi silgiyle hafifçe sil.
+- [x] `lessons/turkiye/tea_glass_01/audio/tr/s8.m4a`: Şimdi sıra sende! Tabağa iki kesme şeker ve bir kaşık çiz.
+
+## Van Kedisi (`turkiye.van_cat_01`)
+
+- [x] `lessons/turkiye/van_cat_01/audio/tr/s1.m4a`: Kâğıdın ortasından aşağı hafifçe bir çizgi çiz.
+- [x] `lessons/turkiye/van_cat_01/audio/tr/s2.m4a`: Yuvarlak, kabarık bir kafa çiz.
+- [x] `lessons/turkiye/van_cat_01/audio/tr/s3.m4a`: Kafanın üstüne iki büyük kulak ekle.
+- [x] `lessons/turkiye/van_cat_01/audio/tr/s4.m4a`: Kafanın altına tombul bir gövde çiz.
+- [x] `lessons/turkiye/van_cat_01/audio/tr/s5.m4a`: Göğsüne kabarık tüyler gibi dalgalı bir çizgi çiz.
+- [x] `lessons/turkiye/van_cat_01/audio/tr/s6.m4a`: İki badem göz çiz. Van kedisinin bir gözü mavi, öteki sarıdır!
+- [x] `lessons/turkiye/van_cat_01/audio/tr/s7.m4a`: Küçük bir burun, ağız ve bıyıklar ekle.
+- [x] `lessons/turkiye/van_cat_01/audio/tr/s8.m4a`: Önüne dolanan kabarık bir kuyruk çiz.
+- [x] `lessons/turkiye/van_cat_01/audio/tr/s9.m4a`: Yardımcı çizgiyi silgiyle hafifçe sil.
+- [x] `lessons/turkiye/van_cat_01/audio/tr/s10.m4a`: Şimdi sıra sende! Bir gözünü maviye, ötekini sarıya boya.
+
+## Uçurtma (`turkiye.kite_01`)
+
+- [x] `lessons/turkiye/kite_01/audio/tr/s1.m4a`: Kâğıdın ortasından aşağı hafifçe bir çizgi çiz.
+- [x] `lessons/turkiye/kite_01/audio/tr/s2.m4a`: Büyük bir baklava dilimi çiz: uçurtma.
+- [x] `lessons/turkiye/kite_01/audio/tr/s3.m4a`: İçine birbirini kesen iki çubuk çiz.
+- [x] `lessons/turkiye/kite_01/audio/tr/s4.m4a`: Alttan sarkan kıvrık bir kuyruk çiz.
+- [x] `lessons/turkiye/kite_01/audio/tr/s5.m4a`: Kuyruğa iki küçük fiyonk bağla.
+- [x] `lessons/turkiye/kite_01/audio/tr/s6.m4a`: Uçurtmaya gülen bir yüz çiz.
+- [x] `lessons/turkiye/kite_01/audio/tr/s7.m4a`: Yardımcı çizgiyi silgiyle hafifçe sil.
+- [x] `lessons/turkiye/kite_01/audio/tr/s8.m4a`: Şimdi sıra sende! Uçurtmanı renklendir. 23 Nisan'da gökyüzü uçurtmalarla dolar!
+
+## Kapadokya Balonu (`turkiye.hot_air_balloon_01`)
+
+- [x] `lessons/turkiye/hot_air_balloon_01/audio/tr/s1.m4a`: Kâğıdın ortasından aşağı hafifçe bir çizgi çiz.
+- [x] `lessons/turkiye/hot_air_balloon_01/audio/tr/s2.m4a`: Altı daralan kocaman bir balon çiz.
+- [x] `lessons/turkiye/hot_air_balloon_01/audio/tr/s3.m4a`: Balonun üstüne yukarıdan aşağı üç eğri çizgi çiz.
+- [x] `lessons/turkiye/hot_air_balloon_01/audio/tr/s4.m4a`: Altına iki ip çiz.
+- [x] `lessons/turkiye/hot_air_balloon_01/audio/tr/s5.m4a`: İplerin ucuna bir sepet çiz.
+- [x] `lessons/turkiye/hot_air_balloon_01/audio/tr/s6.m4a`: Sepete hasır gibi çizgiler çiz.
+- [x] `lessons/turkiye/hot_air_balloon_01/audio/tr/s7.m4a`: Yardımcı çizgiyi silgiyle hafifçe sil.
+- [x] `lessons/turkiye/hot_air_balloon_01/audio/tr/s8.m4a`: Şimdi sıra sende! Altına Kapadokya'nın peri bacalarını çiz.
+
+## Martı (`turkiye.seagull_01`)
+
+- [x] `lessons/turkiye/seagull_01/audio/tr/s1.m4a`: Kâğıdın ortasına hafifçe yatay bir çizgi çiz.
+- [x] `lessons/turkiye/seagull_01/audio/tr/s2.m4a`: Çizginin üstüne tombul, yatay bir oval çiz: martının gövdesi.
+- [x] `lessons/turkiye/seagull_01/audio/tr/s3.m4a`: Sağ uca yuvarlak bir kafa çiz.
+- [x] `lessons/turkiye/seagull_01/audio/tr/s4.m4a`: Kafaya sivri bir gaga ve bir göz ekle.
+- [x] `lessons/turkiye/seagull_01/audio/tr/s5.m4a`: Sırtından yukarı kalkmış iki kanat çiz.
+- [x] `lessons/turkiye/seagull_01/audio/tr/s6.m4a`: Arkasına küçük, köşeli bir kuyruk çiz.
+- [x] `lessons/turkiye/seagull_01/audio/tr/s7.m4a`: Yardımcı çizgiyi silgiyle hafifçe sil.
+- [x] `lessons/turkiye/seagull_01/audio/tr/s8.m4a`: Şimdi sıra sende! Martının altına dalgalar ve bir vapur çiz.

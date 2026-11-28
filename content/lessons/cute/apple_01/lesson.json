@@ -33,6 +33,10 @@
         "ko": "커다란 동그라미를 연하게 그려요. 사과가 그 안에 쏙 들어가요.",
         "pl": "Narysuj lekko duże koło. Jabłko zmieści się w środku."
       },
+      "audio": {
+        "tr": "audio/tr/s1.mp3",
+        "en": "audio/en/s1.mp3"
+      },
       "strokes": [
         {
           "points": [
@@ -92,6 +96,10 @@
         "ja": "上が少しへこんだ、まるいりんごをかこう。",
         "ko": "위가 살짝 들어간 둥근 사과를 그려요.",
         "pl": "Narysuj okrągłe jabłko z małym wgłębieniem u góry."
+      },
+      "audio": {
+        "tr": "audio/tr/s2.mp3",
+        "en": "audio/en/s2.mp3"
       },
       "strokes": [
         {
@@ -176,6 +184,10 @@
         "ko": "위에 짧은 꼭지를 그려요.",
         "pl": "Narysuj na górze krótki ogonek."
       },
+      "audio": {
+        "tr": "audio/tr/s3.mp3",
+        "en": "audio/en/s3.mp3"
+      },
       "strokes": [
         {
           "points": [
@@ -208,6 +220,10 @@
         "ja": "じくのとなりに葉っぱをつけよう。",
         "ko": "꼭지 옆에 잎을 붙여요.",
         "pl": "Dodaj listek obok ogonka."
+      },
+      "audio": {
+        "tr": "audio/tr/s4.mp3",
+        "en": "audio/en/s4.mp3"
       },
       "strokes": [
         {
@@ -251,6 +267,10 @@
         "ja": "りんごににっこり顔をかこう。",
         "ko": "사과에 웃는 얼굴을 그려요.",
         "pl": "Narysuj na jabłku uśmiechniętą buzię."
+      },
+      "audio": {
+        "tr": "audio/tr/s5.mp3",
+        "en": "audio/en/s5.mp3"
       },
       "strokes": [
         {
@@ -376,6 +396,10 @@
         "ko": "도움선을 지우개로 살살 지워요.",
         "pl": "Delikatnie zetrzyj linię pomocniczą."
       },
+      "audio": {
+        "tr": "audio/tr/s6.mp3",
+        "en": "audio/en/s6.mp3"
+      },
       "strokes": [],
       "durationMs": 1500
     },
@@ -390,6 +414,10 @@
         "ja": "はしのほうに、小さなカーブのひかりの線をかこう。",
         "ko": "한쪽 가장자리 가까이에 작게 휜 반짝이 선을 그려요.",
         "pl": "Narysuj małą wygiętą linię blasku przy jednym brzegu."
+      },
+      "audio": {
+        "tr": "audio/tr/s7.mp3",
+        "en": "audio/en/s7.mp3"
       },
       "strokes": [
         {
@@ -420,6 +448,10 @@
         "ja": "きみのばん！りんごに色をぬるか、小さなむしのともだちをかこう。",
         "ko": "이제 네 차례! 사과를 색칠하거나 작은 애벌레 친구를 그려요.",
         "pl": "Teraz ty! Pokoloruj jabłko albo narysuj małego robaczka."
+      },
+      "audio": {
+        "tr": "audio/tr/s8.mp3",
+        "en": "audio/en/s8.mp3"
       },
       "strokes": [],
       "durationMs": 3000

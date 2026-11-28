@@ -15,7 +15,7 @@ import 'dart:io';
 
 import 'package:lesson_core/lesson_core.dart';
 
-const locales = ['tr', 'en'];
+const locales = ['tr', 'en', 'it', 'pl', 'id', 'ja', 'ko', 'ar'];
 
 /// Formats that play from Flutter assets on both Android and iOS.
 const extensions = ['m4a', 'mp3', 'wav'];
@@ -38,13 +38,15 @@ void main(List<String> args) {
   }
 }
 
-/// Lesson folders in path order, as `(folder, lesson)`.
-List<(Directory, Lesson)> _lessons() {
+/// Lesson folders in path order, as `(folder, lesson, languages)`; the
+/// languages are the path's `locales` (empty: every language).
+List<(Directory, Lesson, List<String>)> _lessons() {
   final paths =
       jsonDecode(File('content/paths.json').readAsStringSync())
           as Map<String, Object?>;
-  final out = <(Directory, Lesson)>[];
+  final out = <(Directory, Lesson, List<String>)>[];
   for (final p in (paths['paths']! as List).cast<Map<String, Object?>>()) {
+    final shown = ((p['locales'] as List?) ?? const []).cast<String>();
     for (final id in (p['lessons']! as List).cast<String>()) {
       final dir = Directory('content/lessons/${id.replaceFirst('.', '/')}');
       final file = File('${dir.path}/lesson.json');
@@ -54,7 +56,7 @@ List<(Directory, Lesson)> _lessons() {
         stderr.writeln('SKIP $id: does not parse');
         continue;
       }
-      out.add((dir, lesson));
+      out.add((dir, lesson, shown));
     }
   }
   return out;
@@ -83,7 +85,8 @@ void _script() {
         'Then run `dart run packages/lesson_core/tool/narration.dart link`.',
       );
     var count = 0;
-    for (final (dir, lesson) in lessons) {
+    for (final (dir, lesson, shown) in lessons) {
+      if (shown.isNotEmpty && !shown.contains(locale)) continue;
       final folder = dir.path.replaceFirst('content/', '');
       b
         ..writeln()
@@ -110,9 +113,10 @@ void _link() {
   final pubspecFile = File('content/pubspec.yaml');
   var pubspec = pubspecFile.readAsStringSync();
   final missing = {for (final l in locales) l: 0};
+  final recorded = <String>{};
   var linked = 0;
 
-  for (final (dir, lesson) in _lessons()) {
+  for (final (dir, lesson, shown) in _lessons()) {
     var changed = false;
     final steps = <LessonStep>[];
     for (final step in lesson.steps) {
@@ -130,10 +134,13 @@ void _link() {
             found = rel;
           }
         }
+        if (found != null) recorded.add(locale);
         if (found == null) {
           // A recording that was removed is no longer referenced.
           if (audio.remove(locale) != null) changed = true;
-          missing[locale] = missing[locale]! + 1;
+          if (shown.isEmpty || shown.contains(locale)) {
+            missing[locale] = missing[locale]! + 1;
+          }
         } else if (audio[locale] != found) {
           audio[locale] = found;
           changed = true;
@@ -193,7 +200,8 @@ void _link() {
   }
   pubspecFile.writeAsStringSync(pubspec);
   stdout.writeln('linked $linked recordings');
-  for (final e in missing.entries) {
+  // Languages without a single recording yet are not listed.
+  for (final e in missing.entries.where((e) => recorded.contains(e.key))) {
     stdout.writeln('${e.key}: ${e.value} steps without a recording');
   }
 }

@@ -34,6 +34,10 @@
         "ko": "아래쪽에 연하게 선을 그어요. 땅이에요.",
         "pl": "Narysuj lekko linię przy dole kartki: to ziemia."
       },
+      "audio": {
+        "tr": "audio/tr/s1.mp3",
+        "en": "audio/en/s1.mp3"
+      },
       "strokes": [
         {
           "points": [
@@ -58,6 +62,10 @@
         "ja": "ひらたいだ円をかこう。キツネのからだだよ。",
         "ko": "납작한 타원을 그려요. 여우의 몸이에요.",
         "pl": "Narysuj płaski owal: ciało lisa."
+      },
+      "audio": {
+        "tr": "audio/tr/s2.mp3",
+        "en": "audio/en/s2.mp3"
       },
       "strokes": [
         {
@@ -118,6 +126,10 @@
         "ko": "오른쪽 위에 주둥이가 뾰족한 머리를 그려요.",
         "pl": "Narysuj w prawym górnym rogu głowę ze spiczastym pyskiem."
       },
+      "audio": {
+        "tr": "audio/tr/s3.mp3",
+        "en": "audio/en/s3.mp3"
+      },
       "strokes": [
         {
           "points": [
@@ -176,6 +188,10 @@
         "ko": "머리 위에 커다란 세모 귀 두 개를 붙여요.",
         "pl": "Dodaj na głowie dwa duże trójkątne uszy."
       },
+      "audio": {
+        "tr": "audio/tr/s4.mp3",
+        "en": "audio/en/s4.mp3"
+      },
       "strokes": [
         {
           "points": [
@@ -209,6 +225,10 @@
         "ja": "目と、口先の先にまるい鼻をかこう。",
         "ko": "눈과 주둥이 끝에 둥근 코를 그려요.",
         "pl": "Narysuj oko i okrągły nosek na końcu pyska."
+      },
+      "audio": {
+        "tr": "audio/tr/s5.mp3",
+        "en": "audio/en/s5.mp3"
       },
       "strokes": [
         {
@@ -312,6 +332,10 @@
         "ko": "몸 아래에 가는 다리 네 개를 그려요.",
         "pl": "Narysuj pod ciałem cztery cienkie nogi."
       },
+      "audio": {
+        "tr": "audio/tr/s6.mp3",
+        "en": "audio/en/s6.mp3"
+      },
       "strokes": [
         {
           "points": [
@@ -368,6 +392,10 @@
         "ko": "뒤에 아주 크고 복슬복슬한 꼬리를 그려요.",
         "pl": "Narysuj z tyłu ogromny puszysty ogon."
       },
+      "audio": {
+        "tr": "audio/tr/s7.mp3",
+        "en": "audio/en/s7.mp3"
+      },
       "strokes": [
         {
           "points": [
@@ -415,6 +443,10 @@
         "ja": "しっぽの先とむねを線でくぎろう。そこは白いんだよ。",
         "ko": "꼬리 끝과 가슴을 선으로 나눠요. 그곳은 하얀색이에요.",
         "pl": "Oddziel linią koniec ogona i pierś: są białe."
+      },
+      "audio": {
+        "tr": "audio/tr/s8.mp3",
+        "en": "audio/en/s8.mp3"
       },
       "strokes": [
         {
@@ -467,6 +499,10 @@
         "ko": "도움선을 지우개로 살살 지워요.",
         "pl": "Delikatnie zetrzyj linię pomocniczą."
       },
+      "audio": {
+        "tr": "audio/tr/s9.mp3",
+        "en": "audio/en/s9.mp3"
+      },
       "strokes": [],
       "durationMs": 1500
     },
@@ -482,6 +518,10 @@
         "ja": "きみのばん！キツネのまわりに木や花をかこう。",
         "ko": "이제 네 차례! 여우 주위에 나무나 꽃을 그려요.",
         "pl": "Teraz ty! Narysuj drzewa albo kwiaty wokół lisa."
+      },
+      "audio": {
+        "tr": "audio/tr/s10.mp3",
+        "en": "audio/en/s10.mp3"
       },
       "strokes": [],
       "durationMs": 3000

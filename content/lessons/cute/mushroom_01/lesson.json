@@ -34,6 +34,10 @@
         "ko": "종이 가운데에 가로로 연하게 선을 그어요.",
         "pl": "Narysuj lekko poziomą linię przez środek kartki."
       },
+      "audio": {
+        "tr": "audio/tr/s1.mp3",
+        "en": "audio/en/s1.mp3"
+      },
       "strokes": [
         {
           "points": [
@@ -58,6 +62,10 @@
         "ja": "線の上に大きなドームをかこう。きのこのかさだよ。",
         "ko": "선 위에 커다란 둥근 지붕을 그려요. 버섯의 갓이에요.",
         "pl": "Narysuj na linii dużą kopułę: kapelusz grzybka."
+      },
+      "audio": {
+        "tr": "audio/tr/s2.mp3",
+        "en": "audio/en/s2.mp3"
       },
       "strokes": [
         {
@@ -112,6 +120,10 @@
         "ko": "갓 아래를 살짝 휜 선으로 닫아요.",
         "pl": "Zamknij kapelusz od dołu łagodnie wygiętą linią."
       },
+      "audio": {
+        "tr": "audio/tr/s3.mp3",
+        "en": "audio/en/s3.mp3"
+      },
       "strokes": [
         {
           "points": [
@@ -154,6 +166,10 @@
         "ja": "かさの下に、ふっくらしたじくをかこう。",
         "ko": "갓 아래에 통통한 기둥을 그려요.",
         "pl": "Narysuj pod kapeluszem pulchną nóżkę."
+      },
+      "audio": {
+        "tr": "audio/tr/s4.mp3",
+        "en": "audio/en/s4.mp3"
       },
       "strokes": [
         {
@@ -207,6 +223,10 @@
         "ja": "かさにまるいもようをかこう。",
         "ko": "갓에 동그란 점무늬를 그려요.",
         "pl": "Narysuj okrągłe kropki na kapeluszu."
+      },
+      "audio": {
+        "tr": "audio/tr/s5.mp3",
+        "en": "audio/en/s5.mp3"
       },
       "strokes": [
         {
@@ -396,6 +416,10 @@
         "ko": "기둥에 웃는 얼굴을 그려요.",
         "pl": "Narysuj na nóżce uśmiechniętą buzię."
       },
+      "audio": {
+        "tr": "audio/tr/s6.mp3",
+        "en": "audio/en/s6.mp3"
+      },
       "strokes": [
         {
           "points": [
@@ -520,6 +544,10 @@
         "ko": "도움선을 지우개로 살살 지워요.",
         "pl": "Delikatnie zetrzyj linię pomocniczą."
       },
+      "audio": {
+        "tr": "audio/tr/s7.mp3",
+        "en": "audio/en/s7.mp3"
+      },
       "strokes": [],
       "durationMs": 1500
     },
@@ -535,6 +563,10 @@
         "ja": "きみのばん！きのこのまわりに草や小さなむしをかこう。",
         "ko": "이제 네 차례! 버섯 주위에 풀과 작은 벌레를 그려요.",
         "pl": "Teraz ty! Narysuj trawę i małe robaczki wokół grzybka."
+      },
+      "audio": {
+        "tr": "audio/tr/s8.mp3",
+        "en": "audio/en/s8.mp3"
       },
       "strokes": [],
       "durationMs": 3000

@@ -34,6 +34,10 @@
         "ko": "종이 가운데에 위에서 아래로 연하게 선을 그어요.",
         "pl": "Narysuj lekko linię z góry na dół przez środek kartki."
       },
+      "audio": {
+        "tr": "audio/tr/s1.mp3",
+        "en": "audio/en/s1.mp3"
+      },
       "strokes": [
         {
           "points": [
@@ -58,6 +62,10 @@
         "ja": "上にまるい頭をかこう。",
         "ko": "위에 둥근 머리를 그려요.",
         "pl": "Narysuj u góry okrągłą głowę."
+      },
+      "audio": {
+        "tr": "audio/tr/s2.mp3",
+        "en": "audio/en/s2.mp3"
       },
       "strokes": [
         {
@@ -117,6 +125,10 @@
         "ja": "頭のりょうがわにまるい耳をかこう。",
         "ko": "머리 양쪽에 둥근 귀를 그려요.",
         "pl": "Narysuj okrągłe uszy po bokach głowy."
+      },
+      "audio": {
+        "tr": "audio/tr/s3.mp3",
+        "en": "audio/en/s3.mp3"
       },
       "strokes": [
         {
@@ -292,6 +304,10 @@
         "ko": "가운데에 작은 코가 있는 타원 주둥이를 그려요.",
         "pl": "Narysuj na środku owalny pyszczek z małym noskiem."
       },
+      "audio": {
+        "tr": "audio/tr/s4.mp3",
+        "en": "audio/en/s4.mp3"
+      },
       "strokes": [
         {
           "points": [
@@ -393,6 +409,10 @@
         "ja": "目を2つと、にっこりした口をかこう。",
         "ko": "눈 두 개와 웃는 입을 그려요.",
         "pl": "Narysuj dwoje oczu i uśmiechniętą buzię."
+      },
+      "audio": {
+        "tr": "audio/tr/s5.mp3",
+        "en": "audio/en/s5.mp3"
       },
       "strokes": [
         {
@@ -550,6 +570,10 @@
         "ko": "머리 아래에 둥근 몸을 그려요.",
         "pl": "Narysuj pod głową okrągłe ciało."
       },
+      "audio": {
+        "tr": "audio/tr/s6.mp3",
+        "en": "audio/en/s6.mp3"
+      },
       "strokes": [
         {
           "points": [
@@ -609,6 +633,10 @@
         "ko": "몸 가운데에 타원 모양의 배를 그려요.",
         "pl": "Narysuj na środku ciała owalny brzuszek."
       },
+      "audio": {
+        "tr": "audio/tr/s7.mp3",
+        "en": "audio/en/s7.mp3"
+      },
       "strokes": [
         {
           "points": [
@@ -667,6 +695,10 @@
         "ja": "りょうがわに、短くてまるいうでをかこう。",
         "ko": "양쪽에 짧고 둥근 팔을 그려요.",
         "pl": "Narysuj po bokach krótkie okrągłe łapki."
+      },
+      "audio": {
+        "tr": "audio/tr/s8.mp3",
+        "en": "audio/en/s8.mp3"
       },
       "strokes": [
         {
@@ -737,6 +769,10 @@
         "ja": "下に、まるい肉きゅうのある、だ円の足を2つかこう。",
         "ko": "아래에 둥근 발바닥이 있는 타원 발 두 개를 그려요.",
         "pl": "Narysuj pod spodem dwie owalne stópki z okrągłymi poduszeczkami."
+      },
+      "audio": {
+        "tr": "audio/tr/s9.mp3",
+        "en": "audio/en/s9.mp3"
       },
       "strokes": [
         {
@@ -927,6 +963,10 @@
         "ko": "도움선을 지우개로 살살 지워요.",
         "pl": "Delikatnie zetrzyj linię pomocniczą."
       },
+      "audio": {
+        "tr": "audio/tr/s10.mp3",
+        "en": "audio/en/s10.mp3"
+      },
       "strokes": [],
       "durationMs": 1500
     },
@@ -942,6 +982,10 @@
         "ja": "きみのばん！くまのぬいぐるみにリボンやつぎはぎをつけよう。",
         "ko": "이제 네 차례! 곰 인형에게 리본이나 헝겊 조각을 그려 줘요.",
         "pl": "Teraz ty! Daj misiowi kokardę albo łatki."
+      },
+      "audio": {
+        "tr": "audio/tr/s11.mp3",
+        "en": "audio/en/s11.mp3"
       },
       "strokes": [],
       "durationMs": 3000

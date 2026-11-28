@@ -34,6 +34,10 @@
         "ko": "종이 가운데에 위에서 아래로 연하게 선을 그어요.",
         "pl": "Narysuj lekko linię z góry na dół przez środek kartki."
       },
+      "audio": {
+        "tr": "audio/tr/s1.mp3",
+        "en": "audio/en/s1.mp3"
+      },
       "strokes": [
         {
           "points": [
@@ -58,6 +62,10 @@
         "ja": "線の上に、たまごみたいなふうせんをかこう。",
         "ko": "선 위에 달걀 같은 풍선을 그려요.",
         "pl": "Narysuj na linii balonik w kształcie jajka."
+      },
+      "audio": {
+        "tr": "audio/tr/s2.mp3",
+        "en": "audio/en/s2.mp3"
       },
       "strokes": [
         {
@@ -122,6 +130,10 @@
         "ko": "아래에 작은 세모 매듭을 그려요.",
         "pl": "Narysuj na dole mały trójkątny supełek."
       },
+      "audio": {
+        "tr": "audio/tr/s3.mp3",
+        "en": "audio/en/s3.mp3"
+      },
       "strokes": [
         {
           "points": [
@@ -147,6 +159,10 @@
         "ja": "むすび目から下へ、くねくねのひもをかこう。",
         "ko": "매듭에서 아래로 꼬불꼬불한 끈을 그려요.",
         "pl": "Narysuj falisty sznurek w dół od supełka."
+      },
+      "audio": {
+        "tr": "audio/tr/s4.mp3",
+        "en": "audio/en/s4.mp3"
       },
       "strokes": [
         {
@@ -185,6 +201,10 @@
         "ja": "ふうせんににっこり顔をかこう。",
         "ko": "풍선에 웃는 얼굴을 그려요.",
         "pl": "Narysuj na baloniku uśmiechniętą buzię."
+      },
+      "audio": {
+        "tr": "audio/tr/s5.mp3",
+        "en": "audio/en/s5.mp3"
       },
       "strokes": [
         {
@@ -309,6 +329,10 @@
         "ko": "한쪽 가장자리 가까이에 휜 반짝이 선을 그려요.",
         "pl": "Narysuj wygiętą linię blasku przy jednym brzegu."
       },
+      "audio": {
+        "tr": "audio/tr/s6.mp3",
+        "en": "audio/en/s6.mp3"
+      },
       "strokes": [
         {
           "points": [
@@ -339,6 +363,10 @@
         "ko": "도움선을 지우개로 살살 지워요.",
         "pl": "Delikatnie zetrzyj linię pomocniczą."
       },
+      "audio": {
+        "tr": "audio/tr/s7.mp3",
+        "en": "audio/en/s7.mp3"
+      },
       "strokes": [],
       "durationMs": 1500
     },
@@ -354,6 +382,10 @@
         "ja": "きみのばん！ふうせんにもようをかくか、もう1つふうせんをかこう。",
         "ko": "이제 네 차례! 풍선에 무늬를 그리거나 풍선을 하나 더 그려요.",
         "pl": "Teraz ty! Narysuj wzory na baloniku albo dodaj drugi."
+      },
+      "audio": {
+        "tr": "audio/tr/s8.mp3",
+        "en": "audio/en/s8.mp3"
       },
       "strokes": [],
       "durationMs": 3000

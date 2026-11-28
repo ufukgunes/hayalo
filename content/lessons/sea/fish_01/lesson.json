@@ -34,6 +34,10 @@
         "ko": "먼저 가운데에 가로로 연하게 선을 그어요. 물고기가 얼마나 길지 알려 줘요.",
         "pl": "Najpierw narysuj lekko linię przez środek. Pokaże, jak długa będzie twoja ryba."
       },
+      "audio": {
+        "tr": "audio/tr/s1.mp3",
+        "en": "audio/en/s1.mp3"
+      },
       "strokes": [
         {
           "points": [
@@ -58,6 +62,10 @@
         "ja": "線の上に大きなたまごの形をかこう。これがさかなのからだ。",
         "ko": "선 위에 커다란 달걀 모양을 그려요. 물고기의 몸이에요.",
         "pl": "Narysuj na linii duży kształt jajka. To będzie ciało ryby."
+      },
+      "audio": {
+        "tr": "audio/tr/s2.mp3",
+        "en": "audio/en/s2.mp3"
       },
       "strokes": [
         {
@@ -114,6 +122,10 @@
         "ko": "오른쪽에 끝이 두 갈래로 뾰족한 꼬리를 붙여요.",
         "pl": "Dodaj po prawej ogon z dwoma ostrymi końcami."
       },
+      "audio": {
+        "tr": "audio/tr/s3.mp3",
+        "en": "audio/en/s3.mp3"
+      },
       "strokes": [
         {
           "points": [
@@ -144,6 +156,10 @@
         "ja": "目をかこう。まるの中に小さな点。",
         "ko": "눈을 그려요. 동그라미 안에 작은 점을 찍어요.",
         "pl": "Narysuj oko: kółko z małą kropką w środku."
+      },
+      "audio": {
+        "tr": "audio/tr/s4.mp3",
+        "en": "audio/en/s4.mp3"
       },
       "strokes": [
         {
@@ -199,6 +215,10 @@
         "ko": "웃는 입을 그려요.",
         "pl": "Narysuj uśmiechniętą buzię."
       },
+      "audio": {
+        "tr": "audio/tr/s5.mp3",
+        "en": "audio/en/s5.mp3"
+      },
       "strokes": [
         {
           "points": [
@@ -229,6 +249,10 @@
         "ja": "上と下にひれを1つずつつけよう。",
         "ko": "위에 지느러미 하나, 아래에 하나를 붙여요.",
         "pl": "Dodaj płetwę na górze i jedną na dole."
+      },
+      "audio": {
+        "tr": "audio/tr/s6.mp3",
+        "en": "audio/en/s6.mp3"
       },
       "strokes": [
         {
@@ -268,6 +292,10 @@
         "ko": "도움선을 지우개로 살살 지워요.",
         "pl": "Delikatnie zetrzyj linię pomocniczą."
       },
+      "audio": {
+        "tr": "audio/tr/s7.mp3",
+        "en": "audio/en/s7.mp3"
+      },
       "strokes": [],
       "durationMs": 1500
     },
@@ -282,6 +310,10 @@
         "ja": "からだにカーブした線でうろこをかこう。",
         "ko": "몸에 둥근 선으로 비늘을 그려요.",
         "pl": "Narysuj łuski na ciele wygiętymi liniami."
+      },
+      "audio": {
+        "tr": "audio/tr/s8.mp3",
+        "en": "audio/en/s8.mp3"
       },
       "strokes": [
         {
@@ -344,6 +376,10 @@
         "ja": "きみのばん！あわ、てんてん、しまもようで、さかなをかざろう。",
         "ko": "이제 네 차례! 방울, 점, 줄무늬로 물고기를 꾸며요.",
         "pl": "Teraz ty! Ozdób rybę własnymi wzorami: bąbelkami, kropkami, paskami..."
+      },
+      "audio": {
+        "tr": "audio/tr/s9.mp3",
+        "en": "audio/en/s9.mp3"
       },
       "strokes": [],
       "durationMs": 3000

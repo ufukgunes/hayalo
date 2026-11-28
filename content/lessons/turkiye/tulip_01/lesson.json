@@ -22,6 +22,9 @@
         "tr": "Kâğıdın ortasından aşağı hafifçe bir çizgi çiz.",
         "en": "Lightly draw a line down the middle of the paper."
       },
+      "audio": {
+        "tr": "audio/tr/s1.mp3"
+      },
       "strokes": [
         {
           "points": [
@@ -40,6 +43,9 @@
       "instruction": {
         "tr": "Üst tarafa bir fincan gibi, altı yuvarlak bir çiçek çiz.",
         "en": "Near the top, draw a flower like a cup with a round bottom."
+      },
+      "audio": {
+        "tr": "audio/tr/s2.mp3"
       },
       "strokes": [
         {
@@ -88,6 +94,9 @@
         "tr": "Tepesine üç sivri taç yaprak çiz.",
         "en": "Draw three pointy petals across the top."
       },
+      "audio": {
+        "tr": "audio/tr/s3.mp3"
+      },
       "strokes": [
         {
           "points": [
@@ -108,6 +117,9 @@
       "instruction": {
         "tr": "Ortadaki yaprağı bir çizgiyle belirt.",
         "en": "Mark the middle petal with a line."
+      },
+      "audio": {
+        "tr": "audio/tr/s4.mp3"
       },
       "strokes": [
         {
@@ -136,6 +148,9 @@
         "tr": "Aşağı uzun, ince bir sap çiz: yan yana iki çizgi.",
         "en": "Draw a long thin stem going down: two lines side by side."
       },
+      "audio": {
+        "tr": "audio/tr/s5.mp3"
+      },
       "strokes": [
         {
           "points": [
@@ -155,6 +170,9 @@
       "instruction": {
         "tr": "Sapın iki yanına uzun, sivri yapraklar ekle.",
         "en": "Add long pointed leaves on both sides of the stem."
+      },
+      "audio": {
+        "tr": "audio/tr/s6.mp3"
       },
       "strokes": [
         {
@@ -221,6 +239,9 @@
         "tr": "Yardımcı çizgiyi silgiyle hafifçe sil.",
         "en": "Gently erase the helper line."
       },
+      "audio": {
+        "tr": "audio/tr/s7.mp3"
+      },
       "strokes": [],
       "durationMs": 1500
     },
@@ -230,6 +251,9 @@
       "instruction": {
         "tr": "Şimdi sıra sende! Laleni renklendir ya da yanına bir lale daha çiz.",
         "en": "Your turn! Colour your tulip or draw another one next to it."
+      },
+      "audio": {
+        "tr": "audio/tr/s8.mp3"
       },
       "strokes": [],
       "durationMs": 3000

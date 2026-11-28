@@ -19,54 +19,151 @@ flutter:
   assets:
     - paths.json
     - lessons/sea/fish_01/
+    - lessons/sea/fish_01/audio/en/
+    - lessons/sea/fish_01/audio/tr/
     - lessons/sea/starfish_01/
+    - lessons/sea/starfish_01/audio/en/
+    - lessons/sea/starfish_01/audio/tr/
     - lessons/sea/shell_01/
+    - lessons/sea/shell_01/audio/en/
+    - lessons/sea/shell_01/audio/tr/
     - lessons/sea/jellyfish_01/
+    - lessons/sea/jellyfish_01/audio/en/
+    - lessons/sea/jellyfish_01/audio/tr/
     - lessons/sea/pufferfish_01/
+    - lessons/sea/pufferfish_01/audio/en/
+    - lessons/sea/pufferfish_01/audio/tr/
     - lessons/sea/crab_01/
+    - lessons/sea/crab_01/audio/en/
+    - lessons/sea/crab_01/audio/tr/
     - lessons/sea/octopus_01/
+    - lessons/sea/octopus_01/audio/en/
+    - lessons/sea/octopus_01/audio/tr/
     - lessons/sea/turtle_01/
+    - lessons/sea/turtle_01/audio/en/
+    - lessons/sea/turtle_01/audio/tr/
     - lessons/sea/whale_01/
+    - lessons/sea/whale_01/audio/en/
+    - lessons/sea/whale_01/audio/tr/
     - lessons/sea/boat_01/
+    - lessons/sea/boat_01/audio/en/
+    - lessons/sea/boat_01/audio/tr/
     - lessons/sea/seal_01/
+    - lessons/sea/seal_01/audio/en/
+    - lessons/sea/seal_01/audio/tr/
     - lessons/sea/dolphin_01/
+    - lessons/sea/dolphin_01/audio/en/
+    - lessons/sea/dolphin_01/audio/tr/
     - lessons/sea/seahorse_01/
+    - lessons/sea/seahorse_01/audio/en/
+    - lessons/sea/seahorse_01/audio/tr/
     - lessons/sea/ray_01/
+    - lessons/sea/ray_01/audio/en/
+    - lessons/sea/ray_01/audio/tr/
     - lessons/sea/shark_01/
+    - lessons/sea/shark_01/audio/en/
+    - lessons/sea/shark_01/audio/tr/
     - lessons/animals/cat_01/
+    - lessons/animals/cat_01/audio/en/
+    - lessons/animals/cat_01/audio/tr/
     - lessons/animals/caterpillar_01/
+    - lessons/animals/caterpillar_01/audio/en/
+    - lessons/animals/caterpillar_01/audio/tr/
     - lessons/animals/snail_01/
+    - lessons/animals/snail_01/audio/en/
+    - lessons/animals/snail_01/audio/tr/
     - lessons/animals/ladybug_01/
+    - lessons/animals/ladybug_01/audio/en/
+    - lessons/animals/ladybug_01/audio/tr/
     - lessons/animals/butterfly_01/
+    - lessons/animals/butterfly_01/audio/en/
+    - lessons/animals/butterfly_01/audio/tr/
     - lessons/animals/rabbit_01/
+    - lessons/animals/rabbit_01/audio/en/
+    - lessons/animals/rabbit_01/audio/tr/
     - lessons/animals/frog_01/
+    - lessons/animals/frog_01/audio/en/
+    - lessons/animals/frog_01/audio/tr/
     - lessons/animals/mouse_01/
+    - lessons/animals/mouse_01/audio/en/
+    - lessons/animals/mouse_01/audio/tr/
     - lessons/animals/owl_01/
+    - lessons/animals/owl_01/audio/en/
+    - lessons/animals/owl_01/audio/tr/
     - lessons/animals/bird_01/
+    - lessons/animals/bird_01/audio/en/
+    - lessons/animals/bird_01/audio/tr/
     - lessons/animals/bear_01/
+    - lessons/animals/bear_01/audio/en/
+    - lessons/animals/bear_01/audio/tr/
     - lessons/animals/fox_01/
+    - lessons/animals/fox_01/audio/en/
+    - lessons/animals/fox_01/audio/tr/
     - lessons/animals/dog_01/
+    - lessons/animals/dog_01/audio/en/
+    - lessons/animals/dog_01/audio/tr/
     - lessons/animals/elephant_01/
+    - lessons/animals/elephant_01/audio/en/
+    - lessons/animals/elephant_01/audio/tr/
     - lessons/animals/giraffe_01/
+    - lessons/animals/giraffe_01/audio/en/
+    - lessons/animals/giraffe_01/audio/tr/
     - lessons/cute/apple_01/
+    - lessons/cute/apple_01/audio/en/
+    - lessons/cute/apple_01/audio/tr/
     - lessons/cute/balloon_01/
+    - lessons/cute/balloon_01/audio/en/
+    - lessons/cute/balloon_01/audio/tr/
     - lessons/cute/sun_01/
+    - lessons/cute/sun_01/audio/en/
+    - lessons/cute/sun_01/audio/tr/
     - lessons/cute/icecream_01/
+    - lessons/cute/icecream_01/audio/en/
+    - lessons/cute/icecream_01/audio/tr/
     - lessons/cute/cupcake_01/
+    - lessons/cute/cupcake_01/audio/en/
+    - lessons/cute/cupcake_01/audio/tr/
     - lessons/cute/house_01/
+    - lessons/cute/house_01/audio/en/
+    - lessons/cute/house_01/audio/tr/
     - lessons/cute/flower_01/
+    - lessons/cute/flower_01/audio/en/
+    - lessons/cute/flower_01/audio/tr/
     - lessons/cute/mushroom_01/
+    - lessons/cute/mushroom_01/audio/en/
+    - lessons/cute/mushroom_01/audio/tr/
     - lessons/cute/rainbow_01/
+    - lessons/cute/rainbow_01/audio/en/
+    - lessons/cute/rainbow_01/audio/tr/
     - lessons/cute/rocket_01/
+    - lessons/cute/rocket_01/audio/en/
+    - lessons/cute/rocket_01/audio/tr/
     - lessons/cute/car_01/
+    - lessons/cute/car_01/audio/en/
+    - lessons/cute/car_01/audio/tr/
     - lessons/cute/teapot_01/
+    - lessons/cute/teapot_01/audio/en/
+    - lessons/cute/teapot_01/audio/tr/
     - lessons/cute/robot_01/
+    - lessons/cute/robot_01/audio/en/
+    - lessons/cute/robot_01/audio/tr/
     - lessons/cute/teddy_01/
+    - lessons/cute/teddy_01/audio/en/
+    - lessons/cute/teddy_01/audio/tr/
     - lessons/cute/train_01/
+    - lessons/cute/train_01/audio/en/
+    - lessons/cute/train_01/audio/tr/
     - lessons/turkiye/tulip_01/
+    - lessons/turkiye/tulip_01/audio/tr/
     - lessons/turkiye/simit_01/
+    - lessons/turkiye/simit_01/audio/tr/
     - lessons/turkiye/tea_glass_01/
+    - lessons/turkiye/tea_glass_01/audio/tr/
     - lessons/turkiye/van_cat_01/
+    - lessons/turkiye/van_cat_01/audio/tr/
     - lessons/turkiye/kite_01/
+    - lessons/turkiye/kite_01/audio/tr/
     - lessons/turkiye/hot_air_balloon_01/
+    - lessons/turkiye/hot_air_balloon_01/audio/tr/
     - lessons/turkiye/seagull_01/
+    - lessons/turkiye/seagull_01/audio/tr/

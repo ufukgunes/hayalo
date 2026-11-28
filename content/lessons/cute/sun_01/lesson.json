@@ -33,6 +33,10 @@
         "ko": "커다란 동그라미를 연하게 그려요. 햇살이 여기까지 닿아요.",
         "pl": "Narysuj lekko duże koło: tu sięgną promienie."
       },
+      "audio": {
+        "tr": "audio/tr/s1.mp3",
+        "en": "audio/en/s1.mp3"
+      },
       "strokes": [
         {
           "points": [
@@ -93,6 +97,10 @@
         "ko": "가운데에 둥근 해를 그려요.",
         "pl": "Narysuj na środku okrągłe słońce."
       },
+      "audio": {
+        "tr": "audio/tr/s2.mp3",
+        "en": "audio/en/s2.mp3"
+      },
       "strokes": [
         {
           "points": [
@@ -152,6 +160,10 @@
         "ko": "햇살 네 개를 그려요. 위, 아래, 왼쪽, 오른쪽.",
         "pl": "Narysuj cztery promienie: w górę, w dół, w lewo i w prawo."
       },
+      "audio": {
+        "tr": "audio/tr/s3.mp3",
+        "en": "audio/en/s3.mp3"
+      },
       "strokes": [
         {
           "points": [
@@ -200,6 +212,10 @@
         "ko": "그 사이에 햇살 네 개를 더 그려요.",
         "pl": "Narysuj jeszcze cztery promienie pomiędzy nimi."
       },
+      "audio": {
+        "tr": "audio/tr/s4.mp3",
+        "en": "audio/en/s4.mp3"
+      },
       "strokes": [
         {
           "points": [
@@ -247,6 +263,10 @@
         "ja": "うれしそうにとじた目と、大きなえがおをかこう。",
         "ko": "행복하게 감은 눈과 커다란 미소를 그려요.",
         "pl": "Narysuj wesołe zamknięte oczy i wielki uśmiech."
+      },
+      "audio": {
+        "tr": "audio/tr/s5.mp3",
+        "en": "audio/en/s5.mp3"
       },
       "strokes": [
         {
@@ -414,6 +434,10 @@
         "ko": "도움선을 지우개로 살살 지워요.",
         "pl": "Delikatnie zetrzyj linię pomocniczą."
       },
+      "audio": {
+        "tr": "audio/tr/s6.mp3",
+        "en": "audio/en/s6.mp3"
+      },
       "strokes": [],
       "durationMs": 1500
     },
@@ -429,6 +453,10 @@
         "ja": "きみのばん！たいようにサングラスをかけるか、ひかりをかざろう。",
         "ko": "이제 네 차례! 해에게 선글라스를 씌우거나 햇살을 꾸며요.",
         "pl": "Teraz ty! Daj słońcu okulary przeciwsłoneczne albo ozdób promienie."
+      },
+      "audio": {
+        "tr": "audio/tr/s7.mp3",
+        "en": "audio/en/s7.mp3"
       },
       "strokes": [],
       "durationMs": 3000

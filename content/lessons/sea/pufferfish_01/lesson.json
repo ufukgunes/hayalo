@@ -34,6 +34,10 @@
         "ko": "종이 가운데에 가로로 연하게 선을 그어요.",
         "pl": "Narysuj lekko poziomą linię przez środek kartki."
       },
+      "audio": {
+        "tr": "audio/tr/s1.mp3",
+        "en": "audio/en/s1.mp3"
+      },
       "strokes": [
         {
           "points": [
@@ -58,6 +62,10 @@
         "ja": "線の上に大きなまるをかこう。ふくらんだフグのからだだよ。",
         "ko": "선 위에 커다란 동그라미를 그려요. 부풀어 오른 복어의 몸이에요.",
         "pl": "Narysuj na linii duże okrągłe koło. To nadmuchane ciało ryby."
+      },
+      "audio": {
+        "tr": "audio/tr/s2.mp3",
+        "en": "audio/en/s2.mp3"
       },
       "strokes": [
         {
@@ -118,6 +126,10 @@
         "ko": "오른쪽에 작은 꼬리를 붙여요.",
         "pl": "Dodaj mały ogon po prawej."
       },
+      "audio": {
+        "tr": "audio/tr/s3.mp3",
+        "en": "audio/en/s3.mp3"
+      },
       "strokes": [
         {
           "points": [
@@ -144,6 +156,10 @@
         "ja": "まるのまわりに、小さなとげとげをかこう。",
         "ko": "동그라미 둘레에 작고 뾰족한 가시를 그려요.",
         "pl": "Narysuj małe kolce dookoła koła."
+      },
+      "audio": {
+        "tr": "audio/tr/s4.mp3",
+        "en": "audio/en/s4.mp3"
       },
       "strokes": [
         {
@@ -232,6 +248,10 @@
         "ja": "大きな目と、小さなまるい口をかこう。",
         "ko": "커다란 눈과 작고 동그란 입을 그려요.",
         "pl": "Narysuj duże oko i małą okrągłą buzię."
+      },
+      "audio": {
+        "tr": "audio/tr/s5.mp3",
+        "en": "audio/en/s5.mp3"
       },
       "strokes": [
         {
@@ -378,6 +398,10 @@
         "ko": "몸 가운데에 작은 지느러미를 그려요.",
         "pl": "Narysuj małą płetwę na środku ciała."
       },
+      "audio": {
+        "tr": "audio/tr/s6.mp3",
+        "en": "audio/en/s6.mp3"
+      },
       "strokes": [
         {
           "points": [
@@ -422,6 +446,10 @@
         "ko": "도움선을 지우개로 살살 지워요.",
         "pl": "Delikatnie zetrzyj linię pomocniczą."
       },
+      "audio": {
+        "tr": "audio/tr/s7.mp3",
+        "en": "audio/en/s7.mp3"
+      },
       "strokes": [],
       "durationMs": 1500
     },
@@ -437,6 +465,10 @@
         "ja": "きみのばん！もようやしまでフグをかざろう。",
         "ko": "이제 네 차례! 점무늬와 줄무늬로 복어를 꾸며요.",
         "pl": "Teraz ty! Ozdób rozdymkę plamkami i paskami."
+      },
+      "audio": {
+        "tr": "audio/tr/s8.mp3",
+        "en": "audio/en/s8.mp3"
       },
       "strokes": [],
       "durationMs": 3000

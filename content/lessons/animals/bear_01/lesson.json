@@ -34,6 +34,10 @@
         "ko": "아래쪽에 연하게 선을 그어요. 땅이에요.",
         "pl": "Narysuj lekko linię przy dole kartki: to ziemia."
       },
+      "audio": {
+        "tr": "audio/tr/s1.mp3",
+        "en": "audio/en/s1.mp3"
+      },
       "strokes": [
         {
           "points": [
@@ -58,6 +62,10 @@
         "ja": "大きなだ円をかこう。くまのからだだよ。",
         "ko": "커다란 타원을 그려요. 곰의 몸이에요.",
         "pl": "Narysuj duży owal: ciało niedźwiedzia."
+      },
+      "audio": {
+        "tr": "audio/tr/s2.mp3",
+        "en": "audio/en/s2.mp3"
       },
       "strokes": [
         {
@@ -118,6 +126,10 @@
         "ko": "몸의 오른쪽 위에 둥근 머리를 그려요.",
         "pl": "Narysuj okrągłą głowę w prawym górnym rogu ciała."
       },
+      "audio": {
+        "tr": "audio/tr/s3.mp3",
+        "en": "audio/en/s3.mp3"
+      },
       "strokes": [
         {
           "points": [
@@ -176,6 +188,10 @@
         "ja": "頭の上に、まるい耳を2つつけよう。",
         "ko": "머리 위에 둥근 귀 두 개를 붙여요.",
         "pl": "Dodaj dwa okrągłe uszy na czubku głowy."
+      },
+      "audio": {
+        "tr": "audio/tr/s4.mp3",
+        "en": "audio/en/s4.mp3"
       },
       "strokes": [
         {
@@ -248,6 +264,10 @@
         "ja": "前に口先をかいて、先にまるい鼻をつけよう。",
         "ko": "앞쪽에 주둥이를 그리고 끝에 둥근 코를 붙여요.",
         "pl": "Narysuj z przodu pyszczek z okrągłym noskiem na końcu."
+      },
+      "audio": {
+        "tr": "audio/tr/s5.mp3",
+        "en": "audio/en/s5.mp3"
       },
       "strokes": [
         {
@@ -351,6 +371,10 @@
         "ko": "눈과 작은 입을 그려요.",
         "pl": "Narysuj oko i małą buzię."
       },
+      "audio": {
+        "tr": "audio/tr/s6.mp3",
+        "en": "audio/en/s6.mp3"
+      },
       "strokes": [
         {
           "points": [
@@ -430,6 +454,10 @@
         "ja": "からだの下に、太い足を4本かこう。",
         "ko": "몸 아래에 굵은 다리 네 개를 그려요.",
         "pl": "Narysuj pod ciałem cztery grube łapy."
+      },
+      "audio": {
+        "tr": "audio/tr/s7.mp3",
+        "en": "audio/en/s7.mp3"
       },
       "strokes": [
         {
@@ -555,6 +583,10 @@
         "ko": "뒤에 아주 작고 둥근 꼬리를 붙여요.",
         "pl": "Dodaj z tyłu malutki okrągły ogonek."
       },
+      "audio": {
+        "tr": "audio/tr/s8.mp3",
+        "en": "audio/en/s8.mp3"
+      },
       "strokes": [
         {
           "points": [
@@ -603,6 +635,10 @@
         "ko": "도움선을 지우개로 살살 지워요.",
         "pl": "Delikatnie zetrzyj linię pomocniczą."
       },
+      "audio": {
+        "tr": "audio/tr/s9.mp3",
+        "en": "audio/en/s9.mp3"
+      },
       "strokes": [],
       "durationMs": 1500
     },
@@ -618,6 +654,10 @@
         "ja": "きみのばん！くまに毛やぼうしをかこう。",
         "ko": "이제 네 차례! 곰에게 털이나 모자를 그려 줘요.",
         "pl": "Teraz ty! Narysuj niedźwiedziowi futro albo kapelusz."
+      },
+      "audio": {
+        "tr": "audio/tr/s10.mp3",
+        "en": "audio/en/s10.mp3"
       },
       "strokes": [],
       "durationMs": 3000

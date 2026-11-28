@@ -34,6 +34,10 @@
         "ko": "종이 가운데에 가로로 연하게 선을 그어요.",
         "pl": "Narysuj lekko poziomą linię przez środek kartki."
       },
+      "audio": {
+        "tr": "audio/tr/s1.mp3",
+        "en": "audio/en/s1.mp3"
+      },
       "strokes": [
         {
           "points": [
@@ -58,6 +62,10 @@
         "ja": "線の下に大きな四角をかこう。これがかべ。",
         "ko": "선 아래에 커다란 네모를 그려요. 벽이에요.",
         "pl": "Narysuj pod linią duży kwadrat: ściany."
+      },
+      "audio": {
+        "tr": "audio/tr/s2.mp3",
+        "en": "audio/en/s2.mp3"
       },
       "strokes": [
         {
@@ -85,6 +93,10 @@
         "ko": "벽 위에 세모 지붕을 그려요.",
         "pl": "Narysuj na ścianach trójkątny dach."
       },
+      "audio": {
+        "tr": "audio/tr/s3.mp3",
+        "en": "audio/en/s3.mp3"
+      },
       "strokes": [
         {
           "points": [
@@ -110,6 +122,10 @@
         "ja": "まんなかに、上がまるいドアと、取っ手をかこう。",
         "ko": "가운데에 위가 둥근 문과 손잡이를 그려요.",
         "pl": "Narysuj na środku drzwi z okrągłą górą i klamką."
+      },
+      "audio": {
+        "tr": "audio/tr/s4.mp3",
+        "en": "audio/en/s4.mp3"
       },
       "strokes": [
         {
@@ -197,6 +213,10 @@
         "ko": "양쪽에 네모난 창문을 하나씩 그려요.",
         "pl": "Narysuj kwadratowe okno po każdej stronie."
       },
+      "audio": {
+        "tr": "audio/tr/s5.mp3",
+        "en": "audio/en/s5.mp3"
+      },
       "strokes": [
         {
           "points": [
@@ -234,6 +254,10 @@
         "ja": "まどのまんなかに十字をかこう。",
         "ko": "창문마다 가운데에 더하기 모양을 그려요.",
         "pl": "Narysuj plus na środku każdego okna."
+      },
+      "audio": {
+        "tr": "audio/tr/s6.mp3",
+        "en": "audio/en/s6.mp3"
       },
       "strokes": [
         {
@@ -283,6 +307,10 @@
         "ko": "지붕 오른쪽에 굴뚝을 그려요.",
         "pl": "Narysuj komin po prawej stronie dachu."
       },
+      "audio": {
+        "tr": "audio/tr/s7.mp3",
+        "en": "audio/en/s7.mp3"
+      },
       "strokes": [
         {
           "points": [
@@ -310,6 +338,10 @@
         "ko": "도움선을 지우개로 살살 지워요.",
         "pl": "Delikatnie zetrzyj linię pomocniczą."
       },
+      "audio": {
+        "tr": "audio/tr/s8.mp3",
+        "en": "audio/en/s8.mp3"
+      },
       "strokes": [],
       "durationMs": 1500
     },
@@ -325,6 +357,10 @@
         "ja": "きみのばん！おうちの前に花や小道をかこう。",
         "ko": "이제 네 차례! 집 앞에 꽃이나 길을 그려요.",
         "pl": "Teraz ty! Narysuj kwiaty albo ścieżkę przed domkiem."
+      },
+      "audio": {
+        "tr": "audio/tr/s9.mp3",
+        "en": "audio/en/s9.mp3"
       },
       "strokes": [],
       "durationMs": 3000

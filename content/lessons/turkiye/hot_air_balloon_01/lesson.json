@@ -22,6 +22,9 @@
         "tr": "Kâğıdın ortasından aşağı hafifçe bir çizgi çiz.",
         "en": "Lightly draw a line down the middle of the paper."
       },
+      "audio": {
+        "tr": "audio/tr/s1.mp3"
+      },
       "strokes": [
         {
           "points": [
@@ -40,6 +43,9 @@
       "instruction": {
         "tr": "Altı daralan kocaman bir balon çiz.",
         "en": "Draw a huge balloon that gets narrower at the bottom."
+      },
+      "audio": {
+        "tr": "audio/tr/s2.mp3"
       },
       "strokes": [
         {
@@ -106,6 +112,9 @@
         "tr": "Balonun üstüne yukarıdan aşağı üç eğri çizgi çiz.",
         "en": "Draw three curved lines down the balloon."
       },
+      "audio": {
+        "tr": "audio/tr/s3.mp3"
+      },
       "strokes": [
         {
           "points": [
@@ -158,6 +167,9 @@
         "tr": "Altına iki ip çiz.",
         "en": "Draw two ropes underneath."
       },
+      "audio": {
+        "tr": "audio/tr/s4.mp3"
+      },
       "strokes": [
         {
           "points": [
@@ -184,6 +196,9 @@
         "tr": "İplerin ucuna bir sepet çiz.",
         "en": "Draw a basket at the end of the ropes."
       },
+      "audio": {
+        "tr": "audio/tr/s5.mp3"
+      },
       "strokes": [
         {
           "points": [
@@ -204,6 +219,9 @@
       "instruction": {
         "tr": "Sepete hasır gibi çizgiler çiz.",
         "en": "Draw lines on the basket, like wicker."
+      },
+      "audio": {
+        "tr": "audio/tr/s6.mp3"
       },
       "strokes": [
         {
@@ -240,6 +258,9 @@
         "tr": "Yardımcı çizgiyi silgiyle hafifçe sil.",
         "en": "Gently erase the helper line."
       },
+      "audio": {
+        "tr": "audio/tr/s7.mp3"
+      },
       "strokes": [],
       "durationMs": 1500
     },
@@ -249,6 +270,9 @@
       "instruction": {
         "tr": "Şimdi sıra sende! Altına Kapadokya'nın peri bacalarını çiz.",
         "en": "Your turn! Draw the fairy chimneys of Cappadocia below it."
+      },
+      "audio": {
+        "tr": "audio/tr/s8.mp3"
       },
       "strokes": [],
       "durationMs": 3000

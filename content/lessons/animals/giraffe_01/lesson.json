@@ -34,6 +34,10 @@
         "ko": "선 두 개를 연하게 그려요. 땅과 위로 뻗은 목이에요.",
         "pl": "Narysuj lekko dwie linie: ziemię i szyję idącą w górę."
       },
+      "audio": {
+        "tr": "audio/tr/s1.mp3",
+        "en": "audio/en/s1.mp3"
+      },
       "strokes": [
         {
           "points": [
@@ -67,6 +71,10 @@
         "ja": "ひらたいだ円をかこう。キリンのからだだよ。",
         "ko": "납작한 타원을 그려요. 기린의 몸이에요.",
         "pl": "Narysuj płaski owal: ciało żyrafy."
+      },
+      "audio": {
+        "tr": "audio/tr/s2.mp3",
+        "en": "audio/en/s2.mp3"
       },
       "strokes": [
         {
@@ -127,6 +135,10 @@
         "ko": "도움선 양쪽에 위로 뻗은 선 두 개를 그려요. 목이에요.",
         "pl": "Narysuj dwie linie w górę po obu stronach linii pomocniczej: to szyja."
       },
+      "audio": {
+        "tr": "audio/tr/s3.mp3",
+        "en": "audio/en/s3.mp3"
+      },
       "strokes": [
         {
           "points": [
@@ -158,6 +170,10 @@
         "ja": "首のてっぺんに、少し長い頭をかこう。",
         "ko": "목 꼭대기에 조금 길쭉한 머리를 그려요.",
         "pl": "Narysuj podłużną głowę na czubku szyi."
+      },
+      "audio": {
+        "tr": "audio/tr/s4.mp3",
+        "en": "audio/en/s4.mp3"
       },
       "strokes": [
         {
@@ -211,6 +227,10 @@
         "ja": "頭に、小さなつの2本と耳をつけよう。",
         "ko": "머리에 작은 뿔 두 개와 귀를 붙여요.",
         "pl": "Dodaj na głowie dwa małe różki i ucho."
+      },
+      "audio": {
+        "tr": "audio/tr/s5.mp3",
+        "en": "audio/en/s5.mp3"
       },
       "strokes": [
         {
@@ -339,6 +359,10 @@
         "ko": "눈과 콧구멍을 그려요.",
         "pl": "Narysuj oko i dziurkę w nosie."
       },
+      "audio": {
+        "tr": "audio/tr/s6.mp3",
+        "en": "audio/en/s6.mp3"
+      },
       "strokes": [
         {
           "points": [
@@ -441,6 +465,10 @@
         "ko": "몸 아래에 길고 가는 다리 네 개를 그려요.",
         "pl": "Narysuj pod ciałem cztery długie cienkie nogi."
       },
+      "audio": {
+        "tr": "audio/tr/s7.mp3",
+        "en": "audio/en/s7.mp3"
+      },
       "strokes": [
         {
           "points": [
@@ -497,6 +525,10 @@
         "ko": "끝에 털 뭉치가 있는 꼬리를 붙여요.",
         "pl": "Dodaj ogon z pędzelkiem na końcu."
       },
+      "audio": {
+        "tr": "audio/tr/s8.mp3",
+        "en": "audio/en/s8.mp3"
+      },
       "strokes": [
         {
           "points": [
@@ -531,6 +563,10 @@
         "ja": "からだと首に、まるいもようをかこう。",
         "ko": "몸과 목에 동그란 얼룩을 그려요.",
         "pl": "Narysuj okrągłe łaty na ciele i szyi."
+      },
+      "audio": {
+        "tr": "audio/tr/s9.mp3",
+        "en": "audio/en/s9.mp3"
       },
       "strokes": [
         {
@@ -807,6 +843,10 @@
         "ko": "도움선을 지우개로 살살 지워요.",
         "pl": "Delikatnie zetrzyj linię pomocniczą."
       },
+      "audio": {
+        "tr": "audio/tr/s10.mp3",
+        "en": "audio/en/s10.mp3"
+      },
       "strokes": [],
       "durationMs": 1500
     },
@@ -822,6 +862,10 @@
         "ja": "きみのばん！キリンのとなりに高い木をかこう。",
         "ko": "이제 네 차례! 기린 옆에 키 큰 나무를 그려요.",
         "pl": "Teraz ty! Narysuj wysokie drzewo obok żyrafy."
+      },
+      "audio": {
+        "tr": "audio/tr/s11.mp3",
+        "en": "audio/en/s11.mp3"
       },
       "strokes": [],
       "durationMs": 3000

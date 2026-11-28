@@ -34,6 +34,10 @@
         "ko": "가운데보다 조금 아래에 가로로 연하게 선을 그어요.",
         "pl": "Narysuj lekko poziomą linię, trochę poniżej środka."
       },
+      "audio": {
+        "tr": "audio/tr/s1.mp3",
+        "en": "audio/en/s1.mp3"
+      },
       "strokes": [
         {
           "points": [
@@ -58,6 +62,10 @@
         "ja": "線の下にふねをかこう。上はひろく、下はせまく。",
         "ko": "선 아래에 배를 그려요. 위는 넓고 아래는 좁게요.",
         "pl": "Narysuj łódkę pod linią: szeroką u góry, wąską na dole."
+      },
+      "audio": {
+        "tr": "audio/tr/s2.mp3",
+        "en": "audio/en/s2.mp3"
       },
       "strokes": [
         {
@@ -86,6 +94,10 @@
         "ko": "배 가운데에서 높고 곧은 돛대를 그려요.",
         "pl": "Narysuj wysoki prosty maszt ze środka łódki."
       },
+      "audio": {
+        "tr": "audio/tr/s3.mp3",
+        "en": "audio/en/s3.mp3"
+      },
       "strokes": [
         {
           "points": [
@@ -109,6 +121,10 @@
         "ja": "マストのりょうがわに、三角のほを1つずつかこう。",
         "ko": "돛대 양쪽에 세모난 돛을 하나씩 그려요.",
         "pl": "Narysuj dwa trójkątne żagle, po jednym z każdej strony masztu."
+      },
+      "audio": {
+        "tr": "audio/tr/s4.mp3",
+        "en": "audio/en/s4.mp3"
       },
       "strokes": [
         {
@@ -146,6 +162,10 @@
         "ko": "돛대 꼭대기에 작은 깃발을 그려요.",
         "pl": "Narysuj małą flagę na czubku masztu."
       },
+      "audio": {
+        "tr": "audio/tr/s5.mp3",
+        "en": "audio/en/s5.mp3"
+      },
       "strokes": [
         {
           "points": [
@@ -172,6 +192,10 @@
         "ko": "도움선을 지우개로 살살 지워요.",
         "pl": "Delikatnie zetrzyj linię pomocniczą."
       },
+      "audio": {
+        "tr": "audio/tr/s6.mp3",
+        "en": "audio/en/s6.mp3"
+      },
       "strokes": [],
       "durationMs": 1500
     },
@@ -186,6 +210,10 @@
         "ja": "ふねにまるいまどを3つかこう。",
         "ko": "배에 동그란 창문 세 개를 그려요.",
         "pl": "Narysuj na łódce trzy okrągłe okienka."
+      },
+      "audio": {
+        "tr": "audio/tr/s7.mp3",
+        "en": "audio/en/s7.mp3"
       },
       "strokes": [
         {
@@ -332,6 +360,10 @@
         "ko": "배 아래에 물결을 그려요.",
         "pl": "Narysuj fale pod łódką."
       },
+      "audio": {
+        "tr": "audio/tr/s8.mp3",
+        "en": "audio/en/s8.mp3"
+      },
       "strokes": [
         {
           "points": [
@@ -395,6 +427,10 @@
         "ja": "きみのばん！ほとはたを、じぶんのもようでかざろう。",
         "ko": "이제 네 차례! 돛과 깃발을 너만의 무늬로 꾸며요.",
         "pl": "Teraz ty! Ozdób żagle i flagę własnymi wzorami."
+      },
+      "audio": {
+        "tr": "audio/tr/s9.mp3",
+        "en": "audio/en/s9.mp3"
       },
       "strokes": [],
       "durationMs": 3000

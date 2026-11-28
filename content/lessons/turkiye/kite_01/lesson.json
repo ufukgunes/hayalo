@@ -23,6 +23,9 @@
         "tr": "Kâğıdın ortasından aşağı hafifçe bir çizgi çiz.",
         "en": "Lightly draw a line down the middle of the paper."
       },
+      "audio": {
+        "tr": "audio/tr/s1.mp3"
+      },
       "strokes": [
         {
           "points": [
@@ -41,6 +44,9 @@
       "instruction": {
         "tr": "Büyük bir baklava dilimi çiz: uçurtma.",
         "en": "Draw a big diamond: the kite."
+      },
+      "audio": {
+        "tr": "audio/tr/s2.mp3"
       },
       "strokes": [
         {
@@ -62,6 +68,9 @@
       "instruction": {
         "tr": "İçine birbirini kesen iki çubuk çiz.",
         "en": "Draw two sticks crossing inside it."
+      },
+      "audio": {
+        "tr": "audio/tr/s3.mp3"
       },
       "strokes": [
         {
@@ -88,6 +97,9 @@
       "instruction": {
         "tr": "Alttan sarkan kıvrık bir kuyruk çiz.",
         "en": "Draw a wiggly tail hanging from the bottom."
+      },
+      "audio": {
+        "tr": "audio/tr/s4.mp3"
       },
       "strokes": [
         {
@@ -121,6 +133,9 @@
         "tr": "Kuyruğa iki küçük fiyonk bağla.",
         "en": "Tie two little bows on the tail."
       },
+      "audio": {
+        "tr": "audio/tr/s5.mp3"
+      },
       "strokes": [
         {
           "points": [
@@ -152,6 +167,9 @@
       "instruction": {
         "tr": "Uçurtmaya gülen bir yüz çiz.",
         "en": "Draw a smiling face on the kite."
+      },
+      "audio": {
+        "tr": "audio/tr/s6.mp3"
       },
       "strokes": [
         {
@@ -271,6 +289,9 @@
         "tr": "Yardımcı çizgiyi silgiyle hafifçe sil.",
         "en": "Gently erase the helper line."
       },
+      "audio": {
+        "tr": "audio/tr/s7.mp3"
+      },
       "strokes": [],
       "durationMs": 1500
     },
@@ -280,6 +301,9 @@
       "instruction": {
         "tr": "Şimdi sıra sende! Uçurtmanı renklendir. 23 Nisan'da gökyüzü uçurtmalarla dolar!",
         "en": "Your turn! Colour your kite. On April 23rd, Children's Day, the sky in Türkiye fills with kites!"
+      },
+      "audio": {
+        "tr": "audio/tr/s8.mp3"
       },
       "strokes": [],
       "durationMs": 3000

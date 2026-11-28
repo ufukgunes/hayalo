@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 
@@ -411,11 +412,13 @@ void main() {
   testWidgets('sound: narration follows the steps and the toggle', (
     tester,
   ) async {
-    // Give the second step a Turkish clip only.
-    final source = lessonSource(
-      'sea.fish_01',
-      'Balık',
-    ).replaceFirst('"id":"s2"', '"id":"s2","audio":{"tr":"audio/tr/s2.m4a"}');
+    // Only the second step has a (Turkish) clip.
+    final json = jsonDecode(lessonSource('sea.fish_01', 'Balık')) as Map;
+    for (final step in (json['steps'] as List).cast<Map<String, Object?>>()) {
+      step.remove('audio');
+      if (step['id'] == 's2') step['audio'] = {'tr': 'audio/tr/s2.m4a'};
+    }
+    final source = jsonEncode(json);
     final app = createTestApp(
       content: ContentCatalog.fromSources(
         '{"schema":1,"paths":[{"id":"sea","order":1,'

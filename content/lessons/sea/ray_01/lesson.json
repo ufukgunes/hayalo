@@ -34,6 +34,10 @@
         "ko": "더하기 모양을 연하게 그려요. 가로로 긴 선과 가운데 세로선.",
         "pl": "Narysuj lekko plus: długą linię w poprzek i linię w dół przez środek."
       },
+      "audio": {
+        "tr": "audio/tr/s1.mp3",
+        "en": "audio/en/s1.mp3"
+      },
       "strokes": [
         {
           "points": [
@@ -67,6 +71,10 @@
         "ja": "線のはしまでとどく大きなつばさを2つと、前に小さなつのを2本かこう。",
         "ko": "선 끝까지 닿는 넓은 날개 두 개와 앞쪽의 작은 뿔 두 개를 그려요.",
         "pl": "Narysuj mantę z dwoma szerokimi skrzydłami do końców linii i dwoma różkami z przodu."
+      },
+      "audio": {
+        "tr": "audio/tr/s2.mp3",
+        "en": "audio/en/s2.mp3"
       },
       "strokes": [
         {
@@ -196,6 +204,10 @@
         "ko": "뒤에 길고 가는 꼬리를 그려요.",
         "pl": "Narysuj z tyłu długi cienki ogon."
       },
+      "audio": {
+        "tr": "audio/tr/s3.mp3",
+        "en": "audio/en/s3.mp3"
+      },
       "strokes": [
         {
           "points": [
@@ -233,6 +245,10 @@
         "ja": "目を2つと、小さなえがおをかこう。",
         "ko": "눈 두 개와 작은 미소를 그려요.",
         "pl": "Narysuj dwoje oczu i mały uśmiech."
+      },
+      "audio": {
+        "tr": "audio/tr/s4.mp3",
+        "en": "audio/en/s4.mp3"
       },
       "strokes": [
         {
@@ -358,6 +374,10 @@
         "ko": "도움선을 지우개로 살살 지워요.",
         "pl": "Delikatnie zetrzyj linię pomocniczą."
       },
+      "audio": {
+        "tr": "audio/tr/s5.mp3",
+        "en": "audio/en/s5.mp3"
+      },
       "strokes": [],
       "durationMs": 1500
     },
@@ -372,6 +392,10 @@
         "ja": "つばさ1つずつに、カーブした線をかこう。",
         "ko": "날개마다 휜 선을 하나씩 그려요.",
         "pl": "Narysuj wygiętą linię na każdym skrzydle."
+      },
+      "audio": {
+        "tr": "audio/tr/s6.mp3",
+        "en": "audio/en/s6.mp3"
       },
       "strokes": [
         {
@@ -422,6 +446,10 @@
         "ja": "つばさにもようをかこう。",
         "ko": "날개에 점무늬를 그려요.",
         "pl": "Narysuj plamki na skrzydłach."
+      },
+      "audio": {
+        "tr": "audio/tr/s7.mp3",
+        "en": "audio/en/s7.mp3"
       },
       "strokes": [
         {
@@ -611,6 +639,10 @@
         "ja": "きみのばん！じぶんのもようでマンタをかざろう。",
         "ko": "이제 네 차례! 너만의 무늬로 가오리를 꾸며요.",
         "pl": "Teraz ty! Ozdób mantę własnymi wzorami."
+      },
+      "audio": {
+        "tr": "audio/tr/s8.mp3",
+        "en": "audio/en/s8.mp3"
       },
       "strokes": [],
       "durationMs": 3000

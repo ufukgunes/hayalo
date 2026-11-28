@@ -34,6 +34,10 @@
         "ko": "커다란 동그라미를 연하게 그려요. 불가사리가 그 안에 쏙 들어가요.",
         "pl": "Narysuj lekko duże koło. Twoja rozgwiazda zmieści się w środku."
       },
+      "audio": {
+        "tr": "audio/tr/s1.mp3",
+        "en": "audio/en/s1.mp3"
+      },
       "strokes": [
         {
           "points": [
@@ -93,6 +97,10 @@
         "ja": "まるにとどく5本のうでの、ふっくらした星をかこう。先はまるくしてね。",
         "ko": "동그라미에 닿는 팔 다섯 개의 통통한 별을 그려요. 끝은 둥글게 해요.",
         "pl": "Narysuj pulchną gwiazdę z pięcioma ramionami, które dotykają koła. Zrób zaokrąglone końce."
+      },
+      "audio": {
+        "tr": "audio/tr/s2.mp3",
+        "en": "audio/en/s2.mp3"
       },
       "strokes": [
         {
@@ -166,6 +174,10 @@
         "ja": "まんなかに目を2つかこう。小さなまるの中に点を1つずつ。",
         "ko": "가운데에 눈 두 개를 그려요. 작은 동그라미 안에 점을 하나씩.",
         "pl": "Narysuj dwoje oczu na środku: dwa małe kółka z kropką w każdym."
+      },
+      "audio": {
+        "tr": "audio/tr/s3.mp3",
+        "en": "audio/en/s3.mp3"
       },
       "strokes": [
         {
@@ -355,6 +367,10 @@
         "ko": "눈 아래에 웃는 입을 그려요.",
         "pl": "Narysuj uśmiechniętą buzię pod oczami."
       },
+      "audio": {
+        "tr": "audio/tr/s4.mp3",
+        "en": "audio/en/s4.mp3"
+      },
       "strokes": [
         {
           "points": [
@@ -393,6 +409,10 @@
         "ko": "도움선을 지우개로 살살 지워요.",
         "pl": "Delikatnie zetrzyj linię pomocniczą."
       },
+      "audio": {
+        "tr": "audio/tr/s5.mp3",
+        "en": "audio/en/s5.mp3"
+      },
       "strokes": [],
       "durationMs": 1500
     },
@@ -407,6 +427,10 @@
         "ja": "うで1本ずつに小さなまるをかこう。",
         "ko": "팔마다 작은 동그라미를 그려요.",
         "pl": "Narysuj małe kółko na każdym ramieniu."
+      },
+      "audio": {
+        "tr": "audio/tr/s6.mp3",
+        "en": "audio/en/s6.mp3"
       },
       "strokes": [
         {
@@ -639,6 +663,10 @@
         "ja": "きみのばん！点や線でヒトデをかざろう。",
         "ko": "이제 네 차례! 점과 선으로 불가사리를 꾸며요.",
         "pl": "Teraz ty! Ozdób rozgwiazdę kropkami i liniami."
+      },
+      "audio": {
+        "tr": "audio/tr/s7.mp3",
+        "en": "audio/en/s7.mp3"
       },
       "strokes": [],
       "durationMs": 3000

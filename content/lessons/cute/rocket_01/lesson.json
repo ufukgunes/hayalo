@@ -34,6 +34,10 @@
         "ko": "종이 가운데에 위에서 아래로 연하게 선을 그어요.",
         "pl": "Narysuj lekko linię z góry na dół przez środek kartki."
       },
+      "audio": {
+        "tr": "audio/tr/s1.mp3",
+        "en": "audio/en/s1.mp3"
+      },
       "strokes": [
         {
           "points": [
@@ -58,6 +62,10 @@
         "ja": "先がとがった、背の高いロケットのからだをかこう。",
         "ko": "끝이 뾰족하고 키가 큰 로켓 몸을 그려요.",
         "pl": "Narysuj wysoki korpus rakiety ze spiczastym czubkiem."
+      },
+      "audio": {
+        "tr": "audio/tr/s2.mp3",
+        "en": "audio/en/s2.mp3"
       },
       "strokes": [
         {
@@ -119,6 +127,10 @@
         "ja": "まんなかにまるいまどをかこう。",
         "ko": "가운데에 동그란 창문을 그려요.",
         "pl": "Narysuj na środku okrągłe okienko."
+      },
+      "audio": {
+        "tr": "audio/tr/s3.mp3",
+        "en": "audio/en/s3.mp3"
       },
       "strokes": [
         {
@@ -222,6 +234,10 @@
         "ko": "양쪽에 날개를 하나씩 그려요.",
         "pl": "Narysuj statecznik po każdej stronie."
       },
+      "audio": {
+        "tr": "audio/tr/s4.mp3",
+        "en": "audio/en/s4.mp3"
+      },
       "strokes": [
         {
           "points": [
@@ -258,6 +274,10 @@
         "ko": "몸에 가로 줄무늬를 그려요.",
         "pl": "Narysuj pasek w poprzek korpusu."
       },
+      "audio": {
+        "tr": "audio/tr/s5.mp3",
+        "en": "audio/en/s5.mp3"
+      },
       "strokes": [
         {
           "points": [
@@ -281,6 +301,10 @@
         "ja": "下に、ギザギザのほのおをかこう。",
         "ko": "아래에 지그재그 불꽃을 그려요.",
         "pl": "Narysuj pod spodem płomień w zygzak."
+      },
+      "audio": {
+        "tr": "audio/tr/s6.mp3",
+        "en": "audio/en/s6.mp3"
       },
       "strokes": [
         {
@@ -312,6 +336,10 @@
         "ko": "도움선을 지우개로 살살 지워요.",
         "pl": "Delikatnie zetrzyj linię pomocniczą."
       },
+      "audio": {
+        "tr": "audio/tr/s7.mp3",
+        "en": "audio/en/s7.mp3"
+      },
       "strokes": [],
       "durationMs": 1500
     },
@@ -327,6 +355,10 @@
         "ja": "きみのばん！ロケットのまわりに星やわく星をかこう。",
         "ko": "이제 네 차례! 로켓 주위에 별과 행성을 그려요.",
         "pl": "Teraz ty! Narysuj gwiazdy i planety wokół rakiety."
+      },
+      "audio": {
+        "tr": "audio/tr/s8.mp3",
+        "en": "audio/en/s8.mp3"
       },
       "strokes": [],
       "durationMs": 3000

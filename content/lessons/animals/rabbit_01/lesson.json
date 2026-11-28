@@ -34,6 +34,10 @@
         "ko": "종이 가운데에 위에서 아래로 연하게 선을 그어요.",
         "pl": "Narysuj lekko linię z góry na dół przez środek kartki."
       },
+      "audio": {
+        "tr": "audio/tr/s1.mp3",
+        "en": "audio/en/s1.mp3"
+      },
       "strokes": [
         {
           "points": [
@@ -58,6 +62,10 @@
         "ja": "まるい頭をかこう。",
         "ko": "둥근 머리를 그려요.",
         "pl": "Narysuj okrągłą głowę."
+      },
+      "audio": {
+        "tr": "audio/tr/s2.mp3",
+        "en": "audio/en/s2.mp3"
       },
       "strokes": [
         {
@@ -117,6 +125,10 @@
         "ja": "頭の上に長い耳を2つかこう。",
         "ko": "머리 위에 긴 귀 두 개를 그려요.",
         "pl": "Narysuj dwa długie uszy na czubku głowy."
+      },
+      "audio": {
+        "tr": "audio/tr/s3.mp3",
+        "en": "audio/en/s3.mp3"
       },
       "strokes": [
         {
@@ -198,6 +210,10 @@
         "ko": "귀마다 안쪽에 선을 하나 더 그려요.",
         "pl": "Narysuj jeszcze jedną linię w każdym uchu."
       },
+      "audio": {
+        "tr": "audio/tr/s4.mp3",
+        "en": "audio/en/s4.mp3"
+      },
       "strokes": [
         {
           "points": [
@@ -268,6 +284,10 @@
         "ko": "머리 아래에 통통한 몸을 그려요.",
         "pl": "Narysuj pod głową pulchne ciało."
       },
+      "audio": {
+        "tr": "audio/tr/s5.mp3",
+        "en": "audio/en/s5.mp3"
+      },
       "strokes": [
         {
           "points": [
@@ -320,6 +340,10 @@
         "ja": "からだの下に、まるい足を2つつけよう。",
         "ko": "몸 아래에 둥근 발 두 개를 붙여요.",
         "pl": "Dodaj pod ciałem dwie okrągłe stopy."
+      },
+      "audio": {
+        "tr": "audio/tr/s6.mp3",
+        "en": "audio/en/s6.mp3"
       },
       "strokes": [
         {
@@ -422,6 +446,10 @@
         "ja": "顔をかこう。目を2つ、小さな鼻、それに口。",
         "ko": "얼굴을 그려요. 눈 두 개, 작은 코, 입.",
         "pl": "Narysuj pyszczek: dwoje oczu, mały nosek i buzię."
+      },
+      "audio": {
+        "tr": "audio/tr/s7.mp3",
+        "en": "audio/en/s7.mp3"
       },
       "strokes": [
         {
@@ -667,6 +695,10 @@
         "ko": "몸에 둥근 배를 그려요.",
         "pl": "Narysuj na ciele okrągły brzuszek."
       },
+      "audio": {
+        "tr": "audio/tr/s8.mp3",
+        "en": "audio/en/s8.mp3"
+      },
       "strokes": [
         {
           "points": [
@@ -727,6 +759,10 @@
         "ko": "도움선을 지우개로 살살 지워요.",
         "pl": "Delikatnie zetrzyj linię pomocniczą."
       },
+      "audio": {
+        "tr": "audio/tr/s9.mp3",
+        "en": "audio/en/s9.mp3"
+      },
       "strokes": [],
       "durationMs": 1500
     },
@@ -742,6 +778,10 @@
         "ja": "きみのばん！うさぎににんじんやリボンをかいてあげよう。",
         "ko": "이제 네 차례! 토끼에게 당근이나 리본을 그려 줘요.",
         "pl": "Teraz ty! Narysuj królikowi marchewkę albo kokardę."
+      },
+      "audio": {
+        "tr": "audio/tr/s10.mp3",
+        "en": "audio/en/s10.mp3"
       },
       "strokes": [],
       "durationMs": 3000

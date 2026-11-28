@@ -34,6 +34,10 @@
         "ko": "종이 가운데에 가로로 연하게 선을 그어요.",
         "pl": "Narysuj lekko poziomą linię przez środek kartki."
       },
+      "audio": {
+        "tr": "audio/tr/s1.mp3",
+        "en": "audio/en/s1.mp3"
+      },
       "strokes": [
         {
           "points": [
@@ -58,6 +62,10 @@
         "ja": "線の上に大きなまるい頭をかこう。",
         "ko": "선 위에 커다랗고 둥근 머리를 그려요.",
         "pl": "Narysuj na linii dużą okrągłą głowę."
+      },
+      "audio": {
+        "tr": "audio/tr/s2.mp3",
+        "en": "audio/en/s2.mp3"
       },
       "strokes": [
         {
@@ -105,6 +113,10 @@
         "ja": "頭の下に、くねくねの足を5本ならべてかこう。",
         "ko": "머리 아래에 꼬불꼬불한 다리 다섯 개를 나란히 그려요.",
         "pl": "Narysuj pod głową pięć falistych ramion obok siebie."
+      },
+      "audio": {
+        "tr": "audio/tr/s3.mp3",
+        "en": "audio/en/s3.mp3"
       },
       "strokes": [
         {
@@ -357,6 +369,10 @@
         "ko": "커다란 눈 두 개를 그리고 안에 점을 하나씩 찍어요.",
         "pl": "Narysuj dwoje dużych oczu z kropką w każdym."
       },
+      "audio": {
+        "tr": "audio/tr/s4.mp3",
+        "en": "audio/en/s4.mp3"
+      },
       "strokes": [
         {
           "points": [
@@ -545,6 +561,10 @@
         "ko": "눈 아래에 웃는 입을 그려요.",
         "pl": "Narysuj uśmiechniętą buzię pod oczami."
       },
+      "audio": {
+        "tr": "audio/tr/s5.mp3",
+        "en": "audio/en/s5.mp3"
+      },
       "strokes": [
         {
           "points": [
@@ -583,6 +603,10 @@
         "ko": "도움선을 지우개로 살살 지워요.",
         "pl": "Delikatnie zetrzyj linię pomocniczą."
       },
+      "audio": {
+        "tr": "audio/tr/s6.mp3",
+        "en": "audio/en/s6.mp3"
+      },
       "strokes": [],
       "durationMs": 1500
     },
@@ -597,6 +621,10 @@
         "ja": "足に小さなきゅうばんをかこう。ちいさなまる。",
         "ko": "다리에 작은 빨판을 그려요. 아주 작은 동그라미예요.",
         "pl": "Narysuj na ramionach przyssawki: malutkie kółka."
+      },
+      "audio": {
+        "tr": "audio/tr/s7.mp3",
+        "en": "audio/en/s7.mp3"
       },
       "strokes": [
         {
@@ -1044,6 +1072,10 @@
         "ja": "きみのばん！もようでタコをかざろう。",
         "ko": "이제 네 차례! 점무늬와 무늬로 문어를 꾸며요.",
         "pl": "Teraz ty! Ozdób ośmiornicę plamkami i wzorami."
+      },
+      "audio": {
+        "tr": "audio/tr/s8.mp3",
+        "en": "audio/en/s8.mp3"
       },
       "strokes": [],
       "durationMs": 3000

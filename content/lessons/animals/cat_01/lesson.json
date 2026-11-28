@@ -34,6 +34,10 @@
         "ko": "종이 가운데에 위에서 아래로 연하게 선을 그어요.",
         "pl": "Narysuj lekko linię z góry na dół przez środek kartki."
       },
+      "audio": {
+        "tr": "audio/tr/s1.mp3",
+        "en": "audio/en/s1.mp3"
+      },
       "strokes": [
         {
           "points": [
@@ -58,6 +62,10 @@
         "ja": "上のほうに、大きなまるい頭をかこう。",
         "ko": "위쪽에 커다랗고 둥근 머리를 그려요.",
         "pl": "Narysuj u góry dużą okrągłą głowę."
+      },
+      "audio": {
+        "tr": "audio/tr/s2.mp3",
+        "en": "audio/en/s2.mp3"
       },
       "strokes": [
         {
@@ -118,6 +126,10 @@
         "ko": "머리 위에 뾰족한 귀 두 개를 붙여요.",
         "pl": "Dodaj dwa spiczaste uszy na czubku głowy."
       },
+      "audio": {
+        "tr": "audio/tr/s3.mp3",
+        "en": "audio/en/s3.mp3"
+      },
       "strokes": [
         {
           "points": [
@@ -151,6 +163,10 @@
         "ja": "頭の下に、ようなしみたいなからだをかこう。",
         "ko": "머리 아래에 배 모양의 몸을 그려요.",
         "pl": "Narysuj pod głową ciało jak gruszka."
+      },
+      "audio": {
+        "tr": "audio/tr/s4.mp3",
+        "en": "audio/en/s4.mp3"
       },
       "strokes": [
         {
@@ -204,6 +220,10 @@
         "ja": "からだに前足を2本かこう。",
         "ko": "몸에 앞발 두 개를 그려요.",
         "pl": "Narysuj na ciele dwie przednie łapki."
+      },
+      "audio": {
+        "tr": "audio/tr/s5.mp3",
+        "en": "audio/en/s5.mp3"
       },
       "strokes": [
         {
@@ -275,6 +295,10 @@
         "ko": "옆에 위로 동그랗게 말린 긴 꼬리를 붙여요.",
         "pl": "Dodaj z boku długi ogon zawinięty do góry."
       },
+      "audio": {
+        "tr": "audio/tr/s6.mp3",
+        "en": "audio/en/s6.mp3"
+      },
       "strokes": [
         {
           "points": [
@@ -312,6 +336,10 @@
         "ja": "顔をかこう。目を2つ、小さな鼻、それに口。",
         "ko": "얼굴을 그려요. 눈 두 개, 작은 코, 입.",
         "pl": "Narysuj pyszczek: dwoje oczu, mały nosek i buzię."
+      },
+      "audio": {
+        "tr": "audio/tr/s7.mp3",
+        "en": "audio/en/s7.mp3"
       },
       "strokes": [
         {
@@ -557,6 +585,10 @@
         "ko": "양쪽 볼에 수염을 세 개씩 그려요.",
         "pl": "Narysuj po trzy wąsy na każdym policzku."
       },
+      "audio": {
+        "tr": "audio/tr/s8.mp3",
+        "en": "audio/en/s8.mp3"
+      },
       "strokes": [
         {
           "points": [
@@ -622,6 +654,10 @@
         "ko": "도움선을 지우개로 살살 지워요.",
         "pl": "Delikatnie zetrzyj linię pomocniczą."
       },
+      "audio": {
+        "tr": "audio/tr/s9.mp3",
+        "en": "audio/en/s9.mp3"
+      },
       "strokes": [],
       "durationMs": 1500
     },
@@ -637,6 +673,10 @@
         "ja": "きみのばん！ねこにしまもようやぶちもようをつけよう。",
         "ko": "이제 네 차례! 고양이에게 줄무늬나 얼룩무늬를 그려 줘요.",
         "pl": "Teraz ty! Narysuj kotu paski albo łatki."
+      },
+      "audio": {
+        "tr": "audio/tr/s10.mp3",
+        "en": "audio/en/s10.mp3"
       },
       "strokes": [],
       "durationMs": 3000

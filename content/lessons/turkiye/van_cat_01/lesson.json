@@ -22,6 +22,9 @@
         "tr": "Kâğıdın ortasından aşağı hafifçe bir çizgi çiz.",
         "en": "Lightly draw a line down the middle of the paper."
       },
+      "audio": {
+        "tr": "audio/tr/s1.mp3"
+      },
       "strokes": [
         {
           "points": [
@@ -40,6 +43,9 @@
       "instruction": {
         "tr": "Yuvarlak, kabarık bir kafa çiz.",
         "en": "Draw a round, fluffy head."
+      },
+      "audio": {
+        "tr": "audio/tr/s2.mp3"
       },
       "strokes": [
         {
@@ -94,6 +100,9 @@
         "tr": "Kafanın üstüne iki büyük kulak ekle.",
         "en": "Add two big ears on top of the head."
       },
+      "audio": {
+        "tr": "audio/tr/s3.mp3"
+      },
       "strokes": [
         {
           "points": [
@@ -121,6 +130,9 @@
       "instruction": {
         "tr": "Kafanın altına tombul bir gövde çiz.",
         "en": "Draw a chubby body under the head."
+      },
+      "audio": {
+        "tr": "audio/tr/s4.mp3"
       },
       "strokes": [
         {
@@ -169,6 +181,9 @@
         "tr": "Göğsüne kabarık tüyler gibi dalgalı bir çizgi çiz.",
         "en": "Draw a wavy line on its chest, like fluffy fur."
       },
+      "audio": {
+        "tr": "audio/tr/s5.mp3"
+      },
       "strokes": [
         {
           "points": [
@@ -209,6 +224,9 @@
       "instruction": {
         "tr": "İki badem göz çiz. Van kedisinin bir gözü mavi, öteki sarıdır!",
         "en": "Draw two almond eyes. A Van cat has one blue eye and one yellow eye!"
+      },
+      "audio": {
+        "tr": "audio/tr/s6.mp3"
       },
       "strokes": [
         {
@@ -392,6 +410,9 @@
         "tr": "Küçük bir burun, ağız ve bıyıklar ekle.",
         "en": "Add a little nose, a mouth and whiskers."
       },
+      "audio": {
+        "tr": "audio/tr/s7.mp3"
+      },
       "strokes": [
         {
           "points": [
@@ -490,6 +511,9 @@
         "tr": "Önüne dolanan kabarık bir kuyruk çiz.",
         "en": "Draw a fluffy tail wrapping around the front."
       },
+      "audio": {
+        "tr": "audio/tr/s8.mp3"
+      },
       "strokes": [
         {
           "points": [
@@ -528,6 +552,9 @@
         "tr": "Yardımcı çizgiyi silgiyle hafifçe sil.",
         "en": "Gently erase the helper line."
       },
+      "audio": {
+        "tr": "audio/tr/s9.mp3"
+      },
       "strokes": [],
       "durationMs": 1500
     },
@@ -537,6 +564,9 @@
       "instruction": {
         "tr": "Şimdi sıra sende! Bir gözünü maviye, ötekini sarıya boya.",
         "en": "Your turn! Colour one eye blue and the other yellow."
+      },
+      "audio": {
+        "tr": "audio/tr/s10.mp3"
       },
       "strokes": [],
       "durationMs": 3000

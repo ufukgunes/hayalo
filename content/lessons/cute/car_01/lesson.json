@@ -34,6 +34,10 @@
         "ko": "아래쪽에 연하게 선을 그어요. 길이에요.",
         "pl": "Narysuj lekko linię przy dole kartki: to droga."
       },
+      "audio": {
+        "tr": "audio/tr/s1.mp3",
+        "en": "audio/en/s1.mp3"
+      },
       "strokes": [
         {
           "points": [
@@ -58,6 +62,10 @@
         "ja": "かどがまるい、長いくるまのからだをかこう。",
         "ko": "모서리가 둥근 긴 자동차 몸을 그려요.",
         "pl": "Narysuj długą karoserię z zaokrąglonymi rogami."
+      },
+      "audio": {
+        "tr": "audio/tr/s2.mp3",
+        "en": "audio/en/s2.mp3"
       },
       "strokes": [
         {
@@ -122,6 +130,10 @@
         "ko": "위에 둥근 지붕을 그려요.",
         "pl": "Narysuj na górze dach jak kopuła."
       },
+      "audio": {
+        "tr": "audio/tr/s3.mp3",
+        "en": "audio/en/s3.mp3"
+      },
       "strokes": [
         {
           "points": [
@@ -170,6 +182,10 @@
         "ko": "지붕 안에 창문 두 개를 그려요.",
         "pl": "Narysuj w dachu dwie szyby."
       },
+      "audio": {
+        "tr": "audio/tr/s4.mp3",
+        "en": "audio/en/s4.mp3"
+      },
       "strokes": [
         {
           "points": [
@@ -208,6 +224,10 @@
         "ja": "下に大きなタイヤを2つかこう。",
         "ko": "아래에 커다란 바퀴 두 개를 그려요.",
         "pl": "Narysuj pod spodem dwa duże koła."
+      },
+      "audio": {
+        "tr": "audio/tr/s5.mp3",
+        "en": "audio/en/s5.mp3"
       },
       "strokes": [
         {
@@ -310,6 +330,10 @@
         "ja": "タイヤの中に小さなまるを、前にライトをかこう。",
         "ko": "바퀴 안에 작은 동그라미를, 앞에 전조등을 그려요.",
         "pl": "Narysuj małe kółka w kołach i reflektor z przodu."
+      },
+      "audio": {
+        "tr": "audio/tr/s6.mp3",
+        "en": "audio/en/s6.mp3"
       },
       "strokes": [
         {
@@ -457,6 +481,10 @@
         "ko": "도움선을 지우개로 살살 지워요.",
         "pl": "Delikatnie zetrzyj linię pomocniczą."
       },
+      "audio": {
+        "tr": "audio/tr/s7.mp3",
+        "en": "audio/en/s7.mp3"
+      },
       "strokes": [],
       "durationMs": 1500
     },
@@ -472,6 +500,10 @@
         "ja": "きみのばん！くるまにしまもようと番号をかこう。",
         "ko": "이제 네 차례! 자동차에 줄무늬와 번호를 그려요.",
         "pl": "Teraz ty! Narysuj na samochodzie paski i numer."
+      },
+      "audio": {
+        "tr": "audio/tr/s8.mp3",
+        "en": "audio/en/s8.mp3"
       },
       "strokes": [],
       "durationMs": 3000

@@ -34,6 +34,10 @@
         "ko": "다리처럼 길게 휜 선을 연하게 그려요.",
         "pl": "Narysuj lekko długą wygiętą linię, jak most."
       },
+      "audio": {
+        "tr": "audio/tr/s1.mp3",
+        "en": "audio/en/s1.mp3"
+      },
       "strokes": [
         {
           "points": [
@@ -67,6 +71,10 @@
         "ja": "線にそって長いカーブのからだをかこう。前には細い口先。",
         "ko": "선을 따라 길게 휜 몸을 그리고, 앞에는 가는 주둥이를 그려요.",
         "pl": "Narysuj wokół linii długie wygięte ciało z cienkim pyskiem z przodu."
+      },
+      "audio": {
+        "tr": "audio/tr/s2.mp3",
+        "en": "audio/en/s2.mp3"
       },
       "strokes": [
         {
@@ -161,6 +169,10 @@
         "ko": "등에 뒤로 기운 지느러미를 그려요.",
         "pl": "Narysuj na grzbiecie płetwę odchyloną do tyłu."
       },
+      "audio": {
+        "tr": "audio/tr/s3.mp3",
+        "en": "audio/en/s3.mp3"
+      },
       "strokes": [
         {
           "points": [
@@ -203,6 +215,10 @@
         "ja": "うしろに、先が2つのしっぽをかこう。",
         "ko": "뒤에 끝이 두 갈래인 꼬리를 그려요.",
         "pl": "Narysuj z tyłu ogon z dwoma końcami."
+      },
+      "audio": {
+        "tr": "audio/tr/s4.mp3",
+        "en": "audio/en/s4.mp3"
       },
       "strokes": [
         {
@@ -257,6 +273,10 @@
         "ko": "배 아래에 작은 지느러미를 그려요.",
         "pl": "Narysuj małą płetwę pod brzuchem."
       },
+      "audio": {
+        "tr": "audio/tr/s5.mp3",
+        "en": "audio/en/s5.mp3"
+      },
       "strokes": [
         {
           "points": [
@@ -294,6 +314,10 @@
         "ja": "口先の下に目と、にっこりした口をかこう。",
         "ko": "주둥이 아래에 눈과 웃는 입을 그려요.",
         "pl": "Narysuj oko i uśmiechniętą buzię pod pyskiem."
+      },
+      "audio": {
+        "tr": "audio/tr/s6.mp3",
+        "en": "audio/en/s6.mp3"
       },
       "strokes": [
         {
@@ -372,6 +396,10 @@
         "ko": "도움선을 지우개로 살살 지워요.",
         "pl": "Delikatnie zetrzyj linię pomocniczą."
       },
+      "audio": {
+        "tr": "audio/tr/s7.mp3",
+        "en": "audio/en/s7.mp3"
+      },
       "strokes": [],
       "durationMs": 1500
     },
@@ -386,6 +414,10 @@
         "ja": "おなかをしめす、やわらかい長い線をかこう。",
         "ko": "배를 나타내는 부드럽고 긴 선을 그려요.",
         "pl": "Narysuj długą miękką linię, która zaznacza brzuch."
+      },
+      "audio": {
+        "tr": "audio/tr/s8.mp3",
+        "en": "audio/en/s8.mp3"
       },
       "strokes": [
         {
@@ -425,6 +457,10 @@
         "ja": "きみのばん！イルカがとびこえるなみをかこう。",
         "ko": "이제 네 차례! 돌고래가 뛰어넘는 물결을 그려요.",
         "pl": "Teraz ty! Narysuj fale, nad którymi skacze delfin."
+      },
+      "audio": {
+        "tr": "audio/tr/s9.mp3",
+        "en": "audio/en/s9.mp3"
       },
       "strokes": [],
       "durationMs": 3000

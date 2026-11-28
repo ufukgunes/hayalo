@@ -34,6 +34,10 @@
         "ko": "종이 가운데에 위에서 아래로 연하게 선을 그어요.",
         "pl": "Narysuj lekko linię z góry na dół przez środek kartki."
       },
+      "audio": {
+        "tr": "audio/tr/s1.mp3",
+        "en": "audio/en/s1.mp3"
+      },
       "strokes": [
         {
           "points": [
@@ -59,6 +63,10 @@
         "ko": "아래에서 만나는 비스듬한 선 두 개를 그려요. 알파벳 V처럼요.",
         "pl": "Narysuj dwie ukośne linie, które spotykają się na dole, jak litera V."
       },
+      "audio": {
+        "tr": "audio/tr/s2.mp3",
+        "en": "audio/en/s2.mp3"
+      },
       "strokes": [
         {
           "points": [
@@ -83,6 +91,10 @@
         "ja": "Vの2つの先を、上でなみなみのドームでつなごう。",
         "ko": "V의 두 끝을 위쪽의 물결 모양 지붕으로 이어요.",
         "pl": "Połącz dwa końce litery V falistą kopułą u góry."
+      },
+      "audio": {
+        "tr": "audio/tr/s3.mp3",
+        "en": "audio/en/s3.mp3"
       },
       "strokes": [
         {
@@ -157,6 +169,10 @@
         "ko": "아래 점에서 물결이 만나는 곳까지 선을 그어요.",
         "pl": "Narysuj linie od dolnego punktu do miejsc, gdzie spotykają się fale."
       },
+      "audio": {
+        "tr": "audio/tr/s4.mp3",
+        "en": "audio/en/s4.mp3"
+      },
       "strokes": [
         {
           "points": [
@@ -205,6 +221,10 @@
         "ko": "맨 아래에 조개의 작은 귀를 그려요.",
         "pl": "Narysuj małe uszka muszelki na samym dole."
       },
+      "audio": {
+        "tr": "audio/tr/s5.mp3",
+        "en": "audio/en/s5.mp3"
+      },
       "strokes": [
         {
           "points": [
@@ -232,6 +252,10 @@
         "ko": "도움선을 지우개로 살살 지워요.",
         "pl": "Delikatnie zetrzyj linię pomocniczą."
       },
+      "audio": {
+        "tr": "audio/tr/s6.mp3",
+        "en": "audio/en/s6.mp3"
+      },
       "strokes": [],
       "durationMs": 1500
     },
@@ -247,6 +271,10 @@
         "ja": "きみのばん！しまもようや点でかいがらをかざろう。",
         "ko": "이제 네 차례! 줄무늬와 점으로 조개를 꾸며요.",
         "pl": "Teraz ty! Ozdób muszelkę paskami i kropkami."
+      },
+      "audio": {
+        "tr": "audio/tr/s7.mp3",
+        "en": "audio/en/s7.mp3"
       },
       "strokes": [],
       "durationMs": 3000

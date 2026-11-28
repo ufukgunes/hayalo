@@ -22,6 +22,9 @@
         "tr": "Kâğıdın ortasından aşağı hafifçe bir çizgi çiz.",
         "en": "Lightly draw a line down the middle of the paper."
       },
+      "audio": {
+        "tr": "audio/tr/s1.mp3"
+      },
       "strokes": [
         {
           "points": [
@@ -40,6 +43,9 @@
       "instruction": {
         "tr": "Altta yassı bir oval çiz: tabak.",
         "en": "Draw a flat oval at the bottom: the saucer."
+      },
+      "audio": {
+        "tr": "audio/tr/s2.mp3"
       },
       "strokes": [
         {
@@ -93,6 +99,9 @@
       "instruction": {
         "tr": "Tabağın üstüne, ortası ince, üstü ve altı geniş bir bardak çiz. Bir lale gibi!",
         "en": "On the saucer, draw a glass that is thin in the middle and wide at the top and bottom. Like a tulip!"
+      },
+      "audio": {
+        "tr": "audio/tr/s3.mp3"
       },
       "strokes": [
         {
@@ -157,6 +166,9 @@
       "instruction": {
         "tr": "Bardağın ağzına bir oval, dibine bir yay çiz.",
         "en": "Draw an oval for the rim and a curve for the bottom."
+      },
+      "audio": {
+        "tr": "audio/tr/s4.mp3"
       },
       "strokes": [
         {
@@ -236,6 +248,9 @@
         "tr": "Bardağın içine çayın yüzeyini çiz.",
         "en": "Draw the top of the tea inside the glass."
       },
+      "audio": {
+        "tr": "audio/tr/s5.mp3"
+      },
       "strokes": [
         {
           "points": [
@@ -253,6 +268,9 @@
       "instruction": {
         "tr": "Bardaktan yükselen iki kıvrık buhar çiz.",
         "en": "Draw two curly wisps of steam rising from the glass."
+      },
+      "audio": {
+        "tr": "audio/tr/s6.mp3"
       },
       "strokes": [
         {
@@ -311,6 +329,9 @@
         "tr": "Yardımcı çizgiyi silgiyle hafifçe sil.",
         "en": "Gently erase the helper line."
       },
+      "audio": {
+        "tr": "audio/tr/s7.mp3"
+      },
       "strokes": [],
       "durationMs": 1500
     },
@@ -320,6 +341,9 @@
       "instruction": {
         "tr": "Şimdi sıra sende! Tabağa iki kesme şeker ve bir kaşık çiz.",
         "en": "Your turn! Draw two sugar cubes and a spoon on the saucer."
+      },
+      "audio": {
+        "tr": "audio/tr/s8.mp3"
       },
       "strokes": [],
       "durationMs": 3000
