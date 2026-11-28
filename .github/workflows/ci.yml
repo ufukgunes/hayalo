@@ -18,7 +18,7 @@ jobs:
       - name: Resolve workspace
         run: flutter pub get
       - name: Format
-        run: dart format --set-exit-if-changed packages apps
+        run: dart format --set-exit-if-changed packages apps tools/site_gen
       - name: Analyze lesson_core
         working-directory: packages/lesson_core
         run: flutter analyze
@@ -40,6 +40,12 @@ jobs:
       - name: Build studio (web)
         working-directory: apps/studio
         run: flutter build web
+      - name: Analyze site_gen
+        working-directory: tools/site_gen
+        run: dart analyze --fatal-infos
+      - name: Test site_gen
+        working-directory: tools/site_gen
+        run: dart test
       - name: Analyze mobile
         working-directory: apps/mobile
         run: flutter analyze
