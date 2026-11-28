@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:ui' as ui;
 
+import 'package:drift/drift.dart' show Value;
 import 'package:drift/native.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
@@ -70,10 +71,33 @@ void main() {
     expect(direct.tier, AnimTier.regions, reason: 'iou ${direct.alignScore}');
     expect(direct.alignScore, greaterThan(0.65));
 
-    // 2. The whole app: first launch → gallery → photo → come-alive screen.
+    // 2. The whole app: map → gallery → photo → come-alive screen.
     final tier = <AnimTier>[];
     final database = AppDatabase(NativeDatabase.memory());
     addTearDown(database.close);
+    // A child who has been through onboarding and the camera explanation
+    // (the widget tests cover both; typing into fields from a test does not
+    // work on every phone).
+    await database
+        .into(database.childProfiles)
+        .insert(
+          ChildProfilesCompanion.insert(
+            name: 'Ada',
+            avatarId: 'octopus',
+            ageBand: '6-7',
+            interests: const ['sea'],
+            createdAt: DateTime(2026, 11),
+          ),
+        );
+    await database.loadSettings();
+    await database.updateSettings(
+      const AppSettingsEntriesCompanion(
+        locale: Value('en'),
+        onboardingDone: Value(true),
+        // The camera explanation and its parental gate were seen before.
+        cameraExplained: Value(true),
+      ),
+    );
     final environment = await AppEnvironment.load(
       database: database,
       photoRoot: await (await getTemporaryDirectory()).createTemp('kalemo_it_'),
@@ -99,26 +123,8 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    await tapKey(tester, 'language-en');
-    await tapKey(tester, 'onboarding-next');
-    await tester.enterText(find.byKey(const Key('profile-name')), 'Ada');
-    await tester.pumpAndSettle();
-    await tapKey(tester, 'onboarding-next');
-    await tapKey(tester, 'onboarding-start');
-    await tapKey(tester, 'player-close');
     await tapKey(tester, 'map-gallery');
-    await tapKey(tester, 'gallery-add');
-    await tapKey(tester, 'camera-explain-continue');
-
-    final question = tester
-        .widget<Text>(find.byKey(const Key('gate-question')))
-        .data!;
-    final numbers = RegExp(r'(\d+) × (\d+)').firstMatch(question)!;
-    await tester.enterText(
-      find.byKey(const Key('gate-answer')),
-      '${int.parse(numbers.group(1)!) * int.parse(numbers.group(2)!)}',
-    );
-    await tester.tap(find.byKey(const Key('gate-ok')));
+    await tester.tap(find.byKey(const Key('gallery-add')));
 
     // The pipeline and the texture decoding take real time; the live drawing
     // then animates forever, so from here on only `pump`, never
