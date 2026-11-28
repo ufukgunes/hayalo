@@ -253,7 +253,7 @@ class _AliveScreenState extends ConsumerState<AliveScreen>
                     const SizedBox(height: 8),
                     Row(
                       children: [
-                        const KalemoMascot(size: 96),
+                        const HayaloMascot(size: 96),
                         const SizedBox(width: 12),
                         Expanded(
                           child: Container(
@@ -301,14 +301,14 @@ class _AliveScreenState extends ConsumerState<AliveScreen>
                             vertical: 8,
                           ),
                           decoration: BoxDecoration(
-                            color: KalemoColors.sand,
+                            color: HayaloColors.sand,
                             borderRadius: BorderRadius.circular(16),
                           ),
                           child: Row(
                             children: [
                               const Icon(
                                 Icons.emoji_events_rounded,
-                                color: KalemoColors.pencil,
+                                color: HayaloColors.pencil,
                               ),
                               const SizedBox(width: 8),
                               Expanded(
@@ -327,7 +327,7 @@ class _AliveScreenState extends ConsumerState<AliveScreen>
                     FilledButton.icon(
                       key: const Key('alive-world'),
                       style: FilledButton.styleFrom(
-                        backgroundColor: KalemoColors.leaf,
+                        backgroundColor: HayaloColors.leaf,
                         minimumSize: const Size.fromHeight(56),
                       ),
                       onPressed: () async {
@@ -471,10 +471,10 @@ class _ConfettiPainter extends CustomPainter {
   final Animation<double> progress;
 
   static const List<Color> _colors = [
-    KalemoColors.pencil,
-    KalemoColors.eraser,
-    KalemoColors.leaf,
-    KalemoColors.deepSea,
+    HayaloColors.pencil,
+    HayaloColors.eraser,
+    HayaloColors.leaf,
+    HayaloColors.deepSea,
     Color(0xFFB388EB),
   ];
 

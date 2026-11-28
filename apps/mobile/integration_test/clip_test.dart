@@ -4,11 +4,11 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:image/image.dart' as img;
 import 'package:integration_test/integration_test.dart';
-import 'package:kalemo/src/data/clip_writer.dart';
-import 'package:kalemo/src/data/content_catalog.dart';
-import 'package:kalemo/src/data/database.dart';
-import 'package:kalemo/src/data/photo_store.dart';
-import 'package:kalemo/src/ui/clip_maker.dart';
+import 'package:hayalo/src/data/clip_writer.dart';
+import 'package:hayalo/src/data/content_catalog.dart';
+import 'package:hayalo/src/data/database.dart';
+import 'package:hayalo/src/data/photo_store.dart';
+import 'package:hayalo/src/ui/clip_maker.dart';
 import 'package:path_provider/path_provider.dart';
 
 /// The boxes of an MP4 we check: duration (s) and the video's size.
@@ -88,7 +88,7 @@ void main() {
       const ClipLook(
         top: Color(0xFFBDE9F7),
         bottom: Color(0xFF5BB8D6),
-        brand: 'Kalemo',
+        brand: 'Hayalo',
         tagline: 'Çiz, canlansın.',
       ),
     );

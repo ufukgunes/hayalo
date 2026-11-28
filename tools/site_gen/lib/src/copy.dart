@@ -117,9 +117,9 @@ final Map<String, SiteCopy> kSiteCopy = {
     worksheetNote:
         'Adımlar, üstünden geçilecek soluk bir çizim ve kendi çizimin için '
         'boş bir alan.',
-    app: 'Kalemo ile canlandır',
+    app: 'Hayalo ile canlandır',
     appBody:
-        'Kalemo uygulamasında bu ders sesli anlatımla oynar. Çizim bitince '
+        'Hayalo uygulamasında bu ders sesli anlatımla oynar. Çizim bitince '
         'fotoğrafını çek: çizimin ekranda canlansın.',
     appStore: "App Store'dan indir",
     googlePlay: "Google Play'den edinin",
@@ -156,9 +156,9 @@ final Map<String, SiteCopy> kSiteCopy = {
     worksheetNote:
         'The steps, a faint drawing to trace over and an empty space for '
         'your own.',
-    app: 'Bring it to life with Kalemo',
+    app: 'Bring it to life with Hayalo',
     appBody:
-        'In the Kalemo app this lesson plays with narration. When the drawing '
+        'In the Hayalo app this lesson plays with narration. When the drawing '
         'is done, take a photo: it comes alive on screen.',
     appStore: 'Download on the App Store',
     googlePlay: 'Get it on Google Play',

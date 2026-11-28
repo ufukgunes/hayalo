@@ -142,7 +142,7 @@ class _BadgeTile extends StatelessWidget {
             height: 64,
             decoration: BoxDecoration(
               shape: BoxShape.circle,
-              color: on ? KalemoColors.pencil : const Color(0xFFE3E6EA),
+              color: on ? HayaloColors.pencil : const Color(0xFFE3E6EA),
             ),
             child: Icon(
               info.icon,
@@ -157,7 +157,7 @@ class _BadgeTile extends StatelessWidget {
             maxLines: 2,
             style: Theme.of(context).textTheme.titleSmall?.copyWith(
               fontWeight: FontWeight.w800,
-              color: on ? KalemoColors.ink : const Color(0xFF8A939C),
+              color: on ? HayaloColors.ink : const Color(0xFF8A939C),
             ),
           ),
           const SizedBox(height: 4),
@@ -173,7 +173,7 @@ class _BadgeTile extends StatelessWidget {
               earned!,
               style: Theme.of(
                 context,
-              ).textTheme.labelSmall?.copyWith(color: KalemoColors.deepSea),
+              ).textTheme.labelSmall?.copyWith(color: HayaloColors.deepSea),
             ),
         ],
       ),
@@ -212,7 +212,7 @@ class QuestCard extends ConsumerWidget {
           Icon(
             done ? Icons.check_circle_rounded : Icons.flag_rounded,
             size: 40,
-            color: done ? KalemoColors.leaf : KalemoColors.pencil,
+            color: done ? HayaloColors.leaf : HayaloColors.pencil,
           ),
           const SizedBox(width: 12),
           Expanded(
@@ -222,7 +222,7 @@ class QuestCard extends ConsumerWidget {
                 Text(
                   l10n.questTitle,
                   style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                    color: KalemoColors.deepSea,
+                    color: HayaloColors.deepSea,
                     fontWeight: FontWeight.w800,
                   ),
                 ),
@@ -246,7 +246,7 @@ class QuestCard extends ConsumerWidget {
               l10n.questDone,
               key: const Key('quest-done'),
               style: const TextStyle(
-                color: KalemoColors.leaf,
+                color: HayaloColors.leaf,
                 fontWeight: FontWeight.w800,
                 fontSize: 18,
               ),

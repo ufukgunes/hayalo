@@ -1,4 +1,4 @@
-# Shared lint rules for every package in the Kalemo monorepo.
+# Shared lint rules for every package in the Hayalo monorepo.
 include: package:flutter_lints/flutter.yaml
 
 analyzer:

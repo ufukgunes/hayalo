@@ -124,12 +124,12 @@ class _AddTile extends StatelessWidget {
             decoration: BoxDecoration(
               shape: BoxShape.circle,
               color: Colors.white,
-              border: Border.all(color: KalemoColors.sand, width: 6),
+              border: Border.all(color: HayaloColors.sand, width: 6),
             ),
             child: const Icon(
               Icons.add_rounded,
               size: 56,
-              color: KalemoColors.deepSea,
+              color: HayaloColors.deepSea,
             ),
           ),
         ),

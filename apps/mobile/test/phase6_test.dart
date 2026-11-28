@@ -3,7 +3,7 @@ import 'dart:io';
 import 'package:drift/drift.dart' show Value;
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kalemo/src/data/database.dart';
+import 'package:hayalo/src/data/database.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'support.dart';
@@ -41,7 +41,7 @@ void main() {
     await drawFish(tester, firstPhoto: false);
     await tapLive(tester, 'alive-world');
     await passGate(tester, live: true);
-    expect(find.text("Kalemo'yu beğendiniz mi?"), findsOneWidget);
+    expect(find.text("Hayalo'yu beğendiniz mi?"), findsOneWidget);
     await screenshot(tester, 'p6_review');
     await tapLive(tester, 'review-yes');
     expect(app.reviews, 1);
@@ -58,9 +58,9 @@ void main() {
   });
 
   test('a schema 3 database upgrades and keeps its data', () async {
-    final dir = Directory.systemTemp.createTempSync('kalemo_db_');
+    final dir = Directory.systemTemp.createTempSync('hayalo_db_');
     addTearDown(() => dir.deleteSync(recursive: true));
-    final file = File('${dir.path}/kalemo.sqlite');
+    final file = File('${dir.path}/hayalo.sqlite');
 
     // Today's schema, turned back into version 3: no reviewAsked column.
     var db = AppDatabase(NativeDatabase(file));

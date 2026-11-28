@@ -4,9 +4,9 @@ import 'package:drift/drift.dart' show Value;
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:image/image.dart' as img;
-import 'package:kalemo/src/data/database.dart';
-import 'package:kalemo/src/data/photo_store.dart';
-import 'package:kalemo/src/ui/art_book.dart';
+import 'package:hayalo/src/data/database.dart';
+import 'package:hayalo/src/data/photo_store.dart';
+import 'package:hayalo/src/ui/art_book.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'support.dart';
@@ -28,7 +28,7 @@ void main() {
 
   testWidgets('the book: a cover, two drawings a page, and a last page; '
       'drawings whose files are gone are left out', (tester) async {
-    final root = Directory.systemTemp.createTempSync('kalemo_book_');
+    final root = Directory.systemTemp.createTempSync('hayalo_book_');
     addTearDown(() => root.deleteSync(recursive: true));
     final store = PhotoStore(root);
     final texture = img.Image(width: 200, height: 150, numChannels: 4);
@@ -83,7 +83,7 @@ void main() {
   });
 
   testWidgets('nothing on disk: no book', (tester) async {
-    final root = Directory.systemTemp.createTempSync('kalemo_book_');
+    final root = Directory.systemTemp.createTempSync('hayalo_book_');
     addTearDown(() => root.deleteSync(recursive: true));
     final maker = DeviceArtBookMaker(
       store: PhotoStore(root),
@@ -143,6 +143,6 @@ void main() {
     expect(find.byKey(const Key('art-book-progress')), findsNothing);
     final (file, shareText) = app.shared.single;
     expect(file.mimeType, 'application/pdf');
-    expect(shareText, 'Kalemo ile çizilmiş bir yıl.');
+    expect(shareText, 'Hayalo ile çizilmiş bir yıl.');
   });
 }

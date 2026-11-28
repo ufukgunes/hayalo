@@ -59,7 +59,7 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
       ),
       body: CenteredScroll(
         children: [
-          const Center(child: KalemoMascot(size: 110)),
+          const Center(child: HayaloMascot(size: 110)),
           const SizedBox(height: 12),
           ScreenTitle(
             fullAccess
@@ -86,7 +86,7 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
                 padding: const EdgeInsets.symmetric(vertical: 4),
                 child: Row(
                   children: [
-                    const Icon(Icons.check_circle, color: KalemoColors.leaf),
+                    const Icon(Icons.check_circle, color: HayaloColors.leaf),
                     const SizedBox(width: 10),
                     Expanded(
                       child: Text(
@@ -179,11 +179,11 @@ class _ProductCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Material(
-    color: highlighted ? KalemoColors.sea : Colors.white,
+    color: highlighted ? HayaloColors.sea : Colors.white,
     shape: RoundedRectangleBorder(
       borderRadius: BorderRadius.circular(20),
       side: BorderSide(
-        color: highlighted ? KalemoColors.deepSea : KalemoColors.sand,
+        color: highlighted ? HayaloColors.deepSea : HayaloColors.sand,
         width: 3,
       ),
     ),

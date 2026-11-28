@@ -1,6 +1,6 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kalemo/src/data/database.dart';
+import 'package:hayalo/src/data/database.dart';
 import 'package:lesson_core/lesson_render.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -22,7 +22,7 @@ void main() {
     // The screen must stay on while tracing, and only then.
     final screenCalls = <Object?>[];
     tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
-      const MethodChannel('kalemo/screen'),
+      const MethodChannel('hayalo/screen'),
       (call) async {
         screenCalls.add(call.arguments);
         return null;

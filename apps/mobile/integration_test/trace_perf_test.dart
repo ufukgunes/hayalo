@@ -6,15 +6,15 @@ import 'package:drift/native.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
-import 'package:kalemo/src/app.dart';
-import 'package:kalemo/src/data/content_catalog.dart';
-import 'package:kalemo/src/data/database.dart';
+import 'package:hayalo/src/app.dart';
+import 'package:hayalo/src/data/content_catalog.dart';
+import 'package:hayalo/src/data/database.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:path_provider/path_provider.dart';
 
 /// Frame times of trace mode with the real camera (SPEC Phase 4: 60 fps).
 /// Run in profile mode on a device; the camera permission must be granted
-/// beforehand (`adb shell pm grant com.guneslabs.kalemo
+/// beforehand (`adb shell pm grant com.guneslabs.hayalo
 /// android.permission.CAMERA`), since a test cannot tap the system dialog.
 void main() {
   final binding = IntegrationTestWidgetsFlutterBinding.ensureInitialized();
@@ -52,7 +52,7 @@ void main() {
       content: content,
     );
     await tester.pumpWidget(
-      KalemoApp(
+      HayaloApp(
         environment: environment,
         capture: (_) async => null,
         processor: (_, {lesson, paperCorners}) async => null,

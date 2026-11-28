@@ -13,8 +13,8 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kalemo/src/ui/theme.dart';
-import 'package:kalemo/src/ui/widgets.dart';
+import 'package:hayalo/src/ui/theme.dart';
+import 'package:hayalo/src/ui/widgets.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Solid backdrop shared by every variant (and the adaptive background).
@@ -48,7 +48,7 @@ Widget iconArt({
           width: art * 0.78,
           height: art * 0.78,
           decoration: const BoxDecoration(
-            color: KalemoColors.cream,
+            color: HayaloColors.cream,
             shape: BoxShape.circle,
           ),
         ),
@@ -62,7 +62,7 @@ Widget iconArt({
           offset: Offset(art * 0.06, -art * 0.04),
           child: Transform.rotate(
             angle: -math.pi / 7,
-            child: KalemoMascot(size: art * 0.62),
+            child: HayaloMascot(size: art * 0.62),
           ),
         ),
       ],
@@ -90,7 +90,7 @@ class _Doodle extends CustomPainter {
         ..strokeWidth = s * 0.028
         ..strokeCap = StrokeCap.round
         ..strokeJoin = StrokeJoin.round
-        ..color = KalemoColors.deepSea,
+        ..color = HayaloColors.deepSea,
     );
   }
 

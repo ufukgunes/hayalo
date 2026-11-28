@@ -113,7 +113,7 @@ abstract class AppLocalizations {
   /// No description provided for @appTitle.
   ///
   /// In en, this message translates to:
-  /// **'Kalemo'**
+  /// **'Hayalo'**
   String get appTitle;
 
   /// No description provided for @next.
@@ -167,7 +167,7 @@ abstract class AppLocalizations {
   /// No description provided for @onboardingPaperBody.
   ///
   /// In en, this message translates to:
-  /// **'Kalemo is used with real paper and a real pencil. Your child watches each step on the screen and draws it on paper.'**
+  /// **'Hayalo is used with real paper and a real pencil. Your child watches each step on the screen and draws it on paper.'**
   String get onboardingPaperBody;
 
   /// No description provided for @onboardingProfileTitle.
@@ -461,7 +461,7 @@ abstract class AppLocalizations {
   /// No description provided for @cameraExplainBody.
   ///
   /// In en, this message translates to:
-  /// **'Kalemo uses the camera only to take photos of your child\'s drawings. Photos stay on this device; Kalemo never sends them anywhere.'**
+  /// **'Hayalo uses the camera only to take photos of your child\'s drawings. Photos stay on this device; Hayalo never sends them anywhere.'**
   String get cameraExplainBody;
 
   /// No description provided for @cameraExplainContinue.
@@ -785,13 +785,13 @@ abstract class AppLocalizations {
   /// No description provided for @settingsPrivacyBody.
   ///
   /// In en, this message translates to:
-  /// **'Kalemo collects no data. There is no account, no analytics and no advertising. Drawings stay on this device; one leaves it only when a parent shares it through the phone\'s share menu. The only network traffic is purchases through the App Store or Google Play.'**
+  /// **'Hayalo collects no data. There is no account, no analytics and no advertising. Drawings stay on this device; one leaves it only when a parent shares it through the phone\'s share menu. The only network traffic is purchases through the App Store or Google Play.'**
   String get settingsPrivacyBody;
 
   /// No description provided for @paywallTitle.
   ///
   /// In en, this message translates to:
-  /// **'All of Kalemo for your family'**
+  /// **'All of Hayalo for your family'**
   String get paywallTitle;
 
   /// No description provided for @paywallFirstTitle.
@@ -905,19 +905,19 @@ abstract class AppLocalizations {
   /// No description provided for @reviewTitle.
   ///
   /// In en, this message translates to:
-  /// **'Enjoying Kalemo?'**
+  /// **'Enjoying Hayalo?'**
   String get reviewTitle;
 
   /// No description provided for @reviewBody.
   ///
   /// In en, this message translates to:
-  /// **'Your child has brought three drawings to life. A short rating helps other families find Kalemo.'**
+  /// **'Your child has brought three drawings to life. A short rating helps other families find Hayalo.'**
   String get reviewBody;
 
   /// No description provided for @reviewYes.
   ///
   /// In en, this message translates to:
-  /// **'Rate Kalemo'**
+  /// **'Rate Hayalo'**
   String get reviewYes;
 
   /// No description provided for @reviewLater.
@@ -947,7 +947,7 @@ abstract class AppLocalizations {
   /// Text sent along with a shared video, from the parent's side.
   ///
   /// In en, this message translates to:
-  /// **'Drawn on paper, brought to life with Kalemo.'**
+  /// **'Drawn on paper, brought to life with Hayalo.'**
   String get shareText;
 
   /// No description provided for @clipFailed.
@@ -1211,7 +1211,7 @@ abstract class AppLocalizations {
   /// No description provided for @artBookShareText.
   ///
   /// In en, this message translates to:
-  /// **'A year of drawings, made with Kalemo.'**
+  /// **'A year of drawings, made with Hayalo.'**
   String get artBookShareText;
 }
 

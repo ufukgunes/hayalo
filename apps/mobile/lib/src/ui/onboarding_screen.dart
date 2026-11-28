@@ -104,7 +104,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
 
   Widget _language(AppLocalizations l10n) => CenteredScroll(
     children: [
-      const Center(child: KalemoMascot()),
+      const Center(child: HayaloMascot()),
       const SizedBox(height: 16),
       ScreenTitle(l10n.onboardingLanguageTitle),
       const SizedBox(height: 24),
@@ -122,7 +122,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
 
   Widget _paper(AppLocalizations l10n) => CenteredScroll(
     children: [
-      const Center(child: KalemoMascot(size: 180)),
+      const Center(child: HayaloMascot(size: 180)),
       const SizedBox(height: 24),
       ScreenTitle(l10n.onboardingPaperTitle),
       const SizedBox(height: 12),
@@ -205,11 +205,11 @@ class _InterestCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Material(
-    color: selected ? KalemoColors.sea : Colors.white,
+    color: selected ? HayaloColors.sea : Colors.white,
     shape: RoundedRectangleBorder(
       borderRadius: BorderRadius.circular(24),
       side: BorderSide(
-        color: selected ? KalemoColors.deepSea : KalemoColors.sand,
+        color: selected ? HayaloColors.deepSea : HayaloColors.sand,
         width: 3,
       ),
     ),
@@ -227,7 +227,7 @@ class _InterestCard extends StatelessWidget {
             ),
             Icon(
               selected ? Icons.check_circle : Icons.circle_outlined,
-              color: selected ? KalemoColors.deepSea : KalemoColors.sand,
+              color: selected ? HayaloColors.deepSea : HayaloColors.sand,
               size: 32,
             ),
           ],
@@ -253,7 +253,7 @@ class _Dots extends StatelessWidget {
           height: 10,
           margin: const EdgeInsets.symmetric(horizontal: 3),
           decoration: BoxDecoration(
-            color: i == current ? KalemoColors.pencil : KalemoColors.sand,
+            color: i == current ? HayaloColors.pencil : HayaloColors.sand,
             borderRadius: BorderRadius.circular(5),
           ),
         ),

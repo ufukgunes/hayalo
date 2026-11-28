@@ -1,5 +1,5 @@
 name: studio
-description: Kalemo lesson authoring tool (developer only, Flutter web).
+description: Hayalo lesson authoring tool (developer only, Flutter web).
 publish_to: none
 version: 0.1.0
 resolution: workspace

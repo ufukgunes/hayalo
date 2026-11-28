@@ -114,7 +114,7 @@ Future<ProcessedDrawing?> _process(
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                const KalemoMascot(size: 110),
+                const HayaloMascot(size: 110),
                 const SizedBox(height: 16),
                 Text(
                   context.l10n.processingTitle,

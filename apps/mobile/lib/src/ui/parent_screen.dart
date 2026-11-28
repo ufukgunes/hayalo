@@ -453,7 +453,7 @@ class _ArtworkImage extends ConsumerWidget {
       child: Container(
         width: size,
         height: size,
-        color: KalemoColors.cream,
+        color: HayaloColors.cream,
         child: Image.file(
           file,
           fit: artwork.texturePath == null ? BoxFit.cover : BoxFit.contain,

@@ -47,7 +47,7 @@ String _repoRoot() {
   while (!File(p.join(dir.path, 'content', 'paths.json')).existsSync()) {
     final parent = dir.parent;
     if (parent.path == dir.path) {
-      throw StateError('Run site_gen inside the Kalemo repository.');
+      throw StateError('Run site_gen inside the Hayalo repository.');
     }
     dir = parent;
   }

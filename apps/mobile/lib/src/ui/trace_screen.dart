@@ -314,7 +314,7 @@ class _Hint extends StatelessWidget {
             padding: const EdgeInsets.fromLTRB(12, 8, 4, 8),
             child: Row(
               children: [
-                const KalemoMascot(size: 56),
+                const HayaloMascot(size: 56),
                 const SizedBox(width: 10),
                 Expanded(
                   child: Text(
@@ -413,7 +413,7 @@ class _BottomPanel extends StatelessWidget {
                               key: const Key('trace-done'),
                               onPressed: onDone,
                               style: FilledButton.styleFrom(
-                                backgroundColor: KalemoColors.leaf,
+                                backgroundColor: HayaloColors.leaf,
                               ),
                               icon: const Icon(Icons.check_rounded, size: 28),
                               label: Text(l10n.playerDone),

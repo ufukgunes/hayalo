@@ -96,15 +96,15 @@ void main() {
     late List<SiteLesson> lessons;
 
     setUpAll(() async {
-      out = Directory.systemTemp.createTempSync('kalemo_site_');
+      out = Directory.systemTemp.createTempSync('hayalo_site_');
       lessons = loadLessons(Directory(p.join(root, 'content')));
       report = await generateSite(
         content: Directory(p.join(root, 'content')),
         staticDir: Directory(p.join(root, 'site')),
         out: out,
-        baseUrl: 'https://example.org/kalemo',
+        baseUrl: 'https://example.org/hayalo',
         fonts: loadFonts(Directory(p.join(root, 'tools/site_gen/fonts'))),
-        playUrl: 'https://play.example/kalemo',
+        playUrl: 'https://play.example/hayalo',
       );
     });
     tearDownAll(() => out.deleteSync(recursive: true));
@@ -139,13 +139,13 @@ void main() {
       expect(
         page,
         contains(
-          '<link rel="canonical" href="https://example.org/kalemo/cizim/balik/">',
+          '<link rel="canonical" href="https://example.org/hayalo/cizim/balik/">',
         ),
       );
       expect(
         page,
         contains(
-          'hreflang="en" href="https://example.org/kalemo/en/draw/fish/"',
+          'hreflang="en" href="https://example.org/hayalo/en/draw/fish/"',
         ),
       );
       expect(page, contains('hreflang="x-default"'));
@@ -154,7 +154,7 @@ void main() {
       expect(page, contains(fish.steps.first.instruction.resolve('tr')));
       expect(page, contains('href="balik.pdf"'));
       // Only the store that has a listing gets a button.
-      expect(page, contains('https://play.example/kalemo'));
+      expect(page, contains('https://play.example/hayalo'));
       expect(page, isNot(contains("App Store'dan indir")));
 
       final en = read('en/draw/fish/index.html');
@@ -183,11 +183,11 @@ void main() {
       ); // + home, support, privacy × 2
       expect(
         sitemap,
-        contains('<loc>https://example.org/kalemo/cizim/balik/</loc>'),
+        contains('<loc>https://example.org/hayalo/cizim/balik/</loc>'),
       );
       expect(
         read('robots.txt'),
-        contains('Sitemap: https://example.org/kalemo/sitemap.xml'),
+        contains('Sitemap: https://example.org/hayalo/sitemap.xml'),
       );
     });
 

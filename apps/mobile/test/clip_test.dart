@@ -4,11 +4,11 @@ import 'dart:typed_data';
 import 'package:drift/drift.dart' show Value;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:image/image.dart' as img;
-import 'package:kalemo/src/data/clip_writer.dart';
-import 'package:kalemo/src/data/content_catalog.dart';
-import 'package:kalemo/src/data/database.dart';
-import 'package:kalemo/src/data/photo_store.dart';
-import 'package:kalemo/src/ui/clip_maker.dart';
+import 'package:hayalo/src/data/clip_writer.dart';
+import 'package:hayalo/src/data/content_catalog.dart';
+import 'package:hayalo/src/data/database.dart';
+import 'package:hayalo/src/data/photo_store.dart';
+import 'package:hayalo/src/ui/clip_maker.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'support.dart';
@@ -52,7 +52,7 @@ class RecordingWriter implements ClipWriter {
 const ClipLook look = ClipLook(
   top: Color(0xFFBDE9F7),
   bottom: Color(0xFF5BB8D6),
-  brand: 'Kalemo',
+  brand: 'Hayalo',
   tagline: 'Çiz, canlansın.',
 );
 
@@ -71,7 +71,7 @@ void main() {
   late Artwork artwork;
 
   setUp(() {
-    root = Directory.systemTemp.createTempSync('kalemo_clip_');
+    root = Directory.systemTemp.createTempSync('hayalo_clip_');
     addTearDown(() => root.deleteSync(recursive: true));
     store = PhotoStore(root);
     content = testCatalog();
@@ -113,7 +113,7 @@ void main() {
     );
 
     expect(file!.mimeType, 'video/mp4');
-    expect(file.path, endsWith('kalemo.mp4'));
+    expect(file.path, endsWith('hayalo.mp4'));
     expect(writer.format, (kClipWidth, kClipHeight, kClipFps));
     expect(writer.frames, hasLength(180), reason: '6 s at 30 fps');
     expect(writer.finished, isTrue);

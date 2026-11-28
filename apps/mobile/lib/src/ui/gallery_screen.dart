@@ -51,7 +51,7 @@ class GalleryScreen extends ConsumerWidget {
       body: artworks.isEmpty
           ? CenteredScroll(
               children: [
-                const Center(child: KalemoMascot()),
+                const Center(child: HayaloMascot()),
                 const SizedBox(height: 16),
                 Text(
                   l10n.galleryEmpty,
@@ -120,7 +120,7 @@ class _ArtworkCard extends StatelessWidget {
               fit: cutOut ? BoxFit.contain : BoxFit.cover,
               cacheWidth: 440,
               errorBuilder: (_, _, _) => const ColoredBox(
-                color: KalemoColors.sand,
+                color: HayaloColors.sand,
                 child: Icon(Icons.image_not_supported_outlined),
               ),
             ),

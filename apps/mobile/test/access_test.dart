@@ -3,10 +3,10 @@ import 'dart:io';
 import 'package:drift/native.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kalemo/src/data/database.dart';
-import 'package:kalemo/src/data/photo_store.dart';
-import 'package:kalemo/src/state/access.dart';
-import 'package:kalemo/src/state/app_state.dart';
+import 'package:hayalo/src/data/database.dart';
+import 'package:hayalo/src/data/photo_store.dart';
+import 'package:hayalo/src/state/access.dart';
+import 'package:hayalo/src/state/app_state.dart';
 
 import 'support.dart';
 
@@ -69,7 +69,7 @@ void main() {
   test('stats, world and purchases are stored', () async {
     final db = AppDatabase(NativeDatabase.memory());
     addTearDown(db.close);
-    final tmp = Directory.systemTemp.createTempSync('kalemo_access_');
+    final tmp = Directory.systemTemp.createTempSync('hayalo_access_');
     addTearDown(() => tmp.deleteSync(recursive: true));
     final now = DateTime(2026, 11, 27, 9);
     final content = testCatalog(paid: true);

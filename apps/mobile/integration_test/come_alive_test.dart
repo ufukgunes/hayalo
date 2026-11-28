@@ -7,10 +7,10 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
-import 'package:kalemo/src/app.dart';
-import 'package:kalemo/src/data/content_catalog.dart';
-import 'package:kalemo/src/data/database.dart';
-import 'package:kalemo/src/data/drawing_processor.dart';
+import 'package:hayalo/src/app.dart';
+import 'package:hayalo/src/data/content_catalog.dart';
+import 'package:hayalo/src/data/database.dart';
+import 'package:hayalo/src/data/drawing_processor.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:paper_pipeline/paper_pipeline.dart';
 import 'package:path_provider/path_provider.dart';
@@ -100,13 +100,13 @@ void main() {
     );
     final environment = await AppEnvironment.load(
       database: database,
-      photoRoot: await (await getTemporaryDirectory()).createTemp('kalemo_it_'),
+      photoRoot: await (await getTemporaryDirectory()).createTemp('hayalo_it_'),
       content: content,
     );
     await tester.pumpWidget(
       RepaintBoundary(
         key: const Key('shot'),
-        child: KalemoApp(
+        child: HayaloApp(
           environment: environment,
           capture: (_) async => photo,
           processor: (bytes, {lesson, paperCorners}) async {

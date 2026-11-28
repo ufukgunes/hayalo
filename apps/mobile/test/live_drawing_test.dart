@@ -1,7 +1,7 @@
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kalemo/src/ui/live_drawing.dart';
+import 'package:hayalo/src/ui/live_drawing.dart';
 import 'package:lesson_core/lesson_core.dart';
 import 'package:opencv_dart/opencv_dart.dart' as cv;
 

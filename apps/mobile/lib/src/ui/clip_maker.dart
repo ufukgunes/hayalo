@@ -53,7 +53,7 @@ class ClipLook {
   final Color top;
   final Color bottom;
 
-  /// "Kalemo".
+  /// "Hayalo".
   final String brand;
 
   /// "Draw it. Watch it come alive."
@@ -119,7 +119,7 @@ void paintClipFrame(
   canvas.restore();
 }
 
-/// The app's own font (see [kalemoTheme]); the system's where it is missing.
+/// The app's own font (see [hayaloTheme]); the system's where it is missing.
 const String _font = 'Roboto';
 
 /// Mascot, name and tagline on a white card in the bottom corner.
@@ -132,7 +132,7 @@ void _paintBadge(Canvas canvas, ClipLook look) {
         fontSize: 40,
         height: 1.15,
         fontWeight: FontWeight.w800,
-        color: KalemoColors.ink,
+        color: HayaloColors.ink,
       ),
     ),
     textDirection: look.textDirection,
@@ -145,7 +145,7 @@ void _paintBadge(Canvas canvas, ClipLook look) {
         fontSize: 27,
         height: 1.2,
         fontWeight: FontWeight.w600,
-        color: KalemoColors.deepSea,
+        color: HayaloColors.deepSea,
       ),
     ),
     textDirection: look.textDirection,
@@ -285,7 +285,7 @@ class DeviceClipMaker implements ClipMaker {
     ValueChanged<double>? onProgress,
     void Function() check,
   ) async {
-    final path = p.join(dir.path, 'kalemo.mp4');
+    final path = p.join(dir.path, 'hayalo.mp4');
     final count = clipFrameCount(frames.drawing.loopSeconds);
     await writer.start(
       path: path,
@@ -334,7 +334,7 @@ class DeviceClipMaker implements ClipMaker {
       () => encodeGif(rgba, kGifWidth, kGifHeight, kGifFps),
     );
     check();
-    final path = p.join(dir.path, 'kalemo.gif');
+    final path = p.join(dir.path, 'hayalo.gif');
     File(path).writeAsBytesSync(bytes, flush: true);
     onProgress?.call(1);
     return ClipFile(path, 'image/gif');

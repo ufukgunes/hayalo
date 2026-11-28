@@ -48,7 +48,7 @@ class _CornerAdjustScreenState extends State<CornerAdjustScreen> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     return Scaffold(
-      backgroundColor: KalemoColors.ink,
+      backgroundColor: HayaloColors.ink,
       body: SafeArea(
         child: Column(
           children: [
@@ -56,7 +56,7 @@ class _CornerAdjustScreenState extends State<CornerAdjustScreen> {
               padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
               child: Row(
                 children: [
-                  const KalemoMascot(size: 64),
+                  const HayaloMascot(size: 64),
                   const SizedBox(width: 12),
                   Expanded(
                     child: Text(
@@ -123,7 +123,7 @@ class _CornerAdjustScreenState extends State<CornerAdjustScreen> {
                                     height: _handle,
                                     decoration: BoxDecoration(
                                       shape: BoxShape.circle,
-                                      color: KalemoColors.pencil.withValues(
+                                      color: HayaloColors.pencil.withValues(
                                         alpha: 0.55,
                                       ),
                                       border: Border.all(
@@ -187,7 +187,7 @@ class _QuadPainter extends CustomPainter {
         ..style = PaintingStyle.stroke
         ..strokeWidth = 3
         ..strokeJoin = StrokeJoin.round
-        ..color = KalemoColors.pencil,
+        ..color = HayaloColors.pencil,
     );
   }
 

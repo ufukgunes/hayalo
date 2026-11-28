@@ -1,4 +1,4 @@
-package com.guneslabs.kalemo
+package com.guneslabs.hayalo
 
 import android.view.WindowManager
 import io.flutter.embedding.android.FlutterActivity
@@ -10,7 +10,7 @@ class MainActivity : FlutterActivity() {
         super.configureFlutterEngine(flutterEngine)
         // Keeps the screen on while the child traces (trace mode); see
         // lib/src/data/screen_awake.dart.
-        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "kalemo/screen")
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "hayalo/screen")
             .setMethodCallHandler { call, result ->
                 when (call.method) {
                     "keepOn" -> {
@@ -26,7 +26,7 @@ class MainActivity : FlutterActivity() {
                 }
             }
         // Writes the shareable clip; see lib/src/data/clip_writer.dart.
-        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "kalemo/clip")
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "hayalo/clip")
             .setMethodCallHandler(ClipWriter())
     }
 }

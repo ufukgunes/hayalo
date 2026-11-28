@@ -15,11 +15,11 @@ Future<void> main() async {
   // Database and photos both live in the app documents directory, which the
   // platform backs up (SPEC §7). Nothing leaves the device.
   final environment = await AppEnvironment.load(
-    database: AppDatabase(driftDatabase(name: 'kalemo')),
+    database: AppDatabase(driftDatabase(name: 'hayalo')),
     photoRoot: await getApplicationDocumentsDirectory(),
   );
   runApp(
-    KalemoApp(
+    HayaloApp(
       environment: environment,
       capture: captureWithCamera,
       processor: processInBackground,

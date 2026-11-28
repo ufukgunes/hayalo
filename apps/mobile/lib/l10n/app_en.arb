@@ -1,6 +1,6 @@
 {
   "@@locale": "en",
-  "appTitle": "Kalemo",
+  "appTitle": "Hayalo",
   "next": "Next",
   "back": "Back",
   "cancel": "Cancel",
@@ -9,7 +9,7 @@
   "close": "Close",
   "onboardingLanguageTitle": "Choose your language",
   "onboardingPaperTitle": "Grab paper and a pencil!",
-  "onboardingPaperBody": "Kalemo is used with real paper and a real pencil. Your child watches each step on the screen and draws it on paper.",
+  "onboardingPaperBody": "Hayalo is used with real paper and a real pencil. Your child watches each step on the screen and draws it on paper.",
   "onboardingProfileTitle": "Who is drawing?",
   "onboardingInterestsTitle": "What do you like to draw?",
   "onboardingInterestsHint": "Pick as many as you like.",
@@ -92,7 +92,7 @@
   "gateAnswer": "Answer",
   "gateWrong": "That is not right. Try this one.",
   "cameraExplainTitle": "Camera access",
-  "cameraExplainBody": "Kalemo uses the camera only to take photos of your child's drawings. Photos stay on this device; Kalemo never sends them anywhere.",
+  "cameraExplainBody": "Hayalo uses the camera only to take photos of your child's drawings. Photos stay on this device; Hayalo never sends them anywhere.",
   "cameraExplainContinue": "Continue",
   "cameraUnavailable": "The camera could not be opened. Check the camera permission in the device settings.",
   "cameraHint": "Fit the whole paper inside the frame.",
@@ -153,8 +153,8 @@
   "settingsRestoreAsked": "Asked the store for earlier purchases.",
   "settingsRedeem": "Redeem an offer code",
   "settingsPrivacy": "Privacy",
-  "settingsPrivacyBody": "Kalemo collects no data. There is no account, no analytics and no advertising. Drawings stay on this device; one leaves it only when a parent shares it through the phone's share menu. The only network traffic is purchases through the App Store or Google Play.",
-  "paywallTitle": "All of Kalemo for your family",
+  "settingsPrivacyBody": "Hayalo collects no data. There is no account, no analytics and no advertising. Drawings stay on this device; one leaves it only when a parent shares it through the phone's share menu. The only network traffic is purchases through the App Store or Google Play.",
+  "paywallTitle": "All of Hayalo for your family",
   "paywallFirstTitle": "Your child finished their first drawing!",
   "paywallThanks": "Thank you! Every drawing is open now.",
   "paywallPointLessons": "Every drawing path, and new drawings as they come",
@@ -183,9 +183,9 @@
   "@gateTensJoin": {
     "description": "Between tens and ones: \"forty-seven\" (en), \"kırk yedi\" (tr)."
   },
-  "reviewTitle": "Enjoying Kalemo?",
-  "reviewBody": "Your child has brought three drawings to life. A short rating helps other families find Kalemo.",
-  "reviewYes": "Rate Kalemo",
+  "reviewTitle": "Enjoying Hayalo?",
+  "reviewBody": "Your child has brought three drawings to life. A short rating helps other families find Hayalo.",
+  "reviewYes": "Rate Hayalo",
   "reviewLater": "Not now",
   "share": "Share",
   "@share": {
@@ -196,7 +196,7 @@
   "@clipTagline": {
     "description": "Under the logo in the corner of a shared video."
   },
-  "shareText": "Drawn on paper, brought to life with Kalemo.",
+  "shareText": "Drawn on paper, brought to life with Hayalo.",
   "@shareText": {
     "description": "Text sent along with a shared video, from the parent's side."
   },
@@ -299,5 +299,5 @@
   "artBookClosing": "Keep on drawing!",
   "artBookMaking": "Making the book…",
   "artBookFailed": "The book could not be made.",
-  "artBookShareText": "A year of drawings, made with Kalemo."
+  "artBookShareText": "A year of drawings, made with Hayalo."
 }

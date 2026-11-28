@@ -160,7 +160,7 @@ class _CameraScreenState extends State<CameraScreen> {
                           color: _busy ? Colors.white54 : Colors.white,
                           shape: BoxShape.circle,
                           border: Border.all(
-                            color: KalemoColors.pencil,
+                            color: HayaloColors.pencil,
                             width: 5,
                           ),
                         ),

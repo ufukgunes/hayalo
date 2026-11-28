@@ -9,7 +9,7 @@ class AppLocalizationsKo extends AppLocalizations {
   AppLocalizationsKo([String locale = 'ko']) : super(locale);
 
   @override
-  String get appTitle => 'Kalemo';
+  String get appTitle => 'Hayalo';
 
   @override
   String get next => '다음';
@@ -37,7 +37,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get onboardingPaperBody =>
-      'Kalemo는 진짜 종이와 연필로 사용해요. 아이는 화면에서 한 단계씩 보고 종이에 따라 그려요.';
+      'Hayalo는 진짜 종이와 연필로 사용해요. 아이는 화면에서 한 단계씩 보고 종이에 따라 그려요.';
 
   @override
   String get onboardingProfileTitle => '누가 그리나요?';
@@ -193,7 +193,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get cameraExplainBody =>
-      'Kalemo는 아이의 그림을 찍을 때만 카메라를 사용합니다. 사진은 이 기기에 남고, Kalemo는 사진을 어디로도 보내지 않습니다.';
+      'Hayalo는 아이의 그림을 찍을 때만 카메라를 사용합니다. 사진은 이 기기에 남고, Hayalo는 사진을 어디로도 보내지 않습니다.';
 
   @override
   String get cameraExplainContinue => '계속';
@@ -359,10 +359,10 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get settingsPrivacyBody =>
-      'Kalemo는 어떤 데이터도 수집하지 않습니다. 계정, 분석, 광고가 없습니다. 그림은 이 기기에 남고, 부모님이 휴대폰의 공유 메뉴로 공유할 때만 기기 밖으로 나갑니다. 네트워크 통신은 App Store 또는 Google Play 구매뿐입니다.';
+      'Hayalo는 어떤 데이터도 수집하지 않습니다. 계정, 분석, 광고가 없습니다. 그림은 이 기기에 남고, 부모님이 휴대폰의 공유 메뉴로 공유할 때만 기기 밖으로 나갑니다. 네트워크 통신은 App Store 또는 Google Play 구매뿐입니다.';
 
   @override
-  String get paywallTitle => '온 가족을 위한 Kalemo 전체';
+  String get paywallTitle => '온 가족을 위한 Hayalo 전체';
 
   @override
   String get paywallFirstTitle => '아이가 첫 그림을 완성했어요!';
@@ -421,14 +421,14 @@ class AppLocalizationsKo extends AppLocalizations {
   String get gateTensJoin => '';
 
   @override
-  String get reviewTitle => 'Kalemo가 마음에 드세요?';
+  String get reviewTitle => 'Hayalo가 마음에 드세요?';
 
   @override
   String get reviewBody =>
-      '아이가 그림 세 개를 살아 움직이게 했어요. 짧은 평가가 다른 가족이 Kalemo를 찾는 데 도움이 됩니다.';
+      '아이가 그림 세 개를 살아 움직이게 했어요. 짧은 평가가 다른 가족이 Hayalo를 찾는 데 도움이 됩니다.';
 
   @override
-  String get reviewYes => 'Kalemo 평가하기';
+  String get reviewYes => 'Hayalo 평가하기';
 
   @override
   String get reviewLater => '나중에';
@@ -443,7 +443,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get clipTagline => '그리면, 살아나요.';
 
   @override
-  String get shareText => '종이에 그리고, Kalemo로 살아났어요.';
+  String get shareText => '종이에 그리고, Hayalo로 살아났어요.';
 
   @override
   String get clipFailed => '동영상을 만들 수 없었어요.';
@@ -601,5 +601,5 @@ class AppLocalizationsKo extends AppLocalizations {
   String get artBookFailed => '책을 만들 수 없었어요.';
 
   @override
-  String get artBookShareText => 'Kalemo로 그린 한 해의 그림.';
+  String get artBookShareText => 'Hayalo로 그린 한 해의 그림.';
 }

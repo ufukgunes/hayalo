@@ -1,4 +1,4 @@
-/// Builds Kalemo's static site (SPEC §11): one page per lesson and
+/// Builds Hayalo's static site (SPEC §11): one page per lesson and
 /// language with step pictures and a printable worksheet, an index per
 /// language, `hreflang` links and a sitemap. Pure Dart, no network.
 library;
@@ -292,7 +292,7 @@ String _header(SiteCopy copy, String root, List<SiteCopy> copies) {
   final other = copies.where((c) => c.lang != copy.lang);
   final b = StringBuffer()
     ..writeln('<header>')
-    ..writeln('  <a class="brand" href="$root${copy.home}">Kalemo</a>')
+    ..writeln('  <a class="brand" href="$root${copy.home}">Hayalo</a>')
     ..write('  <nav>')
     ..write('<a href="$root${copy.section}/">${copy.lessons}</a>')
     ..write('<a href="$root${copy.support}">${_supportName(copy)}</a>');
@@ -356,7 +356,7 @@ String _lessonPage({
     ..write(
       _head(
         copy: copy,
-        title: '$heading | Kalemo',
+        title: '$heading | Hayalo',
         description: copy.description(title, steps),
         url: url,
         alternates: alternates,
@@ -445,7 +445,7 @@ String _indexPage({
     ..write(
       _head(
         copy: copy,
-        title: '${copy.lessons} | Kalemo',
+        title: '${copy.lessons} | Hayalo',
         description: copy.lessonsIntro,
         url: url,
         alternates: alternates,

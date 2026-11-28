@@ -2,6 +2,8 @@
 
 Her oturumda önce SPEC.md'yi oku. Fazları sırayla uygula.
 
+The app is called **Hayalo** (renamed from Kalemo on 2026-11-28, see SPEC §13); only the repository folder is still `Kalemo`. Package `hayalo`, content package `hayalo_content`, application id `com.guneslabs.hayalo`.
+
 ## Local tooling
 - Flutter is installed via fvm and is not on PATH:
   `C:/Users/ugunes/fvm/versions/3.50.1/bin/flutter` (Dart 3.14).
@@ -42,13 +44,13 @@ Her oturumda önce SPEC.md'yi oku. Fazları sırayla uygula.
 - `site/` (privacy, support, home; tr root + `en/`) and `store/` (fastlane-layout listings) hold placeholders (`CONTACT_EMAIL`, `PRIVACY_URL`, `SUPPORT_URL`) until the user provides them. Keep the privacy policy in step with what the app stores or sends.
 
 ## mobile (SPEC §6–7)
-- `apps/mobile` (package `kalemo`): Riverpod + go_router + drift. All user data sits in one `AppState` (`src/state/app_state.dart`), loaded before the first frame and written through to the database by `AppController`.
-- Device services are injected through `KalemoApp` (`capture`, `processor`, `narrator`, `cameraView`, `purchases`, `requestReview`, `clipMaker`, `shareFile`, `artBookMaker`), so the whole app runs under `flutter test` with an in-memory database (`test/support.dart`; `TestApp.reviews` counts rating requests, `TestApp.shared` what reached the share sheet).
-- The shareable clip is encoded by the platform (`kalemo/clip` channel: `ClipWriter.kt`, `AppDelegate.swift`). Widget tests cannot reach it: after changing it run `integration_test/clip_test.dart` on a device (it checks the MP4's duration and size). Hardware encoders reject small sizes (64×64 failed on the phone).
+- `apps/mobile` (package `hayalo`): Riverpod + go_router + drift. All user data sits in one `AppState` (`src/state/app_state.dart`), loaded before the first frame and written through to the database by `AppController`.
+- Device services are injected through `HayaloApp` (`capture`, `processor`, `narrator`, `cameraView`, `purchases`, `requestReview`, `clipMaker`, `shareFile`, `artBookMaker`), so the whole app runs under `flutter test` with an in-memory database (`test/support.dart`; `TestApp.reviews` counts rating requests, `TestApp.shared` what reached the share sheet).
+- The shareable clip is encoded by the platform (`hayalo/clip` channel: `ClipWriter.kt`, `AppDelegate.swift`). Widget tests cannot reach it: after changing it run `integration_test/clip_test.dart` on a device (it checks the MP4's duration and size). Hardware encoders reject small sizes (64×64 failed on the phone).
 - `test/app_flow_test.dart` writes screenshots to `apps/mobile/build/screens/`; look at them after UI changes (emoji render as boxes there, not on a device).
 - Generated and committed: `lib/src/data/database.g.dart` (`dart run build_runner build` after changing tables) and `lib/l10n/app_localizations*.dart` (`flutter gen-l10n` after changing ARB files).
 - Localization delegates come from `material_ui` / `cupertino_ui`, not from the list gen-l10n generates (those are the deprecated ones and the widgets do not find them).
-- Lessons are bundled from the `content/` package (`kalemo_content`). Every lesson folder must be listed in `content/pubspec.yaml`; a test fails otherwise.
+- Lessons are bundled from the `content/` package (`hayalo_content`). Every lesson folder must be listed in `content/pubspec.yaml`; a test fails otherwise.
 - In drift, an `integer()` primary key ignores `withDefault` on insert (it is the rowid): write the id explicitly.
 - Changing tables: bump `schemaVersion` and add an `onUpgrade` step (the app has been installed on test devices).
 - Screens with a live drawing animate forever: in tests use `tapLive`/`pump`, not `pumpAndSettle`, and `letLoad` to let image decoding finish.
@@ -62,7 +64,7 @@ Her oturumda önce SPEC.md'yi oku. Fazları sırayla uygula.
 - `opencv_dart` compiles OpenCV from source for each Android ABI (about 26 min for x86_64 here, cached in `.dart_tool/hooks_runner/shared/dartcv4/`). A real-phone build (arm64) will take that long again the first time.
 - That build once failed with "file RENAME failed … Access is denied" while unpacking OpenCV. Fix: move `_deps/ex-opencv-populate1234/opencv-4.13.0` to `_deps/opencv-src` in that build folder, set `FETCHCONTENT_SOURCE_DIR_OPENCV` to it in the folder's `CMakeCache.txt`, and build again.
 - `come_alive_test` seeds a profile instead of typing through onboarding: entering text from a test does not work on every phone.
-- Frame times: `flutter drive --no-dds --driver=test_driver/integration_test.dart --target=integration_test/trace_perf_test.dart -d emulator-5554`, with the camera permission granted by `adb shell pm grant com.guneslabs.kalemo android.permission.CAMERA` (a loop works, since the install resets it). `--profile` needs its own OpenCV build (~26 min, ~3 GB): only worth it on a real phone.
+- Frame times: `flutter drive --no-dds --driver=test_driver/integration_test.dart --target=integration_test/trace_perf_test.dart -d emulator-5554`, with the camera permission granted by `adb shell pm grant com.guneslabs.hayalo android.permission.CAMERA` (a loop works, since the install resets it). `--profile` needs its own OpenCV build (~26 min, ~3 GB): only worth it on a real phone.
 - Store access only through `PurchaseService` (`lib/src/data/purchases.dart`); tests use `FakeStore` from `test/support.dart`. `StorePurchases` is the real one and has never run against a store.
 - The parental gate randomly asks a multiplication or a number in words; `passGate` in `test/support.dart` solves both (`live: true` when a live drawing is behind the dialog).
 - Trace mode is opened with `Navigator.push`, not a go_router route: step changes refresh the router, which dropped the pushed route's result.

@@ -14,7 +14,7 @@ import 'meta_panel.dart';
 import 'preview_view.dart';
 import 'steps_panel.dart';
 
-/// Kalemo lesson authoring tool. Developer-only, so UI strings are plain
+/// Hayalo lesson authoring tool. Developer-only, so UI strings are plain
 /// English rather than ARB-localized like the mobile app.
 class StudioApp extends StatelessWidget {
   const StudioApp({this.controller, this.io, super.key});
@@ -24,7 +24,7 @@ class StudioApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => MaterialApp(
-    title: 'Kalemo Studio',
+    title: 'Hayalo Studio',
     debugShowCheckedModeBanner: false,
     theme: ThemeData(
       colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF1F6FEB)),
@@ -119,7 +119,7 @@ class _StudioHomeState extends State<StudioHome> {
           child: Scaffold(
             appBar: AppBar(
               titleSpacing: 16,
-              title: Text('Kalemo Studio · ${c.doc.id}'),
+              title: Text('Hayalo Studio · ${c.doc.id}'),
               actions: [
                 TextButton.icon(
                   key: const Key('new'),

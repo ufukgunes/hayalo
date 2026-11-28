@@ -1,5 +1,5 @@
-name: kalemo
-description: "Kalemo: draw on paper, watch it come alive."
+name: hayalo
+description: "Hayalo: draw on paper, watch it come alive."
 publish_to: none
 version: 0.1.0+1
 resolution: workspace
@@ -26,7 +26,7 @@ dependencies:
   in_app_review: ^2.0.12
   intl: ^0.20.3
   just_audio: ^0.10.6
-  kalemo_content:
+  hayalo_content:
     path: ../../content
   lesson_core:
     path: ../../packages/lesson_core

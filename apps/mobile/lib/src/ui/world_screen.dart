@@ -106,7 +106,7 @@ class WorldScreen extends ConsumerWidget {
                           child: Row(
                             mainAxisSize: MainAxisSize.min,
                             children: [
-                              const KalemoMascot(size: 80),
+                              const HayaloMascot(size: 80),
                               const SizedBox(width: 12),
                               Flexible(
                                 child: Container(

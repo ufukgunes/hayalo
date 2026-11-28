@@ -8,16 +8,16 @@ import 'package:drift/native.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kalemo/l10n/app_localizations.dart';
-import 'package:kalemo/src/app.dart';
-import 'package:kalemo/src/data/clip_writer.dart';
-import 'package:kalemo/src/data/content_catalog.dart';
-import 'package:kalemo/src/data/database.dart';
-import 'package:kalemo/src/data/purchases.dart';
-import 'package:kalemo/src/state/app_state.dart';
-import 'package:kalemo/src/ui/art_book.dart';
-import 'package:kalemo/src/ui/clip_maker.dart';
-import 'package:kalemo/src/ui/parent_gate.dart';
+import 'package:hayalo/l10n/app_localizations.dart';
+import 'package:hayalo/src/app.dart';
+import 'package:hayalo/src/data/clip_writer.dart';
+import 'package:hayalo/src/data/content_catalog.dart';
+import 'package:hayalo/src/data/database.dart';
+import 'package:hayalo/src/data/purchases.dart';
+import 'package:hayalo/src/state/app_state.dart';
+import 'package:hayalo/src/ui/art_book.dart';
+import 'package:hayalo/src/ui/clip_maker.dart';
+import 'package:hayalo/src/ui/parent_gate.dart';
 import 'package:lesson_core/lesson_render.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:paper_pipeline/paper_pipeline.dart';
@@ -162,7 +162,7 @@ Uint8List blankSheetPhoto() =>
 /// Makes no video: hands back [file] at once (or after [gate] completes),
 /// remembering what it was asked for.
 class FakeClipMaker implements ClipMaker {
-  ClipFile? file = const ClipFile('clips/kalemo.mp4', 'video/mp4');
+  ClipFile? file = const ClipFile('clips/hayalo.mp4', 'video/mp4');
 
   /// Completes the clip when completed; `null`: at once.
   Completer<void>? gate;
@@ -190,7 +190,7 @@ class FakeArtBookMaker implements ArtBookMaker {
   @override
   Future<ClipFile?> make(List<ArtBookPage> pages, ArtBookText text) async {
     made.add((pages, text));
-    return const ClipFile('books/kalemo-art-book.pdf', 'application/pdf');
+    return const ClipFile('books/hayalo-art-book.pdf', 'application/pdf');
   }
 }
 
@@ -238,7 +238,7 @@ class TestApp {
     await tester.pumpWidget(
       RepaintBoundary(
         key: const Key('shot'),
-        child: KalemoApp(
+        child: HayaloApp(
           key: UniqueKey(),
           environment: environment,
           narrator: narrator,
@@ -275,7 +275,7 @@ class TestApp {
 
 TestApp createTestApp({ContentCatalog? content}) {
   final database = AppDatabase(NativeDatabase.memory());
-  final photoRoot = Directory.systemTemp.createTempSync('kalemo_test_');
+  final photoRoot = Directory.systemTemp.createTempSync('hayalo_test_');
   addTearDown(() async {
     await database.close();
     try {

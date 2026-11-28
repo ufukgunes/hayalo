@@ -246,7 +246,7 @@ class _LessonPlayerState extends ConsumerState<LessonPlayerScreen>
                                 progress: _anim.value,
                               ),
                               style: LessonPaintStyle(
-                                activeColor: KalemoColors.deepSea,
+                                activeColor: HayaloColors.deepSea,
                                 mirrored: mirrored,
                               ),
                             ),
@@ -295,7 +295,7 @@ class _LessonPlayerState extends ConsumerState<LessonPlayerScreen>
                               key: const Key('player-done'),
                               onPressed: _finish,
                               style: FilledButton.styleFrom(
-                                backgroundColor: KalemoColors.leaf,
+                                backgroundColor: HayaloColors.leaf,
                               ),
                               icon: const Icon(Icons.check_rounded, size: 28),
                               label: Text(l10n.playerDone),
@@ -356,7 +356,7 @@ class _StepBar extends StatelessWidget {
             height: 8,
             margin: const EdgeInsets.symmetric(horizontal: 2),
             decoration: BoxDecoration(
-              color: i <= current ? KalemoColors.pencil : KalemoColors.sand,
+              color: i <= current ? HayaloColors.pencil : HayaloColors.sand,
               borderRadius: BorderRadius.circular(4),
             ),
           ),
@@ -383,7 +383,7 @@ class LessonDoneScreen extends ConsumerWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              const KalemoMascot(size: 150),
+              const HayaloMascot(size: 150),
               if (geometry != null) ...[
                 const SizedBox(width: 16),
                 SizedBox(

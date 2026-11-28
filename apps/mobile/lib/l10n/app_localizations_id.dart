@@ -9,7 +9,7 @@ class AppLocalizationsId extends AppLocalizations {
   AppLocalizationsId([String locale = 'id']) : super(locale);
 
   @override
-  String get appTitle => 'Kalemo';
+  String get appTitle => 'Hayalo';
 
   @override
   String get next => 'Lanjut';
@@ -37,7 +37,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get onboardingPaperBody =>
-      'Kalemo dipakai dengan kertas dan pensil sungguhan. Anak melihat setiap langkah di layar lalu menggambarnya di kertas.';
+      'Hayalo dipakai dengan kertas dan pensil sungguhan. Anak melihat setiap langkah di layar lalu menggambarnya di kertas.';
 
   @override
   String get onboardingProfileTitle => 'Siapa yang menggambar?';
@@ -196,7 +196,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get cameraExplainBody =>
-      'Kalemo memakai kamera hanya untuk memotret gambar anak Anda. Foto tetap di perangkat ini; Kalemo tidak pernah mengirimkannya ke mana pun.';
+      'Hayalo memakai kamera hanya untuk memotret gambar anak Anda. Foto tetap di perangkat ini; Hayalo tidak pernah mengirimkannya ke mana pun.';
 
   @override
   String get cameraExplainContinue => 'Lanjut';
@@ -367,10 +367,10 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get settingsPrivacyBody =>
-      'Kalemo tidak mengumpulkan data. Tidak ada akun, analitik, atau iklan. Gambar tetap di perangkat ini; gambar hanya keluar jika orang tua membagikannya lewat menu bagikan ponsel. Satu-satunya lalu lintas jaringan adalah pembelian lewat App Store atau Google Play.';
+      'Hayalo tidak mengumpulkan data. Tidak ada akun, analitik, atau iklan. Gambar tetap di perangkat ini; gambar hanya keluar jika orang tua membagikannya lewat menu bagikan ponsel. Satu-satunya lalu lintas jaringan adalah pembelian lewat App Store atau Google Play.';
 
   @override
-  String get paywallTitle => 'Seluruh Kalemo untuk keluarga Anda';
+  String get paywallTitle => 'Seluruh Hayalo untuk keluarga Anda';
 
   @override
   String get paywallFirstTitle => 'Anak Anda menyelesaikan gambar pertamanya!';
@@ -433,14 +433,14 @@ class AppLocalizationsId extends AppLocalizations {
   String get gateTensJoin => '';
 
   @override
-  String get reviewTitle => 'Suka dengan Kalemo?';
+  String get reviewTitle => 'Suka dengan Hayalo?';
 
   @override
   String get reviewBody =>
-      'Anak Anda sudah menghidupkan tiga gambar. Ulasan singkat membantu keluarga lain menemukan Kalemo.';
+      'Anak Anda sudah menghidupkan tiga gambar. Ulasan singkat membantu keluarga lain menemukan Hayalo.';
 
   @override
-  String get reviewYes => 'Beri nilai Kalemo';
+  String get reviewYes => 'Beri nilai Hayalo';
 
   @override
   String get reviewLater => 'Nanti saja';
@@ -455,7 +455,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get clipTagline => 'Gambar, lalu lihat ia hidup.';
 
   @override
-  String get shareText => 'Digambar di kertas, dihidupkan dengan Kalemo.';
+  String get shareText => 'Digambar di kertas, dihidupkan dengan Hayalo.';
 
   @override
   String get clipFailed => 'Video tidak bisa dibuat.';
@@ -615,5 +615,5 @@ class AppLocalizationsId extends AppLocalizations {
   String get artBookFailed => 'Buku tidak bisa dibuat.';
 
   @override
-  String get artBookShareText => 'Setahun penuh gambar, dibuat dengan Kalemo.';
+  String get artBookShareText => 'Setahun penuh gambar, dibuat dengan Hayalo.';
 }

@@ -1,4 +1,4 @@
-package com.guneslabs.kalemo
+package com.guneslabs.hayalo
 
 import android.media.Image
 import android.media.MediaCodec

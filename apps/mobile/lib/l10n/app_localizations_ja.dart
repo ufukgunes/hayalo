@@ -9,7 +9,7 @@ class AppLocalizationsJa extends AppLocalizations {
   AppLocalizationsJa([String locale = 'ja']) : super(locale);
 
   @override
-  String get appTitle => 'Kalemo';
+  String get appTitle => 'Hayalo';
 
   @override
   String get next => 'つぎへ';
@@ -37,7 +37,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get onboardingPaperBody =>
-      'Kalemoは本物の紙とえんぴつで使います。お子さまは画面で一つずつ手順を見て、紙にかきます。';
+      'Hayaloは本物の紙とえんぴつで使います。お子さまは画面で一つずつ手順を見て、紙にかきます。';
 
   @override
   String get onboardingProfileTitle => 'だれがかくの？';
@@ -193,7 +193,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get cameraExplainBody =>
-      'Kalemoはお子さまの絵を撮るためだけにカメラを使います。写真はこの端末に残り、Kalemoがどこかへ送ることはありません。';
+      'Hayaloはお子さまの絵を撮るためだけにカメラを使います。写真はこの端末に残り、Hayaloがどこかへ送ることはありません。';
 
   @override
   String get cameraExplainContinue => 'つづける';
@@ -359,10 +359,10 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get settingsPrivacyBody =>
-      'Kalemoはデータを集めません。アカウント、分析、広告はありません。絵はこの端末に残り、保護者がスマホの共有メニューで共有したときだけ端末の外に出ます。通信はApp StoreまたはGoogle Playでの購入だけです。';
+      'Hayaloはデータを集めません。アカウント、分析、広告はありません。絵はこの端末に残り、保護者がスマホの共有メニューで共有したときだけ端末の外に出ます。通信はApp StoreまたはGoogle Playでの購入だけです。';
 
   @override
-  String get paywallTitle => 'Kalemoのすべてをご家族に';
+  String get paywallTitle => 'Hayaloのすべてをご家族に';
 
   @override
   String get paywallFirstTitle => 'お子さまがはじめての絵をかきあげました！';
@@ -421,14 +421,14 @@ class AppLocalizationsJa extends AppLocalizations {
   String get gateTensJoin => '';
 
   @override
-  String get reviewTitle => 'Kalemoはいかがですか？';
+  String get reviewTitle => 'Hayaloはいかがですか？';
 
   @override
   String get reviewBody =>
-      'お子さまの絵が3つうごきだしました。短いレビューが、ほかのご家族がKalemoを見つける助けになります。';
+      'お子さまの絵が3つうごきだしました。短いレビューが、ほかのご家族がHayaloを見つける助けになります。';
 
   @override
-  String get reviewYes => 'Kalemoを評価する';
+  String get reviewYes => 'Hayaloを評価する';
 
   @override
   String get reviewLater => 'あとで';
@@ -443,7 +443,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get clipTagline => 'かいて、うごかそう。';
 
   @override
-  String get shareText => '紙にかいて、Kalemoでうごきだしました。';
+  String get shareText => '紙にかいて、Hayaloでうごきだしました。';
 
   @override
   String get clipFailed => '動画をつくれませんでした。';
@@ -601,5 +601,5 @@ class AppLocalizationsJa extends AppLocalizations {
   String get artBookFailed => '本をつくれませんでした。';
 
   @override
-  String get artBookShareText => 'Kalemoでかいた一年分の絵。';
+  String get artBookShareText => 'Hayaloでかいた一年分の絵。';
 }

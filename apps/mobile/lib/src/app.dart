@@ -66,8 +66,8 @@ class AppEnvironment {
 
 /// The app with its dependencies wired in. Tests pass fakes for the device
 /// services ([capture], [narrator]).
-class KalemoApp extends StatelessWidget {
-  const KalemoApp({
+class HayaloApp extends StatelessWidget {
+  const HayaloApp({
     required this.environment,
     required this.capture,
     required this.processor,
@@ -124,18 +124,18 @@ class KalemoApp extends StatelessWidget {
       if (artBookMaker != null)
         artBookMakerProvider.overrideWithValue(artBookMaker!),
     ],
-    child: const _KalemoRoot(),
+    child: const _HayaloRoot(),
   );
 }
 
-class _KalemoRoot extends ConsumerStatefulWidget {
-  const _KalemoRoot();
+class _HayaloRoot extends ConsumerStatefulWidget {
+  const _HayaloRoot();
 
   @override
-  ConsumerState<_KalemoRoot> createState() => _KalemoRootState();
+  ConsumerState<_HayaloRoot> createState() => _HayaloRootState();
 }
 
-class _KalemoRootState extends ConsumerState<_KalemoRoot> {
+class _HayaloRootState extends ConsumerState<_HayaloRoot> {
   StreamSubscription<PurchaseUpdate>? _purchases;
 
   @override
@@ -169,7 +169,7 @@ class _KalemoRootState extends ConsumerState<_KalemoRoot> {
     return MaterialApp.router(
       onGenerateTitle: (context) => context.l10n.appTitle,
       debugShowCheckedModeBanner: false,
-      theme: kalemoTheme(),
+      theme: hayaloTheme(),
       // Until a language is chosen the device language decides.
       locale: locale == null ? null : Locale(locale),
       // Not `AppLocalizations.localizationsDelegates`: gen-l10n still lists

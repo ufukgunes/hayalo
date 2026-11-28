@@ -2,8 +2,8 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kalemo/l10n/app_localizations.dart';
-import 'package:kalemo/src/ui/parent_screen.dart';
+import 'package:hayalo/l10n/app_localizations.dart';
+import 'package:hayalo/src/ui/parent_screen.dart';
 import 'package:lesson_core/lesson_core.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -34,12 +34,12 @@ void main() {
       expect(app.shared, hasLength(1));
       final (file, text) = app.shared.single;
       expect(file.mimeType, 'video/mp4');
-      expect(text, 'Kâğıda çizildi, Kalemo ile canlandı.');
+      expect(text, 'Kâğıda çizildi, Hayalo ile canlandı.');
 
       // The clip is drawn on the drawing's own scene, with the tagline.
       final (_, look) = app.clips.made.single;
       expect(look.tagline, 'Çiz, canlansın.');
-      expect(look.brand, 'Kalemo');
+      expect(look.brand, 'Hayalo');
     });
 
     testWidgets('a child stopped by the gate shares nothing', (tester) async {

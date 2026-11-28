@@ -64,7 +64,7 @@ class _WebIo implements StudioIo {
     if (!_hasDirectoryPicker) return _download(bundle);
     try {
       _lessonsDir ??= await _showDirectoryPicker(
-        {'id': 'kalemo-lessons', 'mode': 'readwrite'}.jsify()! as JSObject,
+        {'id': 'hayalo-lessons', 'mode': 'readwrite'}.jsify()! as JSObject,
       ).toDart;
     } on Object {
       // Picker dismissed.

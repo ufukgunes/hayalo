@@ -39,7 +39,7 @@ abstract interface class ClipWriter {
 class PlatformClipWriter implements ClipWriter {
   const PlatformClipWriter();
 
-  static const MethodChannel _channel = MethodChannel('kalemo/clip');
+  static const MethodChannel _channel = MethodChannel('hayalo/clip');
 
   @override
   Future<void> start({

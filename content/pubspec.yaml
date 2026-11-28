@@ -1,5 +1,5 @@
-name: kalemo_content
-description: Kalemo lesson content, bundled into the mobile app as assets.
+name: hayalo_content
+description: Hayalo lesson content, bundled into the mobile app as assets.
 publish_to: none
 version: 0.1.0
 resolution: workspace

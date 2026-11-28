@@ -1,7 +1,7 @@
 import 'package:drift/drift.dart' show Value;
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kalemo/src/data/database.dart';
-import 'package:kalemo/src/state/access.dart';
+import 'package:hayalo/src/data/database.dart';
+import 'package:hayalo/src/state/access.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'support.dart';
@@ -57,7 +57,7 @@ void main() {
     await tapKey(tester, 'lesson-$paid');
     expect(find.byKey(const Key('player-canvas')), findsNothing);
     await passGate(tester);
-    expect(find.text("Kalemo'nun tamamı ailenize"), findsOneWidget);
+    expect(find.text("Hayalo'nun tamamı ailenize"), findsOneWidget);
     expect(find.byKey(const Key('product-family_yearly')), findsOneWidget);
     expect(find.text('₺499,99'), findsOneWidget);
     await screenshot(tester, 'p2_paywall');

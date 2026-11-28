@@ -2,8 +2,8 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kalemo/src/data/database.dart';
-import 'package:kalemo/src/data/content_catalog.dart';
+import 'package:hayalo/src/data/database.dart';
+import 'package:hayalo/src/data/content_catalog.dart';
 import 'package:lesson_core/lesson_render.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:paper_pipeline/paper_pipeline.dart';
@@ -430,7 +430,7 @@ void main() {
 
     await tapKey(tester, 'player-next');
     expect(app.narrator.played, [
-      'packages/kalemo_content/lessons/sea/fish_01/audio/tr/s2.m4a',
+      'packages/hayalo_content/lessons/sea/fish_01/audio/tr/s2.m4a',
     ]);
     await tapKey(tester, 'player-replay');
     expect(app.narrator.played, hasLength(2));

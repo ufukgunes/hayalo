@@ -44,9 +44,9 @@ class _MapScreenState extends ConsumerState<MapScreen> {
     final hasLessons = paths.any((p) => p.lessons.isNotEmpty);
 
     return Scaffold(
-      backgroundColor: KalemoColors.sea,
+      backgroundColor: HayaloColors.sea,
       appBar: AppBar(
-        backgroundColor: KalemoColors.sea,
+        backgroundColor: HayaloColors.sea,
         leadingWidth: 72,
         leading: profile == null
             ? null
@@ -147,7 +147,7 @@ class _PathBanner extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 8),
         decoration: BoxDecoration(
-          color: KalemoColors.deepSea,
+          color: HayaloColors.deepSea,
           borderRadius: BorderRadius.circular(24),
         ),
         child: Text(
@@ -172,7 +172,7 @@ class _Bubble extends StatelessWidget {
   Widget build(BuildContext context) => Row(
     mainAxisSize: MainAxisSize.min,
     children: [
-      const KalemoMascot(size: 72),
+      const HayaloMascot(size: 72),
       const SizedBox(width: 12),
       Flexible(
         child: Container(
@@ -221,22 +221,22 @@ class _Island extends StatelessWidget {
       LessonBadge.done => (
         'badge-done',
         Icons.check_rounded,
-        KalemoColors.leaf,
+        HayaloColors.leaf,
       ),
       LessonBadge.retry => (
         'badge-retry',
         Icons.replay_rounded,
-        KalemoColors.deepSea,
+        HayaloColors.deepSea,
       ),
       LessonBadge.inProgress => (
         'badge-in-progress',
         Icons.edit_rounded,
-        KalemoColors.pencil,
+        HayaloColors.pencil,
       ),
       LessonBadge.gift => (
         'badge-gift',
         Icons.card_giftcard_rounded,
-        KalemoColors.eraser,
+        HayaloColors.eraser,
       ),
       LessonBadge.open => (null, null, null),
     };
@@ -260,7 +260,7 @@ class _Island extends StatelessWidget {
                     height: 156,
                     padding: const EdgeInsets.all(14),
                     decoration: const BoxDecoration(
-                      color: KalemoColors.sand,
+                      color: HayaloColors.sand,
                       shape: BoxShape.circle,
                       boxShadow: [
                         BoxShadow(
@@ -282,7 +282,7 @@ class _Island extends StatelessWidget {
                           mirrored: mirrored,
                           color: dim
                               ? const Color(0xFFC4CCD4)
-                              : KalemoColors.ink,
+                              : HayaloColors.ink,
                         ),
                       ),
                     ),
@@ -302,8 +302,8 @@ class _Island extends StatelessWidget {
                   fontSize: 20,
                   fontWeight: FontWeight.w800,
                   color: dim
-                      ? KalemoColors.ink.withValues(alpha: 0.5)
-                      : KalemoColors.ink,
+                      ? HayaloColors.ink.withValues(alpha: 0.5)
+                      : HayaloColors.ink,
                 ),
               ),
             ],

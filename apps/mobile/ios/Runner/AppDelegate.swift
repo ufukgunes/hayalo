@@ -18,9 +18,9 @@ import UIKit
 
     // Keeps the screen on while the child traces (trace mode); see
     // lib/src/data/screen_awake.dart.
-    if let registrar = engineBridge.pluginRegistry.registrar(forPlugin: "KalemoScreen") {
+    if let registrar = engineBridge.pluginRegistry.registrar(forPlugin: "HayaloScreen") {
       let channel = FlutterMethodChannel(
-        name: "kalemo/screen",
+        name: "hayalo/screen",
         binaryMessenger: registrar.messenger()
       )
       channel.setMethodCallHandler { call, result in
@@ -34,9 +34,9 @@ import UIKit
     }
 
     // Writes the shareable clip; see lib/src/data/clip_writer.dart.
-    if let registrar = engineBridge.pluginRegistry.registrar(forPlugin: "KalemoClip") {
+    if let registrar = engineBridge.pluginRegistry.registrar(forPlugin: "HayaloClip") {
       let channel = FlutterMethodChannel(
-        name: "kalemo/clip",
+        name: "hayalo/clip",
         binaryMessenger: registrar.messenger()
       )
       let writer = clipWriter
@@ -56,7 +56,7 @@ final class ClipWriter {
     case cannotWrite(String)
   }
 
-  private let queue = DispatchQueue(label: "com.guneslabs.kalemo.clip")
+  private let queue = DispatchQueue(label: "com.guneslabs.hayalo.clip")
   private var writer: AVAssetWriter?
   private var input: AVAssetWriterInput?
   private var adaptor: AVAssetWriterInputPixelBufferAdaptor?

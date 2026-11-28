@@ -1,7 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kalemo/l10n/app_localizations.dart';
-import 'package:kalemo/src/ui/parent_gate.dart';
+import 'package:hayalo/l10n/app_localizations.dart';
+import 'package:hayalo/src/ui/parent_gate.dart';
 
 void main() {
   test('three-digit numbers in words, Turkish and English', () {

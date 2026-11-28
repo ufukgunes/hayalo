@@ -1,5 +1,5 @@
 name: site_gen
-description: Builds Kalemo's static SEO site from the lessons (SPEC §11).
+description: Builds Hayalo's static SEO site from the lessons (SPEC §11).
 version: 0.1.0
 publish_to: none
 resolution: workspace

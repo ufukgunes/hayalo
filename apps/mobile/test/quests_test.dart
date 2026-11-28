@@ -3,9 +3,9 @@ import 'dart:io';
 import 'package:drift/drift.dart' show Value;
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kalemo/src/data/database.dart';
-import 'package:kalemo/src/state/access.dart';
-import 'package:kalemo/src/state/quests.dart';
+import 'package:hayalo/src/data/database.dart';
+import 'package:hayalo/src/state/access.dart';
+import 'package:hayalo/src/state/quests.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'support.dart';
@@ -218,9 +218,9 @@ void main() {
   });
 
   test('a schema 4 database upgrades and keeps its data', () async {
-    final dir = Directory.systemTemp.createTempSync('kalemo_db_');
+    final dir = Directory.systemTemp.createTempSync('hayalo_db_');
     addTearDown(() => dir.deleteSync(recursive: true));
-    final file = File('${dir.path}/kalemo.sqlite');
+    final file = File('${dir.path}/hayalo.sqlite');
 
     var db = AppDatabase(NativeDatabase(file));
     await db.loadSettings();

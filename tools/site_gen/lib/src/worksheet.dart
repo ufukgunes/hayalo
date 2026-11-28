@@ -36,8 +36,8 @@ Future<Uint8List> worksheetPdf(
   final doc = pw.Document(
     title: copy.howTo(title),
     author: 'Güneş Labs',
-    creator: 'Kalemo',
-    producer: 'Kalemo site_gen',
+    creator: 'Hayalo',
+    producer: 'Hayalo site_gen',
     theme: pw.ThemeData.withFont(base: fonts.regular, bold: fonts.bold),
   );
   final dir = copy.rtl ? pw.TextDirection.rtl : pw.TextDirection.ltr;
@@ -57,7 +57,7 @@ Future<Uint8List> worksheetPdf(
         ),
       ),
       pw.Text(
-        'Kalemo',
+        'Hayalo',
         style: pw.TextStyle(
           fontSize: 14,
           fontWeight: pw.FontWeight.bold,
@@ -70,7 +70,7 @@ Future<Uint8List> worksheetPdf(
   pw.Widget footer() => pw.Padding(
     padding: const pw.EdgeInsets.only(top: 8),
     child: pw.Text(
-      'Kalemo · ${copy.tagline}',
+      'Hayalo · ${copy.tagline}',
       textDirection: dir,
       style: const pw.TextStyle(fontSize: 9, color: PdfColors.grey600),
     ),

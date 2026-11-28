@@ -2,7 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../l10n/app_localizations.dart';
 
-abstract final class KalemoColors {
+abstract final class HayaloColors {
   static const Color pencil = Color(0xFFFFB703);
   static const Color ink = Color(0xFF233142);
   static const Color cream = Color(0xFFFFF8EC);
@@ -13,23 +13,23 @@ abstract final class KalemoColors {
   static const Color eraser = Color(0xFFFF8FA3);
 }
 
-ThemeData kalemoTheme() {
+ThemeData hayaloTheme() {
   final scheme = ColorScheme.fromSeed(
-    seedColor: KalemoColors.pencil,
-    primary: KalemoColors.deepSea,
+    seedColor: HayaloColors.pencil,
+    primary: HayaloColors.deepSea,
     onPrimary: Colors.white,
-    surface: KalemoColors.cream,
+    surface: HayaloColors.cream,
   );
   final textTheme = Typography.blackMountainView.apply(
-    bodyColor: KalemoColors.ink,
-    displayColor: KalemoColors.ink,
+    bodyColor: HayaloColors.ink,
+    displayColor: HayaloColors.ink,
   );
   return ThemeData(
     colorScheme: scheme,
-    scaffoldBackgroundColor: KalemoColors.cream,
+    scaffoldBackgroundColor: HayaloColors.cream,
     appBarTheme: const AppBarThemeData(
-      backgroundColor: KalemoColors.cream,
-      foregroundColor: KalemoColors.ink,
+      backgroundColor: HayaloColors.cream,
+      foregroundColor: HayaloColors.ink,
       elevation: 0,
       scrolledUnderElevation: 0,
       centerTitle: true,

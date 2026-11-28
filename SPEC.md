@@ -1,4 +1,4 @@
-# SPEC — Kalemo: Çocuk Çizim Uygulaması
+# SPEC — Hayalo: Çocuk Çizim Uygulaması
 
 > Bu dosya Claude Code için tek doğruluk kaynağıdır. Repo köküne `SPEC.md` olarak koy.
 > `CLAUDE.md` içine şu satırı ekle: `Her oturumda önce SPEC.md'yi oku. Fazları sırayla uygula.`
@@ -21,7 +21,7 @@
 ## 1. Ürün özeti
 
 - **Ne:** 6–10 yaş çocuklara kâğıt-kalemle adım adım çizim öğreten mobil uygulama (iOS + Android). *(Yaş bandı varsayımdır; değişirse §13'e bak.)*
-- **Ad:** Kalemo (kök: "kalem"). Maskot da Kalemo adında, gülümseyen bir kalem karakteri.
+- **Ad:** Hayalo (kök: "hayal"; Arapçada *khayāl*, Endonezcede *khayalan* da "hayal" demek). Maskot da Hayalo adında, gülümseyen bir kalem karakteri. *(İlk ad Kalemo'ydu; 2026-11-28'de değiştirildi: §13.)*
 - **Konum cümlesi:** "Çiz, canlansın." Çocuk kâğıda çizer, fotoğrafını çeker, çizimi ekranda canlanıp hareket eder.
 - **Ödeme yapan:** Ebeveyn. Uygulama ekransız öğrenmeyi ve görünür gelişimi satar.
 - **Farklılaştırıcılar:** (1) **her** çizimin canlanması — ders dışı ve boyalı çizimler dahil, (2) Benim Dünyam + gölge koleksiyonu (çizdikçe dolan dünya), (3) ebeveyn gelişim paneli ("o zaman / şimdi"), (4) yerel kültür içeriği + çok dil, (5) uygun fiyat. AR iz modu ve solak modu destekleyici özelliklerdir; pazarlamanın merkezi canlanma ve dünyadır.
@@ -210,7 +210,7 @@ Fotoğraflar uygulama belgeler dizininde. Yedekleme: iOS'ta iCloud cihaz yedeği
 | `family_lifetime` | Non-consumable | 79,99 $ |
 
 - Fiyatlar mağaza panelinden yönetilir. TR, BR, IN, ID, EG için elle düşük bölgesel fiyat (kod değişikliği gerekmez).
-- **Deneme:** 7 gün, yalnız yıllıkta (rakiplerin hepsi 7 gün veriyor; deneme uzadıkça dönüşüm artıyor). Süre mağazadan okunmuyor: mağaza panelindeki ayar, ARB `paywallTrial`, `ios/Runner/Kalemo.storekit` (`P1W`) ve `store/` açıklamaları birlikte değişir.
+- **Deneme:** 7 gün, yalnız yıllıkta (rakiplerin hepsi 7 gün veriyor; deneme uzadıkça dönüşüm artıyor). Süre mağazadan okunmuyor: mağaza panelindeki ayar, ARB `paywallTrial`, `ios/Runner/Hayalo.storekit` (`P1W`) ve `store/` açıklamaları birlikte değişir.
 - **Ücretsiz içerik:** her yolun ilk dersi + haftada 1 dönen ücretsiz ders (`weekKey` = ISO hafta).
 - **Hiçbir zaman ücretli olmayanlar:** çizimi canlandırma (ders dışı kendi çizimleri dahil), video paylaşımı, galeri, Benim Dünyam, ebeveyn paneli. Ücretli olan yalnızca derslerin kilidi (`needsPurchase`). Büyüme organik (§11): paylaşılan her video reklamdır, canlanma kilitlenmez.
 - **Fiyat stratejisi:** lansman yukarıdaki fiyatlarla. Fiyatlar rakiplerin çok altında (Simply Draw aile ~144 $/yıl, Sago Mini 59,99 $/yıl); "uygun fiyat" farklılaştırıcı (§1) ama gereğinden ucuz kalınmaz. Lansmandan 6–8 hafta sonra yıllık 49,99 $ denenir (Faz 7): mevcut aboneler eski fiyatta kalır, 4 hafta önce/sonra indirme→ödeme ve deneme→ödeme oranları karşılaştırılır, gelir düşerse geri alınır. Aylık 7,99 $ kalır: yıllık 49,99 $ olsa da 12 ay aylık ödemenin (95,88 $) yaklaşık yarısı, yani yıllık açıkça cazip kalır. Ömür boyu korunur: abonelikten çekinen aileler (özellikle TR) için.
@@ -309,7 +309,7 @@ Faz 2 notları:
 - İlgi alanları sabit üç kart (`sea`, `animals`, `cute`): planlanan yolların kimlikleri. Seçilen yollar haritada üstte gelir; ilk ders seçilen ilk yoldan açılır.
 - "Bitirdim" tebrik + fotoğraf çekme ekranına gider; fotoğraftan sonra canlanma ekranı açılır (Faz 3). "AR modu" butonu Faz 4'te eklenir.
 - Tablolar: §7'den yalnızca bu fazda kullanılanlar (`ChildProfile`, `LessonProgress`, `Artwork`, `AppSettings` + `cameraExplained`). Diğerleri kendi fazlarında, drift migration ile.
-- İçerik `content/` klasöründen Flutter asset paketi (`kalemo_content`) olarak gömülür; kopya yok. Her ders klasörü `content/pubspec.yaml`'a eklenir (test denetler).
+- İçerik `content/` klasöründen Flutter asset paketi (`hayalo_content`) olarak gömülür; kopya yok. Her ders klasörü `content/pubspec.yaml`'a eklenir (test denetler).
 - Avatarlar ve ilgi kartları emoji, maskot kodla çizilmiş yer tutucu (§13).
 - Dil seçimi onboarding'de; sonradan değiştirme Faz 5 ayarlarında.
 
@@ -381,8 +381,8 @@ Faz 6 notları:
 - `store/`: fastlane düzeninde mağaza metinleri (tr/en), uzunluk sınırları içinde. Form cevapları tablosu: Kids yaş bandı önerisi 6–8 (Apple'da 6–10 bandı yok), "Data Not Collected", Families 6–8 + 9–12. `PRIVACY_URL`/`SUPPORT_URL` yer tutucu. Ekran görüntüleri yok: test ekran görüntülerinde emoji kutu çıkıyor, sahne ve maskot çizimleri yer tutucu.
 - Değerlendirme isteği (§11): 3 çizim canlandıktan sonra (çıkartma sayılmaz), canlanma ekranından çıkarken bir kez, kapı arkasında. Önce ebeveyne yönelik bir soru, "Değerlendir" ile mağazanın kendi penceresi (`in_app_review`; yanında `url_launcher` geliyor, ağ paketi yok). İlk dersten sonraki paywall teklifi önceliklidir.
 - Şema 4: `AppSettings.reviewAsked` (migration ve şema 3 dosyasını yükselten test). Emülatörde Faz 5 sürümünün üstüne kuruldu; profil ve yarım ders korundu.
-- Kamera açıklaması artık "Kalemo onları hiçbir yere göndermez" diyor: telefonun kendi yedeği (iCloud/Google, §7) uygulama verisini içerebilir. Gizlilik politikası bunu açıklıyor.
-- Flutter 3.50 Android'de `adb shell am start` ile açılışta "Intent verification failed … IGNORED in release builds" uyarısı çıkar. Bu yalnızca intent ekstralarını etkiler; Kalemo ekstra ve deep link kullanmıyor.
+- Kamera açıklaması artık "Hayalo onları hiçbir yere göndermez" diyor: telefonun kendi yedeği (iCloud/Google, §7) uygulama verisini içerebilir. Gizlilik politikası bunu açıklıyor.
+- Flutter 3.50 Android'de `adb shell am start` ile açılışta "Intent verification failed … IGNORED in release builds" uyarısı çıkar. Bu yalnızca intent ekstralarını etkiler; Hayalo ekstra ve deep link kullanmıyor.
 - Teklif kodu (§8): iOS'ta ayarlarda "Teklif kodu kullan" (StoreKit'in kendi sayfası, `presentCodeRedemptionSheet`); kullanılan kod satın alma akışından gelir. Android'de Play kodları Play Store'da kullanılır, bu yüzden satır orada görünmez. Gerçek mağazada denenmedi.
 - Seslendirme hazırlığı: `dart run packages/lesson_core/tool/narration.dart script` her dil için okunacak metni ve dosya adını yazar (`content/narration/tr.md`, `en.md`; dil başına 124 adım). Kayıtlar `lessons/<yol>/<ders>/audio/<dil>/<adım>.m4a` olarak konup `narration.dart link` çalıştırılınca `lesson.json` ve `content/pubspec.yaml` güncellenir.
 - İkon: `apps/mobile/tool/render_icons.dart` (`flutter test tool/render_icons.dart`) kodla çizilen maskottan yer tutucu ikonları üretir: Android eski ve adaptive ikon, iOS seti (alfa kanalsız), `store/icon_512.png`, `store/icon_1024.png`. Gerçek çizim gelince değiştirilecek.
@@ -421,10 +421,10 @@ Faz 7 notları:
 | Karar | Varsayılan | Değişirse etkisi |
 |---|---|---|
 | Hedef yaş | 6–10 | Ders zorluğu, Kids yaş bandı, UI metin yoğunluğu |
-| Uygulama adı | **Kalemo** (karar verildi). Bundle `com.guneslabs.kalemo`. Mağaza: "Kalemo: Çiz, Canlansın" / "Kalemo: Draw & Bring to Life" | Sadece config + mağaza |
+| Uygulama adı | **Hayalo** (karar verildi 2026-11-28). Bundle `com.guneslabs.hayalo`. Mağaza: "Hayalo: Çiz, Canlansın" / "Hayalo: Draw & Bring to Life". İlk ad Kalemo'ydu; App Store ve Google Play'de aynı adla, aynı alanda bir çocuk boyama uygulaması (Kasım 2026, Türk geliştirici) çıktığı için değiştirildi. Hayalo iki mağazada da boş; `hayalo.app` boş, `hayalo.com` bir kiralama sitesinde. **Açık:** TÜRKPATENT'te "HAYAL"/"HAYALO" (9, 16, 28, 41. sınıflar) kontrolü ve marka başvurusu | Sadece config + mağaza |
 | Yayıncı | Güneş Labs | — |
 | Dersleri kim çizer | Ufuk, studio ile | İllüstratör gelirse SVG import öncelik kazanır |
-| Maskot | Kalemo — gülümseyen kalem karakteri, Faz 2'de placeholder çizim | Ses ve onboarding görselleri |
+| Maskot | Hayalo — gülümseyen kalem karakteri, Faz 2'de placeholder çizim | Ses ve onboarding görselleri |
 | Haftalık zaman | Bilinmiyor | Faz süreleri buna göre esner |
 
 ---

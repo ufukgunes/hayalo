@@ -104,7 +104,7 @@ void main() {
     final io = FakeIo();
     await _pump(tester, c, io);
 
-    expect(find.text('Kalemo Studio · sea.new_01'), findsOneWidget);
+    expect(find.text('Hayalo Studio · sea.new_01'), findsOneWidget);
     expect(
       tester.widget<FilledButton>(find.byKey(const Key('export'))).onPressed,
       isNull,
@@ -279,7 +279,7 @@ void main() {
       ),
     );
     await _pump(tester, c, FakeIo());
-    expect(find.text('Kalemo Studio · sea.fish_01'), findsOneWidget);
+    expect(find.text('Hayalo Studio · sea.fish_01'), findsOneWidget);
     expect(find.text('Ready to export.'), findsOneWidget);
     expect(find.text('STEPS (9)'), findsOneWidget);
     await tester.tap(find.byKey(const Key('step-3')));

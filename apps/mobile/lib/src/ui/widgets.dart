@@ -42,7 +42,7 @@ class AvatarBadge extends StatelessWidget {
         color: color,
         shape: BoxShape.circle,
         border: Border.all(
-          color: selected ? KalemoColors.deepSea : Colors.white,
+          color: selected ? HayaloColors.deepSea : Colors.white,
           width: size * 0.06,
         ),
       ),
@@ -59,7 +59,7 @@ class AvatarBadge extends StatelessWidget {
 class LessonThumbnail extends StatelessWidget {
   const LessonThumbnail({
     required this.geometry,
-    this.color = KalemoColors.ink,
+    this.color = HayaloColors.ink,
     this.mirrored = false,
     super.key,
   });
@@ -83,9 +83,9 @@ class LessonThumbnail extends StatelessWidget {
   );
 }
 
-/// Kalemo, the smiling pencil. Placeholder art (SPEC §13) drawn in code.
-class KalemoMascot extends StatelessWidget {
-  const KalemoMascot({this.size = 140, super.key});
+/// Hayalo, the smiling pencil. Placeholder art (SPEC §13) drawn in code.
+class HayaloMascot extends StatelessWidget {
+  const HayaloMascot({this.size = 140, super.key});
 
   final double size;
 
@@ -97,7 +97,7 @@ class KalemoMascot extends StatelessWidget {
   );
 }
 
-/// Kalemo the pencil, in a box 0.6 times as wide as it is tall.
+/// Hayalo the pencil, in a box 0.6 times as wide as it is tall.
 class MascotPainter extends CustomPainter {
   const MascotPainter();
 
@@ -111,7 +111,7 @@ class MascotPainter extends CustomPainter {
       ..style = PaintingStyle.stroke
       ..strokeCap = StrokeCap.round
       ..strokeWidth = w * 0.045
-      ..color = KalemoColors.ink;
+      ..color = HayaloColors.ink;
 
     // Eraser, metal band, body.
     final eraser = RRect.fromRectAndCorners(
@@ -119,13 +119,13 @@ class MascotPainter extends CustomPainter {
       topLeft: Radius.circular(w * 0.25),
       topRight: Radius.circular(w * 0.25),
     );
-    canvas.drawRRect(eraser, fill..color = KalemoColors.eraser);
+    canvas.drawRRect(eraser, fill..color = HayaloColors.eraser);
     canvas.drawRect(
       Rect.fromLTWH(w * 0.1, h * 0.13, w * 0.8, h * 0.06),
       fill..color = const Color(0xFFB8C4CE),
     );
     final body = Rect.fromLTWH(w * 0.1, h * 0.19, w * 0.8, h * 0.53);
-    canvas.drawRect(body, fill..color = KalemoColors.pencil);
+    canvas.drawRect(body, fill..color = HayaloColors.pencil);
 
     // Wooden cone and graphite tip.
     final cone = Path()
@@ -139,14 +139,14 @@ class MascotPainter extends CustomPainter {
       ..lineTo(w * 0.62, h * 0.915)
       ..lineTo(w * 0.5, h)
       ..close();
-    canvas.drawPath(tip, fill..color = KalemoColors.ink);
+    canvas.drawPath(tip, fill..color = HayaloColors.ink);
 
     // Face.
     final eyeY = h * 0.38;
     canvas.drawCircle(
       Offset(w * 0.34, eyeY),
       w * 0.07,
-      fill..color = KalemoColors.ink,
+      fill..color = HayaloColors.ink,
     );
     canvas.drawCircle(Offset(w * 0.66, eyeY), w * 0.07, fill);
     canvas.drawArc(
@@ -163,7 +163,7 @@ class MascotPainter extends CustomPainter {
     canvas.drawCircle(
       Offset(w * 0.22, h * 0.48),
       w * 0.06,
-      fill..color = KalemoColors.eraser.withValues(alpha: 0.7),
+      fill..color = HayaloColors.eraser.withValues(alpha: 0.7),
     );
     canvas.drawCircle(Offset(w * 0.78, h * 0.48), w * 0.06, fill);
   }

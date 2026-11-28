@@ -1,4 +1,4 @@
-/// Flutter rendering for Kalemo lessons (stroke playback; mesh deform later).
+/// Flutter rendering for Hayalo lessons (stroke playback; mesh deform later).
 library;
 
 export 'lesson_core.dart';

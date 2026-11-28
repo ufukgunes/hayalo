@@ -5,10 +5,10 @@ import 'package:drift/native.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kalemo/src/data/content_catalog.dart';
-import 'package:kalemo/src/data/database.dart';
-import 'package:kalemo/src/data/photo_store.dart';
-import 'package:kalemo/src/state/app_state.dart';
+import 'package:hayalo/src/data/content_catalog.dart';
+import 'package:hayalo/src/data/database.dart';
+import 'package:hayalo/src/data/photo_store.dart';
+import 'package:hayalo/src/state/app_state.dart';
 
 import 'support.dart';
 
@@ -33,7 +33,7 @@ Future<ProviderContainer> container(
 void main() {
   late Directory tmp;
 
-  setUp(() => tmp = Directory.systemTemp.createTempSync('kalemo_state_'));
+  setUp(() => tmp = Directory.systemTemp.createTempSync('hayalo_state_'));
   tearDown(() => tmp.deleteSync(recursive: true));
 
   test('lesson statuses follow the path order', () {
@@ -63,7 +63,7 @@ void main() {
   });
 
   test('everything survives a restart (database on disk)', () async {
-    final file = File('${tmp.path}/kalemo.sqlite');
+    final file = File('${tmp.path}/hayalo.sqlite');
     var now = DateTime(2026, 11, 26, 10);
 
     var db = AppDatabase(NativeDatabase(file));

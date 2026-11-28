@@ -88,7 +88,7 @@ class DeviceArtBookMaker implements ArtBookMaker {
     );
     final dir = Directory(p.join((await _directory()).path, 'books'))
       ..createSync(recursive: true);
-    final file = File(p.join(dir.path, 'kalemo-art-book.pdf'))
+    final file = File(p.join(dir.path, 'hayalo-art-book.pdf'))
       ..writeAsBytesSync(bytes, flush: true);
     return ClipFile(file.path, 'application/pdf');
   }
@@ -129,7 +129,7 @@ Future<Uint8List> downscalePng(Uint8List encoded, int side) async {
   return data!.buffer.asUint8List();
 }
 
-/// Kalemo the pencil as a PNG, for the cover.
+/// Hayalo the pencil as a PNG, for the cover.
 Future<Uint8List> mascotPng() async {
   const size = ui.Size(180, 300);
   final recorder = ui.PictureRecorder();
@@ -155,8 +155,8 @@ Future<Uint8List> artBookPdf(
 }) async {
   final doc = pw.Document(
     title: '${text.title} ${text.subtitle}',
-    creator: 'Kalemo',
-    producer: 'Kalemo',
+    creator: 'Hayalo',
+    producer: 'Hayalo',
     theme: pw.ThemeData.withFont(
       base: pw.Font.ttf(regular),
       bold: pw.Font.ttf(bold),
@@ -198,7 +198,7 @@ Future<Uint8List> artBookPdf(
         ),
         pw.Spacer(),
         pw.Text(
-          'Kalemo · ${text.tagline}',
+          'Hayalo · ${text.tagline}',
           textAlign: pw.TextAlign.center,
           style: const pw.TextStyle(fontSize: 11, color: PdfColors.grey600),
         ),

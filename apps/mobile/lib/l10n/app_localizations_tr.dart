@@ -9,7 +9,7 @@ class AppLocalizationsTr extends AppLocalizations {
   AppLocalizationsTr([String locale = 'tr']) : super(locale);
 
   @override
-  String get appTitle => 'Kalemo';
+  String get appTitle => 'Hayalo';
 
   @override
   String get next => 'İleri';
@@ -37,7 +37,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get onboardingPaperBody =>
-      'Kalemo gerçek kâğıt ve kalemle kullanılır. Çocuğunuz her adımı ekranda izler ve kâğıda çizer.';
+      'Hayalo gerçek kâğıt ve kalemle kullanılır. Çocuğunuz her adımı ekranda izler ve kâğıda çizer.';
 
   @override
   String get onboardingProfileTitle => 'Kim çizecek?';
@@ -195,7 +195,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get cameraExplainBody =>
-      'Kalemo kamerayı yalnızca çocuğunuzun çizimlerinin fotoğrafını çekmek için kullanır. Fotoğraflar bu cihazda kalır; Kalemo onları hiçbir yere göndermez.';
+      'Hayalo kamerayı yalnızca çocuğunuzun çizimlerinin fotoğrafını çekmek için kullanır. Fotoğraflar bu cihazda kalır; Hayalo onları hiçbir yere göndermez.';
 
   @override
   String get cameraExplainContinue => 'Devam';
@@ -365,10 +365,10 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get settingsPrivacyBody =>
-      'Kalemo hiçbir veri toplamaz. Hesap, analiz ve reklam yoktur. Çizimler bu cihazda kalır; yalnızca bir ebeveyn telefonun paylaşım menüsüyle paylaşırsa cihazdan çıkar. Tek ağ trafiği App Store veya Google Play üzerinden yapılan satın almalardır.';
+      'Hayalo hiçbir veri toplamaz. Hesap, analiz ve reklam yoktur. Çizimler bu cihazda kalır; yalnızca bir ebeveyn telefonun paylaşım menüsüyle paylaşırsa cihazdan çıkar. Tek ağ trafiği App Store veya Google Play üzerinden yapılan satın almalardır.';
 
   @override
-  String get paywallTitle => 'Kalemo\'nun tamamı ailenize';
+  String get paywallTitle => 'Hayalo\'nun tamamı ailenize';
 
   @override
   String get paywallFirstTitle => 'Çocuğunuz ilk çizimini bitirdi!';
@@ -434,11 +434,11 @@ class AppLocalizationsTr extends AppLocalizations {
   String get gateTensJoin => ' ';
 
   @override
-  String get reviewTitle => 'Kalemo\'yu beğendiniz mi?';
+  String get reviewTitle => 'Hayalo\'yu beğendiniz mi?';
 
   @override
   String get reviewBody =>
-      'Çocuğunuz üç çizimini canlandırdı. Kısa bir değerlendirme, başka ailelerin Kalemo\'yu bulmasına yardım eder.';
+      'Çocuğunuz üç çizimini canlandırdı. Kısa bir değerlendirme, başka ailelerin Hayalo\'yu bulmasına yardım eder.';
 
   @override
   String get reviewYes => 'Değerlendir';
@@ -456,7 +456,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get clipTagline => 'Çiz, canlansın.';
 
   @override
-  String get shareText => 'Kâğıda çizildi, Kalemo ile canlandı.';
+  String get shareText => 'Kâğıda çizildi, Hayalo ile canlandı.';
 
   @override
   String get clipFailed => 'Video hazırlanamadı.';
@@ -617,5 +617,5 @@ class AppLocalizationsTr extends AppLocalizations {
   String get artBookFailed => 'Kitap hazırlanamadı.';
 
   @override
-  String get artBookShareText => 'Kalemo ile çizilmiş bir yıl.';
+  String get artBookShareText => 'Hayalo ile çizilmiş bir yıl.';
 }

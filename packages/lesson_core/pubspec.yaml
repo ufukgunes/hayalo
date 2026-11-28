@@ -1,5 +1,5 @@
 name: lesson_core
-description: Shared Kalemo lesson models, JSON validation and stroke rendering.
+description: Shared Hayalo lesson models, JSON validation and stroke rendering.
 version: 0.1.0
 publish_to: none
 resolution: workspace

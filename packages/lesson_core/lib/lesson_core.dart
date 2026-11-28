@@ -1,4 +1,4 @@
-/// Kalemo lesson models and JSON validation.
+/// Hayalo lesson models and JSON validation.
 ///
 /// Pure Dart: must not import Flutter, so CLI tools (site_gen) can use it.
 /// Rendering lives in `lesson_render.dart`.

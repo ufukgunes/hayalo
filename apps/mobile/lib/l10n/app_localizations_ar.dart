@@ -9,7 +9,7 @@ class AppLocalizationsAr extends AppLocalizations {
   AppLocalizationsAr([String locale = 'ar']) : super(locale);
 
   @override
-  String get appTitle => 'Kalemo';
+  String get appTitle => 'Hayalo';
 
   @override
   String get next => 'التالي';
@@ -37,7 +37,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get onboardingPaperBody =>
-      'يُستخدم Kalemo مع ورق حقيقي وقلم رصاص حقيقي. يشاهد طفلك كل خطوة على الشاشة ثم يرسمها على الورق.';
+      'يُستخدم Hayalo مع ورق حقيقي وقلم رصاص حقيقي. يشاهد طفلك كل خطوة على الشاشة ثم يرسمها على الورق.';
 
   @override
   String get onboardingProfileTitle => 'من سيرسم؟';
@@ -194,7 +194,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get cameraExplainBody =>
-      'يستخدم Kalemo الكاميرا فقط لتصوير رسوم طفلك. تبقى الصور على هذا الجهاز، ولا يرسلها Kalemo إلى أي مكان أبدًا.';
+      'يستخدم Hayalo الكاميرا فقط لتصوير رسوم طفلك. تبقى الصور على هذا الجهاز، ولا يرسلها Hayalo إلى أي مكان أبدًا.';
 
   @override
   String get cameraExplainContinue => 'متابعة';
@@ -363,10 +363,10 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get settingsPrivacyBody =>
-      'لا يجمع Kalemo أي بيانات. لا حسابات ولا تحليلات ولا إعلانات. تبقى الرسوم على هذا الجهاز، ولا تخرج منه إلا إذا شاركها أحد الوالدين من قائمة المشاركة في الهاتف. حركة الشبكة الوحيدة هي عمليات الشراء عبر App Store أو Google Play.';
+      'لا يجمع Hayalo أي بيانات. لا حسابات ولا تحليلات ولا إعلانات. تبقى الرسوم على هذا الجهاز، ولا تخرج منه إلا إذا شاركها أحد الوالدين من قائمة المشاركة في الهاتف. حركة الشبكة الوحيدة هي عمليات الشراء عبر App Store أو Google Play.';
 
   @override
-  String get paywallTitle => 'كل Kalemo لعائلتك';
+  String get paywallTitle => 'كل Hayalo لعائلتك';
 
   @override
   String get paywallFirstTitle => 'أنهى طفلك رسمته الأولى!';
@@ -428,14 +428,14 @@ class AppLocalizationsAr extends AppLocalizations {
   String get gateTensJoin => '';
 
   @override
-  String get reviewTitle => 'هل يعجبك Kalemo؟';
+  String get reviewTitle => 'هل يعجبك Hayalo؟';
 
   @override
   String get reviewBody =>
-      'أعاد طفلك الحياة إلى ثلاث رسوم. تقييم قصير يساعد عائلات أخرى على اكتشاف Kalemo.';
+      'أعاد طفلك الحياة إلى ثلاث رسوم. تقييم قصير يساعد عائلات أخرى على اكتشاف Hayalo.';
 
   @override
-  String get reviewYes => 'قيّم Kalemo';
+  String get reviewYes => 'قيّم Hayalo';
 
   @override
   String get reviewLater => 'ليس الآن';
@@ -450,7 +450,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get clipTagline => 'ارسمها وشاهدها تتحرك.';
 
   @override
-  String get shareText => 'رُسمت على الورق، ودبّت فيها الحياة مع Kalemo.';
+  String get shareText => 'رُسمت على الورق، ودبّت فيها الحياة مع Hayalo.';
 
   @override
   String get clipFailed => 'تعذّر إعداد الفيديو.';
@@ -616,5 +616,5 @@ class AppLocalizationsAr extends AppLocalizations {
   String get artBookFailed => 'تعذّر إعداد الكتاب.';
 
   @override
-  String get artBookShareText => 'سنة من الرسوم مع Kalemo.';
+  String get artBookShareText => 'سنة من الرسوم مع Hayalo.';
 }

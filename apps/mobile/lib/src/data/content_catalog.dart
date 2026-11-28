@@ -2,7 +2,7 @@ import 'package:flutter/services.dart';
 import 'package:lesson_core/lesson_render.dart';
 
 /// Asset key prefix of the bundled `content/` package.
-const String kContentRoot = 'packages/kalemo_content/';
+const String kContentRoot = 'packages/hayalo_content/';
 
 /// SPEC §5 step 10: any drawing comes alive, with or without a lesson.
 const AnimSpec kFreeDrawingAnim = AnimSpec(
