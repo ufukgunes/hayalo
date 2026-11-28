@@ -1,0 +1,380 @@
+{
+  "schema": 1,
+  "id": "cute.house_01",
+  "path": "cute",
+  "order": 6,
+  "difficulty": 2,
+  "ageMin": 5,
+  "free": false,
+  "title": {
+    "tr": "Ev",
+    "en": "House"
+  },
+  "skills": [
+    "square",
+    "triangle",
+    "line"
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "instruction": {
+        "tr": "Kâğıdın ortasına hafifçe yatay bir çizgi çiz.",
+        "en": "Lightly draw a line across the middle of the paper."
+      },
+      "strokes": [
+        {
+          "points": [
+            [250, 475],
+            [750, 475]
+          ],
+          "width": 4,
+          "tool": "pencil",
+          "kind": "guide"
+        }
+      ],
+      "durationMs": 2000
+    },
+    {
+      "id": "s2",
+      "instruction": {
+        "tr": "Çizginin altına büyük bir kare çiz: evin duvarları.",
+        "en": "Draw a big square under the line: the walls."
+      },
+      "strokes": [
+        {
+          "points": [
+            [322, 475],
+            [322, 800],
+            [678, 800],
+            [678, 475]
+          ],
+          "width": 8,
+          "tool": "pencil"
+        }
+      ],
+      "durationMs": 3113
+    },
+    {
+      "id": "s3",
+      "instruction": {
+        "tr": "Duvarların üstüne üçgen bir çatı çiz.",
+        "en": "Draw a triangle roof on top of the walls."
+      },
+      "strokes": [
+        {
+          "points": [
+            [280, 480],
+            [500, 250],
+            [720, 480],
+            [280, 480]
+          ],
+          "width": 8,
+          "tool": "pencil"
+        }
+      ],
+      "durationMs": 3268
+    },
+    {
+      "id": "s4",
+      "instruction": {
+        "tr": "Ortaya, tepesi yuvarlak bir kapı ve kapı kolu çiz.",
+        "en": "Draw a door with a round top in the middle, and a handle."
+      },
+      "strokes": [
+        {
+          "points": [
+            [450, 800],
+            [449, 781],
+            [448, 754],
+            [446, 723],
+            [447, 694],
+            [450, 672],
+            [457, 657],
+            [466, 645],
+            [478, 637],
+            [489, 632],
+            [500, 630],
+            [511, 632],
+            [522, 637],
+            [534, 645],
+            [543, 657],
+            [550, 672],
+            [553, 694],
+            [554, 723],
+            [552, 754],
+            [551, 781],
+            [550, 800]
+          ],
+          "width": 8,
+          "tool": "pencil"
+        },
+        {
+          "points": [
+            [523, 730],
+            [523, 728],
+            [524, 727],
+            [524, 726],
+            [525, 724],
+            [526, 723],
+            [528, 722],
+            [529, 722],
+            [530, 721],
+            [532, 721],
+            [534, 721],
+            [535, 722],
+            [537, 722],
+            [538, 723],
+            [539, 724],
+            [540, 726],
+            [540, 727],
+            [541, 728],
+            [541, 730],
+            [541, 732],
+            [540, 733],
+            [540, 735],
+            [539, 736],
+            [538, 737],
+            [537, 738],
+            [535, 738],
+            [534, 739],
+            [532, 739],
+            [530, 739],
+            [529, 738],
+            [528, 738],
+            [526, 737],
+            [525, 736],
+            [524, 735],
+            [524, 733],
+            [523, 732],
+            [523, 730]
+          ],
+          "width": 6,
+          "tool": "pencil"
+        }
+      ],
+      "durationMs": 1900
+    },
+    {
+      "id": "s5",
+      "instruction": {
+        "tr": "İki yana birer kare pencere çiz.",
+        "en": "Draw a square window on each side."
+      },
+      "strokes": [
+        {
+          "points": [
+            [358, 540],
+            [428, 540],
+            [428, 610],
+            [358, 610],
+            [358, 540]
+          ],
+          "width": 8,
+          "tool": "pencil"
+        },
+        {
+          "points": [
+            [572, 540],
+            [642, 540],
+            [642, 610],
+            [572, 610],
+            [572, 540]
+          ],
+          "width": 8,
+          "tool": "pencil"
+        }
+      ],
+      "durationMs": 2132
+    },
+    {
+      "id": "s6",
+      "instruction": {
+        "tr": "Pencerelerin ortasına artı şeklinde çizgiler çiz.",
+        "en": "Draw a plus sign in the middle of each window."
+      },
+      "strokes": [
+        {
+          "points": [
+            [393, 540],
+            [393, 610]
+          ],
+          "width": 6,
+          "tool": "pencil"
+        },
+        {
+          "points": [
+            [358, 575],
+            [428, 575]
+          ],
+          "width": 6,
+          "tool": "pencil"
+        },
+        {
+          "points": [
+            [607, 540],
+            [607, 610]
+          ],
+          "width": 6,
+          "tool": "pencil"
+        },
+        {
+          "points": [
+            [572, 575],
+            [642, 575]
+          ],
+          "width": 6,
+          "tool": "pencil"
+        }
+      ],
+      "durationMs": 1516
+    },
+    {
+      "id": "s7",
+      "instruction": {
+        "tr": "Çatının sağına bir baca çiz.",
+        "en": "Draw a chimney on the right side of the roof."
+      },
+      "strokes": [
+        {
+          "points": [
+            [600, 355],
+            [600, 282],
+            [650, 282],
+            [650, 407]
+          ],
+          "width": 8,
+          "tool": "pencil"
+        }
+      ],
+      "durationMs": 1446
+    },
+    {
+      "id": "s8",
+      "mode": "eraseGuides",
+      "instruction": {
+        "tr": "Yardımcı çizgiyi silgiyle hafifçe sil.",
+        "en": "Gently erase the helper line."
+      },
+      "strokes": [],
+      "durationMs": 1500
+    },
+    {
+      "id": "s9",
+      "mode": "freeform",
+      "instruction": {
+        "tr": "Şimdi sıra sende! Evinin önüne çiçekler ya da bir yol çiz.",
+        "en": "Your turn! Draw flowers or a path in front of your house."
+      },
+      "strokes": [],
+      "durationMs": 3000
+    }
+  ],
+  "template": {
+    "silhouette": [
+      [
+        [614, 282],
+        [634, 282],
+        [646, 294],
+        [650, 306],
+        [650, 430],
+        [638, 454],
+        [610, 470],
+        [578, 474],
+        [574, 478],
+        [542, 478],
+        [538, 482],
+        [330, 482],
+        [326, 486],
+        [326, 554],
+        [330, 558],
+        [354, 558],
+        [358, 554],
+        [358, 538],
+        [394, 538],
+        [418, 550],
+        [430, 566],
+        [426, 598],
+        [410, 610],
+        [374, 610],
+        [366, 602],
+        [342, 602],
+        [338, 606],
+        [338, 634],
+        [354, 686],
+        [370, 722],
+        [398, 758],
+        [414, 770],
+        [442, 770],
+        [446, 766],
+        [446, 678],
+        [450, 666],
+        [470, 638],
+        [486, 630],
+        [514, 630],
+        [542, 650],
+        [554, 678],
+        [554, 782],
+        [558, 786],
+        [582, 786],
+        [622, 766],
+        [646, 742],
+        [658, 726],
+        [662, 706],
+        [670, 694],
+        [674, 642],
+        [678, 638],
+        [678, 474],
+        [678, 674],
+        [658, 734],
+        [630, 766],
+        [606, 782],
+        [562, 794],
+        [550, 802],
+        [490, 802],
+        [486, 798],
+        [454, 798],
+        [450, 802],
+        [442, 790],
+        [398, 766],
+        [362, 718],
+        [358, 698],
+        [338, 654],
+        [334, 614],
+        [326, 590],
+        [322, 486],
+        [318, 482],
+        [278, 482],
+        [278, 478],
+        [370, 394],
+        [414, 362],
+        [470, 334],
+        [506, 330],
+        [510, 326],
+        [538, 326],
+        [562, 334],
+        [594, 334],
+        [610, 286]
+      ],
+      [
+        [570, 538],
+        [606, 538],
+        [626, 546],
+        [642, 562],
+        [642, 594],
+        [626, 610],
+        [590, 610],
+        [582, 606],
+        [570, 586],
+        [570, 542]
+      ]
+    ],
+    "bbox": [
+      276,
+      246,
+      724,
+      804
+    ]
+  },
+  "animation": "anim.json"
+}

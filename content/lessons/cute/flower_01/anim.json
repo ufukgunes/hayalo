@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "preset": "wiggle",
+  "regions": [
+    {
+      "id": "flower",
+      "polygon": [
+        [300, 120],
+        [700, 120],
+        [700, 455],
+        [300, 455]
+      ],
+      "motion": "swing",
+      "pivot": [500, 640]
+    }
+  ],
+  "params": {
+    "amplitude": 0.08,
+    "speed": 1.0
+  },
+  "scene": "room"
+}

@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "preset": "walk",
+  "regions": [
+    {
+      "id": "tail",
+      "polygon": [
+        [700, 440],
+        [890, 440],
+        [890, 700],
+        [700, 700]
+      ],
+      "motion": "swing",
+      "pivot": [712, 640]
+    }
+  ],
+  "params": {
+    "amplitude": 0.08,
+    "speed": 1.0
+  },
+  "scene": "forest"
+}

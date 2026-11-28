@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "preset": "swim",
+  "regions": [],
+  "params": {
+    "amplitude": 0.05,
+    "speed": 1.0
+  },
+  "scene": "forest"
+}

@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "preset": "walk",
+  "regions": [
+    {
+      "id": "legs_left",
+      "polygon": [
+        [370, 642],
+        [490, 642],
+        [490, 830],
+        [370, 830]
+      ],
+      "motion": "swing",
+      "pivot": [435, 650]
+    },
+    {
+      "id": "legs_right",
+      "polygon": [
+        [510, 642],
+        [630, 642],
+        [630, 830],
+        [510, 830]
+      ],
+      "motion": "swing",
+      "pivot": [565, 650]
+    },
+    {
+      "id": "arm_left",
+      "polygon": [
+        [250, 400],
+        [358, 400],
+        [358, 670],
+        [250, 670]
+      ],
+      "motion": "swing",
+      "pivot": [340, 420]
+    },
+    {
+      "id": "arm_right",
+      "polygon": [
+        [642, 400],
+        [750, 400],
+        [750, 670],
+        [642, 670]
+      ],
+      "motion": "swing",
+      "pivot": [660, 420]
+    }
+  ],
+  "params": {
+    "amplitude": 0.08,
+    "speed": 1.0
+  },
+  "scene": "room"
+}

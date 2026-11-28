@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "preset": "wiggle",
+  "regions": [
+    {
+      "id": "tail",
+      "polygon": [
+        [630, 540],
+        [820, 540],
+        [820, 790],
+        [630, 790]
+      ],
+      "motion": "swing",
+      "pivot": [640, 730]
+    }
+  ],
+  "params": {
+    "amplitude": 0.08,
+    "speed": 1.0
+  },
+  "scene": "forest"
+}

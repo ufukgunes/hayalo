@@ -26,6 +26,58 @@
         "sea.ray_01",
         "sea.shark_01"
       ]
+    },
+    {
+      "id": "animals",
+      "order": 2,
+      "title": {
+        "tr": "Hayvanlar",
+        "en": "Animals"
+      },
+      "scene": "forest",
+      "lessons": [
+        "animals.cat_01",
+        "animals.caterpillar_01",
+        "animals.snail_01",
+        "animals.ladybug_01",
+        "animals.butterfly_01",
+        "animals.rabbit_01",
+        "animals.frog_01",
+        "animals.mouse_01",
+        "animals.owl_01",
+        "animals.bird_01",
+        "animals.bear_01",
+        "animals.fox_01",
+        "animals.dog_01",
+        "animals.elephant_01",
+        "animals.giraffe_01"
+      ]
+    },
+    {
+      "id": "cute",
+      "order": 3,
+      "title": {
+        "tr": "Sevimli Nesneler",
+        "en": "Cute Things"
+      },
+      "scene": "room",
+      "lessons": [
+        "cute.apple_01",
+        "cute.balloon_01",
+        "cute.sun_01",
+        "cute.icecream_01",
+        "cute.cupcake_01",
+        "cute.house_01",
+        "cute.flower_01",
+        "cute.mushroom_01",
+        "cute.rainbow_01",
+        "cute.rocket_01",
+        "cute.car_01",
+        "cute.teapot_01",
+        "cute.robot_01",
+        "cute.teddy_01",
+        "cute.train_01"
+      ]
     }
   ]
 }

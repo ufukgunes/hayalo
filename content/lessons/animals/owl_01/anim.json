@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "preset": "fly",
+  "regions": [
+    {
+      "id": "wing_left",
+      "polygon": [
+        [230, 450],
+        [318, 450],
+        [318, 720],
+        [230, 720]
+      ],
+      "motion": "flap",
+      "pivot": [316, 470]
+    },
+    {
+      "id": "wing_right",
+      "polygon": [
+        [682, 450],
+        [770, 450],
+        [770, 720],
+        [682, 720]
+      ],
+      "motion": "flap",
+      "pivot": [684, 470]
+    }
+  ],
+  "params": {
+    "amplitude": 0.08,
+    "speed": 1.0
+  },
+  "scene": "forest"
+}

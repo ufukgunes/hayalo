@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "preset": "walk",
+  "regions": [
+    {
+      "id": "legs_front",
+      "polygon": [
+        [555, 630],
+        [725, 630],
+        [725, 790],
+        [555, 790]
+      ],
+      "motion": "swing",
+      "pivot": [640, 650]
+    },
+    {
+      "id": "legs_back",
+      "polygon": [
+        [275, 615],
+        [445, 615],
+        [445, 790],
+        [275, 790]
+      ],
+      "motion": "swing",
+      "pivot": [360, 640]
+    }
+  ],
+  "params": {
+    "amplitude": 0.08,
+    "speed": 1.0
+  },
+  "scene": "forest"
+}

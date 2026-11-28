@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "preset": "walk",
+  "regions": [
+    {
+      "id": "legs_front",
+      "polygon": [
+        [530, 620],
+        [670, 620],
+        [670, 795],
+        [530, 795]
+      ],
+      "motion": "swing",
+      "pivot": [598, 640]
+    },
+    {
+      "id": "legs_back",
+      "polygon": [
+        [300, 620],
+        [440, 620],
+        [440, 795],
+        [300, 795]
+      ],
+      "motion": "swing",
+      "pivot": [366, 640]
+    },
+    {
+      "id": "tail",
+      "polygon": [
+        [170, 320],
+        [300, 320],
+        [300, 525],
+        [170, 525]
+      ],
+      "motion": "flap",
+      "pivot": [286, 505]
+    }
+  ],
+  "params": {
+    "amplitude": 0.08,
+    "speed": 1.0
+  },
+  "scene": "forest"
+}

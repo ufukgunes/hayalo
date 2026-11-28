@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "preset": "wiggle",
+  "regions": [],
+  "params": {
+    "amplitude": 0.08,
+    "speed": 1.0
+  },
+  "scene": "sky"
+}

@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "preset": "wiggle",
+  "regions": [
+    {
+      "id": "arm_right",
+      "polygon": [
+        [612, 470],
+        [740, 470],
+        [740, 680],
+        [612, 680]
+      ],
+      "motion": "swing",
+      "pivot": [628, 525]
+    }
+  ],
+  "params": {
+    "amplitude": 0.08,
+    "speed": 1.0
+  },
+  "scene": "room"
+}

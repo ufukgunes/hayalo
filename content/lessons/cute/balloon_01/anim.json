@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "preset": "wiggle",
+  "regions": [
+    {
+      "id": "string",
+      "polygon": [
+        [430, 640],
+        [570, 640],
+        [570, 850],
+        [430, 850]
+      ],
+      "motion": "swing",
+      "pivot": [500, 640]
+    }
+  ],
+  "params": {
+    "amplitude": 0.08,
+    "speed": 1.0
+  },
+  "scene": "sky"
+}
