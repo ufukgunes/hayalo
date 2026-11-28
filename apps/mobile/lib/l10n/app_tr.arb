@@ -174,5 +174,14 @@
   "badgeWorld10": "Dünya kurucu",
   "badgeWorld10How": "Dünyanda on çizim yaşıyor.",
   "badgePath": "{path} ustası",
-  "badgePathHow": "{path} yolunun bütün derslerini bitirdin."
+  "badgePathHow": "{path} yolunun bütün derslerini bitirdin.",
+  "artBookButton": "{year} sanat kitabı (PDF)",
+  "artBookHint": "Yılın bütün çizimleri, yazdırılıp saklanacak bir kitapta.",
+  "artBookYear": "{year} çizimleri",
+  "artBookOwn": "Kendi çizimim",
+  "artBookSummary": "{count, plural, =1{1 çizim} other{{count} çizim}}",
+  "artBookClosing": "Çizmeye devam!",
+  "artBookMaking": "Kitap hazırlanıyor…",
+  "artBookFailed": "Kitap hazırlanamadı.",
+  "artBookShareText": "Kalemo ile çizilmiş bir yıl."
 }

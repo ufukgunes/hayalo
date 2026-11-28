@@ -269,5 +269,35 @@
         "type": "String"
       }
     }
-  }
+  },
+  "artBookButton": "{year} art book (PDF)",
+  "@artBookButton": {
+    "placeholders": {
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "artBookHint": "Every drawing of the year in a book to print and keep.",
+  "artBookYear": "Drawings of {year}",
+  "@artBookYear": {
+    "placeholders": {
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "artBookOwn": "My own drawing",
+  "artBookSummary": "{count, plural, =1{1 drawing} other{{count} drawings}}",
+  "@artBookSummary": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "artBookClosing": "Keep on drawing!",
+  "artBookMaking": "Making the book…",
+  "artBookFailed": "The book could not be made.",
+  "artBookShareText": "A year of drawings, made with Kalemo."
 }

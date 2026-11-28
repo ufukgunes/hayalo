@@ -15,6 +15,7 @@ import 'package:kalemo/src/data/content_catalog.dart';
 import 'package:kalemo/src/data/database.dart';
 import 'package:kalemo/src/data/purchases.dart';
 import 'package:kalemo/src/state/app_state.dart';
+import 'package:kalemo/src/ui/art_book.dart';
 import 'package:kalemo/src/ui/clip_maker.dart';
 import 'package:kalemo/src/ui/parent_gate.dart';
 import 'package:lesson_core/lesson_render.dart';
@@ -182,6 +183,17 @@ class FakeClipMaker implements ClipMaker {
   }
 }
 
+/// Makes no PDF: remembers the book it was asked for.
+class FakeArtBookMaker implements ArtBookMaker {
+  final List<(List<ArtBookPage>, ArtBookText)> made = [];
+
+  @override
+  Future<ClipFile?> make(List<ArtBookPage> pages, ArtBookText text) async {
+    made.add((pages, text));
+    return const ClipFile('books/kalemo-art-book.pdf', 'application/pdf');
+  }
+}
+
 class TestApp {
   TestApp(this.database, this.photoRoot, this.content);
 
@@ -196,6 +208,7 @@ class TestApp {
   int reviews = 0;
 
   final FakeClipMaker clips = FakeClipMaker();
+  final FakeArtBookMaker books = FakeArtBookMaker();
 
   /// What reached the system share sheet: the file and its text.
   final List<(ClipFile, String)> shared = [];
@@ -233,6 +246,7 @@ class TestApp {
           purchases: store,
           requestReview: () async => reviews++,
           clipMaker: clips,
+          artBookMaker: books,
           shareFile: (file, {required text, origin}) async =>
               shared.add((file, text)),
           capture: (_) async {

@@ -1147,6 +1147,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You finished every {path} lesson.'**
   String badgePathHow(String path);
+
+  /// No description provided for @artBookButton.
+  ///
+  /// In en, this message translates to:
+  /// **'{year} art book (PDF)'**
+  String artBookButton(String year);
+
+  /// No description provided for @artBookHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Every drawing of the year in a book to print and keep.'**
+  String get artBookHint;
+
+  /// No description provided for @artBookYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Drawings of {year}'**
+  String artBookYear(String year);
+
+  /// No description provided for @artBookOwn.
+  ///
+  /// In en, this message translates to:
+  /// **'My own drawing'**
+  String get artBookOwn;
+
+  /// No description provided for @artBookSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 drawing} other{{count} drawings}}'**
+  String artBookSummary(int count);
+
+  /// No description provided for @artBookClosing.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep on drawing!'**
+  String get artBookClosing;
+
+  /// No description provided for @artBookMaking.
+  ///
+  /// In en, this message translates to:
+  /// **'Making the book…'**
+  String get artBookMaking;
+
+  /// No description provided for @artBookFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The book could not be made.'**
+  String get artBookFailed;
+
+  /// No description provided for @artBookShareText.
+  ///
+  /// In en, this message translates to:
+  /// **'A year of drawings, made with Kalemo.'**
+  String get artBookShareText;
 }
 
 class _AppLocalizationsDelegate

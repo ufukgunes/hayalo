@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -6,9 +7,12 @@ import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../l10n/app_localizations.dart';
+import '../data/clip_writer.dart';
 import '../data/database.dart';
+import '../data/share.dart';
 import '../state/access.dart';
 import '../state/app_state.dart';
+import 'art_book.dart';
 import 'theme.dart';
 import 'widgets.dart';
 
@@ -78,6 +82,71 @@ class ParentScreen extends ConsumerStatefulWidget {
 
 class _ParentScreenState extends ConsumerState<ParentScreen> {
   int? _profileId;
+
+  /// The year-end art book (SPEC Faz 7): [name]'s drawings of [year], oldest
+  /// first, as a PDF for the share sheet (the parent area is behind the
+  /// gate already).
+  Future<void> _artBook(String name, int year, List<Artwork> all) async {
+    final l10n = context.l10n;
+    final lang = context.lang;
+    final content = ref.read(contentProvider);
+    final date = DateFormat.yMMMMd(lang);
+    final pages = [
+      for (final a in all.reversed)
+        if (a.createdAt.year == year)
+          ArtBookPage(
+            a,
+            caption: a.lessonId == null
+                ? l10n.artBookOwn
+                : content.lesson(a.lessonId!)?.title.resolve(lang) ??
+                      l10n.artBookOwn,
+            date: date.format(a.createdAt),
+          ),
+    ];
+    final made = ref
+        .read(artBookMakerProvider)
+        .make(
+          pages,
+          ArtBookText(
+            title: name,
+            subtitle: l10n.artBookYear('$year'),
+            summary: l10n.artBookSummary(pages.length),
+            closing: l10n.artBookClosing,
+            tagline: l10n.clipTagline,
+          ),
+        );
+    unawaited(
+      showDialog<void>(
+        context: context,
+        barrierDismissible: false,
+        builder: (context) => AlertDialog(
+          key: const Key('art-book-progress'),
+          content: Row(
+            children: [
+              const CircularProgressIndicator(),
+              const SizedBox(width: 16),
+              Expanded(child: Text(l10n.artBookMaking)),
+            ],
+          ),
+        ),
+      ),
+    );
+    ClipFile? file;
+    try {
+      file = await made;
+    } on Object catch (e) {
+      debugPrint('art book: $e');
+    }
+    if (!mounted) return;
+    Navigator.of(context).pop();
+    if (file == null) {
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(l10n.artBookFailed)));
+      return;
+    }
+    await ref.read(shareFileProvider)(file, text: l10n.artBookShareText);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -220,6 +289,31 @@ class _ParentScreenState extends ConsumerState<ParentScreen> {
                                       ),
                                   ],
                                 ),
+                              ),
+                            const SizedBox(height: 16),
+                            for (final year in {
+                              for (final a in report.artworks) a.createdAt.year,
+                            })
+                              Padding(
+                                padding: const EdgeInsets.only(bottom: 8),
+                                child: OutlinedButton.icon(
+                                  key: Key('parent-art-book-$year'),
+                                  onPressed: () => _artBook(
+                                    profiles
+                                        .firstWhere((p) => p.id == selected)
+                                        .name,
+                                    year,
+                                    report.artworks,
+                                  ),
+                                  icon: const Icon(Icons.menu_book_rounded),
+                                  label: Text(l10n.artBookButton('$year')),
+                                ),
+                              ),
+                            if (report.artworks.isNotEmpty)
+                              Text(
+                                l10n.artBookHint,
+                                textAlign: TextAlign.center,
+                                style: Theme.of(context).textTheme.bodySmall,
                               ),
                             const SizedBox(height: 24),
                             if (!app.fullAccess)

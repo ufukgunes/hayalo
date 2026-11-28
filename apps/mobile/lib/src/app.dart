@@ -19,6 +19,7 @@ import 'data/review.dart';
 import 'data/share.dart';
 import 'state/app_state.dart';
 import 'ui/alive_screen.dart';
+import 'ui/art_book.dart';
 import 'ui/badges_screen.dart';
 import 'ui/camera_view.dart';
 import 'ui/clip_maker.dart';
@@ -76,6 +77,7 @@ class KalemoApp extends StatelessWidget {
     this.requestReview,
     this.clipMaker,
     this.shareFile,
+    this.artBookMaker,
     super.key,
   });
 
@@ -99,6 +101,9 @@ class KalemoApp extends StatelessWidget {
   /// The system share sheet by default.
   final ShareFile? shareFile;
 
+  /// Makes the year-end art book; on this device by default.
+  final ArtBookMaker? artBookMaker;
+
   @override
   Widget build(BuildContext context) => ProviderScope(
     overrides: [
@@ -116,6 +121,8 @@ class KalemoApp extends StatelessWidget {
         reviewRequestProvider.overrideWithValue(requestReview!),
       if (clipMaker != null) clipMakerProvider.overrideWithValue(clipMaker!),
       if (shareFile != null) shareFileProvider.overrideWithValue(shareFile!),
+      if (artBookMaker != null)
+        artBookMakerProvider.overrideWithValue(artBookMaker!),
     ],
     child: const _KalemoRoot(),
   );

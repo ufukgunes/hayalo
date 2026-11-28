@@ -579,4 +579,44 @@ class AppLocalizationsEn extends AppLocalizations {
   String badgePathHow(String path) {
     return 'You finished every $path lesson.';
   }
+
+  @override
+  String artBookButton(String year) {
+    return '$year art book (PDF)';
+  }
+
+  @override
+  String get artBookHint =>
+      'Every drawing of the year in a book to print and keep.';
+
+  @override
+  String artBookYear(String year) {
+    return 'Drawings of $year';
+  }
+
+  @override
+  String get artBookOwn => 'My own drawing';
+
+  @override
+  String artBookSummary(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count drawings',
+      one: '1 drawing',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get artBookClosing => 'Keep on drawing!';
+
+  @override
+  String get artBookMaking => 'Making the book…';
+
+  @override
+  String get artBookFailed => 'The book could not be made.';
+
+  @override
+  String get artBookShareText => 'A year of drawings, made with Kalemo.';
 }
