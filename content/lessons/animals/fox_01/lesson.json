@@ -8,7 +8,13 @@
   "free": false,
   "title": {
     "tr": "Tilki",
-    "en": "Fox"
+    "en": "Fox",
+    "ar": "ثعلب",
+    "id": "Rubah",
+    "it": "Volpe",
+    "ja": "キツネ",
+    "ko": "여우",
+    "pl": "Lis"
   },
   "skills": [
     "triangle",
@@ -20,7 +26,13 @@
       "id": "s1",
       "instruction": {
         "tr": "Kâğıdın altına hafifçe yatay bir çizgi çiz: yer burası.",
-        "en": "Lightly draw a line near the bottom: the ground."
+        "en": "Lightly draw a line near the bottom: the ground.",
+        "ar": "ارسم بخفة خطًا قرب الأسفل: هذه الأرض.",
+        "id": "Gambar garis tipis di dekat bagian bawah: itu tanah.",
+        "it": "Disegna leggero una linea vicino al fondo: il terreno.",
+        "ja": "下のほうにうすく線をひこう。これがじめん。",
+        "ko": "아래쪽에 연하게 선을 그어요. 땅이에요.",
+        "pl": "Narysuj lekko linię przy dole kartki: to ziemia."
       },
       "strokes": [
         {
@@ -39,7 +51,13 @@
       "id": "s2",
       "instruction": {
         "tr": "Yatay bir oval çiz: tilkinin gövdesi.",
-        "en": "Draw a flat oval: the fox's body."
+        "en": "Draw a flat oval: the fox's body.",
+        "ar": "ارسم شكلًا بيضويًا مسطحًا: جسم الثعلب.",
+        "id": "Gambar oval pipih: badan rubah.",
+        "it": "Disegna un ovale schiacciato: il corpo della volpe.",
+        "ja": "ひらたいだ円をかこう。キツネのからだだよ。",
+        "ko": "납작한 타원을 그려요. 여우의 몸이에요.",
+        "pl": "Narysuj płaski owal: ciało lisa."
       },
       "strokes": [
         {
@@ -92,7 +110,13 @@
       "id": "s3",
       "instruction": {
         "tr": "Sağ üste, sivri burunlu bir kafa çiz.",
-        "en": "Draw a head with a pointy snout at the top right."
+        "en": "Draw a head with a pointy snout at the top right.",
+        "ar": "ارسم في الأعلى على اليمين رأسًا بخطم مدبب.",
+        "id": "Gambar kepala dengan moncong lancip di kanan atas.",
+        "it": "Disegna in alto a destra una testa con il muso a punta.",
+        "ja": "右上に、とがった口先の頭をかこう。",
+        "ko": "오른쪽 위에 주둥이가 뾰족한 머리를 그려요.",
+        "pl": "Narysuj w prawym górnym rogu głowę ze spiczastym pyskiem."
       },
       "strokes": [
         {
@@ -144,7 +168,13 @@
       "id": "s4",
       "instruction": {
         "tr": "Kafanın üstüne iki büyük üçgen kulak ekle.",
-        "en": "Add two big triangle ears on top of the head."
+        "en": "Add two big triangle ears on top of the head.",
+        "ar": "أضف أذنين كبيرتين مثلثتين فوق الرأس.",
+        "id": "Tambahkan dua telinga segitiga besar di atas kepala.",
+        "it": "Aggiungi sopra la testa due grandi orecchie a triangolo.",
+        "ja": "頭の上に、大きな三角の耳を2つつけよう。",
+        "ko": "머리 위에 커다란 세모 귀 두 개를 붙여요.",
+        "pl": "Dodaj na głowie dwa duże trójkątne uszy."
       },
       "strokes": [
         {
@@ -172,7 +202,13 @@
       "id": "s5",
       "instruction": {
         "tr": "Bir göz ve burnun ucuna yuvarlak bir burun çiz.",
-        "en": "Draw an eye, and a round nose at the tip of the snout."
+        "en": "Draw an eye, and a round nose at the tip of the snout.",
+        "ar": "ارسم عينًا، وأنفًا مستديرًا في طرف الخطم.",
+        "id": "Gambar mata dan hidung bulat di ujung moncong.",
+        "it": "Disegna un occhio e un naso rotondo sulla punta del muso.",
+        "ja": "目と、口先の先にまるい鼻をかこう。",
+        "ko": "눈과 주둥이 끝에 둥근 코를 그려요.",
+        "pl": "Narysuj oko i okrągły nosek na końcu pyska."
       },
       "strokes": [
         {
@@ -268,7 +304,13 @@
       "id": "s6",
       "instruction": {
         "tr": "Gövdenin altına dört ince bacak çiz.",
-        "en": "Draw four thin legs under the body."
+        "en": "Draw four thin legs under the body.",
+        "ar": "ارسم أربع أرجل رفيعة تحت الجسم.",
+        "id": "Gambar empat kaki tipis di bawah badan.",
+        "it": "Disegna quattro zampe sottili sotto il corpo.",
+        "ja": "からだの下に、細い足を4本かこう。",
+        "ko": "몸 아래에 가는 다리 네 개를 그려요.",
+        "pl": "Narysuj pod ciałem cztery cienkie nogi."
       },
       "strokes": [
         {
@@ -318,7 +360,13 @@
       "id": "s7",
       "instruction": {
         "tr": "Arkasına kocaman, kabarık bir kuyruk çiz.",
-        "en": "Draw a huge fluffy tail at the back."
+        "en": "Draw a huge fluffy tail at the back.",
+        "ar": "ارسم في الخلف ذيلًا ضخمًا كثيف الفرو.",
+        "id": "Gambar ekor besar yang lebat di belakang.",
+        "it": "Disegna dietro una coda enorme e soffice.",
+        "ja": "うしろに、とても大きなふわふわのしっぽをかこう。",
+        "ko": "뒤에 아주 크고 복슬복슬한 꼬리를 그려요.",
+        "pl": "Narysuj z tyłu ogromny puszysty ogon."
       },
       "strokes": [
         {
@@ -360,7 +408,13 @@
       "id": "s8",
       "instruction": {
         "tr": "Kuyruğun ucunu ve göğsünü bir çizgiyle ayır: oralar beyaz.",
-        "en": "Mark off the tip of the tail and the chest: they are white."
+        "en": "Mark off the tip of the tail and the chest: they are white.",
+        "ar": "افصل بخط طرف الذيل والصدر: إنهما أبيضان.",
+        "id": "Tandai ujung ekor dan dadanya dengan garis: bagian itu putih.",
+        "it": "Separa con una linea la punta della coda e il petto: sono bianchi.",
+        "ja": "しっぽの先とむねを線でくぎろう。そこは白いんだよ。",
+        "ko": "꼬리 끝과 가슴을 선으로 나눠요. 그곳은 하얀색이에요.",
+        "pl": "Oddziel linią koniec ogona i pierś: są białe."
       },
       "strokes": [
         {
@@ -405,7 +459,13 @@
       "mode": "eraseGuides",
       "instruction": {
         "tr": "Yardımcı çizgiyi silgiyle hafifçe sil.",
-        "en": "Gently erase the helper line."
+        "en": "Gently erase the helper line.",
+        "ar": "امسح الخط المساعد بلطف.",
+        "id": "Hapus garis bantu pelan-pelan.",
+        "it": "Cancella piano la linea di aiuto.",
+        "ja": "たすけ線を消しゴムでそっと消そう。",
+        "ko": "도움선을 지우개로 살살 지워요.",
+        "pl": "Delikatnie zetrzyj linię pomocniczą."
       },
       "strokes": [],
       "durationMs": 1500
@@ -415,7 +475,13 @@
       "mode": "freeform",
       "instruction": {
         "tr": "Şimdi sıra sende! Tilkinin etrafına ağaçlar ya da çiçekler çiz.",
-        "en": "Your turn! Draw trees or flowers around your fox."
+        "en": "Your turn! Draw trees or flowers around your fox.",
+        "ar": "دورك الآن! ارسم أشجارًا أو أزهارًا حول الثعلب.",
+        "id": "Giliranmu! Gambar pohon atau bunga di sekitar rubahmu.",
+        "it": "Tocca a te! Disegna alberi o fiori intorno alla tua volpe.",
+        "ja": "きみのばん！キツネのまわりに木や花をかこう。",
+        "ko": "이제 네 차례! 여우 주위에 나무나 꽃을 그려요.",
+        "pl": "Teraz ty! Narysuj drzewa albo kwiaty wokół lisa."
       },
       "strokes": [],
       "durationMs": 3000

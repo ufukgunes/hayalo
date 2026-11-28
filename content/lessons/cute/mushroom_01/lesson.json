@@ -8,7 +8,13 @@
   "free": false,
   "title": {
     "tr": "Mantar",
-    "en": "Mushroom"
+    "en": "Mushroom",
+    "ar": "فطر",
+    "id": "Jamur",
+    "it": "Fungo",
+    "ja": "きのこ",
+    "ko": "버섯",
+    "pl": "Grzybek"
   },
   "skills": [
     "arc",
@@ -20,7 +26,13 @@
       "id": "s1",
       "instruction": {
         "tr": "Kâğıdın ortasına hafifçe yatay bir çizgi çiz.",
-        "en": "Lightly draw a line across the middle of the paper."
+        "en": "Lightly draw a line across the middle of the paper.",
+        "ar": "ارسم بخفة خطًا أفقيًا في منتصف الورقة.",
+        "id": "Gambar garis mendatar tipis di tengah kertas.",
+        "it": "Disegna leggero una linea orizzontale al centro del foglio.",
+        "ja": "紙のまんなかに、よこにうすく線をひこう。",
+        "ko": "종이 가운데에 가로로 연하게 선을 그어요.",
+        "pl": "Narysuj lekko poziomą linię przez środek kartki."
       },
       "strokes": [
         {
@@ -39,7 +51,13 @@
       "id": "s2",
       "instruction": {
         "tr": "Çizginin üstüne büyük bir kubbe çiz: mantarın şapkası.",
-        "en": "Draw a big dome on the line: the mushroom's cap."
+        "en": "Draw a big dome on the line: the mushroom's cap.",
+        "ar": "ارسم قبة كبيرة على الخط: قبعة الفطر.",
+        "id": "Gambar kubah besar di atas garis: tudung jamur.",
+        "it": "Disegna una grande cupola sulla linea: il cappello del fungo.",
+        "ja": "線の上に大きなドームをかこう。きのこのかさだよ。",
+        "ko": "선 위에 커다란 둥근 지붕을 그려요. 버섯의 갓이에요.",
+        "pl": "Narysuj na linii dużą kopułę: kapelusz grzybka."
       },
       "strokes": [
         {
@@ -86,7 +104,13 @@
       "id": "s3",
       "instruction": {
         "tr": "Şapkanın altını hafif kavisli bir çizgiyle kapat.",
-        "en": "Close the bottom of the cap with a gently curved line."
+        "en": "Close the bottom of the cap with a gently curved line.",
+        "ar": "أغلق أسفل القبعة بخط منحنٍ قليلًا.",
+        "id": "Tutup bagian bawah tudung dengan garis yang sedikit melengkung.",
+        "it": "Chiudi il cappello in basso con una linea dolcemente curva.",
+        "ja": "かさの下を、ゆるいカーブの線でとじよう。",
+        "ko": "갓 아래를 살짝 휜 선으로 닫아요.",
+        "pl": "Zamknij kapelusz od dołu łagodnie wygiętą linią."
       },
       "strokes": [
         {
@@ -123,7 +147,13 @@
       "id": "s4",
       "instruction": {
         "tr": "Şapkanın altına tombul bir sap çiz.",
-        "en": "Draw a chubby stalk under the cap."
+        "en": "Draw a chubby stalk under the cap.",
+        "ar": "ارسم تحت القبعة ساقًا ممتلئة.",
+        "id": "Gambar batang gemuk di bawah tudung.",
+        "it": "Disegna un gambo paffuto sotto il cappello.",
+        "ja": "かさの下に、ふっくらしたじくをかこう。",
+        "ko": "갓 아래에 통통한 기둥을 그려요.",
+        "pl": "Narysuj pod kapeluszem pulchną nóżkę."
       },
       "strokes": [
         {
@@ -170,7 +200,13 @@
       "id": "s5",
       "instruction": {
         "tr": "Şapkaya yuvarlak benekler çiz.",
-        "en": "Draw round spots on the cap."
+        "en": "Draw round spots on the cap.",
+        "ar": "ارسم بقعًا مستديرة على القبعة.",
+        "id": "Gambar bintik bulat di tudungnya.",
+        "it": "Disegna macchie rotonde sul cappello.",
+        "ja": "かさにまるいもようをかこう。",
+        "ko": "갓에 동그란 점무늬를 그려요.",
+        "pl": "Narysuj okrągłe kropki na kapeluszu."
       },
       "strokes": [
         {
@@ -352,7 +388,13 @@
       "id": "s6",
       "instruction": {
         "tr": "Sapın üstüne gülen bir yüz çiz.",
-        "en": "Draw a smiling face on the stalk."
+        "en": "Draw a smiling face on the stalk.",
+        "ar": "ارسم وجهًا مبتسمًا على الساق.",
+        "id": "Gambar wajah tersenyum di batangnya.",
+        "it": "Disegna una faccina sorridente sul gambo.",
+        "ja": "じくににっこり顔をかこう。",
+        "ko": "기둥에 웃는 얼굴을 그려요.",
+        "pl": "Narysuj na nóżce uśmiechniętą buzię."
       },
       "strokes": [
         {
@@ -470,7 +512,13 @@
       "mode": "eraseGuides",
       "instruction": {
         "tr": "Yardımcı çizgiyi silgiyle hafifçe sil.",
-        "en": "Gently erase the helper line."
+        "en": "Gently erase the helper line.",
+        "ar": "امسح الخط المساعد بلطف.",
+        "id": "Hapus garis bantu pelan-pelan.",
+        "it": "Cancella piano la linea di aiuto.",
+        "ja": "たすけ線を消しゴムでそっと消そう。",
+        "ko": "도움선을 지우개로 살살 지워요.",
+        "pl": "Delikatnie zetrzyj linię pomocniczą."
       },
       "strokes": [],
       "durationMs": 1500
@@ -480,7 +528,13 @@
       "mode": "freeform",
       "instruction": {
         "tr": "Şimdi sıra sende! Mantarının yanına çimenler ve böcekler çiz.",
-        "en": "Your turn! Draw grass and little bugs around your mushroom."
+        "en": "Your turn! Draw grass and little bugs around your mushroom.",
+        "ar": "دورك الآن! ارسم عشبًا وحشرات صغيرة حول الفطر.",
+        "id": "Giliranmu! Gambar rumput dan serangga kecil di sekitar jamurmu.",
+        "it": "Tocca a te! Disegna erba e piccoli insetti intorno al tuo fungo.",
+        "ja": "きみのばん！きのこのまわりに草や小さなむしをかこう。",
+        "ko": "이제 네 차례! 버섯 주위에 풀과 작은 벌레를 그려요.",
+        "pl": "Teraz ty! Narysuj trawę i małe robaczki wokół grzybka."
       },
       "strokes": [],
       "durationMs": 3000

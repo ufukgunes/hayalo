@@ -8,7 +8,13 @@
   "free": false,
   "title": {
     "tr": "Tren",
-    "en": "Train"
+    "en": "Train",
+    "ar": "قطار",
+    "id": "Kereta",
+    "it": "Treno",
+    "ja": "きしゃ",
+    "ko": "기차",
+    "pl": "Pociąg"
   },
   "skills": [
     "square",
@@ -20,7 +26,13 @@
       "id": "s1",
       "instruction": {
         "tr": "Kâğıdın altına hafifçe yatay bir çizgi çiz: raylar burada.",
-        "en": "Lightly draw a line near the bottom: the tracks go here."
+        "en": "Lightly draw a line near the bottom: the tracks go here.",
+        "ar": "ارسم بخفة خطًا قرب الأسفل: هنا تمر السكة.",
+        "id": "Gambar garis tipis di dekat bagian bawah: di sini relnya.",
+        "it": "Disegna leggero una linea vicino al fondo: qui passano i binari.",
+        "ja": "下のほうにうすく線をひこう。ここにせんろがあるよ。",
+        "ko": "아래쪽에 연하게 선을 그어요. 여기에 철로가 있어요.",
+        "pl": "Narysuj lekko linię przy dole kartki: tu biegną tory."
       },
       "strokes": [
         {
@@ -39,7 +51,13 @@
       "id": "s2",
       "instruction": {
         "tr": "Sol tarafa uzun bir dikdörtgen çiz: vagon.",
-        "en": "Draw a long rectangle on the left: the wagon."
+        "en": "Draw a long rectangle on the left: the wagon.",
+        "ar": "ارسم مستطيلًا طويلًا على اليسار: هذه العربة.",
+        "id": "Gambar persegi panjang yang panjang di kiri: gerbongnya.",
+        "it": "Disegna a sinistra un rettangolo lungo: il vagone.",
+        "ja": "左に長い四角をかこう。これがきゃくしゃ。",
+        "ko": "왼쪽에 긴 네모를 그려요. 객차예요.",
+        "pl": "Narysuj po lewej długi prostokąt: wagon."
       },
       "strokes": [
         {
@@ -60,7 +78,13 @@
       "id": "s3",
       "instruction": {
         "tr": "Ortaya uzun, dik bir dikdörtgen ve üstüne geniş bir dam çiz.",
-        "en": "Draw a tall rectangle in the middle with a wide roof on top."
+        "en": "Draw a tall rectangle in the middle with a wide roof on top.",
+        "ar": "ارسم في الوسط مستطيلًا عاليًا فوقه سقف عريض.",
+        "id": "Gambar persegi panjang yang tinggi di tengah dengan atap lebar di atasnya.",
+        "it": "Disegna al centro un rettangolo alto con un tetto largo sopra.",
+        "ja": "まんなかに、上にひろいやねのある、たての長い四角をかこう。",
+        "ko": "가운데에 넓은 지붕이 있는 높은 네모를 그려요.",
+        "pl": "Narysuj na środku wysoki prostokąt z szerokim dachem."
       },
       "strokes": [
         {
@@ -89,7 +113,13 @@
       "id": "s4",
       "instruction": {
         "tr": "Sağına, ucu yuvarlak bir lokomotif gövdesi çiz.",
-        "en": "Draw the engine to its right, with a round front."
+        "en": "Draw the engine to its right, with a round front.",
+        "ar": "ارسم القاطرة على يمينه، بمقدمة مستديرة.",
+        "id": "Gambar lokomotif di sebelah kanannya, dengan bagian depan bulat.",
+        "it": "Disegna a destra la locomotiva, con il davanti rotondo.",
+        "ja": "その右に、前がまるいきかんしゃをかこう。",
+        "ko": "그 오른쪽에 앞이 둥근 기관차를 그려요.",
+        "pl": "Narysuj po prawej lokomotywę z okrągłym przodem."
       },
       "strokes": [
         {
@@ -127,7 +157,13 @@
       "id": "s5",
       "instruction": {
         "tr": "Lokomotifin üstüne bir baca çiz.",
-        "en": "Draw a chimney on top of the engine."
+        "en": "Draw a chimney on top of the engine.",
+        "ar": "ارسم مدخنة فوق القاطرة.",
+        "id": "Gambar cerobong di atas lokomotif.",
+        "it": "Disegna un comignolo sopra la locomotiva.",
+        "ja": "きかんしゃの上にえんとつをかこう。",
+        "ko": "기관차 위에 굴뚝을 그려요.",
+        "pl": "Narysuj komin na lokomotywie."
       },
       "strokes": [
         {
@@ -155,7 +191,13 @@
       "id": "s6",
       "instruction": {
         "tr": "Kabine kare bir pencere çiz.",
-        "en": "Draw a square window in the cab."
+        "en": "Draw a square window in the cab.",
+        "ar": "ارسم نافذة مربعة في المقصورة.",
+        "id": "Gambar jendela persegi di kabin.",
+        "it": "Disegna un finestrino quadrato nella cabina.",
+        "ja": "うんてんせきに四角いまどをかこう。",
+        "ko": "운전실에 네모난 창문을 그려요.",
+        "pl": "Narysuj kwadratowe okienko w kabinie."
       },
       "strokes": [
         {
@@ -176,7 +218,13 @@
       "id": "s7",
       "instruction": {
         "tr": "Altına yuvarlak tekerlekler çiz.",
-        "en": "Draw round wheels underneath."
+        "en": "Draw round wheels underneath.",
+        "ar": "ارسم عجلات مستديرة في الأسفل.",
+        "id": "Gambar roda-roda bulat di bawahnya.",
+        "it": "Disegna sotto le ruote rotonde.",
+        "ja": "下に、まるいしゃりんをかこう。",
+        "ko": "아래에 동그란 바퀴를 그려요.",
+        "pl": "Narysuj pod spodem okrągłe koła."
       },
       "strokes": [
         {
@@ -401,7 +449,13 @@
       "id": "s8",
       "instruction": {
         "tr": "Vagonu lokomotife kısa bir çizgiyle bağla.",
-        "en": "Join the wagon to the engine with a short line."
+        "en": "Join the wagon to the engine with a short line.",
+        "ar": "صل العربة بالقاطرة بخط قصير.",
+        "id": "Sambungkan gerbong ke lokomotif dengan garis pendek.",
+        "it": "Unisci il vagone alla locomotiva con una linea corta.",
+        "ja": "きゃくしゃときかんしゃを、短い線でつなごう。",
+        "ko": "객차와 기관차를 짧은 선으로 이어요.",
+        "pl": "Połącz wagon z lokomotywą krótką linią."
       },
       "strokes": [
         {
@@ -419,7 +473,13 @@
       "id": "s9",
       "instruction": {
         "tr": "Bacadan çıkan iki duman bulutu çiz.",
-        "en": "Draw two puffs of smoke coming out of the chimney."
+        "en": "Draw two puffs of smoke coming out of the chimney.",
+        "ar": "ارسم سحابتين من الدخان تخرجان من المدخنة.",
+        "id": "Gambar dua kepulan asap yang keluar dari cerobong.",
+        "it": "Disegna due sbuffi di fumo che escono dal comignolo.",
+        "ja": "えんとつから出るけむりを2つかこう。",
+        "ko": "굴뚝에서 나오는 연기 두 뭉치를 그려요.",
+        "pl": "Narysuj dwa obłoczki dymu z komina."
       },
       "strokes": [
         {
@@ -516,7 +576,13 @@
       "mode": "eraseGuides",
       "instruction": {
         "tr": "Yardımcı çizgiyi silgiyle hafifçe sil.",
-        "en": "Gently erase the helper line."
+        "en": "Gently erase the helper line.",
+        "ar": "امسح الخط المساعد بلطف.",
+        "id": "Hapus garis bantu pelan-pelan.",
+        "it": "Cancella piano la linea di aiuto.",
+        "ja": "たすけ線を消しゴムでそっと消そう。",
+        "ko": "도움선을 지우개로 살살 지워요.",
+        "pl": "Delikatnie zetrzyj linię pomocniczą."
       },
       "strokes": [],
       "durationMs": 1500
@@ -526,7 +592,13 @@
       "mode": "freeform",
       "instruction": {
         "tr": "Şimdi sıra sende! Vagona yolcular ya da oyuncaklar çiz.",
-        "en": "Your turn! Draw passengers or toys in the wagon."
+        "en": "Your turn! Draw passengers or toys in the wagon.",
+        "ar": "دورك الآن! ارسم ركابًا أو ألعابًا في العربة.",
+        "id": "Giliranmu! Gambar penumpang atau mainan di gerbong.",
+        "it": "Tocca a te! Disegna passeggeri o giocattoli nel vagone.",
+        "ja": "きみのばん！きゃくしゃにのる人やおもちゃをかこう。",
+        "ko": "이제 네 차례! 객차에 승객이나 장난감을 그려요.",
+        "pl": "Teraz ty! Narysuj w wagonie pasażerów albo zabawki."
       },
       "strokes": [],
       "durationMs": 3000

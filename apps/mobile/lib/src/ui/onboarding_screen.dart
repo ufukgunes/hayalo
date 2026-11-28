@@ -10,7 +10,17 @@ import 'widgets.dart';
 
 /// Languages offered at launch, written in their own language (so they are
 /// the same in every locale and do not belong in the ARB files).
-const Map<String, String> kLanguageNames = {'tr': 'Türkçe', 'en': 'English'};
+/// Every language of the app, each in its own name (SPEC §2, Faz 7).
+const Map<String, String> kLanguageNames = {
+  'tr': 'Türkçe',
+  'en': 'English',
+  'it': 'Italiano',
+  'pl': 'Polski',
+  'id': 'Bahasa Indonesia',
+  'ja': '日本語',
+  'ko': '한국어',
+  'ar': 'العربية',
+};
 
 /// Interest ids match the ids of the planned learning paths.
 const Map<String, String> kInterestEmoji = {

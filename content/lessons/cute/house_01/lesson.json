@@ -8,7 +8,13 @@
   "free": false,
   "title": {
     "tr": "Ev",
-    "en": "House"
+    "en": "House",
+    "ar": "بيت",
+    "id": "Rumah",
+    "it": "Casa",
+    "ja": "おうち",
+    "ko": "집",
+    "pl": "Domek"
   },
   "skills": [
     "square",
@@ -20,7 +26,13 @@
       "id": "s1",
       "instruction": {
         "tr": "Kâğıdın ortasına hafifçe yatay bir çizgi çiz.",
-        "en": "Lightly draw a line across the middle of the paper."
+        "en": "Lightly draw a line across the middle of the paper.",
+        "ar": "ارسم بخفة خطًا أفقيًا في منتصف الورقة.",
+        "id": "Gambar garis mendatar tipis di tengah kertas.",
+        "it": "Disegna leggero una linea orizzontale al centro del foglio.",
+        "ja": "紙のまんなかに、よこにうすく線をひこう。",
+        "ko": "종이 가운데에 가로로 연하게 선을 그어요.",
+        "pl": "Narysuj lekko poziomą linię przez środek kartki."
       },
       "strokes": [
         {
@@ -39,7 +51,13 @@
       "id": "s2",
       "instruction": {
         "tr": "Çizginin altına büyük bir kare çiz: evin duvarları.",
-        "en": "Draw a big square under the line: the walls."
+        "en": "Draw a big square under the line: the walls.",
+        "ar": "ارسم تحت الخط مربعًا كبيرًا: هذه الجدران.",
+        "id": "Gambar persegi besar di bawah garis: dindingnya.",
+        "it": "Disegna sotto la linea un grande quadrato: i muri.",
+        "ja": "線の下に大きな四角をかこう。これがかべ。",
+        "ko": "선 아래에 커다란 네모를 그려요. 벽이에요.",
+        "pl": "Narysuj pod linią duży kwadrat: ściany."
       },
       "strokes": [
         {
@@ -59,7 +77,13 @@
       "id": "s3",
       "instruction": {
         "tr": "Duvarların üstüne üçgen bir çatı çiz.",
-        "en": "Draw a triangle roof on top of the walls."
+        "en": "Draw a triangle roof on top of the walls.",
+        "ar": "ارسم سقفًا مثلثًا فوق الجدران.",
+        "id": "Gambar atap segitiga di atas dinding.",
+        "it": "Disegna un tetto a triangolo sopra i muri.",
+        "ja": "かべの上に三角のやねをかこう。",
+        "ko": "벽 위에 세모 지붕을 그려요.",
+        "pl": "Narysuj na ścianach trójkątny dach."
       },
       "strokes": [
         {
@@ -79,7 +103,13 @@
       "id": "s4",
       "instruction": {
         "tr": "Ortaya, tepesi yuvarlak bir kapı ve kapı kolu çiz.",
-        "en": "Draw a door with a round top in the middle, and a handle."
+        "en": "Draw a door with a round top in the middle, and a handle.",
+        "ar": "ارسم في المنتصف بابًا أعلاه مستدير، ومقبضًا.",
+        "id": "Gambar pintu dengan bagian atas bulat di tengah, dan gagangnya.",
+        "it": "Disegna al centro una porta con la parte alta rotonda, e una maniglia.",
+        "ja": "まんなかに、上がまるいドアと、取っ手をかこう。",
+        "ko": "가운데에 위가 둥근 문과 손잡이를 그려요.",
+        "pl": "Narysuj na środku drzwi z okrągłą górą i klamką."
       },
       "strokes": [
         {
@@ -159,7 +189,13 @@
       "id": "s5",
       "instruction": {
         "tr": "İki yana birer kare pencere çiz.",
-        "en": "Draw a square window on each side."
+        "en": "Draw a square window on each side.",
+        "ar": "ارسم نافذة مربعة على كل جانب.",
+        "id": "Gambar jendela persegi di setiap sisi.",
+        "it": "Disegna una finestra quadrata per lato.",
+        "ja": "りょうがわに四角いまどを1つずつかこう。",
+        "ko": "양쪽에 네모난 창문을 하나씩 그려요.",
+        "pl": "Narysuj kwadratowe okno po każdej stronie."
       },
       "strokes": [
         {
@@ -191,7 +227,13 @@
       "id": "s6",
       "instruction": {
         "tr": "Pencerelerin ortasına artı şeklinde çizgiler çiz.",
-        "en": "Draw a plus sign in the middle of each window."
+        "en": "Draw a plus sign in the middle of each window.",
+        "ar": "ارسم علامة زائد في وسط كل نافذة.",
+        "id": "Gambar tanda tambah di tengah setiap jendela.",
+        "it": "Disegna un più al centro di ogni finestra.",
+        "ja": "まどのまんなかに十字をかこう。",
+        "ko": "창문마다 가운데에 더하기 모양을 그려요.",
+        "pl": "Narysuj plus na środku każdego okna."
       },
       "strokes": [
         {
@@ -233,7 +275,13 @@
       "id": "s7",
       "instruction": {
         "tr": "Çatının sağına bir baca çiz.",
-        "en": "Draw a chimney on the right side of the roof."
+        "en": "Draw a chimney on the right side of the roof.",
+        "ar": "ارسم مدخنة على الجانب الأيمن من السقف.",
+        "id": "Gambar cerobong di sisi kanan atap.",
+        "it": "Disegna un camino sul lato destro del tetto.",
+        "ja": "やねの右がわにえんとつをかこう。",
+        "ko": "지붕 오른쪽에 굴뚝을 그려요.",
+        "pl": "Narysuj komin po prawej stronie dachu."
       },
       "strokes": [
         {
@@ -254,7 +302,13 @@
       "mode": "eraseGuides",
       "instruction": {
         "tr": "Yardımcı çizgiyi silgiyle hafifçe sil.",
-        "en": "Gently erase the helper line."
+        "en": "Gently erase the helper line.",
+        "ar": "امسح الخط المساعد بلطف.",
+        "id": "Hapus garis bantu pelan-pelan.",
+        "it": "Cancella piano la linea di aiuto.",
+        "ja": "たすけ線を消しゴムでそっと消そう。",
+        "ko": "도움선을 지우개로 살살 지워요.",
+        "pl": "Delikatnie zetrzyj linię pomocniczą."
       },
       "strokes": [],
       "durationMs": 1500
@@ -264,7 +318,13 @@
       "mode": "freeform",
       "instruction": {
         "tr": "Şimdi sıra sende! Evinin önüne çiçekler ya da bir yol çiz.",
-        "en": "Your turn! Draw flowers or a path in front of your house."
+        "en": "Your turn! Draw flowers or a path in front of your house.",
+        "ar": "دورك الآن! ارسم أزهارًا أو ممرًا أمام بيتك.",
+        "id": "Giliranmu! Gambar bunga atau jalan setapak di depan rumahmu.",
+        "it": "Tocca a te! Disegna fiori o un vialetto davanti alla tua casa.",
+        "ja": "きみのばん！おうちの前に花や小道をかこう。",
+        "ko": "이제 네 차례! 집 앞에 꽃이나 길을 그려요.",
+        "pl": "Teraz ty! Narysuj kwiaty albo ścieżkę przed domkiem."
       },
       "strokes": [],
       "durationMs": 3000

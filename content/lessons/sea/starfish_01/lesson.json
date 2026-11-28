@@ -8,7 +8,13 @@
   "free": false,
   "title": {
     "tr": "Denizyıldızı",
-    "en": "Starfish"
+    "en": "Starfish",
+    "ar": "نجم البحر",
+    "id": "Bintang Laut",
+    "it": "Stella marina",
+    "ja": "ヒトデ",
+    "ko": "불가사리",
+    "pl": "Rozgwiazda"
   },
   "skills": [
     "star",
@@ -20,7 +26,13 @@
       "id": "s1",
       "instruction": {
         "tr": "Hafifçe büyük bir daire çiz. Denizyıldızı bu dairenin içine sığacak.",
-        "en": "Lightly draw a big circle. Your starfish will fit inside it."
+        "en": "Lightly draw a big circle. Your starfish will fit inside it.",
+        "ar": "ارسم دائرة كبيرة بخفة. سيتّسع نجم البحر داخلها.",
+        "id": "Gambar lingkaran besar dengan tipis. Bintang lautmu akan muat di dalamnya.",
+        "it": "Disegna leggero un grande cerchio. La tua stella marina ci starà dentro.",
+        "ja": "うすく大きなまるをかこう。ヒトデはこの中におさまるよ。",
+        "ko": "커다란 동그라미를 연하게 그려요. 불가사리가 그 안에 쏙 들어가요.",
+        "pl": "Narysuj lekko duże koło. Twoja rozgwiazda zmieści się w środku."
       },
       "strokes": [
         {
@@ -74,7 +86,13 @@
       "id": "s2",
       "instruction": {
         "tr": "Daireye değen beş kollu tombul bir yıldız çiz. Kolların uçları yuvarlak olsun.",
-        "en": "Draw a chubby star with five arms that touch the circle. Make the tips round."
+        "en": "Draw a chubby star with five arms that touch the circle. Make the tips round.",
+        "ar": "ارسم نجمة ممتلئة لها خمس أذرع تلمس الدائرة. اجعل أطرافها مستديرة.",
+        "id": "Gambar bintang gemuk dengan lima lengan yang menyentuh lingkaran. Buat ujungnya bulat.",
+        "it": "Disegna una stella paffuta con cinque braccia che toccano il cerchio. Fai le punte arrotondate.",
+        "ja": "まるにとどく5本のうでの、ふっくらした星をかこう。先はまるくしてね。",
+        "ko": "동그라미에 닿는 팔 다섯 개의 통통한 별을 그려요. 끝은 둥글게 해요.",
+        "pl": "Narysuj pulchną gwiazdę z pięcioma ramionami, które dotykają koła. Zrób zaokrąglone końce."
       },
       "strokes": [
         {
@@ -141,7 +159,13 @@
       "id": "s3",
       "instruction": {
         "tr": "Ortaya iki göz çiz: iki küçük daire, içlerine birer nokta.",
-        "en": "Draw two eyes in the middle: two small circles with a dot in each."
+        "en": "Draw two eyes in the middle: two small circles with a dot in each.",
+        "ar": "ارسم عينين في المنتصف: دائرتين صغيرتين في كل منهما نقطة.",
+        "id": "Gambar dua mata di tengah: dua lingkaran kecil dengan titik di masing-masing.",
+        "it": "Disegna due occhi al centro: due cerchietti con un puntino ciascuno.",
+        "ja": "まんなかに目を2つかこう。小さなまるの中に点を1つずつ。",
+        "ko": "가운데에 눈 두 개를 그려요. 작은 동그라미 안에 점을 하나씩.",
+        "pl": "Narysuj dwoje oczu na środku: dwa małe kółka z kropką w każdym."
       },
       "strokes": [
         {
@@ -323,7 +347,13 @@
       "id": "s4",
       "instruction": {
         "tr": "Gözlerin altına gülümseyen bir ağız çiz.",
-        "en": "Draw a smiling mouth under the eyes."
+        "en": "Draw a smiling mouth under the eyes.",
+        "ar": "ارسم فمًا مبتسمًا تحت العينين.",
+        "id": "Gambar mulut tersenyum di bawah mata.",
+        "it": "Disegna una bocca sorridente sotto gli occhi.",
+        "ja": "目の下ににっこりした口をかこう。",
+        "ko": "눈 아래에 웃는 입을 그려요.",
+        "pl": "Narysuj uśmiechniętą buzię pod oczami."
       },
       "strokes": [
         {
@@ -355,7 +385,13 @@
       "mode": "eraseGuides",
       "instruction": {
         "tr": "Yardımcı çizgiyi silgiyle hafifçe sil.",
-        "en": "Gently erase the helper line."
+        "en": "Gently erase the helper line.",
+        "ar": "امسح الخط المساعد بلطف.",
+        "id": "Hapus garis bantu pelan-pelan.",
+        "it": "Cancella piano la linea di aiuto.",
+        "ja": "たすけ線を消しゴムでそっと消そう。",
+        "ko": "도움선을 지우개로 살살 지워요.",
+        "pl": "Delikatnie zetrzyj linię pomocniczą."
       },
       "strokes": [],
       "durationMs": 1500
@@ -364,7 +400,13 @@
       "id": "s6",
       "instruction": {
         "tr": "Her kolun üstüne küçük bir daire çiz.",
-        "en": "Draw a little circle on each arm."
+        "en": "Draw a little circle on each arm.",
+        "ar": "ارسم دائرة صغيرة على كل ذراع.",
+        "id": "Gambar lingkaran kecil di setiap lengan.",
+        "it": "Disegna un cerchietto su ogni braccio.",
+        "ja": "うで1本ずつに小さなまるをかこう。",
+        "ko": "팔마다 작은 동그라미를 그려요.",
+        "pl": "Narysuj małe kółko na każdym ramieniu."
       },
       "strokes": [
         {
@@ -590,7 +632,13 @@
       "mode": "freeform",
       "instruction": {
         "tr": "Şimdi sıra sende! Denizyıldızını noktalar ve çizgilerle süsle.",
-        "en": "Your turn! Decorate your starfish with dots and lines."
+        "en": "Your turn! Decorate your starfish with dots and lines.",
+        "ar": "دورك الآن! زيّن نجم البحر بالنقاط والخطوط.",
+        "id": "Giliranmu! Hias bintang lautmu dengan titik dan garis.",
+        "it": "Tocca a te! Decora la tua stella marina con puntini e linee.",
+        "ja": "きみのばん！点や線でヒトデをかざろう。",
+        "ko": "이제 네 차례! 점과 선으로 불가사리를 꾸며요.",
+        "pl": "Teraz ty! Ozdób rozgwiazdę kropkami i liniami."
       },
       "strokes": [],
       "durationMs": 3000

@@ -8,7 +8,13 @@
   "free": false,
   "title": {
     "tr": "Balon Balığı",
-    "en": "Pufferfish"
+    "en": "Pufferfish",
+    "ar": "سمكة منتفخة",
+    "id": "Ikan Buntal",
+    "it": "Pesce palla",
+    "ja": "フグ",
+    "ko": "복어",
+    "pl": "Ryba rozdymka"
   },
   "skills": [
     "circle",
@@ -20,7 +26,13 @@
       "id": "s1",
       "instruction": {
         "tr": "Kâğıdın ortasına hafifçe yatay bir çizgi çiz.",
-        "en": "Lightly draw a line across the middle of the paper."
+        "en": "Lightly draw a line across the middle of the paper.",
+        "ar": "ارسم بخفة خطًا أفقيًا في منتصف الورقة.",
+        "id": "Gambar garis mendatar tipis di tengah kertas.",
+        "it": "Disegna leggero una linea orizzontale al centro del foglio.",
+        "ja": "紙のまんなかに、よこにうすく線をひこう。",
+        "ko": "종이 가운데에 가로로 연하게 선을 그어요.",
+        "pl": "Narysuj lekko poziomą linię przez środek kartki."
       },
       "strokes": [
         {
@@ -39,7 +51,13 @@
       "id": "s2",
       "instruction": {
         "tr": "Çizginin üstüne kocaman, yuvarlak bir daire çiz. Balığın şişmiş gövdesi bu.",
-        "en": "Draw a big round circle on the line. That's the fish's puffed-up body."
+        "en": "Draw a big round circle on the line. That's the fish's puffed-up body.",
+        "ar": "ارسم دائرة كبيرة على الخط. هذا جسم السمكة المنتفخ.",
+        "id": "Gambar lingkaran bulat besar di atas garis. Itu badan ikan yang menggembung.",
+        "it": "Disegna un grande cerchio sulla linea. È il corpo gonfio del pesce.",
+        "ja": "線の上に大きなまるをかこう。ふくらんだフグのからだだよ。",
+        "ko": "선 위에 커다란 동그라미를 그려요. 부풀어 오른 복어의 몸이에요.",
+        "pl": "Narysuj na linii duże okrągłe koło. To nadmuchane ciało ryby."
       },
       "strokes": [
         {
@@ -92,7 +110,13 @@
       "id": "s3",
       "instruction": {
         "tr": "Sağ tarafa küçük bir kuyruk ekle.",
-        "en": "Add a small tail on the right."
+        "en": "Add a small tail on the right.",
+        "ar": "أضف ذيلًا صغيرًا على اليمين.",
+        "id": "Tambahkan ekor kecil di kanan.",
+        "it": "Aggiungi una piccola coda a destra.",
+        "ja": "右に小さなしっぽをつけよう。",
+        "ko": "오른쪽에 작은 꼬리를 붙여요.",
+        "pl": "Dodaj mały ogon po prawej."
       },
       "strokes": [
         {
@@ -113,7 +137,13 @@
       "id": "s4",
       "instruction": {
         "tr": "Dairenin çevresine küçük sivri dikenler çiz.",
-        "en": "Draw small pointy spikes around the circle."
+        "en": "Draw small pointy spikes around the circle.",
+        "ar": "ارسم أشواكًا صغيرة مدببة حول الدائرة.",
+        "id": "Gambar duri kecil lancip di sekeliling lingkaran.",
+        "it": "Disegna piccole punte tutto intorno al cerchio.",
+        "ja": "まるのまわりに、小さなとげとげをかこう。",
+        "ko": "동그라미 둘레에 작고 뾰족한 가시를 그려요.",
+        "pl": "Narysuj małe kolce dookoła koła."
       },
       "strokes": [
         {
@@ -195,7 +225,13 @@
       "id": "s5",
       "instruction": {
         "tr": "Büyük bir göz ve yuvarlak küçük bir ağız çiz.",
-        "en": "Draw a big eye and a small round mouth."
+        "en": "Draw a big eye and a small round mouth.",
+        "ar": "ارسم عينًا كبيرة وفمًا صغيرًا مستديرًا.",
+        "id": "Gambar mata besar dan mulut kecil yang bulat.",
+        "it": "Disegna un occhio grande e una boccuccia rotonda.",
+        "ja": "大きな目と、小さなまるい口をかこう。",
+        "ko": "커다란 눈과 작고 동그란 입을 그려요.",
+        "pl": "Narysuj duże oko i małą okrągłą buzię."
       },
       "strokes": [
         {
@@ -334,7 +370,13 @@
       "id": "s6",
       "instruction": {
         "tr": "Gövdenin ortasına küçük bir yüzgeç çiz.",
-        "en": "Draw a little fin in the middle of the body."
+        "en": "Draw a little fin in the middle of the body.",
+        "ar": "ارسم زعنفة صغيرة في وسط الجسم.",
+        "id": "Gambar sirip kecil di tengah badan.",
+        "it": "Disegna una piccola pinna in mezzo al corpo.",
+        "ja": "からだのまんなかに小さなひれをかこう。",
+        "ko": "몸 가운데에 작은 지느러미를 그려요.",
+        "pl": "Narysuj małą płetwę na środku ciała."
       },
       "strokes": [
         {
@@ -372,7 +414,13 @@
       "mode": "eraseGuides",
       "instruction": {
         "tr": "Yardımcı çizgiyi silgiyle hafifçe sil.",
-        "en": "Gently erase the helper line."
+        "en": "Gently erase the helper line.",
+        "ar": "امسح الخط المساعد بلطف.",
+        "id": "Hapus garis bantu pelan-pelan.",
+        "it": "Cancella piano la linea di aiuto.",
+        "ja": "たすけ線を消しゴムでそっと消そう。",
+        "ko": "도움선을 지우개로 살살 지워요.",
+        "pl": "Delikatnie zetrzyj linię pomocniczą."
       },
       "strokes": [],
       "durationMs": 1500
@@ -382,7 +430,13 @@
       "mode": "freeform",
       "instruction": {
         "tr": "Şimdi sıra sende! Balon balığını benekler ve çizgilerle süsle.",
-        "en": "Your turn! Decorate your pufferfish with spots and stripes."
+        "en": "Your turn! Decorate your pufferfish with spots and stripes.",
+        "ar": "دورك الآن! زيّن السمكة المنتفخة بالبقع والخطوط.",
+        "id": "Giliranmu! Hias ikan buntalmu dengan bintik dan garis.",
+        "it": "Tocca a te! Decora il tuo pesce palla con macchie e strisce.",
+        "ja": "きみのばん！もようやしまでフグをかざろう。",
+        "ko": "이제 네 차례! 점무늬와 줄무늬로 복어를 꾸며요.",
+        "pl": "Teraz ty! Ozdób rozdymkę plamkami i paskami."
       },
       "strokes": [],
       "durationMs": 3000

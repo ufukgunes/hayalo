@@ -8,7 +8,13 @@
   "free": false,
   "title": {
     "tr": "Salyangoz",
-    "en": "Snail"
+    "en": "Snail",
+    "ar": "حلزون",
+    "id": "Siput",
+    "it": "Lumaca",
+    "ja": "カタツムリ",
+    "ko": "달팽이",
+    "pl": "Ślimak"
   },
   "skills": [
     "spiral",
@@ -20,7 +26,13 @@
       "id": "s1",
       "instruction": {
         "tr": "Kâğıdın altına hafifçe yatay bir çizgi çiz: yer burası.",
-        "en": "Lightly draw a line near the bottom: the ground."
+        "en": "Lightly draw a line near the bottom: the ground.",
+        "ar": "ارسم بخفة خطًا قرب الأسفل: هذه الأرض.",
+        "id": "Gambar garis tipis di dekat bagian bawah: itu tanah.",
+        "it": "Disegna leggero una linea vicino al fondo: il terreno.",
+        "ja": "下のほうにうすく線をひこう。これがじめん。",
+        "ko": "아래쪽에 연하게 선을 그어요. 땅이에요.",
+        "pl": "Narysuj lekko linię przy dole kartki: to ziemia."
       },
       "strokes": [
         {
@@ -39,7 +51,13 @@
       "id": "s2",
       "instruction": {
         "tr": "Büyük bir daire çiz: salyangozun kabuğu.",
-        "en": "Draw a big circle: the snail's shell."
+        "en": "Draw a big circle: the snail's shell.",
+        "ar": "ارسم دائرة كبيرة: صدفة الحلزون.",
+        "id": "Gambar lingkaran besar: cangkang siput.",
+        "it": "Disegna un grande cerchio: il guscio della lumaca.",
+        "ja": "大きなまるをかこう。カタツムリの「から」だよ。",
+        "ko": "커다란 동그라미를 그려요. 달팽이 껍데기예요.",
+        "pl": "Narysuj duże koło: skorupkę ślimaka."
       },
       "strokes": [
         {
@@ -92,7 +110,13 @@
       "id": "s3",
       "instruction": {
         "tr": "Kabuğun içine, dıştan içe dönen bir sarmal çiz.",
-        "en": "Inside the shell, draw a curl that winds inward."
+        "en": "Inside the shell, draw a curl that winds inward.",
+        "ar": "داخل الصدفة، ارسم لولبًا يلتف إلى الداخل.",
+        "id": "Di dalam cangkang, gambar lingkaran spiral yang berputar ke dalam.",
+        "it": "Dentro il guscio, disegna una spirale che gira verso l'interno.",
+        "ja": "からの中に、内がわへまきこむうずまきをかこう。",
+        "ko": "껍데기 안에 안쪽으로 감기는 소용돌이를 그려요.",
+        "pl": "W skorupce narysuj spiralę, która kręci się do środka."
       },
       "strokes": [
         {
@@ -181,7 +205,13 @@
       "id": "s4",
       "instruction": {
         "tr": "Kabuğun altına, öne doğru uzanan yumuşak bir gövde çiz.",
-        "en": "Draw a soft body under the shell, stretching to the front."
+        "en": "Draw a soft body under the shell, stretching to the front.",
+        "ar": "ارسم تحت الصدفة جسمًا ناعمًا يمتد إلى الأمام.",
+        "id": "Gambar badan lembut di bawah cangkang, memanjang ke depan.",
+        "it": "Disegna sotto il guscio un corpo morbido che si allunga in avanti.",
+        "ja": "からの下に、前にのびるやわらかいからだをかこう。",
+        "ko": "껍데기 아래에 앞으로 뻗은 부드러운 몸을 그려요.",
+        "pl": "Narysuj pod skorupką miękkie ciało wydłużone do przodu."
       },
       "strokes": [
         {
@@ -253,7 +283,13 @@
       "id": "s5",
       "instruction": {
         "tr": "Başına ucu yuvarlak iki uzun göz sapı ekle.",
-        "en": "Add two long eye stalks with round tips on its head."
+        "en": "Add two long eye stalks with round tips on its head.",
+        "ar": "أضف على رأسه ساقين طويلتين للعينين بطرفين مستديرين.",
+        "id": "Tambahkan dua tangkai mata panjang dengan ujung bulat di kepalanya.",
+        "it": "Aggiungi sulla testa due lunghi peduncoli con la punta rotonda.",
+        "ja": "頭に、先がまるい長い目のぼうを2本つけよう。",
+        "ko": "머리에 끝이 둥근 긴 눈자루 두 개를 붙여요.",
+        "pl": "Dodaj na głowie dwa długie czułki z okrągłymi końcami."
       },
       "strokes": [
         {
@@ -451,7 +487,13 @@
       "id": "s6",
       "instruction": {
         "tr": "Yüzüne küçük bir gülümseme çiz.",
-        "en": "Draw a little smile on its face."
+        "en": "Draw a little smile on its face.",
+        "ar": "ارسم ابتسامة صغيرة على وجهه.",
+        "id": "Gambar senyum kecil di wajahnya.",
+        "it": "Disegna un piccolo sorriso sul muso.",
+        "ja": "顔に小さなえがおをかこう。",
+        "ko": "얼굴에 작은 미소를 그려요.",
+        "pl": "Narysuj mały uśmiech na buzi."
       },
       "strokes": [
         {
@@ -483,7 +525,13 @@
       "mode": "eraseGuides",
       "instruction": {
         "tr": "Yardımcı çizgiyi silgiyle hafifçe sil.",
-        "en": "Gently erase the helper line."
+        "en": "Gently erase the helper line.",
+        "ar": "امسح الخط المساعد بلطف.",
+        "id": "Hapus garis bantu pelan-pelan.",
+        "it": "Cancella piano la linea di aiuto.",
+        "ja": "たすけ線を消しゴムでそっと消そう。",
+        "ko": "도움선을 지우개로 살살 지워요.",
+        "pl": "Delikatnie zetrzyj linię pomocniczą."
       },
       "strokes": [],
       "durationMs": 1500
@@ -493,7 +541,13 @@
       "mode": "freeform",
       "instruction": {
         "tr": "Şimdi sıra sende! Kabuğunu desenlerle süsle.",
-        "en": "Your turn! Decorate the shell with patterns."
+        "en": "Your turn! Decorate the shell with patterns.",
+        "ar": "دورك الآن! زيّن الصدفة بالزخارف.",
+        "id": "Giliranmu! Hias cangkangnya dengan pola.",
+        "it": "Tocca a te! Decora il guscio con dei motivi.",
+        "ja": "きみのばん！からをもようでかざろう。",
+        "ko": "이제 네 차례! 껍데기를 무늬로 꾸며요.",
+        "pl": "Teraz ty! Ozdób skorupkę wzorami."
       },
       "strokes": [],
       "durationMs": 3000

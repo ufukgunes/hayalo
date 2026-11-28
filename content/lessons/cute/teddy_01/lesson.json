@@ -8,7 +8,13 @@
   "free": false,
   "title": {
     "tr": "Oyuncak Ayı",
-    "en": "Teddy Bear"
+    "en": "Teddy Bear",
+    "ar": "دبدوب",
+    "id": "Boneka Beruang",
+    "it": "Orsacchiotto",
+    "ja": "くまのぬいぐるみ",
+    "ko": "곰 인형",
+    "pl": "Miś"
   },
   "skills": [
     "circle",
@@ -20,7 +26,13 @@
       "id": "s1",
       "instruction": {
         "tr": "Kâğıdın ortasından aşağı hafifçe bir çizgi çiz.",
-        "en": "Lightly draw a line down the middle of the paper."
+        "en": "Lightly draw a line down the middle of the paper.",
+        "ar": "ارسم بخفة خطًا من الأعلى إلى الأسفل في منتصف الورقة.",
+        "id": "Gambar garis tipis dari atas ke bawah di tengah kertas.",
+        "it": "Disegna leggero una linea dall'alto in basso, al centro del foglio.",
+        "ja": "紙のまんなかに、上から下へうすく線をひこう。",
+        "ko": "종이 가운데에 위에서 아래로 연하게 선을 그어요.",
+        "pl": "Narysuj lekko linię z góry na dół przez środek kartki."
       },
       "strokes": [
         {
@@ -39,7 +51,13 @@
       "id": "s2",
       "instruction": {
         "tr": "Üste yuvarlak bir kafa çiz.",
-        "en": "Draw a round head at the top."
+        "en": "Draw a round head at the top.",
+        "ar": "ارسم رأسًا مستديرًا في الأعلى.",
+        "id": "Gambar kepala bulat di atas.",
+        "it": "Disegna in alto una testa rotonda.",
+        "ja": "上にまるい頭をかこう。",
+        "ko": "위에 둥근 머리를 그려요.",
+        "pl": "Narysuj u góry okrągłą głowę."
       },
       "strokes": [
         {
@@ -92,7 +110,13 @@
       "id": "s3",
       "instruction": {
         "tr": "Kafanın iki yanına yuvarlak kulaklar çiz.",
-        "en": "Draw round ears on both sides of the head."
+        "en": "Draw round ears on both sides of the head.",
+        "ar": "ارسم أذنين مستديرتين على جانبي الرأس.",
+        "id": "Gambar telinga bulat di kedua sisi kepala.",
+        "it": "Disegna orecchie rotonde ai lati della testa.",
+        "ja": "頭のりょうがわにまるい耳をかこう。",
+        "ko": "머리 양쪽에 둥근 귀를 그려요.",
+        "pl": "Narysuj okrągłe uszy po bokach głowy."
       },
       "strokes": [
         {
@@ -260,7 +284,13 @@
       "id": "s4",
       "instruction": {
         "tr": "Ortaya oval bir burun bölgesi ve küçük bir burun çiz.",
-        "en": "Draw an oval snout in the middle with a little nose."
+        "en": "Draw an oval snout in the middle with a little nose.",
+        "ar": "ارسم في الوسط خطمًا بيضويًا بأنف صغير.",
+        "id": "Gambar moncong oval di tengah dengan hidung kecil.",
+        "it": "Disegna al centro un muso ovale con un nasino.",
+        "ja": "まんなかに、小さな鼻のついただ円の口もとをかこう。",
+        "ko": "가운데에 작은 코가 있는 타원 주둥이를 그려요.",
+        "pl": "Narysuj na środku owalny pyszczek z małym noskiem."
       },
       "strokes": [
         {
@@ -356,7 +386,13 @@
       "id": "s5",
       "instruction": {
         "tr": "İki göz ve gülen bir ağız çiz.",
-        "en": "Draw two eyes and a smiling mouth."
+        "en": "Draw two eyes and a smiling mouth.",
+        "ar": "ارسم عينين وفمًا مبتسمًا.",
+        "id": "Gambar dua mata dan mulut tersenyum.",
+        "it": "Disegna due occhi e una bocca sorridente.",
+        "ja": "目を2つと、にっこりした口をかこう。",
+        "ko": "눈 두 개와 웃는 입을 그려요.",
+        "pl": "Narysuj dwoje oczu i uśmiechniętą buzię."
       },
       "strokes": [
         {
@@ -506,7 +542,13 @@
       "id": "s6",
       "instruction": {
         "tr": "Kafanın altına yuvarlak bir gövde çiz.",
-        "en": "Draw a round body under the head."
+        "en": "Draw a round body under the head.",
+        "ar": "ارسم جسمًا مستديرًا تحت الرأس.",
+        "id": "Gambar badan bulat di bawah kepala.",
+        "it": "Disegna sotto la testa un corpo rotondo.",
+        "ja": "頭の下に、まるいからだをかこう。",
+        "ko": "머리 아래에 둥근 몸을 그려요.",
+        "pl": "Narysuj pod głową okrągłe ciało."
       },
       "strokes": [
         {
@@ -559,7 +601,13 @@
       "id": "s7",
       "instruction": {
         "tr": "Gövdenin ortasına oval bir karın çiz.",
-        "en": "Draw an oval tummy in the middle of the body."
+        "en": "Draw an oval tummy in the middle of the body.",
+        "ar": "ارسم بطنًا بيضويًا في وسط الجسم.",
+        "id": "Gambar perut oval di tengah badan.",
+        "it": "Disegna un pancino ovale al centro del corpo.",
+        "ja": "からだのまんなかに、だ円のおなかをかこう。",
+        "ko": "몸 가운데에 타원 모양의 배를 그려요.",
+        "pl": "Narysuj na środku ciała owalny brzuszek."
       },
       "strokes": [
         {
@@ -612,7 +660,13 @@
       "id": "s8",
       "instruction": {
         "tr": "İki yana kısa, yuvarlak kollar çiz.",
-        "en": "Draw short round arms on both sides."
+        "en": "Draw short round arms on both sides.",
+        "ar": "ارسم ذراعين قصيرتين مستديرتين على الجانبين.",
+        "id": "Gambar lengan pendek dan bulat di kedua sisi.",
+        "it": "Disegna ai lati braccia corte e rotonde.",
+        "ja": "りょうがわに、短くてまるいうでをかこう。",
+        "ko": "양쪽에 짧고 둥근 팔을 그려요.",
+        "pl": "Narysuj po bokach krótkie okrągłe łapki."
       },
       "strokes": [
         {
@@ -676,7 +730,13 @@
       "id": "s9",
       "instruction": {
         "tr": "Altına iki oval ayak ve tabanlarına yuvarlak patiler çiz.",
-        "en": "Draw two oval feet with round paw pads underneath."
+        "en": "Draw two oval feet with round paw pads underneath.",
+        "ar": "ارسم في الأسفل قدمين بيضويتين بوسائد مستديرة.",
+        "id": "Gambar dua kaki oval dengan bantalan bulat di bawahnya.",
+        "it": "Disegna sotto due piedi ovali con cuscinetti rotondi.",
+        "ja": "下に、まるい肉きゅうのある、だ円の足を2つかこう。",
+        "ko": "아래에 둥근 발바닥이 있는 타원 발 두 개를 그려요.",
+        "pl": "Narysuj pod spodem dwie owalne stópki z okrągłymi poduszeczkami."
       },
       "strokes": [
         {
@@ -859,7 +919,13 @@
       "mode": "eraseGuides",
       "instruction": {
         "tr": "Yardımcı çizgiyi silgiyle hafifçe sil.",
-        "en": "Gently erase the helper line."
+        "en": "Gently erase the helper line.",
+        "ar": "امسح الخط المساعد بلطف.",
+        "id": "Hapus garis bantu pelan-pelan.",
+        "it": "Cancella piano la linea di aiuto.",
+        "ja": "たすけ線を消しゴムでそっと消そう。",
+        "ko": "도움선을 지우개로 살살 지워요.",
+        "pl": "Delikatnie zetrzyj linię pomocniczą."
       },
       "strokes": [],
       "durationMs": 1500
@@ -869,7 +935,13 @@
       "mode": "freeform",
       "instruction": {
         "tr": "Şimdi sıra sende! Ayıcığına bir fiyonk ya da yamalar çiz.",
-        "en": "Your turn! Give your teddy bear a bow or some patches."
+        "en": "Your turn! Give your teddy bear a bow or some patches.",
+        "ar": "دورك الآن! أعطِ الدبدوب فيونكة أو رقعًا.",
+        "id": "Giliranmu! Beri boneka beruangmu pita atau tambalan.",
+        "it": "Tocca a te! Dai al tuo orsacchiotto un fiocco o delle toppe.",
+        "ja": "きみのばん！くまのぬいぐるみにリボンやつぎはぎをつけよう。",
+        "ko": "이제 네 차례! 곰 인형에게 리본이나 헝겊 조각을 그려 줘요.",
+        "pl": "Teraz ty! Daj misiowi kokardę albo łatki."
       },
       "strokes": [],
       "durationMs": 3000

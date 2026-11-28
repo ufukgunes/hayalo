@@ -8,7 +8,13 @@
   "free": false,
   "title": {
     "tr": "Yengeç",
-    "en": "Crab"
+    "en": "Crab",
+    "ar": "سلطعون",
+    "id": "Kepiting",
+    "it": "Granchio",
+    "ja": "カニ",
+    "ko": "게",
+    "pl": "Krab"
   },
   "skills": [
     "oval",
@@ -20,7 +26,13 @@
       "id": "s1",
       "instruction": {
         "tr": "Kâğıdın ortasına hafifçe yatay bir çizgi çiz.",
-        "en": "Lightly draw a line across the middle of the paper."
+        "en": "Lightly draw a line across the middle of the paper.",
+        "ar": "ارسم بخفة خطًا أفقيًا في منتصف الورقة.",
+        "id": "Gambar garis mendatar tipis di tengah kertas.",
+        "it": "Disegna leggero una linea orizzontale al centro del foglio.",
+        "ja": "紙のまんなかに、よこにうすく線をひこう。",
+        "ko": "종이 가운데에 가로로 연하게 선을 그어요.",
+        "pl": "Narysuj lekko poziomą linię przez środek kartki."
       },
       "strokes": [
         {
@@ -39,7 +51,13 @@
       "id": "s2",
       "instruction": {
         "tr": "Çizginin üstüne yayvan bir oval çiz. Yengecin gövdesi bu.",
-        "en": "Draw a wide oval on the line. That's the crab's body."
+        "en": "Draw a wide oval on the line. That's the crab's body.",
+        "ar": "ارسم شكلًا بيضويًا عريضًا على الخط. هذا جسم السلطعون.",
+        "id": "Gambar oval lebar di atas garis. Itu badan kepiting.",
+        "it": "Disegna un ovale largo sulla linea. È il corpo del granchio.",
+        "ja": "線の上によこ長のだ円をかこう。カニのからだだよ。",
+        "ko": "선 위에 넓은 타원을 그려요. 게의 몸이에요.",
+        "pl": "Narysuj na linii szeroki owal. To ciało kraba."
       },
       "strokes": [
         {
@@ -92,7 +110,13 @@
       "id": "s3",
       "instruction": {
         "tr": "Üste iki kısa sap çiz, uçlarına birer göz koy.",
-        "en": "Draw two short stalks on top with an eye at each end."
+        "en": "Draw two short stalks on top with an eye at each end.",
+        "ar": "ارسم في الأعلى ساقين قصيرتين في طرف كل منهما عين.",
+        "id": "Gambar dua tangkai pendek di atas dengan mata di ujungnya.",
+        "it": "Disegna sopra due steli corti con un occhio in cima a ciascuno.",
+        "ja": "上に短いぼうを2本かいて、先に目をつけよう。",
+        "ko": "위에 짧은 막대 두 개를 그리고 끝에 눈을 붙여요.",
+        "pl": "Narysuj na górze dwie krótkie łodyżki z okiem na końcu każdej."
       },
       "strokes": [
         {
@@ -290,7 +314,13 @@
       "id": "s4",
       "instruction": {
         "tr": "İki yana kollar ve büyük, ağzı açık kıskaçlar çiz.",
-        "en": "Draw arms on both sides with big open claws."
+        "en": "Draw arms on both sides with big open claws.",
+        "ar": "ارسم ذراعين على الجانبين بمخالب كبيرة مفتوحة.",
+        "id": "Gambar lengan di kedua sisi dengan capit besar yang terbuka.",
+        "it": "Disegna le braccia ai lati con grandi chele aperte.",
+        "ja": "りょうがわに、大きくひらいたはさみのうでをかこう。",
+        "ko": "양쪽에 크게 벌린 집게가 달린 팔을 그려요.",
+        "pl": "Narysuj po bokach ramiona z dużymi otwartymi szczypcami."
       },
       "strokes": [
         {
@@ -394,7 +424,13 @@
       "id": "s5",
       "instruction": {
         "tr": "Her iki yana üçer bacak çiz.",
-        "en": "Draw three legs on each side."
+        "en": "Draw three legs on each side.",
+        "ar": "ارسم ثلاث أرجل على كل جانب.",
+        "id": "Gambar tiga kaki di setiap sisi.",
+        "it": "Disegna tre zampe per lato.",
+        "ja": "かたがわに3本ずつ足をかこう。",
+        "ko": "양쪽에 다리를 세 개씩 그려요.",
+        "pl": "Narysuj po trzy nogi z każdej strony."
       },
       "strokes": [
         {
@@ -458,7 +494,13 @@
       "id": "s6",
       "instruction": {
         "tr": "Gövdeye gülümseyen bir ağız çiz.",
-        "en": "Draw a smiling mouth on the body."
+        "en": "Draw a smiling mouth on the body.",
+        "ar": "ارسم فمًا مبتسمًا على الجسم.",
+        "id": "Gambar mulut tersenyum di badannya.",
+        "it": "Disegna una bocca sorridente sul corpo.",
+        "ja": "からだににっこりした口をかこう。",
+        "ko": "몸에 웃는 입을 그려요.",
+        "pl": "Narysuj uśmiechniętą buzię na ciele."
       },
       "strokes": [
         {
@@ -490,7 +532,13 @@
       "mode": "eraseGuides",
       "instruction": {
         "tr": "Yardımcı çizgiyi silgiyle hafifçe sil.",
-        "en": "Gently erase the helper line."
+        "en": "Gently erase the helper line.",
+        "ar": "امسح الخط المساعد بلطف.",
+        "id": "Hapus garis bantu pelan-pelan.",
+        "it": "Cancella piano la linea di aiuto.",
+        "ja": "たすけ線を消しゴムでそっと消そう。",
+        "ko": "도움선을 지우개로 살살 지워요.",
+        "pl": "Delikatnie zetrzyj linię pomocniczą."
       },
       "strokes": [],
       "durationMs": 1500
@@ -500,7 +548,13 @@
       "mode": "freeform",
       "instruction": {
         "tr": "Şimdi sıra sende! Yengecin kabuğunu noktalarla süsle.",
-        "en": "Your turn! Decorate the crab's shell with dots."
+        "en": "Your turn! Decorate the crab's shell with dots.",
+        "ar": "دورك الآن! زيّن صدفة السلطعون بالنقاط.",
+        "id": "Giliranmu! Hias cangkang kepiting dengan titik-titik.",
+        "it": "Tocca a te! Decora il guscio del granchio con dei puntini.",
+        "ja": "きみのばん！カニのこうらを点でかざろう。",
+        "ko": "이제 네 차례! 점으로 게 껍데기를 꾸며요.",
+        "pl": "Teraz ty! Ozdób skorupę kraba kropkami."
       },
       "strokes": [],
       "durationMs": 3000

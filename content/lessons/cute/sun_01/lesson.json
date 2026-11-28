@@ -8,7 +8,13 @@
   "free": false,
   "title": {
     "tr": "Güneş",
-    "en": "Sun"
+    "en": "Sun",
+    "ar": "شمس",
+    "id": "Matahari",
+    "it": "Sole",
+    "ja": "たいよう",
+    "ko": "해",
+    "pl": "Słońce"
   },
   "skills": [
     "circle",
@@ -19,7 +25,13 @@
       "id": "s1",
       "instruction": {
         "tr": "Hafifçe büyük bir daire çiz: ışınlar buraya kadar uzanacak.",
-        "en": "Lightly draw a big circle: the rays will reach out to it."
+        "en": "Lightly draw a big circle: the rays will reach out to it.",
+        "ar": "ارسم دائرة كبيرة بخفة: ستصل الأشعة إليها.",
+        "id": "Gambar lingkaran besar dengan tipis: sinarnya akan sampai ke sana.",
+        "it": "Disegna leggero un grande cerchio: i raggi arriveranno fin lì.",
+        "ja": "うすく大きなまるをかこう。ひかりはここまでとどくよ。",
+        "ko": "커다란 동그라미를 연하게 그려요. 햇살이 여기까지 닿아요.",
+        "pl": "Narysuj lekko duże koło: tu sięgną promienie."
       },
       "strokes": [
         {
@@ -73,7 +85,13 @@
       "id": "s2",
       "instruction": {
         "tr": "Ortaya yuvarlak bir güneş çiz.",
-        "en": "Draw a round sun in the middle."
+        "en": "Draw a round sun in the middle.",
+        "ar": "ارسم شمسًا مستديرة في المنتصف.",
+        "id": "Gambar matahari bulat di tengah.",
+        "it": "Disegna un sole rotondo al centro.",
+        "ja": "まんなかに、まるいたいようをかこう。",
+        "ko": "가운데에 둥근 해를 그려요.",
+        "pl": "Narysuj na środku okrągłe słońce."
       },
       "strokes": [
         {
@@ -126,7 +144,13 @@
       "id": "s3",
       "instruction": {
         "tr": "Yukarı, aşağı, sağa ve sola dört ışın çiz.",
-        "en": "Draw four rays: up, down, left and right."
+        "en": "Draw four rays: up, down, left and right.",
+        "ar": "ارسم أربعة أشعة: إلى الأعلى والأسفل واليسار واليمين.",
+        "id": "Gambar empat sinar: ke atas, ke bawah, ke kiri, dan ke kanan.",
+        "it": "Disegna quattro raggi: su, giù, a sinistra e a destra.",
+        "ja": "ひかりを4本かこう。上、下、左、右。",
+        "ko": "햇살 네 개를 그려요. 위, 아래, 왼쪽, 오른쪽.",
+        "pl": "Narysuj cztery promienie: w górę, w dół, w lewo i w prawo."
       },
       "strokes": [
         {
@@ -168,7 +192,13 @@
       "id": "s4",
       "instruction": {
         "tr": "Aralarına dört ışın daha çiz.",
-        "en": "Draw four more rays in between."
+        "en": "Draw four more rays in between.",
+        "ar": "ارسم أربعة أشعة أخرى بينها.",
+        "id": "Gambar empat sinar lagi di antaranya.",
+        "it": "Disegna altri quattro raggi in mezzo.",
+        "ja": "そのあいだに、ひかりをもう4本かこう。",
+        "ko": "그 사이에 햇살 네 개를 더 그려요.",
+        "pl": "Narysuj jeszcze cztery promienie pomiędzy nimi."
       },
       "strokes": [
         {
@@ -210,7 +240,13 @@
       "id": "s5",
       "instruction": {
         "tr": "Mutlu, kapalı gözler ve kocaman bir gülümseme çiz.",
-        "en": "Draw happy closed eyes and a big smile."
+        "en": "Draw happy closed eyes and a big smile.",
+        "ar": "ارسم عينين مغمضتين سعيدتين وابتسامة كبيرة.",
+        "id": "Gambar mata tertutup yang gembira dan senyum lebar.",
+        "it": "Disegna occhi chiusi felici e un grande sorriso.",
+        "ja": "うれしそうにとじた目と、大きなえがおをかこう。",
+        "ko": "행복하게 감은 눈과 커다란 미소를 그려요.",
+        "pl": "Narysuj wesołe zamknięte oczy i wielki uśmiech."
       },
       "strokes": [
         {
@@ -370,7 +406,13 @@
       "mode": "eraseGuides",
       "instruction": {
         "tr": "Yardımcı çizgiyi silgiyle hafifçe sil.",
-        "en": "Gently erase the helper line."
+        "en": "Gently erase the helper line.",
+        "ar": "امسح الخط المساعد بلطف.",
+        "id": "Hapus garis bantu pelan-pelan.",
+        "it": "Cancella piano la linea di aiuto.",
+        "ja": "たすけ線を消しゴムでそっと消そう。",
+        "ko": "도움선을 지우개로 살살 지워요.",
+        "pl": "Delikatnie zetrzyj linię pomocniczą."
       },
       "strokes": [],
       "durationMs": 1500
@@ -380,7 +422,13 @@
       "mode": "freeform",
       "instruction": {
         "tr": "Şimdi sıra sende! Güneşine gözlük çiz ya da ışınlarını süsle.",
-        "en": "Your turn! Give your sun sunglasses or decorate its rays."
+        "en": "Your turn! Give your sun sunglasses or decorate its rays.",
+        "ar": "دورك الآن! ألبس شمسك نظارة شمسية أو زيّن أشعتها.",
+        "id": "Giliranmu! Beri mataharimu kacamata hitam atau hias sinarnya.",
+        "it": "Tocca a te! Metti gli occhiali da sole al tuo sole o decora i raggi.",
+        "ja": "きみのばん！たいようにサングラスをかけるか、ひかりをかざろう。",
+        "ko": "이제 네 차례! 해에게 선글라스를 씌우거나 햇살을 꾸며요.",
+        "pl": "Teraz ty! Daj słońcu okulary przeciwsłoneczne albo ozdób promienie."
       },
       "strokes": [],
       "durationMs": 3000

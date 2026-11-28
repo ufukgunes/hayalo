@@ -8,7 +8,13 @@
   "free": false,
   "title": {
     "tr": "Fare",
-    "en": "Mouse"
+    "en": "Mouse",
+    "ar": "فأر",
+    "id": "Tikus",
+    "it": "Topolino",
+    "ja": "ねずみ",
+    "ko": "생쥐",
+    "pl": "Myszka"
   },
   "skills": [
     "oval",
@@ -20,7 +26,13 @@
       "id": "s1",
       "instruction": {
         "tr": "Kâğıdın altına hafifçe yatay bir çizgi çiz: yer burası.",
-        "en": "Lightly draw a line near the bottom: the ground."
+        "en": "Lightly draw a line near the bottom: the ground.",
+        "ar": "ارسم بخفة خطًا قرب الأسفل: هذه الأرض.",
+        "id": "Gambar garis tipis di dekat bagian bawah: itu tanah.",
+        "it": "Disegna leggero una linea vicino al fondo: il terreno.",
+        "ja": "下のほうにうすく線をひこう。これがじめん。",
+        "ko": "아래쪽에 연하게 선을 그어요. 땅이에요.",
+        "pl": "Narysuj lekko linię przy dole kartki: to ziemia."
       },
       "strokes": [
         {
@@ -39,7 +51,13 @@
       "id": "s2",
       "instruction": {
         "tr": "Sola doğru sivrilen, damla gibi bir gövde çiz.",
-        "en": "Draw a body like a drop, pointing to the left."
+        "en": "Draw a body like a drop, pointing to the left.",
+        "ar": "ارسم جسمًا مثل قطرة ماء، طرفها المدبب نحو اليسار.",
+        "id": "Gambar badan seperti tetesan air yang runcing ke kiri.",
+        "it": "Disegna un corpo a forma di goccia, con la punta a sinistra.",
+        "ja": "左がとがった、しずくみたいなからだをかこう。",
+        "ko": "왼쪽으로 뾰족한 물방울 모양의 몸을 그려요.",
+        "pl": "Narysuj ciało jak kropla, ostrym końcem w lewo."
       },
       "strokes": [
         {
@@ -101,7 +119,13 @@
       "id": "s3",
       "instruction": {
         "tr": "Gövdenin tepesine büyük, yuvarlak bir kulak çiz.",
-        "en": "Draw a big round ear on top of the body."
+        "en": "Draw a big round ear on top of the body.",
+        "ar": "ارسم أذنًا كبيرة مستديرة فوق الجسم.",
+        "id": "Gambar telinga bulat besar di atas badan.",
+        "it": "Disegna un grande orecchio rotondo sopra il corpo.",
+        "ja": "からだの上に、大きなまるい耳をかこう。",
+        "ko": "몸 위에 커다랗고 둥근 귀를 그려요.",
+        "pl": "Narysuj na ciele duże okrągłe ucho."
       },
       "strokes": [
         {
@@ -197,7 +221,13 @@
       "id": "s4",
       "instruction": {
         "tr": "Bir göz ve burnun ucuna yuvarlak bir burun çiz.",
-        "en": "Draw an eye, and a round nose at the tip."
+        "en": "Draw an eye, and a round nose at the tip.",
+        "ar": "ارسم عينًا، وأنفًا مستديرًا في الطرف.",
+        "id": "Gambar mata dan hidung bulat di ujungnya.",
+        "it": "Disegna un occhio e un nasino rotondo sulla punta.",
+        "ja": "目と、先っぽにまるい鼻をかこう。",
+        "ko": "눈과 끝에 동그란 코를 그려요.",
+        "pl": "Narysuj oko i okrągły nosek na końcu."
       },
       "strokes": [
         {
@@ -336,7 +366,13 @@
       "id": "s5",
       "instruction": {
         "tr": "Burnun yanına bıyıklar ekle.",
-        "en": "Add whiskers by the nose."
+        "en": "Add whiskers by the nose.",
+        "ar": "أضف شوارب بجانب الأنف.",
+        "id": "Tambahkan kumis di dekat hidung.",
+        "it": "Aggiungi i baffi vicino al naso.",
+        "ja": "鼻のよこにひげをつけよう。",
+        "ko": "코 옆에 수염을 붙여요.",
+        "pl": "Dodaj wąsy przy nosku."
       },
       "strokes": [
         {
@@ -362,7 +398,13 @@
       "id": "s6",
       "instruction": {
         "tr": "Gövdenin altına iki küçük ayak çiz.",
-        "en": "Draw two little feet under the body."
+        "en": "Draw two little feet under the body.",
+        "ar": "ارسم قدمين صغيرتين تحت الجسم.",
+        "id": "Gambar dua kaki kecil di bawah badan.",
+        "it": "Disegna due piedini sotto il corpo.",
+        "ja": "からだの下に、小さな足を2つかこう。",
+        "ko": "몸 아래에 작은 발 두 개를 그려요.",
+        "pl": "Narysuj pod ciałem dwie małe stópki."
       },
       "strokes": [
         {
@@ -458,7 +500,13 @@
       "id": "s7",
       "instruction": {
         "tr": "Arkasına kıvrılan uzun ince bir kuyruk çiz.",
-        "en": "Draw a long thin tail curling behind it."
+        "en": "Draw a long thin tail curling behind it.",
+        "ar": "ارسم خلفه ذيلًا طويلًا رفيعًا يلتف.",
+        "id": "Gambar ekor panjang yang tipis melengkung di belakangnya.",
+        "it": "Disegna dietro una coda lunga e sottile che si arriccia.",
+        "ja": "うしろに、くるんとまがる長くて細いしっぽをかこう。",
+        "ko": "뒤쪽에 동그랗게 말린 길고 가는 꼬리를 그려요.",
+        "pl": "Narysuj z tyłu długi cienki ogonek, który się zawija."
       },
       "strokes": [
         {
@@ -496,7 +544,13 @@
       "mode": "eraseGuides",
       "instruction": {
         "tr": "Yardımcı çizgiyi silgiyle hafifçe sil.",
-        "en": "Gently erase the helper line."
+        "en": "Gently erase the helper line.",
+        "ar": "امسح الخط المساعد بلطف.",
+        "id": "Hapus garis bantu pelan-pelan.",
+        "it": "Cancella piano la linea di aiuto.",
+        "ja": "たすけ線を消しゴムでそっと消そう。",
+        "ko": "도움선을 지우개로 살살 지워요.",
+        "pl": "Delikatnie zetrzyj linię pomocniczą."
       },
       "strokes": [],
       "durationMs": 1500
@@ -506,7 +560,13 @@
       "mode": "freeform",
       "instruction": {
         "tr": "Şimdi sıra sende! Faren için bir parça peynir çiz.",
-        "en": "Your turn! Draw a piece of cheese for your mouse."
+        "en": "Your turn! Draw a piece of cheese for your mouse.",
+        "ar": "دورك الآن! ارسم قطعة جبن لفأرك.",
+        "id": "Giliranmu! Gambar sepotong keju untuk tikusmu.",
+        "it": "Tocca a te! Disegna un pezzo di formaggio per il tuo topolino.",
+        "ja": "きみのばん！ねずみにチーズをひとかけかいてあげよう。",
+        "ko": "이제 네 차례! 생쥐에게 치즈 한 조각을 그려 줘요.",
+        "pl": "Teraz ty! Narysuj myszce kawałek sera."
       },
       "strokes": [],
       "durationMs": 3000

@@ -8,7 +8,13 @@
   "free": false,
   "title": {
     "tr": "Tırtıl",
-    "en": "Caterpillar"
+    "en": "Caterpillar",
+    "ar": "يرقة",
+    "id": "Ulat",
+    "it": "Bruco",
+    "ja": "いもむし",
+    "ko": "애벌레",
+    "pl": "Gąsienica"
   },
   "skills": [
     "circle",
@@ -20,7 +26,13 @@
       "id": "s1",
       "instruction": {
         "tr": "Hafifçe dalgalı bir çizgi çiz. Tırtıl bu çizginin üstünde duracak.",
-        "en": "Lightly draw a wavy line. The caterpillar will sit on it."
+        "en": "Lightly draw a wavy line. The caterpillar will sit on it.",
+        "ar": "ارسم بخفة خطًا متموجًا. ستجلس اليرقة عليه.",
+        "id": "Gambar tipis garis bergelombang. Ulatnya akan duduk di atasnya.",
+        "it": "Disegna leggero una linea ondulata. Il bruco ci starà sopra.",
+        "ja": "なみなみの線をうすくかこう。いもむしはこの上にのるよ。",
+        "ko": "물결 모양 선을 연하게 그려요. 애벌레가 그 위에 앉아요.",
+        "pl": "Narysuj lekko falistą linię. Gąsienica na niej usiądzie."
       },
       "strokes": [
         {
@@ -54,7 +66,13 @@
       "id": "s2",
       "instruction": {
         "tr": "Sağ uca kocaman bir daire çiz: bu tırtılın kafası.",
-        "en": "Draw a big circle at the right end: the head."
+        "en": "Draw a big circle at the right end: the head.",
+        "ar": "ارسم دائرة كبيرة في الطرف الأيمن: هذا الرأس.",
+        "id": "Gambar lingkaran besar di ujung kanan: kepalanya.",
+        "it": "Disegna un grande cerchio all'estremità destra: la testa.",
+        "ja": "右のはしに大きなまるをかこう。これが頭。",
+        "ko": "오른쪽 끝에 커다란 동그라미를 그려요. 머리예요.",
+        "pl": "Narysuj duże koło na prawym końcu: głowę."
       },
       "strokes": [
         {
@@ -107,7 +125,13 @@
       "id": "s3",
       "instruction": {
         "tr": "Kafanın arkasına birbirine değen dört daire çiz.",
-        "en": "Draw four circles behind the head, all touching."
+        "en": "Draw four circles behind the head, all touching.",
+        "ar": "ارسم أربع دوائر خلف الرأس، كلها متلامسة.",
+        "id": "Gambar empat lingkaran di belakang kepala, semuanya bersentuhan.",
+        "it": "Disegna quattro cerchi dietro la testa, tutti attaccati.",
+        "ja": "頭のうしろに、くっついたまるを4つかこう。",
+        "ko": "머리 뒤에 서로 붙은 동그라미 네 개를 그려요.",
+        "pl": "Narysuj za głową cztery koła, które się stykają."
       },
       "strokes": [
         {
@@ -289,7 +313,13 @@
       "id": "s4",
       "instruction": {
         "tr": "Kafaya iki göz ve kocaman bir gülümseme çiz.",
-        "en": "Give the head two eyes and a big smile."
+        "en": "Give the head two eyes and a big smile.",
+        "ar": "ارسم على الرأس عينين وابتسامة كبيرة.",
+        "id": "Beri kepalanya dua mata dan senyum lebar.",
+        "it": "Dai alla testa due occhi e un grande sorriso.",
+        "ja": "頭に目を2つと、大きなえがおをかこう。",
+        "ko": "머리에 눈 두 개와 커다란 미소를 그려요.",
+        "pl": "Narysuj na głowie dwoje oczu i wielki uśmiech."
       },
       "strokes": [
         {
@@ -492,7 +522,13 @@
       "id": "s5",
       "instruction": {
         "tr": "Kafanın üstüne ucu yuvarlak iki anten ekle.",
-        "en": "Add two antennae with round tips on top of the head."
+        "en": "Add two antennae with round tips on top of the head.",
+        "ar": "أضف فوق الرأس قرنَي استشعار بطرفين مستديرين.",
+        "id": "Tambahkan dua antena dengan ujung bulat di atas kepala.",
+        "it": "Aggiungi sopra la testa due antenne con la punta rotonda.",
+        "ja": "頭の上に、先がまるいしょっかくを2本つけよう。",
+        "ko": "머리 위에 끝이 둥근 더듬이 두 개를 붙여요.",
+        "pl": "Dodaj na głowie dwa czułki z okrągłymi końcami."
       },
       "strokes": [
         {
@@ -622,7 +658,13 @@
       "id": "s6",
       "instruction": {
         "tr": "Her dairenin altına iki küçük bacak çiz.",
-        "en": "Draw two little legs under each circle."
+        "en": "Draw two little legs under each circle.",
+        "ar": "ارسم رجلين صغيرتين تحت كل دائرة.",
+        "id": "Gambar dua kaki kecil di bawah setiap lingkaran.",
+        "it": "Disegna due zampette sotto ogni cerchio.",
+        "ja": "まるの下に、小さな足を2本ずつかこう。",
+        "ko": "동그라미마다 아래에 작은 다리 두 개를 그려요.",
+        "pl": "Narysuj dwie nóżki pod każdym kołem."
       },
       "strokes": [
         {
@@ -697,7 +739,13 @@
       "mode": "eraseGuides",
       "instruction": {
         "tr": "Yardımcı çizgiyi silgiyle hafifçe sil.",
-        "en": "Gently erase the helper line."
+        "en": "Gently erase the helper line.",
+        "ar": "امسح الخط المساعد بلطف.",
+        "id": "Hapus garis bantu pelan-pelan.",
+        "it": "Cancella piano la linea di aiuto.",
+        "ja": "たすけ線を消しゴムでそっと消そう。",
+        "ko": "도움선을 지우개로 살살 지워요.",
+        "pl": "Delikatnie zetrzyj linię pomocniczą."
       },
       "strokes": [],
       "durationMs": 1500
@@ -707,7 +755,13 @@
       "mode": "freeform",
       "instruction": {
         "tr": "Şimdi sıra sende! Tırtılına renkli benekler ve çizgiler çiz.",
-        "en": "Your turn! Give your caterpillar colourful spots and stripes."
+        "en": "Your turn! Give your caterpillar colourful spots and stripes.",
+        "ar": "دورك الآن! أعطِ اليرقة نقاطًا وخطوطًا ملونة.",
+        "id": "Giliranmu! Beri ulatmu bintik dan garis warna-warni.",
+        "it": "Tocca a te! Fai al tuo bruco macchie e strisce colorate.",
+        "ja": "きみのばん！いもむしにカラフルな点やしまをつけよう。",
+        "ko": "이제 네 차례! 애벌레에게 알록달록 점과 줄무늬를 그려 줘요.",
+        "pl": "Teraz ty! Narysuj gąsienicy kolorowe kropki i paski."
       },
       "strokes": [],
       "durationMs": 3000

@@ -6,7 +6,13 @@
       "order": 1,
       "title": {
         "tr": "Deniz",
-        "en": "Sea"
+        "en": "Sea",
+        "ar": "البحر",
+        "id": "Laut",
+        "it": "Mare",
+        "ja": "うみ",
+        "ko": "바다",
+        "pl": "Morze"
       },
       "scene": "ocean",
       "lessons": [
@@ -32,7 +38,13 @@
       "order": 2,
       "title": {
         "tr": "Hayvanlar",
-        "en": "Animals"
+        "en": "Animals",
+        "ar": "الحيوانات",
+        "id": "Hewan",
+        "it": "Animali",
+        "ja": "どうぶつ",
+        "ko": "동물",
+        "pl": "Zwierzęta"
       },
       "scene": "forest",
       "lessons": [
@@ -58,7 +70,13 @@
       "order": 3,
       "title": {
         "tr": "Sevimli Nesneler",
-        "en": "Cute Things"
+        "en": "Cute Things",
+        "ar": "أشياء لطيفة",
+        "id": "Benda Lucu",
+        "it": "Cose carine",
+        "ja": "かわいいもの",
+        "ko": "귀여운 것들",
+        "pl": "Urocze rzeczy"
       },
       "scene": "room",
       "lessons": [

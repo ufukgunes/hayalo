@@ -293,7 +293,8 @@ void main() {
     expect(find.text('Ada Su'), findsOneWidget);
     await screenshot(tester, 'p5_settings');
 
-    await tester.tap(find.text('English'));
+    await tapKey(tester, 'settings-language');
+    await tester.tap(find.byKey(const Key('settings-language-en')).last);
     await tester.pumpAndSettle();
     expect(find.text('Settings'), findsOneWidget);
     expect((await db.loadSettings()).locale, 'en');

@@ -8,7 +8,13 @@
   "free": false,
   "title": {
     "tr": "Çaydanlık",
-    "en": "Teapot"
+    "en": "Teapot",
+    "ar": "إبريق شاي",
+    "id": "Teko",
+    "it": "Teiera",
+    "ja": "ティーポット",
+    "ko": "찻주전자",
+    "pl": "Czajniczek"
   },
   "skills": [
     "circle",
@@ -20,7 +26,13 @@
       "id": "s1",
       "instruction": {
         "tr": "Kâğıdın ortasına hafifçe yatay bir çizgi çiz.",
-        "en": "Lightly draw a line across the middle of the paper."
+        "en": "Lightly draw a line across the middle of the paper.",
+        "ar": "ارسم بخفة خطًا أفقيًا في منتصف الورقة.",
+        "id": "Gambar garis mendatar tipis di tengah kertas.",
+        "it": "Disegna leggero una linea orizzontale al centro del foglio.",
+        "ja": "紙のまんなかに、よこにうすく線をひこう。",
+        "ko": "종이 가운데에 가로로 연하게 선을 그어요.",
+        "pl": "Narysuj lekko poziomą linię przez środek kartki."
       },
       "strokes": [
         {
@@ -39,7 +51,13 @@
       "id": "s2",
       "instruction": {
         "tr": "Çizginin üstüne tombul, yuvarlak bir gövde çiz.",
-        "en": "Draw a chubby round body on the line."
+        "en": "Draw a chubby round body on the line.",
+        "ar": "ارسم جسمًا مستديرًا ممتلئًا على الخط.",
+        "id": "Gambar badan bulat yang gemuk di atas garis.",
+        "it": "Disegna sulla linea un corpo rotondo e paffuto.",
+        "ja": "線の上に、まるくてふっくらしたからだをかこう。",
+        "ko": "선 위에 둥글고 통통한 몸을 그려요.",
+        "pl": "Narysuj na linii pulchny okrągły brzuszek czajniczka."
       },
       "strokes": [
         {
@@ -92,7 +110,13 @@
       "id": "s3",
       "instruction": {
         "tr": "Tepesine bir kapak ve yuvarlak bir tutamak çiz.",
-        "en": "Draw a lid on top with a round knob."
+        "en": "Draw a lid on top with a round knob.",
+        "ar": "ارسم في الأعلى غطاءً بمقبض مستدير.",
+        "id": "Gambar tutup di atas dengan pegangan bulat.",
+        "it": "Disegna sopra un coperchio con un pomello rotondo.",
+        "ja": "上に、まるいつまみのあるふたをかこう。",
+        "ko": "위에 동그란 손잡이가 달린 뚜껑을 그려요.",
+        "pl": "Narysuj na górze pokrywkę z okrągłą gałką."
       },
       "strokes": [
         {
@@ -170,7 +194,13 @@
       "id": "s4",
       "instruction": {
         "tr": "Sağ tarafa yukarı kıvrılan bir ağız çiz.",
-        "en": "Draw a spout curving up on the right."
+        "en": "Draw a spout curving up on the right.",
+        "ar": "ارسم على اليمين صنبورًا ينحني إلى الأعلى.",
+        "id": "Gambar cerat yang melengkung ke atas di kanan.",
+        "it": "Disegna a destra un beccuccio curvo verso l'alto.",
+        "ja": "右に、上へまがるそそぎ口をかこう。",
+        "ko": "오른쪽에 위로 휜 주둥이를 그려요.",
+        "pl": "Narysuj po prawej dzióbek wygięty do góry."
       },
       "strokes": [
         {
@@ -222,7 +252,13 @@
       "id": "s5",
       "instruction": {
         "tr": "Sol tarafa bir kulp çiz.",
-        "en": "Draw a handle on the left."
+        "en": "Draw a handle on the left.",
+        "ar": "ارسم مقبضًا على اليسار.",
+        "id": "Gambar pegangan di kiri.",
+        "it": "Disegna un manico a sinistra.",
+        "ja": "左に取っ手をかこう。",
+        "ko": "왼쪽에 손잡이를 그려요.",
+        "pl": "Narysuj uchwyt po lewej."
       },
       "strokes": [
         {
@@ -259,7 +295,13 @@
       "id": "s6",
       "instruction": {
         "tr": "Gövdeye gülen bir yüz çiz.",
-        "en": "Draw a smiling face on the body."
+        "en": "Draw a smiling face on the body.",
+        "ar": "ارسم وجهًا مبتسمًا على الجسم.",
+        "id": "Gambar wajah tersenyum di badannya.",
+        "it": "Disegna una faccina sorridente sul corpo.",
+        "ja": "からだににっこり顔をかこう。",
+        "ko": "몸에 웃는 얼굴을 그려요.",
+        "pl": "Narysuj na brzuszku uśmiechniętą buzię."
       },
       "strokes": [
         {
@@ -377,7 +419,13 @@
       "mode": "eraseGuides",
       "instruction": {
         "tr": "Yardımcı çizgiyi silgiyle hafifçe sil.",
-        "en": "Gently erase the helper line."
+        "en": "Gently erase the helper line.",
+        "ar": "امسح الخط المساعد بلطف.",
+        "id": "Hapus garis bantu pelan-pelan.",
+        "it": "Cancella piano la linea di aiuto.",
+        "ja": "たすけ線を消しゴムでそっと消そう。",
+        "ko": "도움선을 지우개로 살살 지워요.",
+        "pl": "Delikatnie zetrzyj linię pomocniczą."
       },
       "strokes": [],
       "durationMs": 1500
@@ -387,7 +435,13 @@
       "mode": "freeform",
       "instruction": {
         "tr": "Şimdi sıra sende! Çaydanlığını çiçeklerle süsle.",
-        "en": "Your turn! Decorate your teapot with flowers."
+        "en": "Your turn! Decorate your teapot with flowers.",
+        "ar": "دورك الآن! زيّن إبريق الشاي بالأزهار.",
+        "id": "Giliranmu! Hias tekomu dengan bunga.",
+        "it": "Tocca a te! Decora la tua teiera con dei fiori.",
+        "ja": "きみのばん！ティーポットを花でかざろう。",
+        "ko": "이제 네 차례! 찻주전자를 꽃으로 꾸며요.",
+        "pl": "Teraz ty! Ozdób czajniczek kwiatami."
       },
       "strokes": [],
       "durationMs": 3000

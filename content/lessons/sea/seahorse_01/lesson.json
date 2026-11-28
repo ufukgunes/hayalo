@@ -8,7 +8,13 @@
   "free": false,
   "title": {
     "tr": "Denizatı",
-    "en": "Seahorse"
+    "en": "Seahorse",
+    "ar": "فرس البحر",
+    "id": "Kuda Laut",
+    "it": "Cavalluccio marino",
+    "ja": "タツノオトシゴ",
+    "ko": "해마",
+    "pl": "Konik morski"
   },
   "skills": [
     "curve",
@@ -20,7 +26,13 @@
       "id": "s1",
       "instruction": {
         "tr": "Yukarıdan aşağıya hafifçe kıvrık bir S çizgisi çiz.",
-        "en": "Lightly draw a curvy S line from top to bottom."
+        "en": "Lightly draw a curvy S line from top to bottom.",
+        "ar": "ارسم بخفة خطًا متموجًا على شكل حرف S من الأعلى إلى الأسفل.",
+        "id": "Gambar tipis huruf S yang meliuk dari atas ke bawah.",
+        "it": "Disegna leggero una S ondulata dall'alto in basso.",
+        "ja": "上から下へ、くねっとしたSの線をうすくかこう。",
+        "ko": "위에서 아래로 구불구불한 S자 선을 연하게 그려요.",
+        "pl": "Narysuj lekko falistą literę S z góry na dół."
       },
       "strokes": [
         {
@@ -53,7 +65,13 @@
       "id": "s2",
       "instruction": {
         "tr": "S çizgisinin çevresine kafayı, uzun burnu ve tombul karnı çiz.",
-        "en": "Around the S, draw the head, the long snout and the round belly."
+        "en": "Around the S, draw the head, the long snout and the round belly.",
+        "ar": "حول حرف S، ارسم الرأس والخطم الطويل والبطن المستدير.",
+        "id": "Di sekitar huruf S, gambar kepala, moncong panjang, dan perut bulat.",
+        "it": "Intorno alla S, disegna la testa, il muso lungo e la pancia rotonda.",
+        "ja": "Sのまわりに、頭、長い口先、まるいおなかをかこう。",
+        "ko": "S자 둘레에 머리, 긴 주둥이, 둥근 배를 그려요.",
+        "pl": "Wokół litery S narysuj głowę, długi pyszczek i okrągły brzuch."
       },
       "strokes": [
         {
@@ -165,7 +183,13 @@
       "id": "s3",
       "instruction": {
         "tr": "Aşağıya, içe doğru kıvrılan bir kuyruk çiz.",
-        "en": "Draw a tail at the bottom that curls inwards."
+        "en": "Draw a tail at the bottom that curls inwards.",
+        "ar": "ارسم في الأسفل ذيلًا يلتف إلى الداخل.",
+        "id": "Gambar ekor di bawah yang menggulung ke dalam.",
+        "it": "Disegna in basso una coda che si arrotola all'interno.",
+        "ja": "下に、内がわにくるっとまくしっぽをかこう。",
+        "ko": "아래에 안쪽으로 돌돌 말린 꼬리를 그려요.",
+        "pl": "Narysuj na dole ogon, który zwija się do środka."
       },
       "strokes": [
         {
@@ -212,7 +236,13 @@
       "id": "s4",
       "instruction": {
         "tr": "Kafaya yuvarlak bir göz çiz.",
-        "en": "Draw a round eye on the head."
+        "en": "Draw a round eye on the head.",
+        "ar": "ارسم عينًا مستديرة على الرأس.",
+        "id": "Gambar mata bulat di kepala.",
+        "it": "Disegna un occhio rotondo sulla testa.",
+        "ja": "頭にまるい目をかこう。",
+        "ko": "머리에 동그란 눈을 그려요.",
+        "pl": "Narysuj okrągłe oko na głowie."
       },
       "strokes": [
         {
@@ -309,7 +339,13 @@
       "mode": "eraseGuides",
       "instruction": {
         "tr": "Yardımcı çizgiyi silgiyle hafifçe sil.",
-        "en": "Gently erase the helper line."
+        "en": "Gently erase the helper line.",
+        "ar": "امسح الخط المساعد بلطف.",
+        "id": "Hapus garis bantu pelan-pelan.",
+        "it": "Cancella piano la linea di aiuto.",
+        "ja": "たすけ線を消しゴムでそっと消そう。",
+        "ko": "도움선을 지우개로 살살 지워요.",
+        "pl": "Delikatnie zetrzyj linię pomocniczą."
       },
       "strokes": [],
       "durationMs": 1500
@@ -318,7 +354,13 @@
       "id": "s6",
       "instruction": {
         "tr": "Sırtına küçük, sivri dikenler çiz.",
-        "en": "Draw small pointy spikes along its back."
+        "en": "Draw small pointy spikes along its back.",
+        "ar": "ارسم أشواكًا صغيرة مدببة على طول ظهره.",
+        "id": "Gambar duri kecil lancip di sepanjang punggung.",
+        "it": "Disegna piccole punte lungo la schiena.",
+        "ja": "せなかにそって、小さなとげとげをかこう。",
+        "ko": "등을 따라 작고 뾰족한 가시를 그려요.",
+        "pl": "Narysuj małe kolce wzdłuż grzbietu."
       },
       "strokes": [
         {
@@ -341,7 +383,13 @@
       "id": "s7",
       "instruction": {
         "tr": "Sırtının ortasına yelpaze gibi bir yüzgeç çiz.",
-        "en": "Draw a fin like a little fan in the middle of its back."
+        "en": "Draw a fin like a little fan in the middle of its back.",
+        "ar": "ارسم في وسط ظهره زعنفة مثل مروحة صغيرة.",
+        "id": "Gambar sirip seperti kipas kecil di tengah punggung.",
+        "it": "Disegna una pinna come un ventaglietto a metà della schiena.",
+        "ja": "せなかのまんなかに、小さなせんすみたいなひれをかこう。",
+        "ko": "등 한가운데에 작은 부채 같은 지느러미를 그려요.",
+        "pl": "Narysuj na środku grzbietu płetwę jak mały wachlarz."
       },
       "strokes": [
         {
@@ -378,7 +426,13 @@
       "id": "s8",
       "instruction": {
         "tr": "Karnına kısa çizgiler çiz.",
-        "en": "Draw short lines across its belly."
+        "en": "Draw short lines across its belly.",
+        "ar": "ارسم خطوطًا قصيرة على بطنه.",
+        "id": "Gambar garis pendek melintang di perutnya.",
+        "it": "Disegna lineette sulla pancia.",
+        "ja": "おなかに短いよこ線をかこう。",
+        "ko": "배에 짧은 가로선을 그려요.",
+        "pl": "Narysuj krótkie kreski w poprzek brzucha."
       },
       "strokes": [
         {
@@ -421,7 +475,13 @@
       "mode": "freeform",
       "instruction": {
         "tr": "Şimdi sıra sende! Denizatının yanına deniz yosunları çiz.",
-        "en": "Your turn! Draw some seaweed next to your seahorse."
+        "en": "Your turn! Draw some seaweed next to your seahorse.",
+        "ar": "دورك الآن! ارسم أعشابًا بحرية بجانب فرس البحر.",
+        "id": "Giliranmu! Gambar rumput laut di samping kuda lautmu.",
+        "it": "Tocca a te! Disegna delle alghe accanto al tuo cavalluccio marino.",
+        "ja": "きみのばん！タツノオトシゴのとなりに海そうをかこう。",
+        "ko": "이제 네 차례! 해마 옆에 해초를 그려요.",
+        "pl": "Teraz ty! Narysuj wodorosty obok konika morskiego."
       },
       "strokes": [],
       "durationMs": 3000

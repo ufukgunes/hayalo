@@ -8,7 +8,13 @@
   "free": false,
   "title": {
     "tr": "Vatoz",
-    "en": "Manta Ray"
+    "en": "Manta Ray",
+    "ar": "شيطان البحر",
+    "id": "Pari Manta",
+    "it": "Manta",
+    "ja": "マンタ",
+    "ko": "만타가오리",
+    "pl": "Manta"
   },
   "skills": [
     "symmetry",
@@ -20,7 +26,13 @@
       "id": "s1",
       "instruction": {
         "tr": "Hafifçe bir artı çiz: uzun yatay bir çizgi ve ortasından dikey bir çizgi.",
-        "en": "Lightly draw a plus: a long line across and a line down the middle."
+        "en": "Lightly draw a plus: a long line across and a line down the middle.",
+        "ar": "ارسم بخفة علامة زائد: خطًا طويلًا أفقيًا وخطًا عموديًا في المنتصف.",
+        "id": "Gambar tipis tanda tambah: garis panjang mendatar dan garis tegak di tengah.",
+        "it": "Disegna leggero un più: una linea lunga orizzontale e una verticale al centro.",
+        "ja": "うすく十字をかこう。よこに長い線と、まんなかにたての線。",
+        "ko": "더하기 모양을 연하게 그려요. 가로로 긴 선과 가운데 세로선.",
+        "pl": "Narysuj lekko plus: długą linię w poprzek i linię w dół przez środek."
       },
       "strokes": [
         {
@@ -48,7 +60,13 @@
       "id": "s2",
       "instruction": {
         "tr": "Yatay çizginin uçlarına değen iki geniş kanatla vatozun gövdesini çiz. Önde iki küçük boynuz olsun.",
-        "en": "Draw the ray with two wide wings that reach the ends of the line, and two little horns at the front."
+        "en": "Draw the ray with two wide wings that reach the ends of the line, and two little horns at the front.",
+        "ar": "ارسم شيطان البحر بجناحين عريضين يصلان إلى طرفي الخط، وقرنين صغيرين في الأمام.",
+        "id": "Gambar pari dengan dua sayap lebar sampai ujung garis, dan dua tanduk kecil di depan.",
+        "it": "Disegna la manta con due ali larghe che arrivano alle estremità della linea, e due cornini davanti.",
+        "ja": "線のはしまでとどく大きなつばさを2つと、前に小さなつのを2本かこう。",
+        "ko": "선 끝까지 닿는 넓은 날개 두 개와 앞쪽의 작은 뿔 두 개를 그려요.",
+        "pl": "Narysuj mantę z dwoma szerokimi skrzydłami do końców linii i dwoma różkami z przodu."
       },
       "strokes": [
         {
@@ -170,7 +188,13 @@
       "id": "s3",
       "instruction": {
         "tr": "Arkaya ince, uzun bir kuyruk çiz.",
-        "en": "Draw a long thin tail at the back."
+        "en": "Draw a long thin tail at the back.",
+        "ar": "ارسم في الخلف ذيلًا طويلًا رفيعًا.",
+        "id": "Gambar ekor panjang yang tipis di belakang.",
+        "it": "Disegna dietro una coda lunga e sottile.",
+        "ja": "うしろに長くて細いしっぽをかこう。",
+        "ko": "뒤에 길고 가는 꼬리를 그려요.",
+        "pl": "Narysuj z tyłu długi cienki ogon."
       },
       "strokes": [
         {
@@ -202,7 +226,13 @@
       "id": "s4",
       "instruction": {
         "tr": "İki göz ve küçük bir gülümseme çiz.",
-        "en": "Draw two eyes and a little smile."
+        "en": "Draw two eyes and a little smile.",
+        "ar": "ارسم عينين وابتسامة صغيرة.",
+        "id": "Gambar dua mata dan senyum kecil.",
+        "it": "Disegna due occhi e un piccolo sorriso.",
+        "ja": "目を2つと、小さなえがおをかこう。",
+        "ko": "눈 두 개와 작은 미소를 그려요.",
+        "pl": "Narysuj dwoje oczu i mały uśmiech."
       },
       "strokes": [
         {
@@ -320,7 +350,13 @@
       "mode": "eraseGuides",
       "instruction": {
         "tr": "Yardımcı çizgiyi silgiyle hafifçe sil.",
-        "en": "Gently erase the helper line."
+        "en": "Gently erase the helper line.",
+        "ar": "امسح الخط المساعد بلطف.",
+        "id": "Hapus garis bantu pelan-pelan.",
+        "it": "Cancella piano la linea di aiuto.",
+        "ja": "たすけ線を消しゴムでそっと消そう。",
+        "ko": "도움선을 지우개로 살살 지워요.",
+        "pl": "Delikatnie zetrzyj linię pomocniczą."
       },
       "strokes": [],
       "durationMs": 1500
@@ -329,7 +365,13 @@
       "id": "s6",
       "instruction": {
         "tr": "Her kanada kavisli bir çizgi çiz.",
-        "en": "Draw a curved line on each wing."
+        "en": "Draw a curved line on each wing.",
+        "ar": "ارسم خطًا منحنيًا على كل جناح.",
+        "id": "Gambar garis melengkung di setiap sayap.",
+        "it": "Disegna una linea curva su ogni ala.",
+        "ja": "つばさ1つずつに、カーブした線をかこう。",
+        "ko": "날개마다 휜 선을 하나씩 그려요.",
+        "pl": "Narysuj wygiętą linię na każdym skrzydle."
       },
       "strokes": [
         {
@@ -373,7 +415,13 @@
       "id": "s7",
       "instruction": {
         "tr": "Kanatlara benekler çiz.",
-        "en": "Draw spots on the wings."
+        "en": "Draw spots on the wings.",
+        "ar": "ارسم بقعًا على الجناحين.",
+        "id": "Gambar bintik-bintik di sayapnya.",
+        "it": "Disegna delle macchie sulle ali.",
+        "ja": "つばさにもようをかこう。",
+        "ko": "날개에 점무늬를 그려요.",
+        "pl": "Narysuj plamki na skrzydłach."
       },
       "strokes": [
         {
@@ -556,7 +604,13 @@
       "mode": "freeform",
       "instruction": {
         "tr": "Şimdi sıra sende! Vatozunu kendi desenlerinle süsle.",
-        "en": "Your turn! Decorate your ray with your own patterns."
+        "en": "Your turn! Decorate your ray with your own patterns.",
+        "ar": "دورك الآن! زيّن شيطان البحر بزخارفك.",
+        "id": "Giliranmu! Hias parimu dengan polamu sendiri.",
+        "it": "Tocca a te! Decora la tua manta con i tuoi motivi.",
+        "ja": "きみのばん！じぶんのもようでマンタをかざろう。",
+        "ko": "이제 네 차례! 너만의 무늬로 가오리를 꾸며요.",
+        "pl": "Teraz ty! Ozdób mantę własnymi wzorami."
       },
       "strokes": [],
       "durationMs": 3000

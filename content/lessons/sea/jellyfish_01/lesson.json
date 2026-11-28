@@ -8,7 +8,13 @@
   "free": false,
   "title": {
     "tr": "Denizanası",
-    "en": "Jellyfish"
+    "en": "Jellyfish",
+    "ar": "قنديل البحر",
+    "id": "Ubur-ubur",
+    "it": "Medusa",
+    "ja": "クラゲ",
+    "ko": "해파리",
+    "pl": "Meduza"
   },
   "skills": [
     "arc",
@@ -19,7 +25,13 @@
       "id": "s1",
       "instruction": {
         "tr": "Kâğıdın ortasına hafifçe yatay bir çizgi çiz.",
-        "en": "Lightly draw a line across the middle of the paper."
+        "en": "Lightly draw a line across the middle of the paper.",
+        "ar": "ارسم بخفة خطًا أفقيًا في منتصف الورقة.",
+        "id": "Gambar garis mendatar tipis di tengah kertas.",
+        "it": "Disegna leggero una linea orizzontale al centro del foglio.",
+        "ja": "紙のまんなかに、よこにうすく線をひこう。",
+        "ko": "종이 가운데에 가로로 연하게 선을 그어요.",
+        "pl": "Narysuj lekko poziomą linię przez środek kartki."
       },
       "strokes": [
         {
@@ -38,7 +50,13 @@
       "id": "s2",
       "instruction": {
         "tr": "Çizginin üstüne büyük bir kubbe çiz, şemsiye gibi.",
-        "en": "Draw a big dome on the line, like an umbrella."
+        "en": "Draw a big dome on the line, like an umbrella.",
+        "ar": "ارسم قبة كبيرة على الخط، مثل مظلة.",
+        "id": "Gambar kubah besar di atas garis, seperti payung.",
+        "it": "Disegna una grande cupola sulla linea, come un ombrello.",
+        "ja": "線の上に、かさみたいな大きなドームをかこう。",
+        "ko": "선 위에 우산처럼 커다란 둥근 지붕을 그려요.",
+        "pl": "Narysuj na linii dużą kopułę, jak parasol."
       },
       "strokes": [
         {
@@ -73,7 +91,13 @@
       "id": "s3",
       "instruction": {
         "tr": "Kubbenin altını dört küçük dalgayla kapat.",
-        "en": "Close the bottom of the dome with four little waves."
+        "en": "Close the bottom of the dome with four little waves.",
+        "ar": "أغلق أسفل القبة بأربع موجات صغيرة.",
+        "id": "Tutup bagian bawah kubah dengan empat gelombang kecil.",
+        "it": "Chiudi la cupola in basso con quattro piccole onde.",
+        "ja": "ドームの下を、小さななみ4つでとじよう。",
+        "ko": "둥근 지붕 아래를 작은 물결 네 개로 닫아요.",
+        "pl": "Zamknij kopułę od dołu czterema małymi falami."
       },
       "strokes": [
         {
@@ -130,7 +154,13 @@
       "id": "s4",
       "instruction": {
         "tr": "Aşağıya doğru dört uzun, kıvrık dokunaç çiz.",
-        "en": "Draw four long, wiggly tentacles hanging down."
+        "en": "Draw four long, wiggly tentacles hanging down.",
+        "ar": "ارسم أربعة مجسات طويلة متعرجة تتدلى إلى الأسفل.",
+        "id": "Gambar empat tentakel panjang yang meliuk ke bawah.",
+        "it": "Disegna quattro tentacoli lunghi e ondulati che pendono giù.",
+        "ja": "下にたれる、くねくねの長い足を4本かこう。",
+        "ko": "아래로 늘어진 꼬불꼬불 긴 촉수 네 개를 그려요.",
+        "pl": "Narysuj cztery długie, faliste macki, które zwisają w dół."
       },
       "strokes": [
         {
@@ -264,7 +294,13 @@
       "id": "s5",
       "instruction": {
         "tr": "Kubbeye iki göz ve gülümseyen bir ağız çiz.",
-        "en": "Draw two eyes and a smiling mouth on the dome."
+        "en": "Draw two eyes and a smiling mouth on the dome.",
+        "ar": "ارسم على القبة عينين وفمًا مبتسمًا.",
+        "id": "Gambar dua mata dan mulut tersenyum di kubah.",
+        "it": "Disegna due occhi e una bocca sorridente sulla cupola.",
+        "ja": "ドームに目を2つと、にっこりした口をかこう。",
+        "ko": "둥근 지붕에 눈 두 개와 웃는 입을 그려요.",
+        "pl": "Narysuj na kopule dwoje oczu i uśmiechniętą buzię."
       },
       "strokes": [
         {
@@ -382,7 +418,13 @@
       "mode": "eraseGuides",
       "instruction": {
         "tr": "Yardımcı çizgiyi silgiyle hafifçe sil.",
-        "en": "Gently erase the helper line."
+        "en": "Gently erase the helper line.",
+        "ar": "امسح الخط المساعد بلطف.",
+        "id": "Hapus garis bantu pelan-pelan.",
+        "it": "Cancella piano la linea di aiuto.",
+        "ja": "たすけ線を消しゴムでそっと消そう。",
+        "ko": "도움선을 지우개로 살살 지워요.",
+        "pl": "Delikatnie zetrzyj linię pomocniczą."
       },
       "strokes": [],
       "durationMs": 1500
@@ -392,7 +434,13 @@
       "mode": "freeform",
       "instruction": {
         "tr": "Şimdi sıra sende! Denizanasını benekler ve kabarcıklarla süsle.",
-        "en": "Your turn! Decorate your jellyfish with spots and bubbles."
+        "en": "Your turn! Decorate your jellyfish with spots and bubbles.",
+        "ar": "دورك الآن! زيّن قنديل البحر بالبقع والفقاعات.",
+        "id": "Giliranmu! Hias ubur-uburmu dengan bintik dan gelembung.",
+        "it": "Tocca a te! Decora la tua medusa con macchie e bolle.",
+        "ja": "きみのばん！もようやあわでクラゲをかざろう。",
+        "ko": "이제 네 차례! 점무늬와 방울로 해파리를 꾸며요.",
+        "pl": "Teraz ty! Ozdób meduzę plamkami i bąbelkami."
       },
       "strokes": [],
       "durationMs": 3000

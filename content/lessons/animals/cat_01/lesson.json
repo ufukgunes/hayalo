@@ -8,7 +8,13 @@
   "free": true,
   "title": {
     "tr": "Kedi",
-    "en": "Cat"
+    "en": "Cat",
+    "ar": "قطة",
+    "id": "Kucing",
+    "it": "Gatto",
+    "ja": "ねこ",
+    "ko": "고양이",
+    "pl": "Kot"
   },
   "skills": [
     "circle",
@@ -20,7 +26,13 @@
       "id": "s1",
       "instruction": {
         "tr": "Kâğıdın ortasından aşağı hafifçe bir çizgi çiz.",
-        "en": "Lightly draw a line down the middle of the paper."
+        "en": "Lightly draw a line down the middle of the paper.",
+        "ar": "ارسم بخفة خطًا من الأعلى إلى الأسفل في منتصف الورقة.",
+        "id": "Gambar garis tipis dari atas ke bawah di tengah kertas.",
+        "it": "Disegna leggero una linea dall'alto in basso, al centro del foglio.",
+        "ja": "紙のまんなかに、上から下へうすく線をひこう。",
+        "ko": "종이 가운데에 위에서 아래로 연하게 선을 그어요.",
+        "pl": "Narysuj lekko linię z góry na dół przez środek kartki."
       },
       "strokes": [
         {
@@ -39,7 +51,13 @@
       "id": "s2",
       "instruction": {
         "tr": "Üst tarafa kocaman yuvarlak bir kafa çiz.",
-        "en": "Draw a big round head near the top."
+        "en": "Draw a big round head near the top.",
+        "ar": "ارسم رأسًا كبيرًا مستديرًا قرب الأعلى.",
+        "id": "Gambar kepala bulat besar di dekat bagian atas.",
+        "it": "Disegna in alto una grande testa rotonda.",
+        "ja": "上のほうに、大きなまるい頭をかこう。",
+        "ko": "위쪽에 커다랗고 둥근 머리를 그려요.",
+        "pl": "Narysuj u góry dużą okrągłą głowę."
       },
       "strokes": [
         {
@@ -92,7 +110,13 @@
       "id": "s3",
       "instruction": {
         "tr": "Kafanın üstüne iki sivri kulak ekle.",
-        "en": "Add two pointy ears on top of the head."
+        "en": "Add two pointy ears on top of the head.",
+        "ar": "أضف أذنين مدببتين فوق الرأس.",
+        "id": "Tambahkan dua telinga lancip di atas kepala.",
+        "it": "Aggiungi due orecchie a punta sopra la testa.",
+        "ja": "頭の上に、とがった耳を2つつけよう。",
+        "ko": "머리 위에 뾰족한 귀 두 개를 붙여요.",
+        "pl": "Dodaj dwa spiczaste uszy na czubku głowy."
       },
       "strokes": [
         {
@@ -120,7 +144,13 @@
       "id": "s4",
       "instruction": {
         "tr": "Kafanın altına armut gibi bir gövde çiz.",
-        "en": "Draw a body like a pear under the head."
+        "en": "Draw a body like a pear under the head.",
+        "ar": "ارسم تحت الرأس جسمًا مثل حبة الكمثرى.",
+        "id": "Gambar badan seperti buah pir di bawah kepala.",
+        "it": "Disegna sotto la testa un corpo a forma di pera.",
+        "ja": "頭の下に、ようなしみたいなからだをかこう。",
+        "ko": "머리 아래에 배 모양의 몸을 그려요.",
+        "pl": "Narysuj pod głową ciało jak gruszka."
       },
       "strokes": [
         {
@@ -167,7 +197,13 @@
       "id": "s5",
       "instruction": {
         "tr": "Gövdenin önüne iki ön ayak çiz.",
-        "en": "Draw two front paws on the body."
+        "en": "Draw two front paws on the body.",
+        "ar": "ارسم مخلبين أماميين على الجسم.",
+        "id": "Gambar dua kaki depan di badannya.",
+        "it": "Disegna due zampe anteriori sul corpo.",
+        "ja": "からだに前足を2本かこう。",
+        "ko": "몸에 앞발 두 개를 그려요.",
+        "pl": "Narysuj na ciele dwie przednie łapki."
       },
       "strokes": [
         {
@@ -231,7 +267,13 @@
       "id": "s6",
       "instruction": {
         "tr": "Yana doğru kıvrılan uzun bir kuyruk ekle.",
-        "en": "Add a long tail curling up at the side."
+        "en": "Add a long tail curling up at the side.",
+        "ar": "أضف على الجانب ذيلًا طويلًا يلتف إلى الأعلى.",
+        "id": "Tambahkan ekor panjang yang melengkung ke atas di samping.",
+        "it": "Aggiungi di lato una lunga coda arricciata verso l'alto.",
+        "ja": "よこに、上にくるんとまがる長いしっぽをつけよう。",
+        "ko": "옆에 위로 동그랗게 말린 긴 꼬리를 붙여요.",
+        "pl": "Dodaj z boku długi ogon zawinięty do góry."
       },
       "strokes": [
         {
@@ -263,7 +305,13 @@
       "id": "s7",
       "instruction": {
         "tr": "Yüzünü çiz: iki göz, küçük bir burun ve ağız.",
-        "en": "Draw the face: two eyes, a little nose and a mouth."
+        "en": "Draw the face: two eyes, a little nose and a mouth.",
+        "ar": "ارسم الوجه: عينين وأنفًا صغيرًا وفمًا.",
+        "id": "Gambar wajahnya: dua mata, hidung kecil, dan mulut.",
+        "it": "Disegna il muso: due occhi, un nasino e una bocca.",
+        "ja": "顔をかこう。目を2つ、小さな鼻、それに口。",
+        "ko": "얼굴을 그려요. 눈 두 개, 작은 코, 입.",
+        "pl": "Narysuj pyszczek: dwoje oczu, mały nosek i buzię."
       },
       "strokes": [
         {
@@ -501,7 +549,13 @@
       "id": "s8",
       "instruction": {
         "tr": "Her yanağa üç bıyık çiz.",
-        "en": "Draw three whiskers on each cheek."
+        "en": "Draw three whiskers on each cheek.",
+        "ar": "ارسم ثلاثة شوارب على كل خد.",
+        "id": "Gambar tiga kumis di setiap pipi.",
+        "it": "Disegna tre baffi su ogni guancia.",
+        "ja": "ほっぺたにひげを3本ずつかこう。",
+        "ko": "양쪽 볼에 수염을 세 개씩 그려요.",
+        "pl": "Narysuj po trzy wąsy na każdym policzku."
       },
       "strokes": [
         {
@@ -560,7 +614,13 @@
       "mode": "eraseGuides",
       "instruction": {
         "tr": "Yardımcı çizgiyi silgiyle hafifçe sil.",
-        "en": "Gently erase the helper line."
+        "en": "Gently erase the helper line.",
+        "ar": "امسح الخط المساعد بلطف.",
+        "id": "Hapus garis bantu pelan-pelan.",
+        "it": "Cancella piano la linea di aiuto.",
+        "ja": "たすけ線を消しゴムでそっと消そう。",
+        "ko": "도움선을 지우개로 살살 지워요.",
+        "pl": "Delikatnie zetrzyj linię pomocniczą."
       },
       "strokes": [],
       "durationMs": 1500
@@ -570,7 +630,13 @@
       "mode": "freeform",
       "instruction": {
         "tr": "Şimdi sıra sende! Kedine çizgiler ya da benekler çiz.",
-        "en": "Your turn! Give your cat stripes or spots."
+        "en": "Your turn! Give your cat stripes or spots.",
+        "ar": "دورك الآن! أعطِ قطتك خطوطًا أو بقعًا.",
+        "id": "Giliranmu! Beri kucingmu garis atau belang.",
+        "it": "Tocca a te! Fai al tuo gatto strisce o macchie.",
+        "ja": "きみのばん！ねこにしまもようやぶちもようをつけよう。",
+        "ko": "이제 네 차례! 고양이에게 줄무늬나 얼룩무늬를 그려 줘요.",
+        "pl": "Teraz ty! Narysuj kotu paski albo łatki."
       },
       "strokes": [],
       "durationMs": 3000

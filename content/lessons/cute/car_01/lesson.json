@@ -8,7 +8,13 @@
   "free": false,
   "title": {
     "tr": "Araba",
-    "en": "Car"
+    "en": "Car",
+    "ar": "سيارة",
+    "id": "Mobil",
+    "it": "Automobile",
+    "ja": "くるま",
+    "ko": "자동차",
+    "pl": "Samochód"
   },
   "skills": [
     "circle",
@@ -20,7 +26,13 @@
       "id": "s1",
       "instruction": {
         "tr": "Kâğıdın altına hafifçe yatay bir çizgi çiz: yol burası.",
-        "en": "Lightly draw a line near the bottom: the road."
+        "en": "Lightly draw a line near the bottom: the road.",
+        "ar": "ارسم بخفة خطًا قرب الأسفل: هذا الطريق.",
+        "id": "Gambar garis tipis di dekat bagian bawah: itu jalannya.",
+        "it": "Disegna leggero una linea vicino al fondo: la strada.",
+        "ja": "下のほうにうすく線をひこう。これがどうろ。",
+        "ko": "아래쪽에 연하게 선을 그어요. 길이에요.",
+        "pl": "Narysuj lekko linię przy dole kartki: to droga."
       },
       "strokes": [
         {
@@ -39,7 +51,13 @@
       "id": "s2",
       "instruction": {
         "tr": "Köşeleri yuvarlak, uzun bir araba gövdesi çiz.",
-        "en": "Draw a long car body with round corners."
+        "en": "Draw a long car body with round corners.",
+        "ar": "ارسم جسم سيارة طويلًا بزوايا مستديرة.",
+        "id": "Gambar badan mobil yang panjang dengan sudut membulat.",
+        "it": "Disegna il corpo lungo di un'auto con gli angoli arrotondati.",
+        "ja": "かどがまるい、長いくるまのからだをかこう。",
+        "ko": "모서리가 둥근 긴 자동차 몸을 그려요.",
+        "pl": "Narysuj długą karoserię z zaokrąglonymi rogami."
       },
       "strokes": [
         {
@@ -96,7 +114,13 @@
       "id": "s3",
       "instruction": {
         "tr": "Üstüne kubbe gibi bir tavan çiz.",
-        "en": "Draw a roof like a dome on top."
+        "en": "Draw a roof like a dome on top.",
+        "ar": "ارسم فوقه سقفًا مثل القبة.",
+        "id": "Gambar atap seperti kubah di atasnya.",
+        "it": "Disegna sopra un tetto a cupola.",
+        "ja": "上に、ドームみたいなやねをかこう。",
+        "ko": "위에 둥근 지붕을 그려요.",
+        "pl": "Narysuj na górze dach jak kopuła."
       },
       "strokes": [
         {
@@ -138,7 +162,13 @@
       "id": "s4",
       "instruction": {
         "tr": "Tavanın içine iki pencere çiz.",
-        "en": "Draw two windows inside the roof."
+        "en": "Draw two windows inside the roof.",
+        "ar": "ارسم نافذتين داخل السقف.",
+        "id": "Gambar dua jendela di dalam atap.",
+        "it": "Disegna due finestrini dentro il tetto.",
+        "ja": "やねの中にまどを2つかこう。",
+        "ko": "지붕 안에 창문 두 개를 그려요.",
+        "pl": "Narysuj w dachu dwie szyby."
       },
       "strokes": [
         {
@@ -171,7 +201,13 @@
       "id": "s5",
       "instruction": {
         "tr": "Altına iki büyük tekerlek çiz.",
-        "en": "Draw two big wheels underneath."
+        "en": "Draw two big wheels underneath.",
+        "ar": "ارسم في الأسفل عجلتين كبيرتين.",
+        "id": "Gambar dua roda besar di bawahnya.",
+        "it": "Disegna sotto due grandi ruote.",
+        "ja": "下に大きなタイヤを2つかこう。",
+        "ko": "아래에 커다란 바퀴 두 개를 그려요.",
+        "pl": "Narysuj pod spodem dwa duże koła."
       },
       "strokes": [
         {
@@ -267,7 +303,13 @@
       "id": "s6",
       "instruction": {
         "tr": "Tekerleklerin ortasına küçük daireler ve öne bir far çiz.",
-        "en": "Draw small circles in the wheels and a headlight at the front."
+        "en": "Draw small circles in the wheels and a headlight at the front.",
+        "ar": "ارسم دوائر صغيرة في العجلتين ومصباحًا أماميًا في المقدمة.",
+        "id": "Gambar lingkaran kecil di roda dan lampu depan di depan.",
+        "it": "Disegna cerchietti nelle ruote e un faro davanti.",
+        "ja": "タイヤの中に小さなまるを、前にライトをかこう。",
+        "ko": "바퀴 안에 작은 동그라미를, 앞에 전조등을 그려요.",
+        "pl": "Narysuj małe kółka w kołach i reflektor z przodu."
       },
       "strokes": [
         {
@@ -407,7 +449,13 @@
       "mode": "eraseGuides",
       "instruction": {
         "tr": "Yardımcı çizgiyi silgiyle hafifçe sil.",
-        "en": "Gently erase the helper line."
+        "en": "Gently erase the helper line.",
+        "ar": "امسح الخط المساعد بلطف.",
+        "id": "Hapus garis bantu pelan-pelan.",
+        "it": "Cancella piano la linea di aiuto.",
+        "ja": "たすけ線を消しゴムでそっと消そう。",
+        "ko": "도움선을 지우개로 살살 지워요.",
+        "pl": "Delikatnie zetrzyj linię pomocniczą."
       },
       "strokes": [],
       "durationMs": 1500
@@ -417,7 +465,13 @@
       "mode": "freeform",
       "instruction": {
         "tr": "Şimdi sıra sende! Arabana çizgiler ve bir numara çiz.",
-        "en": "Your turn! Draw stripes and a number on your car."
+        "en": "Your turn! Draw stripes and a number on your car.",
+        "ar": "دورك الآن! ارسم خطوطًا ورقمًا على سيارتك.",
+        "id": "Giliranmu! Gambar garis dan nomor di mobilmu.",
+        "it": "Tocca a te! Disegna strisce e un numero sulla tua auto.",
+        "ja": "きみのばん！くるまにしまもようと番号をかこう。",
+        "ko": "이제 네 차례! 자동차에 줄무늬와 번호를 그려요.",
+        "pl": "Teraz ty! Narysuj na samochodzie paski i numer."
       },
       "strokes": [],
       "durationMs": 3000

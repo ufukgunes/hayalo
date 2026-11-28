@@ -8,7 +8,13 @@
   "free": false,
   "title": {
     "tr": "Gökkuşağı",
-    "en": "Rainbow"
+    "en": "Rainbow",
+    "ar": "قوس قزح",
+    "id": "Pelangi",
+    "it": "Arcobaleno",
+    "ja": "にじ",
+    "ko": "무지개",
+    "pl": "Tęcza"
   },
   "skills": [
     "arc",
@@ -20,7 +26,13 @@
       "id": "s1",
       "instruction": {
         "tr": "Kâğıdın altına hafifçe yatay bir çizgi çiz.",
-        "en": "Lightly draw a line across the bottom of the paper."
+        "en": "Lightly draw a line across the bottom of the paper.",
+        "ar": "ارسم بخفة خطًا أفقيًا قرب أسفل الورقة.",
+        "id": "Gambar garis tipis di dekat bagian bawah kertas.",
+        "it": "Disegna leggero una linea orizzontale vicino al fondo del foglio.",
+        "ja": "紙の下のほうに、よこにうすく線をひこう。",
+        "ko": "종이 아래쪽에 가로로 연하게 선을 그어요.",
+        "pl": "Narysuj lekko linię przy dole kartki."
       },
       "strokes": [
         {
@@ -39,7 +51,13 @@
       "id": "s2",
       "instruction": {
         "tr": "Çizginin solunda kabarık bir bulut çiz.",
-        "en": "Draw a fluffy cloud on the left of the line."
+        "en": "Draw a fluffy cloud on the left of the line.",
+        "ar": "ارسم غيمة منفوشة على يسار الخط.",
+        "id": "Gambar awan lembut di kiri garis.",
+        "it": "Disegna una nuvola soffice a sinistra della linea.",
+        "ja": "線の左に、ふわふわのくもをかこう。",
+        "ko": "선 왼쪽에 몽실몽실한 구름을 그려요.",
+        "pl": "Narysuj puszystą chmurkę po lewej stronie linii."
       },
       "strokes": [
         {
@@ -96,7 +114,13 @@
       "id": "s3",
       "instruction": {
         "tr": "Sağ tarafa da bir bulut çiz.",
-        "en": "Draw another cloud on the right."
+        "en": "Draw another cloud on the right.",
+        "ar": "ارسم غيمة أخرى على اليمين.",
+        "id": "Gambar awan lain di kanan.",
+        "it": "Disegna un'altra nuvola a destra.",
+        "ja": "右にも、くもをもう1つかこう。",
+        "ko": "오른쪽에도 구름을 하나 그려요.",
+        "pl": "Narysuj drugą chmurkę po prawej."
       },
       "strokes": [
         {
@@ -153,7 +177,13 @@
       "id": "s4",
       "instruction": {
         "tr": "Bir buluttan ötekine kocaman bir yay çiz.",
-        "en": "Draw a huge arch from one cloud to the other."
+        "en": "Draw a huge arch from one cloud to the other.",
+        "ar": "ارسم قوسًا ضخمًا من غيمة إلى الأخرى.",
+        "id": "Gambar lengkungan besar dari satu awan ke awan lainnya.",
+        "it": "Disegna un grande arco da una nuvola all'altra.",
+        "ja": "くもからくもへ、大きなアーチをかこう。",
+        "ko": "구름에서 구름으로 커다란 아치를 그려요.",
+        "pl": "Narysuj ogromny łuk od jednej chmurki do drugiej."
       },
       "strokes": [
         {
@@ -184,7 +214,13 @@
       "id": "s5",
       "instruction": {
         "tr": "İçine biraz daha küçük iki yay çiz.",
-        "en": "Draw two slightly smaller arches inside it."
+        "en": "Draw two slightly smaller arches inside it.",
+        "ar": "ارسم داخله قوسين أصغر قليلًا.",
+        "id": "Gambar dua lengkungan yang sedikit lebih kecil di dalamnya.",
+        "it": "Disegna dentro due archi un po' più piccoli.",
+        "ja": "その中に、少し小さいアーチを2本かこう。",
+        "ko": "그 안에 조금 더 작은 아치 두 개를 그려요.",
+        "pl": "Narysuj w środku dwa trochę mniejsze łuki."
       },
       "strokes": [
         {
@@ -232,7 +268,13 @@
       "id": "s6",
       "instruction": {
         "tr": "En içe son bir yay ekle.",
-        "en": "Add one last arch on the inside."
+        "en": "Add one last arch on the inside.",
+        "ar": "أضف قوسًا أخيرًا في الداخل.",
+        "id": "Tambahkan satu lengkungan terakhir di bagian dalam.",
+        "it": "Aggiungi un ultimo arco all'interno.",
+        "ja": "いちばん内がわに、さいごのアーチをかこう。",
+        "ko": "맨 안쪽에 마지막 아치를 그려요.",
+        "pl": "Dodaj w środku ostatni łuk."
       },
       "strokes": [
         {
@@ -263,7 +305,13 @@
       "id": "s7",
       "instruction": {
         "tr": "Bulutlara gülen yüzler çiz.",
-        "en": "Draw smiling faces on the clouds."
+        "en": "Draw smiling faces on the clouds.",
+        "ar": "ارسم وجوهًا مبتسمة على الغيوم.",
+        "id": "Gambar wajah tersenyum di awan-awannya.",
+        "it": "Disegna faccine sorridenti sulle nuvole.",
+        "ja": "くもににっこり顔をかこう。",
+        "ko": "구름에 웃는 얼굴을 그려요.",
+        "pl": "Narysuj uśmiechnięte buzie na chmurkach."
       },
       "strokes": [
         {
@@ -488,7 +536,13 @@
       "mode": "eraseGuides",
       "instruction": {
         "tr": "Yardımcı çizgiyi silgiyle hafifçe sil.",
-        "en": "Gently erase the helper line."
+        "en": "Gently erase the helper line.",
+        "ar": "امسح الخط المساعد بلطف.",
+        "id": "Hapus garis bantu pelan-pelan.",
+        "it": "Cancella piano la linea di aiuto.",
+        "ja": "たすけ線を消しゴムでそっと消そう。",
+        "ko": "도움선을 지우개로 살살 지워요.",
+        "pl": "Delikatnie zetrzyj linię pomocniczą."
       },
       "strokes": [],
       "durationMs": 1500
@@ -498,7 +552,13 @@
       "mode": "freeform",
       "instruction": {
         "tr": "Şimdi sıra sende! Gökkuşağını renklendir ya da güneş ekle.",
-        "en": "Your turn! Colour the rainbow or add a sun."
+        "en": "Your turn! Colour the rainbow or add a sun.",
+        "ar": "دورك الآن! لوّن قوس قزح أو أضف شمسًا.",
+        "id": "Giliranmu! Warnai pelanginya atau tambahkan matahari.",
+        "it": "Tocca a te! Colora l'arcobaleno o aggiungi un sole.",
+        "ja": "きみのばん！にじに色をぬるか、たいようをかこう。",
+        "ko": "이제 네 차례! 무지개를 색칠하거나 해를 그려요.",
+        "pl": "Teraz ty! Pokoloruj tęczę albo dodaj słońce."
       },
       "strokes": [],
       "durationMs": 3000

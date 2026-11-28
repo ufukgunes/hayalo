@@ -8,7 +8,13 @@
   "free": false,
   "title": {
     "tr": "Zürafa",
-    "en": "Giraffe"
+    "en": "Giraffe",
+    "ar": "زرافة",
+    "id": "Jerapah",
+    "it": "Giraffa",
+    "ja": "キリン",
+    "ko": "기린",
+    "pl": "Żyrafa"
   },
   "skills": [
     "oval",
@@ -20,7 +26,13 @@
       "id": "s1",
       "instruction": {
         "tr": "Hafifçe iki çizgi çiz: altta yer, ortada yukarı uzanan boyun.",
-        "en": "Lightly draw two lines: the ground, and the neck going up."
+        "en": "Lightly draw two lines: the ground, and the neck going up.",
+        "ar": "ارسم بخفة خطين: الأرض، والعنق الصاعد إلى الأعلى.",
+        "id": "Gambar tipis dua garis: tanah, dan leher yang naik ke atas.",
+        "it": "Disegna leggero due linee: il terreno e il collo che sale.",
+        "ja": "うすく線を2本ひこう。じめんと、上にのびる首。",
+        "ko": "선 두 개를 연하게 그려요. 땅과 위로 뻗은 목이에요.",
+        "pl": "Narysuj lekko dwie linie: ziemię i szyję idącą w górę."
       },
       "strokes": [
         {
@@ -48,7 +60,13 @@
       "id": "s2",
       "instruction": {
         "tr": "Yatay bir oval çiz: zürafanın gövdesi.",
-        "en": "Draw a flat oval: the giraffe's body."
+        "en": "Draw a flat oval: the giraffe's body.",
+        "ar": "ارسم شكلًا بيضويًا مسطحًا: جسم الزرافة.",
+        "id": "Gambar oval pipih: badan jerapah.",
+        "it": "Disegna un ovale schiacciato: il corpo della giraffa.",
+        "ja": "ひらたいだ円をかこう。キリンのからだだよ。",
+        "ko": "납작한 타원을 그려요. 기린의 몸이에요.",
+        "pl": "Narysuj płaski owal: ciało żyrafy."
       },
       "strokes": [
         {
@@ -101,7 +119,13 @@
       "id": "s3",
       "instruction": {
         "tr": "Yardımcı çizginin iki yanına, yukarı uzanan iki çizgi çiz: boyun.",
-        "en": "Draw two lines going up on both sides of the helper line: the neck."
+        "en": "Draw two lines going up on both sides of the helper line: the neck.",
+        "ar": "ارسم خطين صاعدين على جانبي الخط المساعد: هذا العنق.",
+        "id": "Gambar dua garis naik di kedua sisi garis bantu: itu lehernya.",
+        "it": "Disegna due linee che salgono ai lati della linea di aiuto: il collo.",
+        "ja": "たすけ線のりょうがわに、上へのびる線を2本かこう。これが首。",
+        "ko": "도움선 양쪽에 위로 뻗은 선 두 개를 그려요. 목이에요.",
+        "pl": "Narysuj dwie linie w górę po obu stronach linii pomocniczej: to szyja."
       },
       "strokes": [
         {
@@ -127,7 +151,13 @@
       "id": "s4",
       "instruction": {
         "tr": "Boynun tepesine uzunca bir kafa çiz.",
-        "en": "Draw a longish head on top of the neck."
+        "en": "Draw a longish head on top of the neck.",
+        "ar": "ارسم رأسًا طويلًا قليلًا فوق العنق.",
+        "id": "Gambar kepala agak panjang di atas leher.",
+        "it": "Disegna una testa allungata in cima al collo.",
+        "ja": "首のてっぺんに、少し長い頭をかこう。",
+        "ko": "목 꼭대기에 조금 길쭉한 머리를 그려요.",
+        "pl": "Narysuj podłużną głowę na czubku szyi."
       },
       "strokes": [
         {
@@ -174,7 +204,13 @@
       "id": "s5",
       "instruction": {
         "tr": "Kafaya iki küçük boynuz ve bir kulak ekle.",
-        "en": "Add two little horns and an ear to the head."
+        "en": "Add two little horns and an ear to the head.",
+        "ar": "أضف إلى الرأس قرنين صغيرين وأذنًا.",
+        "id": "Tambahkan dua tanduk kecil dan telinga di kepala.",
+        "it": "Aggiungi alla testa due cornini e un orecchio.",
+        "ja": "頭に、小さなつの2本と耳をつけよう。",
+        "ko": "머리에 작은 뿔 두 개와 귀를 붙여요.",
+        "pl": "Dodaj na głowie dwa małe różki i ucho."
       },
       "strokes": [
         {
@@ -295,7 +331,13 @@
       "id": "s6",
       "instruction": {
         "tr": "Bir göz ve bir burun deliği çiz.",
-        "en": "Draw an eye and a nostril."
+        "en": "Draw an eye and a nostril.",
+        "ar": "ارسم عينًا وفتحة أنف.",
+        "id": "Gambar mata dan lubang hidung.",
+        "it": "Disegna un occhio e una narice.",
+        "ja": "目と鼻のあなをかこう。",
+        "ko": "눈과 콧구멍을 그려요.",
+        "pl": "Narysuj oko i dziurkę w nosie."
       },
       "strokes": [
         {
@@ -391,7 +433,13 @@
       "id": "s7",
       "instruction": {
         "tr": "Gövdenin altına dört uzun ince bacak çiz.",
-        "en": "Draw four long thin legs under the body."
+        "en": "Draw four long thin legs under the body.",
+        "ar": "ارسم أربع أرجل طويلة رفيعة تحت الجسم.",
+        "id": "Gambar empat kaki panjang yang tipis di bawah badan.",
+        "it": "Disegna quattro zampe lunghe e sottili sotto il corpo.",
+        "ja": "からだの下に、長くて細い足を4本かこう。",
+        "ko": "몸 아래에 길고 가는 다리 네 개를 그려요.",
+        "pl": "Narysuj pod ciałem cztery długie cienkie nogi."
       },
       "strokes": [
         {
@@ -441,7 +489,13 @@
       "id": "s8",
       "instruction": {
         "tr": "Arkasına ucu püsküllü bir kuyruk ekle.",
-        "en": "Add a tail with a tuft at the end."
+        "en": "Add a tail with a tuft at the end.",
+        "ar": "أضف ذيلًا في طرفه خصلة.",
+        "id": "Tambahkan ekor dengan jumbai di ujungnya.",
+        "it": "Aggiungi una coda con un ciuffo in fondo.",
+        "ja": "先にふさのあるしっぽをつけよう。",
+        "ko": "끝에 털 뭉치가 있는 꼬리를 붙여요.",
+        "pl": "Dodaj ogon z pędzelkiem na końcu."
       },
       "strokes": [
         {
@@ -470,7 +524,13 @@
       "id": "s9",
       "instruction": {
         "tr": "Gövdesine ve boynuna yuvarlak lekeler çiz.",
-        "en": "Draw round patches on its body and neck."
+        "en": "Draw round patches on its body and neck.",
+        "ar": "ارسم بقعًا مستديرة على الجسم والعنق.",
+        "id": "Gambar bercak bulat di badan dan lehernya.",
+        "it": "Disegna macchie rotonde sul corpo e sul collo.",
+        "ja": "からだと首に、まるいもようをかこう。",
+        "ko": "몸과 목에 동그란 얼룩을 그려요.",
+        "pl": "Narysuj okrągłe łaty na ciele i szyi."
       },
       "strokes": [
         {
@@ -739,7 +799,13 @@
       "mode": "eraseGuides",
       "instruction": {
         "tr": "Yardımcı çizgiyi silgiyle hafifçe sil.",
-        "en": "Gently erase the helper line."
+        "en": "Gently erase the helper line.",
+        "ar": "امسح الخط المساعد بلطف.",
+        "id": "Hapus garis bantu pelan-pelan.",
+        "it": "Cancella piano la linea di aiuto.",
+        "ja": "たすけ線を消しゴムでそっと消そう。",
+        "ko": "도움선을 지우개로 살살 지워요.",
+        "pl": "Delikatnie zetrzyj linię pomocniczą."
       },
       "strokes": [],
       "durationMs": 1500
@@ -749,7 +815,13 @@
       "mode": "freeform",
       "instruction": {
         "tr": "Şimdi sıra sende! Zürafanın yanına uzun bir ağaç çiz.",
-        "en": "Your turn! Draw a tall tree next to your giraffe."
+        "en": "Your turn! Draw a tall tree next to your giraffe.",
+        "ar": "دورك الآن! ارسم شجرة طويلة بجانب الزرافة.",
+        "id": "Giliranmu! Gambar pohon tinggi di samping jerapahmu.",
+        "it": "Tocca a te! Disegna un albero alto accanto alla tua giraffa.",
+        "ja": "きみのばん！キリンのとなりに高い木をかこう。",
+        "ko": "이제 네 차례! 기린 옆에 키 큰 나무를 그려요.",
+        "pl": "Teraz ty! Narysuj wysokie drzewo obok żyrafy."
       },
       "strokes": [],
       "durationMs": 3000

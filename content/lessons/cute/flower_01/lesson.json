@@ -8,7 +8,13 @@
   "free": false,
   "title": {
     "tr": "Saksıda Çiçek",
-    "en": "Potted Flower"
+    "en": "Potted Flower",
+    "ar": "زهرة في أصيص",
+    "id": "Bunga dalam Pot",
+    "it": "Fiore nel vaso",
+    "ja": "はちうえの花",
+    "ko": "화분 꽃",
+    "pl": "Kwiatek w doniczce"
   },
   "skills": [
     "circle",
@@ -20,7 +26,13 @@
       "id": "s1",
       "instruction": {
         "tr": "Kâğıdın ortasından aşağı hafifçe bir çizgi çiz.",
-        "en": "Lightly draw a line down the middle of the paper."
+        "en": "Lightly draw a line down the middle of the paper.",
+        "ar": "ارسم بخفة خطًا من الأعلى إلى الأسفل في منتصف الورقة.",
+        "id": "Gambar garis tipis dari atas ke bawah di tengah kertas.",
+        "it": "Disegna leggero una linea dall'alto in basso, al centro del foglio.",
+        "ja": "紙のまんなかに、上から下へうすく線をひこう。",
+        "ko": "종이 가운데에 위에서 아래로 연하게 선을 그어요.",
+        "pl": "Narysuj lekko linię z góry na dół przez środek kartki."
       },
       "strokes": [
         {
@@ -39,7 +51,13 @@
       "id": "s2",
       "instruction": {
         "tr": "Üst tarafa yuvarlak bir çiçek göbeği çiz.",
-        "en": "Draw a round flower centre near the top."
+        "en": "Draw a round flower centre near the top.",
+        "ar": "ارسم وسط الزهرة المستدير قرب الأعلى.",
+        "id": "Gambar tengah bunga yang bulat di dekat bagian atas.",
+        "it": "Disegna in alto il centro rotondo del fiore.",
+        "ja": "上のほうに、まるい花のまんなかをかこう。",
+        "ko": "위쪽에 둥근 꽃 가운데를 그려요.",
+        "pl": "Narysuj u góry okrągły środek kwiatka."
       },
       "strokes": [
         {
@@ -92,7 +110,13 @@
       "id": "s3",
       "instruction": {
         "tr": "Göbeğin etrafına altı yaprak çiz.",
-        "en": "Draw six petals around the centre."
+        "en": "Draw six petals around the centre.",
+        "ar": "ارسم ست بتلات حول الوسط.",
+        "id": "Gambar enam kelopak di sekeliling tengahnya.",
+        "it": "Disegna sei petali intorno al centro.",
+        "ja": "まんなかのまわりに花びらを6まいかこう。",
+        "ko": "가운데 둘레에 꽃잎 여섯 장을 그려요.",
+        "pl": "Narysuj sześć płatków wokół środka."
       },
       "strokes": [
         {
@@ -264,7 +288,13 @@
       "id": "s4",
       "instruction": {
         "tr": "Aşağı doğru bir sap çiz.",
-        "en": "Draw a stem going down."
+        "en": "Draw a stem going down.",
+        "ar": "ارسم ساقًا تنزل إلى الأسفل.",
+        "id": "Gambar batang yang turun ke bawah.",
+        "it": "Disegna uno stelo che scende.",
+        "ja": "下へのびるくきをかこう。",
+        "ko": "아래로 뻗은 줄기를 그려요.",
+        "pl": "Narysuj łodyżkę w dół."
       },
       "strokes": [
         {
@@ -291,7 +321,13 @@
       "id": "s5",
       "instruction": {
         "tr": "Sapın iki yanına birer yaprak ekle.",
-        "en": "Add a leaf on each side of the stem."
+        "en": "Add a leaf on each side of the stem.",
+        "ar": "أضف ورقة على كل جانب من الساق.",
+        "id": "Tambahkan daun di setiap sisi batang.",
+        "it": "Aggiungi una foglia per lato dello stelo.",
+        "ja": "くきのりょうがわに葉っぱを1まいずつつけよう。",
+        "ko": "줄기 양쪽에 잎을 하나씩 붙여요.",
+        "pl": "Dodaj listek po każdej stronie łodyżki."
       },
       "strokes": [
         {
@@ -355,7 +391,13 @@
       "id": "s6",
       "instruction": {
         "tr": "Altına kenarlı bir saksı çiz.",
-        "en": "Draw a flower pot with a rim underneath."
+        "en": "Draw a flower pot with a rim underneath.",
+        "ar": "ارسم في الأسفل أصيصًا له حافة.",
+        "id": "Gambar pot bunga dengan bibir pot di bawahnya.",
+        "it": "Disegna sotto un vaso con il bordo.",
+        "ja": "下に、ふちのあるうえきばちをかこう。",
+        "ko": "아래에 테두리가 있는 화분을 그려요.",
+        "pl": "Narysuj pod spodem doniczkę z brzegiem."
       },
       "strokes": [
         {
@@ -386,7 +428,13 @@
       "id": "s7",
       "instruction": {
         "tr": "Çiçeğin göbeğine küçük bir yüz çiz.",
-        "en": "Draw a little face on the flower centre."
+        "en": "Draw a little face on the flower centre.",
+        "ar": "ارسم وجهًا صغيرًا على وسط الزهرة.",
+        "id": "Gambar wajah kecil di tengah bunga.",
+        "it": "Disegna una faccina sul centro del fiore.",
+        "ja": "花のまんなかに小さな顔をかこう。",
+        "ko": "꽃 가운데에 작은 얼굴을 그려요.",
+        "pl": "Narysuj buzię na środku kwiatka."
       },
       "strokes": [
         {
@@ -504,7 +552,13 @@
       "mode": "eraseGuides",
       "instruction": {
         "tr": "Yardımcı çizgiyi silgiyle hafifçe sil.",
-        "en": "Gently erase the helper line."
+        "en": "Gently erase the helper line.",
+        "ar": "امسح الخط المساعد بلطف.",
+        "id": "Hapus garis bantu pelan-pelan.",
+        "it": "Cancella piano la linea di aiuto.",
+        "ja": "たすけ線を消しゴムでそっと消そう。",
+        "ko": "도움선을 지우개로 살살 지워요.",
+        "pl": "Delikatnie zetrzyj linię pomocniczą."
       },
       "strokes": [],
       "durationMs": 1500
@@ -514,7 +568,13 @@
       "mode": "freeform",
       "instruction": {
         "tr": "Şimdi sıra sende! Saksına desenler çiz.",
-        "en": "Your turn! Draw patterns on your flower pot."
+        "en": "Your turn! Draw patterns on your flower pot.",
+        "ar": "دورك الآن! ارسم زخارف على الأصيص.",
+        "id": "Giliranmu! Gambar pola di pot bungamu.",
+        "it": "Tocca a te! Disegna dei motivi sul tuo vaso.",
+        "ja": "きみのばん！うえきばちにもようをかこう。",
+        "ko": "이제 네 차례! 화분에 무늬를 그려요.",
+        "pl": "Teraz ty! Narysuj wzory na doniczce."
       },
       "strokes": [],
       "durationMs": 3000

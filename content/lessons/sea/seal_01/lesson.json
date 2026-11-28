@@ -8,7 +8,13 @@
   "free": false,
   "title": {
     "tr": "Fok",
-    "en": "Seal"
+    "en": "Seal",
+    "ar": "فقمة",
+    "id": "Anjing Laut",
+    "it": "Foca",
+    "ja": "アザラシ",
+    "ko": "물범",
+    "pl": "Foka"
   },
   "skills": [
     "circle",
@@ -20,7 +26,13 @@
       "id": "s1",
       "instruction": {
         "tr": "Hafifçe yatık, uzun bir oval çiz. Fokun gövdesi buraya sığacak.",
-        "en": "Lightly draw a long oval lying down. The seal's body will fit inside."
+        "en": "Lightly draw a long oval lying down. The seal's body will fit inside.",
+        "ar": "ارسم بخفة شكلًا بيضويًا طويلًا مستلقيًا. سيتّسع جسم الفقمة داخله.",
+        "id": "Gambar tipis oval panjang yang berbaring. Badan anjing laut akan muat di dalamnya.",
+        "it": "Disegna leggero un ovale lungo e sdraiato. Il corpo della foca ci starà dentro.",
+        "ja": "よこにねた長いだ円をうすくかこう。アザラシのからだはこの中におさまるよ。",
+        "ko": "옆으로 누운 긴 타원을 연하게 그려요. 물범의 몸이 그 안에 들어가요.",
+        "pl": "Narysuj lekko długi, leżący owal. Ciało foki zmieści się w środku."
       },
       "strokes": [
         {
@@ -74,7 +86,13 @@
       "id": "s2",
       "instruction": {
         "tr": "Ovalin sol üstüne yuvarlak bir kafa çiz.",
-        "en": "Draw a round head at the top left of the oval."
+        "en": "Draw a round head at the top left of the oval.",
+        "ar": "ارسم رأسًا مستديرًا في أعلى يسار الشكل البيضوي.",
+        "id": "Gambar kepala bulat di kiri atas oval.",
+        "it": "Disegna una testa rotonda in alto a sinistra dell'ovale.",
+        "ja": "だ円の左上にまるい頭をかこう。",
+        "ko": "타원의 왼쪽 위에 둥근 머리를 그려요.",
+        "pl": "Narysuj okrągłą głowę w lewym górnym rogu owalu."
       },
       "strokes": [
         {
@@ -127,7 +145,13 @@
       "id": "s3",
       "instruction": {
         "tr": "Kafadan sağa doğru uzanan sırtını ve tombul karnını çiz.",
-        "en": "Draw its back stretching to the right, then its round belly."
+        "en": "Draw its back stretching to the right, then its round belly.",
+        "ar": "ارسم ظهرها ممتدًا إلى اليمين، ثم بطنها المستدير.",
+        "id": "Gambar punggungnya memanjang ke kanan, lalu perutnya yang bulat.",
+        "it": "Disegna la schiena che si allunga verso destra, poi la pancia rotonda.",
+        "ja": "右へのびるせなか、それからまるいおなかをかこう。",
+        "ko": "오른쪽으로 길게 뻗은 등을 그리고, 둥근 배를 그려요.",
+        "pl": "Narysuj grzbiet ciągnący się w prawo, a potem okrągły brzuch."
       },
       "strokes": [
         {
@@ -196,7 +220,13 @@
       "id": "s4",
       "instruction": {
         "tr": "Arkaya iki ucu olan bir kuyruk yüzgeci çiz.",
-        "en": "Draw a tail flipper with two tips at the back."
+        "en": "Draw a tail flipper with two tips at the back.",
+        "ar": "ارسم في الخلف زعنفة ذيل لها طرفان.",
+        "id": "Gambar sirip ekor dengan dua ujung di belakang.",
+        "it": "Disegna dietro una pinna caudale con due punte.",
+        "ja": "うしろに、先が2つの尾びれをかこう。",
+        "ko": "뒤에 끝이 두 갈래인 꼬리지느러미를 그려요.",
+        "pl": "Narysuj z tyłu płetwę ogonową z dwoma końcami."
       },
       "strokes": [
         {
@@ -243,7 +273,13 @@
       "id": "s5",
       "instruction": {
         "tr": "Karnının altına küçük bir ön yüzgeç çiz.",
-        "en": "Draw a small front flipper under its belly."
+        "en": "Draw a small front flipper under its belly.",
+        "ar": "ارسم زعنفة أمامية صغيرة تحت بطنها.",
+        "id": "Gambar sirip depan kecil di bawah perutnya.",
+        "it": "Disegna una piccola pinna anteriore sotto la pancia.",
+        "ja": "おなかの下に小さな前びれをかこう。",
+        "ko": "배 아래에 작은 앞지느러미를 그려요.",
+        "pl": "Narysuj małą przednią płetwę pod brzuchem."
       },
       "strokes": [
         {
@@ -275,7 +311,13 @@
       "id": "s6",
       "instruction": {
         "tr": "Yüzünü çiz: iki göz, küçük bir burun ve bıyıklar.",
-        "en": "Draw its face: two eyes, a little nose and whiskers."
+        "en": "Draw its face: two eyes, a little nose and whiskers.",
+        "ar": "ارسم وجهها: عينين وأنفًا صغيرًا وشوارب.",
+        "id": "Gambar wajahnya: dua mata, hidung kecil, dan kumis.",
+        "it": "Disegna il muso: due occhi, un nasino e i baffi.",
+        "ja": "顔をかこう。目を2つ、小さな鼻、それにひげ。",
+        "ko": "얼굴을 그려요. 눈 두 개, 작은 코, 수염.",
+        "pl": "Narysuj pyszczek: dwoje oczu, mały nosek i wąsy."
       },
       "strokes": [
         {
@@ -446,7 +488,13 @@
       "id": "s7",
       "instruction": {
         "tr": "Burnunun üstünde dengede duran bir top çiz.",
-        "en": "Draw a ball balancing on its nose."
+        "en": "Draw a ball balancing on its nose.",
+        "ar": "ارسم كرة متوازنة على أنفها.",
+        "id": "Gambar bola yang seimbang di hidungnya.",
+        "it": "Disegna una palla in equilibrio sul naso.",
+        "ja": "鼻の上でバランスをとるボールをかこう。",
+        "ko": "코 위에서 균형을 잡는 공을 그려요.",
+        "pl": "Narysuj piłkę balansującą na nosie."
       },
       "strokes": [
         {
@@ -534,7 +582,13 @@
       "mode": "eraseGuides",
       "instruction": {
         "tr": "Yardımcı çizgiyi silgiyle hafifçe sil.",
-        "en": "Gently erase the helper line."
+        "en": "Gently erase the helper line.",
+        "ar": "امسح الخط المساعد بلطف.",
+        "id": "Hapus garis bantu pelan-pelan.",
+        "it": "Cancella piano la linea di aiuto.",
+        "ja": "たすけ線を消しゴムでそっと消そう。",
+        "ko": "도움선을 지우개로 살살 지워요.",
+        "pl": "Delikatnie zetrzyj linię pomocniczą."
       },
       "strokes": [],
       "durationMs": 1500
@@ -544,7 +598,13 @@
       "mode": "freeform",
       "instruction": {
         "tr": "Şimdi sıra sende! Topu renkli çizgilerle, foku beneklerle süsle.",
-        "en": "Your turn! Give the ball colorful stripes and the seal some spots."
+        "en": "Your turn! Give the ball colorful stripes and the seal some spots.",
+        "ar": "دورك الآن! أعطِ الكرة خطوطًا ملونة والفقمة بعض البقع.",
+        "id": "Giliranmu! Beri bola garis warna-warni dan anjing laut beberapa bintik.",
+        "it": "Tocca a te! Dai alla palla strisce colorate e alla foca qualche macchia.",
+        "ja": "きみのばん！ボールにカラフルなしまを、アザラシにもようをつけよう。",
+        "ko": "이제 네 차례! 공에는 알록달록 줄무늬를, 물범에는 점무늬를 그려요.",
+        "pl": "Teraz ty! Daj piłce kolorowe paski, a foce kilka plamek."
       },
       "strokes": [],
       "durationMs": 3000

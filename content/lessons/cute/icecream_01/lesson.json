@@ -8,7 +8,13 @@
   "free": false,
   "title": {
     "tr": "Dondurma",
-    "en": "Ice Cream"
+    "en": "Ice Cream",
+    "ar": "مثلجات",
+    "id": "Es Krim",
+    "it": "Gelato",
+    "ja": "アイスクリーム",
+    "ko": "아이스크림",
+    "pl": "Lody"
   },
   "skills": [
     "triangle",
@@ -20,7 +26,13 @@
       "id": "s1",
       "instruction": {
         "tr": "Kâğıdın ortasından aşağı hafifçe bir çizgi çiz.",
-        "en": "Lightly draw a line down the middle of the paper."
+        "en": "Lightly draw a line down the middle of the paper.",
+        "ar": "ارسم بخفة خطًا من الأعلى إلى الأسفل في منتصف الورقة.",
+        "id": "Gambar garis tipis dari atas ke bawah di tengah kertas.",
+        "it": "Disegna leggero una linea dall'alto in basso, al centro del foglio.",
+        "ja": "紙のまんなかに、上から下へうすく線をひこう。",
+        "ko": "종이 가운데에 위에서 아래로 연하게 선을 그어요.",
+        "pl": "Narysuj lekko linię z góry na dół przez środek kartki."
       },
       "strokes": [
         {
@@ -39,7 +51,13 @@
       "id": "s2",
       "instruction": {
         "tr": "Ucu aşağıda olan uzun bir üçgen çiz: külah.",
-        "en": "Draw a long triangle pointing down: the cone."
+        "en": "Draw a long triangle pointing down: the cone.",
+        "ar": "ارسم مثلثًا طويلًا يتجه إلى الأسفل: هذا البسكويت المخروطي.",
+        "id": "Gambar segitiga panjang yang menunjuk ke bawah: itu cone-nya.",
+        "it": "Disegna un triangolo lungo con la punta in giù: il cono.",
+        "ja": "下を向いた長い三角をかこう。これがコーン。",
+        "ko": "아래를 향한 긴 세모를 그려요. 콘이에요.",
+        "pl": "Narysuj długi trójkąt skierowany w dół: rożek."
       },
       "strokes": [
         {
@@ -58,7 +76,13 @@
       "id": "s3",
       "instruction": {
         "tr": "Külahın üstüne kabarık bir top dondurma çiz.",
-        "en": "Draw a fluffy scoop of ice cream on top of the cone."
+        "en": "Draw a fluffy scoop of ice cream on top of the cone.",
+        "ar": "ارسم فوق المخروط كرة مثلجات منفوشة.",
+        "id": "Gambar satu sendok es krim yang lembut di atas cone.",
+        "it": "Disegna sopra il cono una pallina di gelato soffice.",
+        "ja": "コーンの上に、ふんわりアイスをのせよう。",
+        "ko": "콘 위에 폭신한 아이스크림 한 덩이를 그려요.",
+        "pl": "Narysuj na rożku puszystą gałkę lodów."
       },
       "strokes": [
         {
@@ -110,7 +134,13 @@
       "id": "s4",
       "instruction": {
         "tr": "Dondurmanın altını dalgalı bir çizgiyle kapat: eriyor!",
-        "en": "Close the bottom of the scoop with a wavy line: it is melting!"
+        "en": "Close the bottom of the scoop with a wavy line: it is melting!",
+        "ar": "أغلق أسفل كرة المثلجات بخط متموج: إنها تذوب!",
+        "id": "Tutup bawah es krim dengan garis bergelombang: es krimnya meleleh!",
+        "it": "Chiudi la pallina in basso con una linea ondulata: si sta sciogliendo!",
+        "ja": "アイスの下を、なみなみの線でとじよう。とけてきてるよ！",
+        "ko": "아이스크림 아래를 물결선으로 닫아요. 녹고 있어요!",
+        "pl": "Zamknij gałkę od dołu falistą linią: lody się topią!"
       },
       "strokes": [
         {
@@ -162,7 +192,13 @@
       "id": "s5",
       "instruction": {
         "tr": "Külahın üstüne çapraz çizgiler çiz.",
-        "en": "Draw criss-cross lines on the cone."
+        "en": "Draw criss-cross lines on the cone.",
+        "ar": "ارسم خطوطًا متقاطعة على المخروط.",
+        "id": "Gambar garis silang di cone.",
+        "it": "Disegna linee incrociate sul cono.",
+        "ja": "コーンに、ななめにまじわる線をかこう。",
+        "ko": "콘에 엇갈리는 선을 그려요.",
+        "pl": "Narysuj na rożku linie na krzyż."
       },
       "strokes": [
         {
@@ -204,7 +240,13 @@
       "id": "s6",
       "instruction": {
         "tr": "Tepesine saplı bir kiraz koy.",
-        "en": "Put a cherry with a stem on top."
+        "en": "Put a cherry with a stem on top.",
+        "ar": "ضع في الأعلى حبة كرز بعنقها.",
+        "id": "Taruh ceri bertangkai di atasnya.",
+        "it": "Metti in cima una ciliegia con il gambo.",
+        "ja": "てっぺんに、じくのついたさくらんぼをのせよう。",
+        "ko": "꼭대기에 꼭지가 달린 체리를 올려요.",
+        "pl": "Połóż na górze wisienkę z ogonkiem."
       },
       "strokes": [
         {
@@ -274,7 +316,13 @@
       "id": "s7",
       "instruction": {
         "tr": "Dondurmaya gülen bir yüz çiz.",
-        "en": "Draw a smiling face on the ice cream."
+        "en": "Draw a smiling face on the ice cream.",
+        "ar": "ارسم وجهًا مبتسمًا على المثلجات.",
+        "id": "Gambar wajah tersenyum di es krim.",
+        "it": "Disegna una faccina sorridente sul gelato.",
+        "ja": "アイスににっこり顔をかこう。",
+        "ko": "아이스크림에 웃는 얼굴을 그려요.",
+        "pl": "Narysuj na lodach uśmiechniętą buzię."
       },
       "strokes": [
         {
@@ -392,7 +440,13 @@
       "mode": "eraseGuides",
       "instruction": {
         "tr": "Yardımcı çizgiyi silgiyle hafifçe sil.",
-        "en": "Gently erase the helper line."
+        "en": "Gently erase the helper line.",
+        "ar": "امسح الخط المساعد بلطف.",
+        "id": "Hapus garis bantu pelan-pelan.",
+        "it": "Cancella piano la linea di aiuto.",
+        "ja": "たすけ線を消しゴムでそっと消そう。",
+        "ko": "도움선을 지우개로 살살 지워요.",
+        "pl": "Delikatnie zetrzyj linię pomocniczą."
       },
       "strokes": [],
       "durationMs": 1500
@@ -402,7 +456,13 @@
       "mode": "freeform",
       "instruction": {
         "tr": "Şimdi sıra sende! Dondurmana renkli şekerler serp.",
-        "en": "Your turn! Add colourful sprinkles to your ice cream."
+        "en": "Your turn! Add colourful sprinkles to your ice cream.",
+        "ar": "دورك الآن! أضف حبيبات ملونة إلى المثلجات.",
+        "id": "Giliranmu! Tambahkan meses warna-warni di es krimmu.",
+        "it": "Tocca a te! Aggiungi codette colorate al tuo gelato.",
+        "ja": "きみのばん！アイスにカラフルなスプリンクルをちらそう。",
+        "ko": "이제 네 차례! 아이스크림에 알록달록 스프링클을 뿌려요.",
+        "pl": "Teraz ty! Dodaj do lodów kolorową posypkę."
       },
       "strokes": [],
       "durationMs": 3000

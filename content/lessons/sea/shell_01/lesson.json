@@ -8,7 +8,13 @@
   "free": false,
   "title": {
     "tr": "Deniz Kabuğu",
-    "en": "Seashell"
+    "en": "Seashell",
+    "ar": "صدفة",
+    "id": "Kerang",
+    "it": "Conchiglia",
+    "ja": "かいがら",
+    "ko": "조개껍데기",
+    "pl": "Muszelka"
   },
   "skills": [
     "line",
@@ -20,7 +26,13 @@
       "id": "s1",
       "instruction": {
         "tr": "Kâğıdın ortasından yukarıdan aşağıya hafif bir çizgi çiz.",
-        "en": "Lightly draw a line down the middle of the paper."
+        "en": "Lightly draw a line down the middle of the paper.",
+        "ar": "ارسم بخفة خطًا من الأعلى إلى الأسفل في منتصف الورقة.",
+        "id": "Gambar garis tipis dari atas ke bawah di tengah kertas.",
+        "it": "Disegna leggero una linea dall'alto in basso, al centro del foglio.",
+        "ja": "紙のまんなかに、上から下へうすく線をひこう。",
+        "ko": "종이 가운데에 위에서 아래로 연하게 선을 그어요.",
+        "pl": "Narysuj lekko linię z góry na dół przez środek kartki."
       },
       "strokes": [
         {
@@ -39,7 +51,13 @@
       "id": "s2",
       "instruction": {
         "tr": "Aşağıda birleşen iki eğik çizgi çiz, bir V harfi gibi.",
-        "en": "Draw two slanted lines that meet at the bottom, like a letter V."
+        "en": "Draw two slanted lines that meet at the bottom, like a letter V.",
+        "ar": "ارسم خطين مائلين يلتقيان في الأسفل، مثل حرف V.",
+        "id": "Gambar dua garis miring yang bertemu di bawah, seperti huruf V.",
+        "it": "Disegna due linee oblique che si incontrano in basso, come una lettera V.",
+        "ja": "下でくっつく2本のななめ線をかこう。Vの字みたいに。",
+        "ko": "아래에서 만나는 비스듬한 선 두 개를 그려요. 알파벳 V처럼요.",
+        "pl": "Narysuj dwie ukośne linie, które spotykają się na dole, jak litera V."
       },
       "strokes": [
         {
@@ -58,7 +76,13 @@
       "id": "s3",
       "instruction": {
         "tr": "V'nin iki ucunu tepeden dalgalı bir kubbeyle birleştir.",
-        "en": "Join the two tips of the V with a wavy dome over the top."
+        "en": "Join the two tips of the V with a wavy dome over the top.",
+        "ar": "صل طرفي الحرف V بقبة متموجة في الأعلى.",
+        "id": "Sambungkan kedua ujung huruf V dengan kubah bergelombang di atas.",
+        "it": "Unisci le due punte della V con una cupola ondulata in alto.",
+        "ja": "Vの2つの先を、上でなみなみのドームでつなごう。",
+        "ko": "V의 두 끝을 위쪽의 물결 모양 지붕으로 이어요.",
+        "pl": "Połącz dwa końce litery V falistą kopułą u góry."
       },
       "strokes": [
         {
@@ -125,7 +149,13 @@
       "id": "s4",
       "instruction": {
         "tr": "Alttaki noktadan dalgaların arasına doğru çizgiler çiz.",
-        "en": "Draw lines from the bottom point up to where the waves meet."
+        "en": "Draw lines from the bottom point up to where the waves meet.",
+        "ar": "ارسم خطوطًا من النقطة السفلية إلى حيث تلتقي الأمواج.",
+        "id": "Gambar garis dari titik bawah ke tempat ombak bertemu.",
+        "it": "Disegna linee dal punto in basso fino a dove si incontrano le onde.",
+        "ja": "下の点から、なみがあつまるところまで線をひこう。",
+        "ko": "아래 점에서 물결이 만나는 곳까지 선을 그어요.",
+        "pl": "Narysuj linie od dolnego punktu do miejsc, gdzie spotykają się fale."
       },
       "strokes": [
         {
@@ -167,7 +197,13 @@
       "id": "s5",
       "instruction": {
         "tr": "En alta kabuğun küçük kulaklarını çiz.",
-        "en": "Draw the little ears of the shell at the very bottom."
+        "en": "Draw the little ears of the shell at the very bottom.",
+        "ar": "ارسم أذنَي الصدفة الصغيرتين في الأسفل تمامًا.",
+        "id": "Gambar telinga kecil kerang di paling bawah.",
+        "it": "Disegna le piccole orecchie della conchiglia proprio in fondo.",
+        "ja": "かいがらのいちばん下に、小さな耳をかこう。",
+        "ko": "맨 아래에 조개의 작은 귀를 그려요.",
+        "pl": "Narysuj małe uszka muszelki na samym dole."
       },
       "strokes": [
         {
@@ -188,7 +224,13 @@
       "mode": "eraseGuides",
       "instruction": {
         "tr": "Yardımcı çizgiyi silgiyle hafifçe sil.",
-        "en": "Gently erase the helper line."
+        "en": "Gently erase the helper line.",
+        "ar": "امسح الخط المساعد بلطف.",
+        "id": "Hapus garis bantu pelan-pelan.",
+        "it": "Cancella piano la linea di aiuto.",
+        "ja": "たすけ線を消しゴムでそっと消そう。",
+        "ko": "도움선을 지우개로 살살 지워요.",
+        "pl": "Delikatnie zetrzyj linię pomocniczą."
       },
       "strokes": [],
       "durationMs": 1500
@@ -198,7 +240,13 @@
       "mode": "freeform",
       "instruction": {
         "tr": "Şimdi sıra sende! Kabuğunu çizgiler ve noktalarla süsle.",
-        "en": "Your turn! Decorate your shell with stripes and dots."
+        "en": "Your turn! Decorate your shell with stripes and dots.",
+        "ar": "دورك الآن! زيّن صدفتك بالخطوط والنقاط.",
+        "id": "Giliranmu! Hias kerangmu dengan garis dan titik.",
+        "it": "Tocca a te! Decora la tua conchiglia con strisce e puntini.",
+        "ja": "きみのばん！しまもようや点でかいがらをかざろう。",
+        "ko": "이제 네 차례! 줄무늬와 점으로 조개를 꾸며요.",
+        "pl": "Teraz ty! Ozdób muszelkę paskami i kropkami."
       },
       "strokes": [],
       "durationMs": 3000

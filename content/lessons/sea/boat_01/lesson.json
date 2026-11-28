@@ -8,7 +8,13 @@
   "free": false,
   "title": {
     "tr": "Yelkenli",
-    "en": "Sailboat"
+    "en": "Sailboat",
+    "ar": "قارب شراعي",
+    "id": "Perahu Layar",
+    "it": "Barca a vela",
+    "ja": "ヨット",
+    "ko": "돛단배",
+    "pl": "Żaglówka"
   },
   "skills": [
     "triangle",
@@ -20,7 +26,13 @@
       "id": "s1",
       "instruction": {
         "tr": "Kâğıdın ortasının biraz altına hafifçe yatay bir çizgi çiz.",
-        "en": "Lightly draw a line across the paper, a little below the middle."
+        "en": "Lightly draw a line across the paper, a little below the middle.",
+        "ar": "ارسم بخفة خطًا أفقيًا، تحت المنتصف بقليل.",
+        "id": "Gambar garis mendatar tipis, sedikit di bawah tengah.",
+        "it": "Disegna leggero una linea orizzontale, un po' sotto il centro.",
+        "ja": "まんなかより少し下に、よこにうすく線をひこう。",
+        "ko": "가운데보다 조금 아래에 가로로 연하게 선을 그어요.",
+        "pl": "Narysuj lekko poziomą linię, trochę poniżej środka."
       },
       "strokes": [
         {
@@ -39,7 +51,13 @@
       "id": "s2",
       "instruction": {
         "tr": "Çizginin altına teknenin gövdesini çiz: üstü geniş, altı dar.",
-        "en": "Draw the boat under the line: wide at the top, narrow at the bottom."
+        "en": "Draw the boat under the line: wide at the top, narrow at the bottom.",
+        "ar": "ارسم القارب تحت الخط: عريض في الأعلى وضيق في الأسفل.",
+        "id": "Gambar perahu di bawah garis: lebar di atas, sempit di bawah.",
+        "it": "Disegna la barca sotto la linea: larga in alto, stretta in basso.",
+        "ja": "線の下にふねをかこう。上はひろく、下はせまく。",
+        "ko": "선 아래에 배를 그려요. 위는 넓고 아래는 좁게요.",
+        "pl": "Narysuj łódkę pod linią: szeroką u góry, wąską na dole."
       },
       "strokes": [
         {
@@ -60,7 +78,13 @@
       "id": "s3",
       "instruction": {
         "tr": "Teknenin ortasından yukarı uzun, dik bir direk çiz.",
-        "en": "Draw a tall straight mast up from the middle of the boat."
+        "en": "Draw a tall straight mast up from the middle of the boat.",
+        "ar": "ارسم صاريًا طويلًا مستقيمًا من وسط القارب.",
+        "id": "Gambar tiang tinggi lurus dari tengah perahu.",
+        "it": "Disegna un albero alto e dritto dal centro della barca.",
+        "ja": "ふねのまんなかから、まっすぐ高いマストをかこう。",
+        "ko": "배 가운데에서 높고 곧은 돛대를 그려요.",
+        "pl": "Narysuj wysoki prosty maszt ze środka łódki."
       },
       "strokes": [
         {
@@ -78,7 +102,13 @@
       "id": "s4",
       "instruction": {
         "tr": "Direğin iki yanına iki üçgen yelken çiz.",
-        "en": "Draw two triangle sails, one on each side of the mast."
+        "en": "Draw two triangle sails, one on each side of the mast.",
+        "ar": "ارسم شراعين مثلثين، واحدًا على كل جانب من الصاري.",
+        "id": "Gambar dua layar segitiga, satu di setiap sisi tiang.",
+        "it": "Disegna due vele a triangolo, una per lato dell'albero.",
+        "ja": "マストのりょうがわに、三角のほを1つずつかこう。",
+        "ko": "돛대 양쪽에 세모난 돛을 하나씩 그려요.",
+        "pl": "Narysuj dwa trójkątne żagle, po jednym z każdej strony masztu."
       },
       "strokes": [
         {
@@ -108,7 +138,13 @@
       "id": "s5",
       "instruction": {
         "tr": "Direğin tepesine küçük bir bayrak çiz.",
-        "en": "Draw a little flag at the top of the mast."
+        "en": "Draw a little flag at the top of the mast.",
+        "ar": "ارسم علمًا صغيرًا في أعلى الصاري.",
+        "id": "Gambar bendera kecil di puncak tiang.",
+        "it": "Disegna una bandierina in cima all'albero.",
+        "ja": "マストのてっぺんに小さなはたをかこう。",
+        "ko": "돛대 꼭대기에 작은 깃발을 그려요.",
+        "pl": "Narysuj małą flagę na czubku masztu."
       },
       "strokes": [
         {
@@ -128,7 +164,13 @@
       "mode": "eraseGuides",
       "instruction": {
         "tr": "Yardımcı çizgiyi silgiyle hafifçe sil.",
-        "en": "Gently erase the helper line."
+        "en": "Gently erase the helper line.",
+        "ar": "امسح الخط المساعد بلطف.",
+        "id": "Hapus garis bantu pelan-pelan.",
+        "it": "Cancella piano la linea di aiuto.",
+        "ja": "たすけ線を消しゴムでそっと消そう。",
+        "ko": "도움선을 지우개로 살살 지워요.",
+        "pl": "Delikatnie zetrzyj linię pomocniczą."
       },
       "strokes": [],
       "durationMs": 1500
@@ -137,7 +179,13 @@
       "id": "s7",
       "instruction": {
         "tr": "Teknenin gövdesine üç yuvarlak pencere çiz.",
-        "en": "Draw three round windows on the boat."
+        "en": "Draw three round windows on the boat.",
+        "ar": "ارسم ثلاث نوافذ مستديرة على القارب.",
+        "id": "Gambar tiga jendela bulat di perahu.",
+        "it": "Disegna tre oblò rotondi sulla barca.",
+        "ja": "ふねにまるいまどを3つかこう。",
+        "ko": "배에 동그란 창문 세 개를 그려요.",
+        "pl": "Narysuj na łódce trzy okrągłe okienka."
       },
       "strokes": [
         {
@@ -276,7 +324,13 @@
       "id": "s8",
       "instruction": {
         "tr": "Teknenin altına dalgalar çiz.",
-        "en": "Draw waves under the boat."
+        "en": "Draw waves under the boat.",
+        "ar": "ارسم أمواجًا تحت القارب.",
+        "id": "Gambar ombak di bawah perahu.",
+        "it": "Disegna le onde sotto la barca.",
+        "ja": "ふねの下になみをかこう。",
+        "ko": "배 아래에 물결을 그려요.",
+        "pl": "Narysuj fale pod łódką."
       },
       "strokes": [
         {
@@ -334,7 +388,13 @@
       "mode": "freeform",
       "instruction": {
         "tr": "Şimdi sıra sende! Yelkenleri ve bayrağı kendi desenlerinle süsle.",
-        "en": "Your turn! Decorate the sails and the flag with your own patterns."
+        "en": "Your turn! Decorate the sails and the flag with your own patterns.",
+        "ar": "دورك الآن! زيّن الأشرعة والعلم بزخارفك.",
+        "id": "Giliranmu! Hias layar dan bendera dengan polamu sendiri.",
+        "it": "Tocca a te! Decora le vele e la bandiera con i tuoi motivi.",
+        "ja": "きみのばん！ほとはたを、じぶんのもようでかざろう。",
+        "ko": "이제 네 차례! 돛과 깃발을 너만의 무늬로 꾸며요.",
+        "pl": "Teraz ty! Ozdób żagle i flagę własnymi wzorami."
       },
       "strokes": [],
       "durationMs": 3000

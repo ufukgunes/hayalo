@@ -8,7 +8,13 @@
   "free": false,
   "title": {
     "tr": "Ahtapot",
-    "en": "Octopus"
+    "en": "Octopus",
+    "ar": "أخطبوط",
+    "id": "Gurita",
+    "it": "Polpo",
+    "ja": "タコ",
+    "ko": "문어",
+    "pl": "Ośmiornica"
   },
   "skills": [
     "oval",
@@ -20,7 +26,13 @@
       "id": "s1",
       "instruction": {
         "tr": "Kâğıdın ortasına hafifçe yatay bir çizgi çiz.",
-        "en": "Lightly draw a line across the middle of the paper."
+        "en": "Lightly draw a line across the middle of the paper.",
+        "ar": "ارسم بخفة خطًا أفقيًا في منتصف الورقة.",
+        "id": "Gambar garis mendatar tipis di tengah kertas.",
+        "it": "Disegna leggero una linea orizzontale al centro del foglio.",
+        "ja": "紙のまんなかに、よこにうすく線をひこう。",
+        "ko": "종이 가운데에 가로로 연하게 선을 그어요.",
+        "pl": "Narysuj lekko poziomą linię przez środek kartki."
       },
       "strokes": [
         {
@@ -39,7 +51,13 @@
       "id": "s2",
       "instruction": {
         "tr": "Çizginin üstüne büyük, yuvarlak bir kafa çiz.",
-        "en": "Draw a big round head on the line."
+        "en": "Draw a big round head on the line.",
+        "ar": "ارسم رأسًا كبيرًا مستديرًا على الخط.",
+        "id": "Gambar kepala bulat besar di atas garis.",
+        "it": "Disegna una grande testa rotonda sulla linea.",
+        "ja": "線の上に大きなまるい頭をかこう。",
+        "ko": "선 위에 커다랗고 둥근 머리를 그려요.",
+        "pl": "Narysuj na linii dużą okrągłą głowę."
       },
       "strokes": [
         {
@@ -80,7 +98,13 @@
       "id": "s3",
       "instruction": {
         "tr": "Kafanın altına beş kıvrık kol çiz, yan yana.",
-        "en": "Draw five wiggly arms side by side under the head."
+        "en": "Draw five wiggly arms side by side under the head.",
+        "ar": "ارسم خمس أذرع متعرجة متجاورة تحت الرأس.",
+        "id": "Gambar lima lengan meliuk berjajar di bawah kepala.",
+        "it": "Disegna cinque braccia ondulate una accanto all'altra sotto la testa.",
+        "ja": "頭の下に、くねくねの足を5本ならべてかこう。",
+        "ko": "머리 아래에 꼬불꼬불한 다리 다섯 개를 나란히 그려요.",
+        "pl": "Narysuj pod głową pięć falistych ramion obok siebie."
       },
       "strokes": [
         {
@@ -325,7 +349,13 @@
       "id": "s4",
       "instruction": {
         "tr": "İki büyük göz çiz, içlerine birer nokta koy.",
-        "en": "Draw two big eyes with a dot inside each."
+        "en": "Draw two big eyes with a dot inside each.",
+        "ar": "ارسم عينين كبيرتين في كل منهما نقطة.",
+        "id": "Gambar dua mata besar dengan titik di masing-masing.",
+        "it": "Disegna due occhi grandi con un puntino dentro ciascuno.",
+        "ja": "大きな目を2つかいて、中に点を1つずつ。",
+        "ko": "커다란 눈 두 개를 그리고 안에 점을 하나씩 찍어요.",
+        "pl": "Narysuj dwoje dużych oczu z kropką w każdym."
       },
       "strokes": [
         {
@@ -507,7 +537,13 @@
       "id": "s5",
       "instruction": {
         "tr": "Gözlerin altına gülümseyen bir ağız çiz.",
-        "en": "Draw a smiling mouth under the eyes."
+        "en": "Draw a smiling mouth under the eyes.",
+        "ar": "ارسم فمًا مبتسمًا تحت العينين.",
+        "id": "Gambar mulut tersenyum di bawah mata.",
+        "it": "Disegna una bocca sorridente sotto gli occhi.",
+        "ja": "目の下ににっこりした口をかこう。",
+        "ko": "눈 아래에 웃는 입을 그려요.",
+        "pl": "Narysuj uśmiechniętą buzię pod oczami."
       },
       "strokes": [
         {
@@ -539,7 +575,13 @@
       "mode": "eraseGuides",
       "instruction": {
         "tr": "Yardımcı çizgiyi silgiyle hafifçe sil.",
-        "en": "Gently erase the helper line."
+        "en": "Gently erase the helper line.",
+        "ar": "امسح الخط المساعد بلطف.",
+        "id": "Hapus garis bantu pelan-pelan.",
+        "it": "Cancella piano la linea di aiuto.",
+        "ja": "たすけ線を消しゴムでそっと消そう。",
+        "ko": "도움선을 지우개로 살살 지워요.",
+        "pl": "Delikatnie zetrzyj linię pomocniczą."
       },
       "strokes": [],
       "durationMs": 1500
@@ -548,7 +590,13 @@
       "id": "s7",
       "instruction": {
         "tr": "Kolların üstüne küçük vantuzlar çiz: minik daireler.",
-        "en": "Draw little suckers on the arms: tiny circles."
+        "en": "Draw little suckers on the arms: tiny circles.",
+        "ar": "ارسم ممصات صغيرة على الأذرع: دوائر صغيرة جدًا.",
+        "id": "Gambar pengisap kecil di lengannya: lingkaran mungil.",
+        "it": "Disegna piccole ventose sulle braccia: cerchietti minuscoli.",
+        "ja": "足に小さなきゅうばんをかこう。ちいさなまる。",
+        "ko": "다리에 작은 빨판을 그려요. 아주 작은 동그라미예요.",
+        "pl": "Narysuj na ramionach przyssawki: malutkie kółka."
       },
       "strokes": [
         {
@@ -989,7 +1037,13 @@
       "mode": "freeform",
       "instruction": {
         "tr": "Şimdi sıra sende! Ahtapotunu benekler ve desenlerle süsle.",
-        "en": "Your turn! Decorate your octopus with spots and patterns."
+        "en": "Your turn! Decorate your octopus with spots and patterns.",
+        "ar": "دورك الآن! زيّن الأخطبوط بالبقع والزخارف.",
+        "id": "Giliranmu! Hias guritamu dengan bintik dan pola.",
+        "it": "Tocca a te! Decora il tuo polpo con macchie e motivi.",
+        "ja": "きみのばん！もようでタコをかざろう。",
+        "ko": "이제 네 차례! 점무늬와 무늬로 문어를 꾸며요.",
+        "pl": "Teraz ty! Ozdób ośmiornicę plamkami i wzorami."
       },
       "strokes": [],
       "durationMs": 3000

@@ -8,7 +8,13 @@
   "free": false,
   "title": {
     "tr": "Roket",
-    "en": "Rocket"
+    "en": "Rocket",
+    "ar": "صاروخ",
+    "id": "Roket",
+    "it": "Razzo",
+    "ja": "ロケット",
+    "ko": "로켓",
+    "pl": "Rakieta"
   },
   "skills": [
     "curve",
@@ -20,7 +26,13 @@
       "id": "s1",
       "instruction": {
         "tr": "Kâğıdın ortasından aşağı hafifçe bir çizgi çiz.",
-        "en": "Lightly draw a line down the middle of the paper."
+        "en": "Lightly draw a line down the middle of the paper.",
+        "ar": "ارسم بخفة خطًا من الأعلى إلى الأسفل في منتصف الورقة.",
+        "id": "Gambar garis tipis dari atas ke bawah di tengah kertas.",
+        "it": "Disegna leggero una linea dall'alto in basso, al centro del foglio.",
+        "ja": "紙のまんなかに、上から下へうすく線をひこう。",
+        "ko": "종이 가운데에 위에서 아래로 연하게 선을 그어요.",
+        "pl": "Narysuj lekko linię z góry na dół przez środek kartki."
       },
       "strokes": [
         {
@@ -39,7 +51,13 @@
       "id": "s2",
       "instruction": {
         "tr": "Ucu sivri, uzun bir roket gövdesi çiz.",
-        "en": "Draw a tall rocket body with a pointy tip."
+        "en": "Draw a tall rocket body with a pointy tip.",
+        "ar": "ارسم جسم صاروخ طويلًا له رأس مدبب.",
+        "id": "Gambar badan roket yang tinggi dengan ujung lancip.",
+        "it": "Disegna il corpo alto di un razzo con la punta.",
+        "ja": "先がとがった、背の高いロケットのからだをかこう。",
+        "ko": "끝이 뾰족하고 키가 큰 로켓 몸을 그려요.",
+        "pl": "Narysuj wysoki korpus rakiety ze spiczastym czubkiem."
       },
       "strokes": [
         {
@@ -94,7 +112,13 @@
       "id": "s3",
       "instruction": {
         "tr": "Ortasına yuvarlak bir pencere çiz.",
-        "en": "Draw a round window in the middle."
+        "en": "Draw a round window in the middle.",
+        "ar": "ارسم نافذة مستديرة في المنتصف.",
+        "id": "Gambar jendela bulat di tengah.",
+        "it": "Disegna un oblò rotondo al centro.",
+        "ja": "まんなかにまるいまどをかこう。",
+        "ko": "가운데에 동그란 창문을 그려요.",
+        "pl": "Narysuj na środku okrągłe okienko."
       },
       "strokes": [
         {
@@ -190,7 +214,13 @@
       "id": "s4",
       "instruction": {
         "tr": "İki yanına birer kanat çiz.",
-        "en": "Draw a fin on each side."
+        "en": "Draw a fin on each side.",
+        "ar": "ارسم جناحًا على كل جانب.",
+        "id": "Gambar sirip di setiap sisi.",
+        "it": "Disegna un'aletta per lato.",
+        "ja": "りょうがわにはねを1つずつかこう。",
+        "ko": "양쪽에 날개를 하나씩 그려요.",
+        "pl": "Narysuj statecznik po każdej stronie."
       },
       "strokes": [
         {
@@ -220,7 +250,13 @@
       "id": "s5",
       "instruction": {
         "tr": "Gövdenin üstüne yatay bir şerit çiz.",
-        "en": "Draw a stripe across the body."
+        "en": "Draw a stripe across the body.",
+        "ar": "ارسم شريطًا عرضيًا على الجسم.",
+        "id": "Gambar garis melintang di badannya.",
+        "it": "Disegna una striscia sul corpo.",
+        "ja": "からだによこのしまをかこう。",
+        "ko": "몸에 가로 줄무늬를 그려요.",
+        "pl": "Narysuj pasek w poprzek korpusu."
       },
       "strokes": [
         {
@@ -238,7 +274,13 @@
       "id": "s6",
       "instruction": {
         "tr": "Altına zikzak bir alev çiz.",
-        "en": "Draw a zigzag flame underneath."
+        "en": "Draw a zigzag flame underneath.",
+        "ar": "ارسم تحته لهبًا متعرجًا.",
+        "id": "Gambar api zigzag di bawahnya.",
+        "it": "Disegna sotto una fiamma a zigzag.",
+        "ja": "下に、ギザギザのほのおをかこう。",
+        "ko": "아래에 지그재그 불꽃을 그려요.",
+        "pl": "Narysuj pod spodem płomień w zygzak."
       },
       "strokes": [
         {
@@ -262,7 +304,13 @@
       "mode": "eraseGuides",
       "instruction": {
         "tr": "Yardımcı çizgiyi silgiyle hafifçe sil.",
-        "en": "Gently erase the helper line."
+        "en": "Gently erase the helper line.",
+        "ar": "امسح الخط المساعد بلطف.",
+        "id": "Hapus garis bantu pelan-pelan.",
+        "it": "Cancella piano la linea di aiuto.",
+        "ja": "たすけ線を消しゴムでそっと消そう。",
+        "ko": "도움선을 지우개로 살살 지워요.",
+        "pl": "Delikatnie zetrzyj linię pomocniczą."
       },
       "strokes": [],
       "durationMs": 1500
@@ -272,7 +320,13 @@
       "mode": "freeform",
       "instruction": {
         "tr": "Şimdi sıra sende! Roketinin etrafına yıldızlar ve gezegenler çiz.",
-        "en": "Your turn! Draw stars and planets around your rocket."
+        "en": "Your turn! Draw stars and planets around your rocket.",
+        "ar": "دورك الآن! ارسم نجومًا وكواكب حول الصاروخ.",
+        "id": "Giliranmu! Gambar bintang dan planet di sekitar roketmu.",
+        "it": "Tocca a te! Disegna stelle e pianeti intorno al tuo razzo.",
+        "ja": "きみのばん！ロケットのまわりに星やわく星をかこう。",
+        "ko": "이제 네 차례! 로켓 주위에 별과 행성을 그려요.",
+        "pl": "Teraz ty! Narysuj gwiazdy i planety wokół rakiety."
       },
       "strokes": [],
       "durationMs": 3000

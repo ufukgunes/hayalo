@@ -36,15 +36,21 @@ class SettingsScreen extends ConsumerWidget {
         children: [
           ListTile(
             title: Text(l10n.settingsLanguage),
-            trailing: SegmentedButton<String>(
-              showSelectedIcon: false,
-              segments: [
+            trailing: DropdownButton<String>(
+              key: const Key('settings-language'),
+              value: settings.locale ?? context.lang,
+              underline: const SizedBox.shrink(),
+              items: [
                 for (final e in kLanguageNames.entries)
-                  ButtonSegment(value: e.key, label: Text(e.value)),
+                  DropdownMenuItem(
+                    key: Key('settings-language-${e.key}'),
+                    value: e.key,
+                    child: Text(e.value),
+                  ),
               ],
-              selected: {settings.locale ?? context.lang},
-              onSelectionChanged: (s) =>
-                  unawaited(controller.setLocale(s.first)),
+              onChanged: (code) {
+                if (code != null) unawaited(controller.setLocale(code));
+              },
             ),
           ),
           SwitchListTile(

@@ -8,7 +8,13 @@
   "free": false,
   "title": {
     "tr": "Deniz Kaplumbağası",
-    "en": "Sea Turtle"
+    "en": "Sea Turtle",
+    "ar": "سلحفاة بحرية",
+    "id": "Penyu",
+    "it": "Tartaruga marina",
+    "ja": "ウミガメ",
+    "ko": "바다거북",
+    "pl": "Żółw morski"
   },
   "skills": [
     "oval",
@@ -20,7 +26,13 @@
       "id": "s1",
       "instruction": {
         "tr": "Kâğıdın ortasına hafifçe yatay bir çizgi çiz.",
-        "en": "Lightly draw a line across the middle of the paper."
+        "en": "Lightly draw a line across the middle of the paper.",
+        "ar": "ارسم بخفة خطًا أفقيًا في منتصف الورقة.",
+        "id": "Gambar garis mendatar tipis di tengah kertas.",
+        "it": "Disegna leggero una linea orizzontale al centro del foglio.",
+        "ja": "紙のまんなかに、よこにうすく線をひこう。",
+        "ko": "종이 가운데에 가로로 연하게 선을 그어요.",
+        "pl": "Narysuj lekko poziomą linię przez środek kartki."
       },
       "strokes": [
         {
@@ -39,7 +51,13 @@
       "id": "s2",
       "instruction": {
         "tr": "Çizginin üstüne büyük bir oval çiz. Bu kaplumbağanın kabuğu.",
-        "en": "Draw a big oval on the line. That's the turtle's shell."
+        "en": "Draw a big oval on the line. That's the turtle's shell.",
+        "ar": "ارسم شكلًا بيضويًا كبيرًا على الخط. هذه صدفة السلحفاة.",
+        "id": "Gambar oval besar di atas garis. Itu tempurung penyu.",
+        "it": "Disegna un grande ovale sulla linea. È il guscio della tartaruga.",
+        "ja": "線の上に大きなだ円をかこう。カメのこうらだよ。",
+        "ko": "선 위에 커다란 타원을 그려요. 거북의 등딱지예요.",
+        "pl": "Narysuj na linii duży owal. To skorupa żółwia."
       },
       "strokes": [
         {
@@ -92,7 +110,13 @@
       "id": "s3",
       "instruction": {
         "tr": "Sol tarafa kabuğa değen yuvarlak bir kafa çiz.",
-        "en": "Draw a round head on the left, touching the shell."
+        "en": "Draw a round head on the left, touching the shell.",
+        "ar": "ارسم رأسًا مستديرًا على اليسار يلمس الصدفة.",
+        "id": "Gambar kepala bulat di kiri yang menyentuh tempurung.",
+        "it": "Disegna a sinistra una testa rotonda che tocca il guscio.",
+        "ja": "左に、こうらにくっつくまるい頭をかこう。",
+        "ko": "왼쪽에 등딱지에 닿는 둥근 머리를 그려요.",
+        "pl": "Narysuj po lewej okrągłą głowę, która dotyka skorupy."
       },
       "strokes": [
         {
@@ -139,7 +163,13 @@
       "id": "s4",
       "instruction": {
         "tr": "Dört yüzgeç çiz: önde iki büyük, arkada iki küçük.",
-        "en": "Draw four flippers: two big ones at the front, two small ones at the back."
+        "en": "Draw four flippers: two big ones at the front, two small ones at the back.",
+        "ar": "ارسم أربع زعانف: اثنتين كبيرتين في الأمام واثنتين صغيرتين في الخلف.",
+        "id": "Gambar empat sirip: dua besar di depan, dua kecil di belakang.",
+        "it": "Disegna quattro pinne: due grandi davanti e due piccole dietro.",
+        "ja": "ひれを4つかこう。前に大きいの2つ、うしろに小さいの2つ。",
+        "ko": "지느러미 발 네 개를 그려요. 앞에 큰 것 두 개, 뒤에 작은 것 두 개.",
+        "pl": "Narysuj cztery płetwy: dwie duże z przodu i dwie małe z tyłu."
       },
       "strokes": [
         {
@@ -257,7 +287,13 @@
       "id": "s5",
       "instruction": {
         "tr": "Arkaya minik, sivri bir kuyruk ekle.",
-        "en": "Add a tiny pointy tail at the back."
+        "en": "Add a tiny pointy tail at the back.",
+        "ar": "أضف ذيلًا صغيرًا مدببًا في الخلف.",
+        "id": "Tambahkan ekor mungil yang lancip di belakang.",
+        "it": "Aggiungi dietro una codina appuntita.",
+        "ja": "うしろに、とがった小さなしっぽをつけよう。",
+        "ko": "뒤에 작고 뾰족한 꼬리를 붙여요.",
+        "pl": "Dodaj z tyłu malutki, spiczasty ogonek."
       },
       "strokes": [
         {
@@ -277,7 +313,13 @@
       "mode": "eraseGuides",
       "instruction": {
         "tr": "Yardımcı çizgiyi silgiyle hafifçe sil.",
-        "en": "Gently erase the helper line."
+        "en": "Gently erase the helper line.",
+        "ar": "امسح الخط المساعد بلطف.",
+        "id": "Hapus garis bantu pelan-pelan.",
+        "it": "Cancella piano la linea di aiuto.",
+        "ja": "たすけ線を消しゴムでそっと消そう。",
+        "ko": "도움선을 지우개로 살살 지워요.",
+        "pl": "Delikatnie zetrzyj linię pomocniczą."
       },
       "strokes": [],
       "durationMs": 1500
@@ -286,7 +328,13 @@
       "id": "s7",
       "instruction": {
         "tr": "Kabuğun ortasına altıgen çiz, köşelerinden kenara çizgiler uzat.",
-        "en": "Draw a hexagon in the middle of the shell and lines from its corners to the edge."
+        "en": "Draw a hexagon in the middle of the shell and lines from its corners to the edge.",
+        "ar": "ارسم شكلًا سداسيًا في وسط الصدفة وخطوطًا من زواياه إلى الحافة.",
+        "id": "Gambar segi enam di tengah tempurung dan garis dari sudutnya ke tepi.",
+        "it": "Disegna un esagono al centro del guscio e linee dai suoi angoli fino al bordo.",
+        "ja": "こうらのまんなかに六角形、そのかどからふちまで線をかこう。",
+        "ko": "등딱지 가운데에 육각형을 그리고, 꼭짓점에서 가장자리까지 선을 그어요.",
+        "pl": "Narysuj sześciokąt na środku skorupy i linie od jego rogów do brzegu."
       },
       "strokes": [
         {
@@ -357,7 +405,13 @@
       "id": "s8",
       "instruction": {
         "tr": "Kafaya bir göz ve küçük bir gülümseme çiz.",
-        "en": "Draw an eye and a little smile on the head."
+        "en": "Draw an eye and a little smile on the head.",
+        "ar": "ارسم على الرأس عينًا وابتسامة صغيرة.",
+        "id": "Gambar mata dan senyum kecil di kepala.",
+        "it": "Disegna un occhio e un piccolo sorriso sulla testa.",
+        "ja": "頭に目と小さなえがおをかこう。",
+        "ko": "머리에 눈과 작은 미소를 그려요.",
+        "pl": "Narysuj na głowie oko i mały uśmiech."
       },
       "strokes": [
         {
@@ -430,7 +484,13 @@
       "mode": "freeform",
       "instruction": {
         "tr": "Şimdi sıra sende! Kabuğun her parçasını farklı bir desenle süsle.",
-        "en": "Your turn! Give each part of the shell its own pattern."
+        "en": "Your turn! Give each part of the shell its own pattern.",
+        "ar": "دورك الآن! أعطِ كل جزء من الصدفة زخرفته الخاصة.",
+        "id": "Giliranmu! Beri setiap bagian tempurung polanya sendiri.",
+        "it": "Tocca a te! Dai a ogni parte del guscio il suo motivo.",
+        "ja": "きみのばん！こうらのひとつひとつに、ちがうもようをつけよう。",
+        "ko": "이제 네 차례! 등딱지 칸마다 다른 무늬를 넣어요.",
+        "pl": "Teraz ty! Daj każdej części skorupy inny wzór."
       },
       "strokes": [],
       "durationMs": 3000

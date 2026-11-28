@@ -8,7 +8,13 @@
   "free": false,
   "title": {
     "tr": "Balina",
-    "en": "Whale"
+    "en": "Whale",
+    "ar": "حوت",
+    "id": "Paus",
+    "it": "Balena",
+    "ja": "クジラ",
+    "ko": "고래",
+    "pl": "Wieloryb"
   },
   "skills": [
     "curve",
@@ -20,7 +26,13 @@
       "id": "s1",
       "instruction": {
         "tr": "Kâğıdın ortasına hafifçe yatay bir çizgi çiz.",
-        "en": "Lightly draw a line across the middle of the paper."
+        "en": "Lightly draw a line across the middle of the paper.",
+        "ar": "ارسم بخفة خطًا أفقيًا في منتصف الورقة.",
+        "id": "Gambar garis mendatar tipis di tengah kertas.",
+        "it": "Disegna leggero una linea orizzontale al centro del foglio.",
+        "ja": "紙のまんなかに、よこにうすく線をひこう。",
+        "ko": "종이 가운데에 가로로 연하게 선을 그어요.",
+        "pl": "Narysuj lekko poziomą linię przez środek kartki."
       },
       "strokes": [
         {
@@ -39,7 +51,13 @@
       "id": "s2",
       "instruction": {
         "tr": "Önü yuvarlak, arkası incelen kocaman bir gövde çiz.",
-        "en": "Draw a huge body that is round at the front and thin at the back."
+        "en": "Draw a huge body that is round at the front and thin at the back.",
+        "ar": "ارسم جسمًا ضخمًا مستديرًا في الأمام ونحيفًا في الخلف.",
+        "id": "Gambar badan besar sekali, bulat di depan dan ramping di belakang.",
+        "it": "Disegna un corpo enorme, rotondo davanti e sottile dietro.",
+        "ja": "前がまるくて、うしろが細い、とても大きなからだをかこう。",
+        "ko": "앞은 둥글고 뒤는 가는 아주 큰 몸을 그려요.",
+        "pl": "Narysuj ogromne ciało, okrągłe z przodu i cienkie z tyłu."
       },
       "strokes": [
         {
@@ -106,7 +124,13 @@
       "id": "s3",
       "instruction": {
         "tr": "Arkaya iki ucu olan büyük bir kuyruk çiz.",
-        "en": "Draw a big tail with two tips at the back."
+        "en": "Draw a big tail with two tips at the back.",
+        "ar": "ارسم في الخلف ذيلًا كبيرًا له طرفان.",
+        "id": "Gambar ekor besar dengan dua ujung di belakang.",
+        "it": "Disegna dietro una grande coda con due punte.",
+        "ja": "うしろに、先が2つの大きなしっぽをかこう。",
+        "ko": "뒤에 끝이 두 갈래인 큰 꼬리를 그려요.",
+        "pl": "Narysuj z tyłu duży ogon z dwoma końcami."
       },
       "strokes": [
         {
@@ -153,7 +177,13 @@
       "id": "s4",
       "instruction": {
         "tr": "Bir göz ve uzun, gülümseyen bir ağız çiz.",
-        "en": "Draw an eye and a long smiling mouth."
+        "en": "Draw an eye and a long smiling mouth.",
+        "ar": "ارسم عينًا وفمًا طويلًا مبتسمًا.",
+        "id": "Gambar mata dan mulut panjang yang tersenyum.",
+        "it": "Disegna un occhio e una lunga bocca sorridente.",
+        "ja": "目と、長いにっこり口をかこう。",
+        "ko": "눈과 길게 웃는 입을 그려요.",
+        "pl": "Narysuj oko i długą uśmiechniętą buzię."
       },
       "strokes": [
         {
@@ -223,7 +253,13 @@
       "id": "s5",
       "instruction": {
         "tr": "Karnına iki uzun çizgi çiz.",
-        "en": "Draw two long lines on its belly."
+        "en": "Draw two long lines on its belly.",
+        "ar": "ارسم خطين طويلين على بطنه.",
+        "id": "Gambar dua garis panjang di perutnya.",
+        "it": "Disegna due lunghe linee sulla pancia.",
+        "ja": "おなかに長い線を2本かこう。",
+        "ko": "배에 긴 선 두 개를 그려요.",
+        "pl": "Narysuj dwie długie linie na brzuchu."
       },
       "strokes": [
         {
@@ -267,7 +303,13 @@
       "id": "s6",
       "instruction": {
         "tr": "Başının üstünden fışkıran bir su çeşmesi çiz.",
-        "en": "Draw a fountain of water spraying from the top of its head."
+        "en": "Draw a fountain of water spraying from the top of its head.",
+        "ar": "ارسم نافورة ماء تندفع من أعلى رأسه.",
+        "id": "Gambar semburan air dari atas kepalanya.",
+        "it": "Disegna uno spruzzo d'acqua che esce dalla testa.",
+        "ja": "頭のてっぺんから、しおふきの水をかこう。",
+        "ko": "머리 꼭대기에서 뿜어 나오는 물줄기를 그려요.",
+        "pl": "Narysuj fontannę wody tryskającą z czubka głowy."
       },
       "strokes": [
         {
@@ -339,7 +381,13 @@
       "mode": "eraseGuides",
       "instruction": {
         "tr": "Yardımcı çizgiyi silgiyle hafifçe sil.",
-        "en": "Gently erase the helper line."
+        "en": "Gently erase the helper line.",
+        "ar": "امسح الخط المساعد بلطف.",
+        "id": "Hapus garis bantu pelan-pelan.",
+        "it": "Cancella piano la linea di aiuto.",
+        "ja": "たすけ線を消しゴムでそっと消そう。",
+        "ko": "도움선을 지우개로 살살 지워요.",
+        "pl": "Delikatnie zetrzyj linię pomocniczą."
       },
       "strokes": [],
       "durationMs": 1500
@@ -349,7 +397,13 @@
       "mode": "freeform",
       "instruction": {
         "tr": "Şimdi sıra sende! Balinanın etrafına kabarcıklar ve dalgalar çiz.",
-        "en": "Your turn! Draw bubbles and waves around your whale."
+        "en": "Your turn! Draw bubbles and waves around your whale.",
+        "ar": "دورك الآن! ارسم فقاعات وأمواجًا حول الحوت.",
+        "id": "Giliranmu! Gambar gelembung dan ombak di sekitar pausmu.",
+        "it": "Tocca a te! Disegna bolle e onde intorno alla tua balena.",
+        "ja": "きみのばん！クジラのまわりにあわやなみをかこう。",
+        "ko": "이제 네 차례! 고래 주위에 방울과 물결을 그려요.",
+        "pl": "Teraz ty! Narysuj bąbelki i fale wokół wieloryba."
       },
       "strokes": [],
       "durationMs": 3000

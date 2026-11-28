@@ -8,7 +8,13 @@
   "free": true,
   "title": {
     "tr": "Elma",
-    "en": "Apple"
+    "en": "Apple",
+    "ar": "تفاحة",
+    "id": "Apel",
+    "it": "Mela",
+    "ja": "りんご",
+    "ko": "사과",
+    "pl": "Jabłko"
   },
   "skills": [
     "circle",
@@ -19,7 +25,13 @@
       "id": "s1",
       "instruction": {
         "tr": "Hafifçe büyük bir daire çiz. Elma bu dairenin içine sığacak.",
-        "en": "Lightly draw a big circle. The apple will fit inside it."
+        "en": "Lightly draw a big circle. The apple will fit inside it.",
+        "ar": "ارسم دائرة كبيرة بخفة. ستتّسع التفاحة داخلها.",
+        "id": "Gambar lingkaran besar dengan tipis. Apelnya akan muat di dalamnya.",
+        "it": "Disegna leggero un grande cerchio. La mela ci starà dentro.",
+        "ja": "うすく大きなまるをかこう。りんごはこの中におさまるよ。",
+        "ko": "커다란 동그라미를 연하게 그려요. 사과가 그 안에 쏙 들어가요.",
+        "pl": "Narysuj lekko duże koło. Jabłko zmieści się w środku."
       },
       "strokes": [
         {
@@ -73,7 +85,13 @@
       "id": "s2",
       "instruction": {
         "tr": "Tepesi hafifçe içe giren yuvarlak bir elma çiz.",
-        "en": "Draw a round apple with a little dip at the top."
+        "en": "Draw a round apple with a little dip at the top.",
+        "ar": "ارسم تفاحة مستديرة فيها انخفاض صغير في الأعلى.",
+        "id": "Gambar apel bulat dengan lekukan kecil di atas.",
+        "it": "Disegna una mela rotonda con una piccola fossetta in alto.",
+        "ja": "上が少しへこんだ、まるいりんごをかこう。",
+        "ko": "위가 살짝 들어간 둥근 사과를 그려요.",
+        "pl": "Narysuj okrągłe jabłko z małym wgłębieniem u góry."
       },
       "strokes": [
         {
@@ -150,7 +168,13 @@
       "id": "s3",
       "instruction": {
         "tr": "Tepesine kısa bir sap çiz.",
-        "en": "Draw a short stem on top."
+        "en": "Draw a short stem on top.",
+        "ar": "ارسم عنقًا قصيرًا في الأعلى.",
+        "id": "Gambar tangkai pendek di atas.",
+        "it": "Disegna sopra un picciolo corto.",
+        "ja": "上に短いじくをかこう。",
+        "ko": "위에 짧은 꼭지를 그려요.",
+        "pl": "Narysuj na górze krótki ogonek."
       },
       "strokes": [
         {
@@ -177,7 +201,13 @@
       "id": "s4",
       "instruction": {
         "tr": "Sapın yanına bir yaprak ekle.",
-        "en": "Add a leaf next to the stem."
+        "en": "Add a leaf next to the stem.",
+        "ar": "أضف ورقة بجانب العنق.",
+        "id": "Tambahkan daun di samping tangkai.",
+        "it": "Aggiungi una foglia accanto al picciolo.",
+        "ja": "じくのとなりに葉っぱをつけよう。",
+        "ko": "꼭지 옆에 잎을 붙여요.",
+        "pl": "Dodaj listek obok ogonka."
       },
       "strokes": [
         {
@@ -214,7 +244,13 @@
       "id": "s5",
       "instruction": {
         "tr": "Elmaya gülen bir yüz çiz.",
-        "en": "Draw a smiling face on the apple."
+        "en": "Draw a smiling face on the apple.",
+        "ar": "ارسم وجهًا مبتسمًا على التفاحة.",
+        "id": "Gambar wajah tersenyum di apel.",
+        "it": "Disegna una faccina sorridente sulla mela.",
+        "ja": "りんごににっこり顔をかこう。",
+        "ko": "사과에 웃는 얼굴을 그려요.",
+        "pl": "Narysuj na jabłku uśmiechniętą buzię."
       },
       "strokes": [
         {
@@ -332,7 +368,13 @@
       "mode": "eraseGuides",
       "instruction": {
         "tr": "Yardımcı çizgiyi silgiyle hafifçe sil.",
-        "en": "Gently erase the helper line."
+        "en": "Gently erase the helper line.",
+        "ar": "امسح الخط المساعد بلطف.",
+        "id": "Hapus garis bantu pelan-pelan.",
+        "it": "Cancella piano la linea di aiuto.",
+        "ja": "たすけ線を消しゴムでそっと消そう。",
+        "ko": "도움선을 지우개로 살살 지워요.",
+        "pl": "Delikatnie zetrzyj linię pomocniczą."
       },
       "strokes": [],
       "durationMs": 1500
@@ -341,7 +383,13 @@
       "id": "s7",
       "instruction": {
         "tr": "Bir kenarına küçük, eğri bir parıltı çizgisi çiz.",
-        "en": "Draw a small curved shine line near one edge."
+        "en": "Draw a small curved shine line near one edge.",
+        "ar": "ارسم خطًا صغيرًا منحنيًا للّمعة قرب إحدى الحواف.",
+        "id": "Gambar garis kilau kecil melengkung di dekat satu tepi.",
+        "it": "Disegna una piccola linea curva di luce vicino a un bordo.",
+        "ja": "はしのほうに、小さなカーブのひかりの線をかこう。",
+        "ko": "한쪽 가장자리 가까이에 작게 휜 반짝이 선을 그려요.",
+        "pl": "Narysuj małą wygiętą linię blasku przy jednym brzegu."
       },
       "strokes": [
         {
@@ -365,7 +413,13 @@
       "mode": "freeform",
       "instruction": {
         "tr": "Şimdi sıra sende! Elmana renk ver ya da bir solucan arkadaş çiz.",
-        "en": "Your turn! Colour your apple or draw a little worm friend."
+        "en": "Your turn! Colour your apple or draw a little worm friend.",
+        "ar": "دورك الآن! لوّن تفاحتك أو ارسم دودة صغيرة صديقة.",
+        "id": "Giliranmu! Warnai apelmu atau gambar teman cacing kecil.",
+        "it": "Tocca a te! Colora la tua mela o disegna un vermetto amico.",
+        "ja": "きみのばん！りんごに色をぬるか、小さなむしのともだちをかこう。",
+        "ko": "이제 네 차례! 사과를 색칠하거나 작은 애벌레 친구를 그려요.",
+        "pl": "Teraz ty! Pokoloruj jabłko albo narysuj małego robaczka."
       },
       "strokes": [],
       "durationMs": 3000

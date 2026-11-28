@@ -8,7 +8,13 @@
   "free": false,
   "title": {
     "tr": "Köpek",
-    "en": "Dog"
+    "en": "Dog",
+    "ar": "كلب",
+    "id": "Anjing",
+    "it": "Cane",
+    "ja": "いぬ",
+    "ko": "강아지",
+    "pl": "Pies"
   },
   "skills": [
     "circle",
@@ -20,7 +26,13 @@
       "id": "s1",
       "instruction": {
         "tr": "Kâğıdın altına hafifçe yatay bir çizgi çiz: yer burası.",
-        "en": "Lightly draw a line near the bottom: the ground."
+        "en": "Lightly draw a line near the bottom: the ground.",
+        "ar": "ارسم بخفة خطًا قرب الأسفل: هذه الأرض.",
+        "id": "Gambar garis tipis di dekat bagian bawah: itu tanah.",
+        "it": "Disegna leggero una linea vicino al fondo: il terreno.",
+        "ja": "下のほうにうすく線をひこう。これがじめん。",
+        "ko": "아래쪽에 연하게 선을 그어요. 땅이에요.",
+        "pl": "Narysuj lekko linię przy dole kartki: to ziemia."
       },
       "strokes": [
         {
@@ -39,7 +51,13 @@
       "id": "s2",
       "instruction": {
         "tr": "Köşeleri yuvarlak, uzun bir gövde çiz.",
-        "en": "Draw a long body with round corners."
+        "en": "Draw a long body with round corners.",
+        "ar": "ارسم جسمًا طويلًا بزوايا مستديرة.",
+        "id": "Gambar badan panjang dengan sudut yang membulat.",
+        "it": "Disegna un corpo lungo con gli angoli arrotondati.",
+        "ja": "かどがまるい、長いからだをかこう。",
+        "ko": "모서리가 둥근 긴 몸을 그려요.",
+        "pl": "Narysuj długie ciało z zaokrąglonymi rogami."
       },
       "strokes": [
         {
@@ -86,7 +104,13 @@
       "id": "s3",
       "instruction": {
         "tr": "Gövdenin önüne, biraz yukarıya yuvarlak bir kafa çiz.",
-        "en": "Draw a round head at the front, a little higher up."
+        "en": "Draw a round head at the front, a little higher up.",
+        "ar": "ارسم في الأمام، أعلى قليلًا، رأسًا مستديرًا.",
+        "id": "Gambar kepala bulat di depan, sedikit lebih tinggi.",
+        "it": "Disegna davanti una testa rotonda, un po' più in alto.",
+        "ja": "前のほう、少し上に、まるい頭をかこう。",
+        "ko": "앞쪽, 조금 위에 둥근 머리를 그려요.",
+        "pl": "Narysuj z przodu, trochę wyżej, okrągłą głowę."
       },
       "strokes": [
         {
@@ -139,7 +163,13 @@
       "id": "s4",
       "instruction": {
         "tr": "Kafanın önüne oval bir burun çiz.",
-        "en": "Draw an oval snout at the front of the head."
+        "en": "Draw an oval snout at the front of the head.",
+        "ar": "ارسم خطمًا بيضويًا في مقدمة الرأس.",
+        "id": "Gambar moncong oval di depan kepala.",
+        "it": "Disegna un muso ovale davanti alla testa.",
+        "ja": "頭の前に、だ円の口先をかこう。",
+        "ko": "머리 앞에 타원 모양의 주둥이를 그려요.",
+        "pl": "Narysuj owalny pysk z przodu głowy."
       },
       "strokes": [
         {
@@ -192,7 +222,13 @@
       "id": "s5",
       "instruction": {
         "tr": "Kafanın yanına aşağı sarkan uzun bir kulak çiz.",
-        "en": "Draw a long floppy ear hanging down the side of the head."
+        "en": "Draw a long floppy ear hanging down the side of the head.",
+        "ar": "ارسم أذنًا طويلة متدلية على جانب الرأس.",
+        "id": "Gambar telinga panjang terkulai di sisi kepala.",
+        "it": "Disegna un lungo orecchio morbido che pende sul lato della testa.",
+        "ja": "頭のよこにたれる、長い耳をかこう。",
+        "ko": "머리 옆에 축 늘어진 긴 귀를 그려요.",
+        "pl": "Narysuj długie klapnięte ucho zwisające z boku głowy."
       },
       "strokes": [
         {
@@ -229,7 +265,13 @@
       "id": "s6",
       "instruction": {
         "tr": "Bir göz, yuvarlak bir burun ve bir ağız çiz.",
-        "en": "Draw an eye, a round nose and a mouth."
+        "en": "Draw an eye, a round nose and a mouth.",
+        "ar": "ارسم عينًا وأنفًا مستديرًا وفمًا.",
+        "id": "Gambar mata, hidung bulat, dan mulut.",
+        "it": "Disegna un occhio, un naso rotondo e una bocca.",
+        "ja": "目と、まるい鼻と、口をかこう。",
+        "ko": "눈, 둥근 코, 입을 그려요.",
+        "pl": "Narysuj oko, okrągły nos i pyszczek."
       },
       "strokes": [
         {
@@ -346,7 +388,13 @@
       "id": "s7",
       "instruction": {
         "tr": "Gövdenin altına dört bacak çiz.",
-        "en": "Draw four legs under the body."
+        "en": "Draw four legs under the body.",
+        "ar": "ارسم أربع أرجل تحت الجسم.",
+        "id": "Gambar empat kaki di bawah badan.",
+        "it": "Disegna quattro zampe sotto il corpo.",
+        "ja": "からだの下に足を4本かこう。",
+        "ko": "몸 아래에 다리 네 개를 그려요.",
+        "pl": "Narysuj pod ciałem cztery nogi."
       },
       "strokes": [
         {
@@ -464,7 +512,13 @@
       "id": "s8",
       "instruction": {
         "tr": "Arkasına yukarı kalkmış bir kuyruk çiz.",
-        "en": "Draw a tail sticking up at the back."
+        "en": "Draw a tail sticking up at the back.",
+        "ar": "ارسم في الخلف ذيلًا مرفوعًا إلى الأعلى.",
+        "id": "Gambar ekor yang mencuat ke atas di belakang.",
+        "it": "Disegna dietro una coda alzata.",
+        "ja": "うしろに、ぴんと立ったしっぽをかこう。",
+        "ko": "뒤에 위로 쭉 선 꼬리를 그려요.",
+        "pl": "Narysuj z tyłu ogon sterczący do góry."
       },
       "strokes": [
         {
@@ -492,7 +546,13 @@
       "mode": "eraseGuides",
       "instruction": {
         "tr": "Yardımcı çizgiyi silgiyle hafifçe sil.",
-        "en": "Gently erase the helper line."
+        "en": "Gently erase the helper line.",
+        "ar": "امسح الخط المساعد بلطف.",
+        "id": "Hapus garis bantu pelan-pelan.",
+        "it": "Cancella piano la linea di aiuto.",
+        "ja": "たすけ線を消しゴムでそっと消そう。",
+        "ko": "도움선을 지우개로 살살 지워요.",
+        "pl": "Delikatnie zetrzyj linię pomocniczą."
       },
       "strokes": [],
       "durationMs": 1500
@@ -502,7 +562,13 @@
       "mode": "freeform",
       "instruction": {
         "tr": "Şimdi sıra sende! Köpeğine benekler ya da bir tasma çiz.",
-        "en": "Your turn! Give your dog spots or a collar."
+        "en": "Your turn! Give your dog spots or a collar.",
+        "ar": "دورك الآن! أعطِ كلبك بقعًا أو طوقًا.",
+        "id": "Giliranmu! Beri anjingmu bintik atau kalung.",
+        "it": "Tocca a te! Fai al tuo cane delle macchie o un collare.",
+        "ja": "きみのばん！いぬにもようや首わをつけよう。",
+        "ko": "이제 네 차례! 강아지에게 점무늬나 목걸이를 그려 줘요.",
+        "pl": "Teraz ty! Narysuj psu łatki albo obrożę."
       },
       "strokes": [],
       "durationMs": 3000

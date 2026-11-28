@@ -8,7 +8,13 @@
   "free": false,
   "title": {
     "tr": "Yunus",
-    "en": "Dolphin"
+    "en": "Dolphin",
+    "ar": "دلفين",
+    "id": "Lumba-lumba",
+    "it": "Delfino",
+    "ja": "イルカ",
+    "ko": "돌고래",
+    "pl": "Delfin"
   },
   "skills": [
     "curve",
@@ -20,7 +26,13 @@
       "id": "s1",
       "instruction": {
         "tr": "Hafifçe kavisli, uzun bir çizgi çiz: tepesi yukarıda bir köprü gibi.",
-        "en": "Lightly draw a long curved line, like a bridge."
+        "en": "Lightly draw a long curved line, like a bridge.",
+        "ar": "ارسم بخفة خطًا طويلًا منحنيًا، مثل جسر.",
+        "id": "Gambar tipis garis panjang melengkung, seperti jembatan.",
+        "it": "Disegna leggero una lunga linea curva, come un ponte.",
+        "ja": "はしみたいな、長いカーブの線をうすくかこう。",
+        "ko": "다리처럼 길게 휜 선을 연하게 그려요.",
+        "pl": "Narysuj lekko długą wygiętą linię, jak most."
       },
       "strokes": [
         {
@@ -48,7 +60,13 @@
       "id": "s2",
       "instruction": {
         "tr": "Çizginin çevresine uzun, kavisli bir gövde çiz. Önde ince bir burun olsun.",
-        "en": "Draw a long curved body around the line, with a thin snout at the front."
+        "en": "Draw a long curved body around the line, with a thin snout at the front.",
+        "ar": "ارسم جسمًا طويلًا منحنيًا حول الخط، وفي مقدمته خطم رفيع.",
+        "id": "Gambar badan panjang melengkung di sekitar garis, dengan moncong tipis di depan.",
+        "it": "Disegna un lungo corpo curvo intorno alla linea, con un muso sottile davanti.",
+        "ja": "線にそって長いカーブのからだをかこう。前には細い口先。",
+        "ko": "선을 따라 길게 휜 몸을 그리고, 앞에는 가는 주둥이를 그려요.",
+        "pl": "Narysuj wokół linii długie wygięte ciało z cienkim pyskiem z przodu."
       },
       "strokes": [
         {
@@ -135,7 +153,13 @@
       "id": "s3",
       "instruction": {
         "tr": "Sırtına geriye yatık bir yüzgeç çiz.",
-        "en": "Draw a fin on its back that leans backwards."
+        "en": "Draw a fin on its back that leans backwards.",
+        "ar": "ارسم على ظهره زعنفة مائلة إلى الخلف.",
+        "id": "Gambar sirip di punggung yang condong ke belakang.",
+        "it": "Disegna sulla schiena una pinna piegata all'indietro.",
+        "ja": "せなかに、うしろにかたむいたひれをかこう。",
+        "ko": "등에 뒤로 기운 지느러미를 그려요.",
+        "pl": "Narysuj na grzbiecie płetwę odchyloną do tyłu."
       },
       "strokes": [
         {
@@ -172,7 +196,13 @@
       "id": "s4",
       "instruction": {
         "tr": "Arkaya iki ucu olan bir kuyruk çiz.",
-        "en": "Draw a tail with two tips at the back."
+        "en": "Draw a tail with two tips at the back.",
+        "ar": "ارسم في الخلف ذيلًا له طرفان.",
+        "id": "Gambar ekor dengan dua ujung di belakang.",
+        "it": "Disegna dietro una coda con due punte.",
+        "ja": "うしろに、先が2つのしっぽをかこう。",
+        "ko": "뒤에 끝이 두 갈래인 꼬리를 그려요.",
+        "pl": "Narysuj z tyłu ogon z dwoma końcami."
       },
       "strokes": [
         {
@@ -219,7 +249,13 @@
       "id": "s5",
       "instruction": {
         "tr": "Karnının altına küçük bir yüzgeç çiz.",
-        "en": "Draw a small fin under its belly."
+        "en": "Draw a small fin under its belly.",
+        "ar": "ارسم زعنفة صغيرة تحت بطنه.",
+        "id": "Gambar sirip kecil di bawah perutnya.",
+        "it": "Disegna una piccola pinna sotto la pancia.",
+        "ja": "おなかの下に小さなひれをかこう。",
+        "ko": "배 아래에 작은 지느러미를 그려요.",
+        "pl": "Narysuj małą płetwę pod brzuchem."
       },
       "strokes": [
         {
@@ -251,7 +287,13 @@
       "id": "s6",
       "instruction": {
         "tr": "Bir göz ve burnunun altına gülümseyen bir ağız çiz.",
-        "en": "Draw an eye and a smiling mouth under the snout."
+        "en": "Draw an eye and a smiling mouth under the snout.",
+        "ar": "ارسم عينًا وفمًا مبتسمًا تحت الخطم.",
+        "id": "Gambar mata dan mulut tersenyum di bawah moncong.",
+        "it": "Disegna un occhio e una bocca sorridente sotto il muso.",
+        "ja": "口先の下に目と、にっこりした口をかこう。",
+        "ko": "주둥이 아래에 눈과 웃는 입을 그려요.",
+        "pl": "Narysuj oko i uśmiechniętą buzię pod pyskiem."
       },
       "strokes": [
         {
@@ -322,7 +364,13 @@
       "mode": "eraseGuides",
       "instruction": {
         "tr": "Yardımcı çizgiyi silgiyle hafifçe sil.",
-        "en": "Gently erase the helper line."
+        "en": "Gently erase the helper line.",
+        "ar": "امسح الخط المساعد بلطف.",
+        "id": "Hapus garis bantu pelan-pelan.",
+        "it": "Cancella piano la linea di aiuto.",
+        "ja": "たすけ線を消しゴムでそっと消そう。",
+        "ko": "도움선을 지우개로 살살 지워요.",
+        "pl": "Delikatnie zetrzyj linię pomocniczą."
       },
       "strokes": [],
       "durationMs": 1500
@@ -331,7 +379,13 @@
       "id": "s8",
       "instruction": {
         "tr": "Karnını ayıran uzun, yumuşak bir çizgi çiz.",
-        "en": "Draw a long soft line that marks its belly."
+        "en": "Draw a long soft line that marks its belly.",
+        "ar": "ارسم خطًا طويلًا ناعمًا يحدد بطنه.",
+        "id": "Gambar garis panjang yang lembut untuk perutnya.",
+        "it": "Disegna una lunga linea morbida che segna la pancia.",
+        "ja": "おなかをしめす、やわらかい長い線をかこう。",
+        "ko": "배를 나타내는 부드럽고 긴 선을 그려요.",
+        "pl": "Narysuj długą miękką linię, która zaznacza brzuch."
       },
       "strokes": [
         {
@@ -364,7 +418,13 @@
       "mode": "freeform",
       "instruction": {
         "tr": "Şimdi sıra sende! Yunusun etrafına zıpladığı dalgaları çiz.",
-        "en": "Your turn! Draw the waves your dolphin jumps over."
+        "en": "Your turn! Draw the waves your dolphin jumps over.",
+        "ar": "دورك الآن! ارسم الأمواج التي يقفز فوقها الدلفين.",
+        "id": "Giliranmu! Gambar ombak yang dilompati lumba-lumbamu.",
+        "it": "Tocca a te! Disegna le onde che il tuo delfino salta.",
+        "ja": "きみのばん！イルカがとびこえるなみをかこう。",
+        "ko": "이제 네 차례! 돌고래가 뛰어넘는 물결을 그려요.",
+        "pl": "Teraz ty! Narysuj fale, nad którymi skacze delfin."
       },
       "strokes": [],
       "durationMs": 3000

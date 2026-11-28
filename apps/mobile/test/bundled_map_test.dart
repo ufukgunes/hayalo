@@ -31,4 +31,27 @@ void main() {
     );
     expect(find.byKey(const Key('lesson-cute.apple_01')), findsOneWidget);
   });
+
+  for (final (lang, title) in [('ar', 'سمكة'), ('ja', 'さかな')]) {
+    testWidgets('the app in $lang: its own words, lessons included', (
+      tester,
+    ) async {
+      final content = (await tester.runAsync(
+        () => ContentCatalog.load(rootBundle),
+      ))!;
+      final app = createTestApp(content: content)
+        ..screen = const Size(390, 900);
+      await app.pump(tester);
+      await onboard(tester, language: lang);
+      // The first lesson, in the language chosen.
+      expect(find.text(title), findsWidgets);
+      await screenshot(tester, 'p7_player_$lang');
+      await tapKey(tester, 'player-close');
+      final rtl = Directionality.of(
+        tester.element(find.byKey(const Key('quest-card'))),
+      );
+      expect(rtl, lang == 'ar' ? TextDirection.rtl : TextDirection.ltr);
+      await screenshot(tester, 'p7_map_$lang');
+    });
+  }
 }

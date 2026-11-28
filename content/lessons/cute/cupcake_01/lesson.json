@@ -8,7 +8,13 @@
   "free": false,
   "title": {
     "tr": "Kek",
-    "en": "Cupcake"
+    "en": "Cupcake",
+    "ar": "كعكة صغيرة",
+    "id": "Kue Mangkuk",
+    "it": "Cupcake",
+    "ja": "カップケーキ",
+    "ko": "컵케이크",
+    "pl": "Babeczka"
   },
   "skills": [
     "line",
@@ -20,7 +26,13 @@
       "id": "s1",
       "instruction": {
         "tr": "Kâğıdın ortasına hafifçe yatay bir çizgi çiz.",
-        "en": "Lightly draw a line across the middle of the paper."
+        "en": "Lightly draw a line across the middle of the paper.",
+        "ar": "ارسم بخفة خطًا أفقيًا في منتصف الورقة.",
+        "id": "Gambar garis mendatar tipis di tengah kertas.",
+        "it": "Disegna leggero una linea orizzontale al centro del foglio.",
+        "ja": "紙のまんなかに、よこにうすく線をひこう。",
+        "ko": "종이 가운데에 가로로 연하게 선을 그어요.",
+        "pl": "Narysuj lekko poziomą linię przez środek kartki."
       },
       "strokes": [
         {
@@ -39,7 +51,13 @@
       "id": "s2",
       "instruction": {
         "tr": "Çizginin altına aşağı doğru daralan bir kap çiz.",
-        "en": "Draw a cup under the line that gets narrower at the bottom."
+        "en": "Draw a cup under the line that gets narrower at the bottom.",
+        "ar": "ارسم تحت الخط كوبًا يضيق نحو الأسفل.",
+        "id": "Gambar cangkir di bawah garis yang makin sempit ke bawah.",
+        "it": "Disegna sotto la linea una coppetta che si stringe in basso.",
+        "ja": "線の下に、下にいくほど細くなるカップをかこう。",
+        "ko": "선 아래에 아래로 갈수록 좁아지는 컵을 그려요.",
+        "pl": "Narysuj pod linią kubeczek, który zwęża się ku dołowi."
       },
       "strokes": [
         {
@@ -59,7 +77,13 @@
       "id": "s3",
       "instruction": {
         "tr": "Kabın üstüne dik çizgiler çiz.",
-        "en": "Draw straight lines down the cup."
+        "en": "Draw straight lines down the cup.",
+        "ar": "ارسم خطوطًا مستقيمة نزولًا على الكوب.",
+        "id": "Gambar garis lurus ke bawah di cangkir.",
+        "it": "Disegna linee dritte giù per la coppetta.",
+        "ja": "カップにまっすぐな線を下へかこう。",
+        "ko": "컵에 아래로 곧은 선을 그려요.",
+        "pl": "Narysuj proste linie w dół kubeczka."
       },
       "strokes": [
         {
@@ -101,7 +125,13 @@
       "id": "s4",
       "instruction": {
         "tr": "Kabın üstüne dalgalı bir çizgi çiz: kremanın kenarı.",
-        "en": "Draw a wavy line on top of the cup: the edge of the icing."
+        "en": "Draw a wavy line on top of the cup: the edge of the icing.",
+        "ar": "ارسم خطًا متموجًا فوق الكوب: حافة الكريمة.",
+        "id": "Gambar garis bergelombang di atas cangkir: tepi krimnya.",
+        "it": "Disegna una linea ondulata sopra la coppetta: il bordo della glassa.",
+        "ja": "カップの上になみなみの線をかこう。クリームのふちだよ。",
+        "ko": "컵 위에 물결선을 그려요. 크림의 가장자리예요.",
+        "pl": "Narysuj falistą linię na kubeczku: brzeg kremu."
       },
       "strokes": [
         {
@@ -150,7 +180,13 @@
       "id": "s5",
       "instruction": {
         "tr": "Dalgalı çizginin üstüne yuvarlak bir krema tepesi çiz.",
-        "en": "Draw a round heap of icing over the wavy line."
+        "en": "Draw a round heap of icing over the wavy line.",
+        "ar": "ارسم كومة مستديرة من الكريمة فوق الخط المتموج.",
+        "id": "Gambar tumpukan krim yang bulat di atas garis bergelombang.",
+        "it": "Disegna un mucchio rotondo di glassa sopra la linea ondulata.",
+        "ja": "なみなみの線の上に、まるくもりあがったクリームをかこう。",
+        "ko": "물결선 위에 둥글게 쌓인 크림을 그려요.",
+        "pl": "Narysuj nad falistą linią okrągłą górkę kremu."
       },
       "strokes": [
         {
@@ -202,7 +238,13 @@
       "id": "s6",
       "instruction": {
         "tr": "En tepeye yuvarlak bir kiraz koy.",
-        "en": "Put a round cherry on the very top."
+        "en": "Put a round cherry on the very top.",
+        "ar": "ضع حبة كرز مستديرة في الأعلى تمامًا.",
+        "id": "Taruh ceri bulat di paling atas.",
+        "it": "Metti una ciliegia rotonda proprio in cima.",
+        "ja": "いちばん上に、まるいさくらんぼをのせよう。",
+        "ko": "맨 꼭대기에 동그란 체리를 올려요.",
+        "pl": "Połóż okrągłą wisienkę na samej górze."
       },
       "strokes": [
         {
@@ -255,7 +297,13 @@
       "id": "s7",
       "instruction": {
         "tr": "Kremaya gülen bir yüz çiz.",
-        "en": "Draw a smiling face on the icing."
+        "en": "Draw a smiling face on the icing.",
+        "ar": "ارسم وجهًا مبتسمًا على الكريمة.",
+        "id": "Gambar wajah tersenyum di krimnya.",
+        "it": "Disegna una faccina sorridente sulla glassa.",
+        "ja": "クリームににっこり顔をかこう。",
+        "ko": "크림에 웃는 얼굴을 그려요.",
+        "pl": "Narysuj na kremie uśmiechniętą buzię."
       },
       "strokes": [
         {
@@ -373,7 +421,13 @@
       "mode": "eraseGuides",
       "instruction": {
         "tr": "Yardımcı çizgiyi silgiyle hafifçe sil.",
-        "en": "Gently erase the helper line."
+        "en": "Gently erase the helper line.",
+        "ar": "امسح الخط المساعد بلطف.",
+        "id": "Hapus garis bantu pelan-pelan.",
+        "it": "Cancella piano la linea di aiuto.",
+        "ja": "たすけ線を消しゴムでそっと消そう。",
+        "ko": "도움선을 지우개로 살살 지워요.",
+        "pl": "Delikatnie zetrzyj linię pomocniczą."
       },
       "strokes": [],
       "durationMs": 1500
@@ -383,7 +437,13 @@
       "mode": "freeform",
       "instruction": {
         "tr": "Şimdi sıra sende! Kekine renkli şekerler serp.",
-        "en": "Your turn! Add colourful sprinkles to your cupcake."
+        "en": "Your turn! Add colourful sprinkles to your cupcake.",
+        "ar": "دورك الآن! أضف حبيبات ملونة إلى الكعكة.",
+        "id": "Giliranmu! Tambahkan meses warna-warni di kuemu.",
+        "it": "Tocca a te! Aggiungi codette colorate al tuo cupcake.",
+        "ja": "きみのばん！カップケーキにカラフルなスプリンクルをちらそう。",
+        "ko": "이제 네 차례! 컵케이크에 알록달록 스프링클을 뿌려요.",
+        "pl": "Teraz ty! Dodaj do babeczki kolorową posypkę."
       },
       "strokes": [],
       "durationMs": 3000

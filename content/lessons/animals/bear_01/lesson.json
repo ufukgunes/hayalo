@@ -8,7 +8,13 @@
   "free": false,
   "title": {
     "tr": "Ayı",
-    "en": "Bear"
+    "en": "Bear",
+    "ar": "دب",
+    "id": "Beruang",
+    "it": "Orso",
+    "ja": "くま",
+    "ko": "곰",
+    "pl": "Niedźwiedź"
   },
   "skills": [
     "oval",
@@ -20,7 +26,13 @@
       "id": "s1",
       "instruction": {
         "tr": "Kâğıdın altına hafifçe yatay bir çizgi çiz: yer burası.",
-        "en": "Lightly draw a line near the bottom: the ground."
+        "en": "Lightly draw a line near the bottom: the ground.",
+        "ar": "ارسم بخفة خطًا قرب الأسفل: هذه الأرض.",
+        "id": "Gambar garis tipis di dekat bagian bawah: itu tanah.",
+        "it": "Disegna leggero una linea vicino al fondo: il terreno.",
+        "ja": "下のほうにうすく線をひこう。これがじめん。",
+        "ko": "아래쪽에 연하게 선을 그어요. 땅이에요.",
+        "pl": "Narysuj lekko linię przy dole kartki: to ziemia."
       },
       "strokes": [
         {
@@ -39,7 +51,13 @@
       "id": "s2",
       "instruction": {
         "tr": "Büyük bir oval çiz: ayının gövdesi.",
-        "en": "Draw a big oval: the bear's body."
+        "en": "Draw a big oval: the bear's body.",
+        "ar": "ارسم شكلًا بيضويًا كبيرًا: جسم الدب.",
+        "id": "Gambar oval besar: badan beruang.",
+        "it": "Disegna un grande ovale: il corpo dell'orso.",
+        "ja": "大きなだ円をかこう。くまのからだだよ。",
+        "ko": "커다란 타원을 그려요. 곰의 몸이에요.",
+        "pl": "Narysuj duży owal: ciało niedźwiedzia."
       },
       "strokes": [
         {
@@ -92,7 +110,13 @@
       "id": "s3",
       "instruction": {
         "tr": "Gövdenin sağ üstüne yuvarlak bir kafa çiz.",
-        "en": "Draw a round head at the top right of the body."
+        "en": "Draw a round head at the top right of the body.",
+        "ar": "ارسم رأسًا مستديرًا في أعلى يمين الجسم.",
+        "id": "Gambar kepala bulat di kanan atas badan.",
+        "it": "Disegna una testa rotonda in alto a destra del corpo.",
+        "ja": "からだの右上にまるい頭をかこう。",
+        "ko": "몸의 오른쪽 위에 둥근 머리를 그려요.",
+        "pl": "Narysuj okrągłą głowę w prawym górnym rogu ciała."
       },
       "strokes": [
         {
@@ -145,7 +169,13 @@
       "id": "s4",
       "instruction": {
         "tr": "Kafanın üstüne iki yuvarlak kulak ekle.",
-        "en": "Add two round ears on top of the head."
+        "en": "Add two round ears on top of the head.",
+        "ar": "أضف أذنين مستديرتين فوق الرأس.",
+        "id": "Tambahkan dua telinga bulat di atas kepala.",
+        "it": "Aggiungi due orecchie rotonde sopra la testa.",
+        "ja": "頭の上に、まるい耳を2つつけよう。",
+        "ko": "머리 위에 둥근 귀 두 개를 붙여요.",
+        "pl": "Dodaj dwa okrągłe uszy na czubku głowy."
       },
       "strokes": [
         {
@@ -211,7 +241,13 @@
       "id": "s5",
       "instruction": {
         "tr": "Öne doğru bir burun çiz, ucuna da yuvarlak bir burun ekle.",
-        "en": "Draw a snout at the front with a round nose on the tip."
+        "en": "Draw a snout at the front with a round nose on the tip.",
+        "ar": "ارسم خطمًا في الأمام وفي طرفه أنف مستدير.",
+        "id": "Gambar moncong di depan dengan hidung bulat di ujungnya.",
+        "it": "Disegna davanti un muso con un naso rotondo sulla punta.",
+        "ja": "前に口先をかいて、先にまるい鼻をつけよう。",
+        "ko": "앞쪽에 주둥이를 그리고 끝에 둥근 코를 붙여요.",
+        "pl": "Narysuj z przodu pyszczek z okrągłym noskiem na końcu."
       },
       "strokes": [
         {
@@ -307,7 +343,13 @@
       "id": "s6",
       "instruction": {
         "tr": "Bir göz ve küçük bir ağız çiz.",
-        "en": "Draw an eye and a little mouth."
+        "en": "Draw an eye and a little mouth.",
+        "ar": "ارسم عينًا وفمًا صغيرًا.",
+        "id": "Gambar mata dan mulut kecil.",
+        "it": "Disegna un occhio e una boccuccia.",
+        "ja": "目と小さな口をかこう。",
+        "ko": "눈과 작은 입을 그려요.",
+        "pl": "Narysuj oko i małą buzię."
       },
       "strokes": [
         {
@@ -381,7 +423,13 @@
       "id": "s7",
       "instruction": {
         "tr": "Gövdenin altına dört kalın bacak çiz.",
-        "en": "Draw four thick legs under the body."
+        "en": "Draw four thick legs under the body.",
+        "ar": "ارسم أربع أرجل سميكة تحت الجسم.",
+        "id": "Gambar empat kaki tebal di bawah badan.",
+        "it": "Disegna quattro zampe grosse sotto il corpo.",
+        "ja": "からだの下に、太い足を4本かこう。",
+        "ko": "몸 아래에 굵은 다리 네 개를 그려요.",
+        "pl": "Narysuj pod ciałem cztery grube łapy."
       },
       "strokes": [
         {
@@ -499,7 +547,13 @@
       "id": "s8",
       "instruction": {
         "tr": "Arkasına minik, yuvarlak bir kuyruk ekle.",
-        "en": "Add a tiny round tail at the back."
+        "en": "Add a tiny round tail at the back.",
+        "ar": "أضف ذيلًا صغيرًا مستديرًا في الخلف.",
+        "id": "Tambahkan ekor bulat yang mungil di belakang.",
+        "it": "Aggiungi dietro una codina rotonda.",
+        "ja": "うしろに、小さなまるいしっぽをつけよう。",
+        "ko": "뒤에 아주 작고 둥근 꼬리를 붙여요.",
+        "pl": "Dodaj z tyłu malutki okrągły ogonek."
       },
       "strokes": [
         {
@@ -541,7 +595,13 @@
       "mode": "eraseGuides",
       "instruction": {
         "tr": "Yardımcı çizgiyi silgiyle hafifçe sil.",
-        "en": "Gently erase the helper line."
+        "en": "Gently erase the helper line.",
+        "ar": "امسح الخط المساعد بلطف.",
+        "id": "Hapus garis bantu pelan-pelan.",
+        "it": "Cancella piano la linea di aiuto.",
+        "ja": "たすけ線を消しゴムでそっと消そう。",
+        "ko": "도움선을 지우개로 살살 지워요.",
+        "pl": "Delikatnie zetrzyj linię pomocniczą."
       },
       "strokes": [],
       "durationMs": 1500
@@ -551,7 +611,13 @@
       "mode": "freeform",
       "instruction": {
         "tr": "Şimdi sıra sende! Ayına tüyler ya da bir şapka çiz.",
-        "en": "Your turn! Draw fur or a hat on your bear."
+        "en": "Your turn! Draw fur or a hat on your bear.",
+        "ar": "دورك الآن! ارسم فروًا أو قبعة لدبك.",
+        "id": "Giliranmu! Gambar bulu atau topi untuk beruangmu.",
+        "it": "Tocca a te! Disegna il pelo o un cappello al tuo orso.",
+        "ja": "きみのばん！くまに毛やぼうしをかこう。",
+        "ko": "이제 네 차례! 곰에게 털이나 모자를 그려 줘요.",
+        "pl": "Teraz ty! Narysuj niedźwiedziowi futro albo kapelusz."
       },
       "strokes": [],
       "durationMs": 3000

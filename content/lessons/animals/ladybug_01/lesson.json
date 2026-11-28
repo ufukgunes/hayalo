@@ -8,7 +8,13 @@
   "free": false,
   "title": {
     "tr": "Uğur Böceği",
-    "en": "Ladybug"
+    "en": "Ladybug",
+    "ar": "دعسوقة",
+    "id": "Kepik",
+    "it": "Coccinella",
+    "ja": "テントウムシ",
+    "ko": "무당벌레",
+    "pl": "Biedronka"
   },
   "skills": [
     "circle",
@@ -20,7 +26,13 @@
       "id": "s1",
       "instruction": {
         "tr": "Kâğıdın ortasından aşağı hafifçe bir çizgi çiz.",
-        "en": "Lightly draw a line down the middle of the paper."
+        "en": "Lightly draw a line down the middle of the paper.",
+        "ar": "ارسم بخفة خطًا من الأعلى إلى الأسفل في منتصف الورقة.",
+        "id": "Gambar garis tipis dari atas ke bawah di tengah kertas.",
+        "it": "Disegna leggero una linea dall'alto in basso, al centro del foglio.",
+        "ja": "紙のまんなかに、上から下へうすく線をひこう。",
+        "ko": "종이 가운데에 위에서 아래로 연하게 선을 그어요.",
+        "pl": "Narysuj lekko linię z góry na dół przez środek kartki."
       },
       "strokes": [
         {
@@ -39,7 +51,13 @@
       "id": "s2",
       "instruction": {
         "tr": "Çizginin üstüne kocaman bir daire çiz: uğur böceğinin sırtı.",
-        "en": "Draw a big circle on the line: the ladybug's back."
+        "en": "Draw a big circle on the line: the ladybug's back.",
+        "ar": "ارسم دائرة كبيرة على الخط: ظهر الدعسوقة.",
+        "id": "Gambar lingkaran besar di atas garis: punggung kepik.",
+        "it": "Disegna un grande cerchio sulla linea: il dorso della coccinella.",
+        "ja": "線の上に大きなまるをかこう。テントウムシのせなかだよ。",
+        "ko": "선 위에 커다란 동그라미를 그려요. 무당벌레의 등이에요.",
+        "pl": "Narysuj na linii duże koło: grzbiet biedronki."
       },
       "strokes": [
         {
@@ -92,7 +110,13 @@
       "id": "s3",
       "instruction": {
         "tr": "Dairenin üstüne yarım daire şeklinde bir kafa çiz.",
-        "en": "Draw a half-circle head on top of the circle."
+        "en": "Draw a half-circle head on top of the circle.",
+        "ar": "ارسم رأسًا على شكل نصف دائرة فوق الدائرة.",
+        "id": "Gambar kepala setengah lingkaran di atas lingkaran.",
+        "it": "Disegna una testa a mezzaluna sopra il cerchio.",
+        "ja": "まるの上に、半分のまるの頭をかこう。",
+        "ko": "동그라미 위에 반원 모양의 머리를 그려요.",
+        "pl": "Narysuj na kole główkę w kształcie półkola."
       },
       "strokes": [
         {
@@ -127,7 +151,13 @@
       "id": "s4",
       "instruction": {
         "tr": "Sırtın ortasından aşağı bir çizgi çiz: kanatların ayrıldığı yer.",
-        "en": "Draw a line down the middle of the back, where the wings meet."
+        "en": "Draw a line down the middle of the back, where the wings meet.",
+        "ar": "ارسم خطًا في وسط الظهر، حيث يلتقي الجناحان.",
+        "id": "Gambar garis di tengah punggung, tempat sayapnya bertemu.",
+        "it": "Disegna una linea al centro del dorso, dove si toccano le ali.",
+        "ja": "せなかのまんなかに線をかこう。はねがあわさるところだよ。",
+        "ko": "날개가 만나는 등 한가운데에 선을 그려요.",
+        "pl": "Narysuj linię przez środek grzbietu, tam gdzie stykają się skrzydła."
       },
       "strokes": [
         {
@@ -145,7 +175,13 @@
       "id": "s5",
       "instruction": {
         "tr": "Kanatlara altı yuvarlak benek çiz.",
-        "en": "Draw six round spots on the wings."
+        "en": "Draw six round spots on the wings.",
+        "ar": "ارسم ست نقاط مستديرة على الجناحين.",
+        "id": "Gambar enam bintik bulat di sayapnya.",
+        "it": "Disegna sei puntini rotondi sulle ali.",
+        "ja": "はねにまるい点を6つかこう。",
+        "ko": "날개에 동그란 점 여섯 개를 그려요.",
+        "pl": "Narysuj sześć okrągłych kropek na skrzydłach."
       },
       "strokes": [
         {
@@ -413,7 +449,13 @@
       "id": "s6",
       "instruction": {
         "tr": "Kafaya iki göz ve iki kıvrık anten ekle.",
-        "en": "Give the head two eyes and two curly antennae."
+        "en": "Give the head two eyes and two curly antennae.",
+        "ar": "ارسم على الرأس عينين وقرنَي استشعار ملتفين.",
+        "id": "Beri kepalanya dua mata dan dua antena keriting.",
+        "it": "Dai alla testa due occhi e due antenne arricciate.",
+        "ja": "頭に目を2つと、くるくるのしょっかくを2本つけよう。",
+        "ko": "머리에 눈 두 개와 꼬불꼬불한 더듬이 두 개를 그려요.",
+        "pl": "Narysuj na główce dwoje oczu i dwa zakręcone czułki."
       },
       "strokes": [
         {
@@ -629,7 +671,13 @@
       "id": "s7",
       "instruction": {
         "tr": "Her yana üç bacak çiz.",
-        "en": "Draw three legs on each side."
+        "en": "Draw three legs on each side.",
+        "ar": "ارسم ثلاث أرجل على كل جانب.",
+        "id": "Gambar tiga kaki di setiap sisi.",
+        "it": "Disegna tre zampe per lato.",
+        "ja": "かたがわに3本ずつ足をかこう。",
+        "ko": "양쪽에 다리를 세 개씩 그려요.",
+        "pl": "Narysuj po trzy nogi z każdej strony."
       },
       "strokes": [
         {
@@ -688,7 +736,13 @@
       "mode": "eraseGuides",
       "instruction": {
         "tr": "Yardımcı çizgiyi silgiyle hafifçe sil.",
-        "en": "Gently erase the helper line."
+        "en": "Gently erase the helper line.",
+        "ar": "امسح الخط المساعد بلطف.",
+        "id": "Hapus garis bantu pelan-pelan.",
+        "it": "Cancella piano la linea di aiuto.",
+        "ja": "たすけ線を消しゴムでそっと消そう。",
+        "ko": "도움선을 지우개로 살살 지워요.",
+        "pl": "Delikatnie zetrzyj linię pomocniczą."
       },
       "strokes": [],
       "durationMs": 1500
@@ -698,7 +752,13 @@
       "mode": "freeform",
       "instruction": {
         "tr": "Şimdi sıra sende! Uğur böceğine daha çok benek çiz.",
-        "en": "Your turn! Draw more spots on your ladybug."
+        "en": "Your turn! Draw more spots on your ladybug.",
+        "ar": "دورك الآن! ارسم نقاطًا أكثر على الدعسوقة.",
+        "id": "Giliranmu! Gambar lebih banyak bintik di kepikmu.",
+        "it": "Tocca a te! Disegna altri puntini sulla tua coccinella.",
+        "ja": "きみのばん！テントウムシに点をもっとかこう。",
+        "ko": "이제 네 차례! 무당벌레에 점을 더 그려요.",
+        "pl": "Teraz ty! Narysuj biedronce więcej kropek."
       },
       "strokes": [],
       "durationMs": 3000

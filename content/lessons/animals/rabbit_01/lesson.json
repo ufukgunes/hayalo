@@ -8,7 +8,13 @@
   "free": false,
   "title": {
     "tr": "Tavşan",
-    "en": "Rabbit"
+    "en": "Rabbit",
+    "ar": "أرنب",
+    "id": "Kelinci",
+    "it": "Coniglio",
+    "ja": "うさぎ",
+    "ko": "토끼",
+    "pl": "Królik"
   },
   "skills": [
     "oval",
@@ -20,7 +26,13 @@
       "id": "s1",
       "instruction": {
         "tr": "Kâğıdın ortasından aşağı hafifçe bir çizgi çiz.",
-        "en": "Lightly draw a line down the middle of the paper."
+        "en": "Lightly draw a line down the middle of the paper.",
+        "ar": "ارسم بخفة خطًا من الأعلى إلى الأسفل في منتصف الورقة.",
+        "id": "Gambar garis tipis dari atas ke bawah di tengah kertas.",
+        "it": "Disegna leggero una linea dall'alto in basso, al centro del foglio.",
+        "ja": "紙のまんなかに、上から下へうすく線をひこう。",
+        "ko": "종이 가운데에 위에서 아래로 연하게 선을 그어요.",
+        "pl": "Narysuj lekko linię z góry na dół przez środek kartki."
       },
       "strokes": [
         {
@@ -39,7 +51,13 @@
       "id": "s2",
       "instruction": {
         "tr": "Yuvarlak bir kafa çiz.",
-        "en": "Draw a round head."
+        "en": "Draw a round head.",
+        "ar": "ارسم رأسًا مستديرًا.",
+        "id": "Gambar kepala bulat.",
+        "it": "Disegna una testa rotonda.",
+        "ja": "まるい頭をかこう。",
+        "ko": "둥근 머리를 그려요.",
+        "pl": "Narysuj okrągłą głowę."
       },
       "strokes": [
         {
@@ -92,7 +110,13 @@
       "id": "s3",
       "instruction": {
         "tr": "Kafanın üstüne iki uzun kulak çiz.",
-        "en": "Draw two long ears on top of the head."
+        "en": "Draw two long ears on top of the head.",
+        "ar": "ارسم أذنين طويلتين فوق الرأس.",
+        "id": "Gambar dua telinga panjang di atas kepala.",
+        "it": "Disegna due orecchie lunghe sopra la testa.",
+        "ja": "頭の上に長い耳を2つかこう。",
+        "ko": "머리 위에 긴 귀 두 개를 그려요.",
+        "pl": "Narysuj dwa długie uszy na czubku głowy."
       },
       "strokes": [
         {
@@ -166,7 +190,13 @@
       "id": "s4",
       "instruction": {
         "tr": "Kulakların içine birer çizgi daha çiz.",
-        "en": "Draw another line inside each ear."
+        "en": "Draw another line inside each ear.",
+        "ar": "ارسم خطًا آخر داخل كل أذن.",
+        "id": "Gambar satu garis lagi di dalam setiap telinga.",
+        "it": "Disegna un'altra linea dentro ogni orecchio.",
+        "ja": "耳の中に、もう1本ずつ線をかこう。",
+        "ko": "귀마다 안쪽에 선을 하나 더 그려요.",
+        "pl": "Narysuj jeszcze jedną linię w każdym uchu."
       },
       "strokes": [
         {
@@ -230,7 +260,13 @@
       "id": "s5",
       "instruction": {
         "tr": "Kafanın altına tombul bir gövde çiz.",
-        "en": "Draw a chubby body under the head."
+        "en": "Draw a chubby body under the head.",
+        "ar": "ارسم جسمًا ممتلئًا تحت الرأس.",
+        "id": "Gambar badan gemuk di bawah kepala.",
+        "it": "Disegna un corpo paffuto sotto la testa.",
+        "ja": "頭の下に、ふっくらしたからだをかこう。",
+        "ko": "머리 아래에 통통한 몸을 그려요.",
+        "pl": "Narysuj pod głową pulchne ciało."
       },
       "strokes": [
         {
@@ -277,7 +313,13 @@
       "id": "s6",
       "instruction": {
         "tr": "Gövdenin altına iki yuvarlak ayak ekle.",
-        "en": "Add two round feet under the body."
+        "en": "Add two round feet under the body.",
+        "ar": "أضف قدمين مستديرتين تحت الجسم.",
+        "id": "Tambahkan dua kaki bulat di bawah badan.",
+        "it": "Aggiungi due piedi rotondi sotto il corpo.",
+        "ja": "からだの下に、まるい足を2つつけよう。",
+        "ko": "몸 아래에 둥근 발 두 개를 붙여요.",
+        "pl": "Dodaj pod ciałem dwie okrągłe stopy."
       },
       "strokes": [
         {
@@ -373,7 +415,13 @@
       "id": "s7",
       "instruction": {
         "tr": "Yüzünü çiz: iki göz, küçük bir burun ve ağız.",
-        "en": "Draw the face: two eyes, a little nose and a mouth."
+        "en": "Draw the face: two eyes, a little nose and a mouth.",
+        "ar": "ارسم الوجه: عينين وأنفًا صغيرًا وفمًا.",
+        "id": "Gambar wajahnya: dua mata, hidung kecil, dan mulut.",
+        "it": "Disegna il muso: due occhi, un nasino e una bocca.",
+        "ja": "顔をかこう。目を2つ、小さな鼻、それに口。",
+        "ko": "얼굴을 그려요. 눈 두 개, 작은 코, 입.",
+        "pl": "Narysuj pyszczek: dwoje oczu, mały nosek i buzię."
       },
       "strokes": [
         {
@@ -611,7 +659,13 @@
       "id": "s8",
       "instruction": {
         "tr": "Gövdeye yuvarlak bir karın çiz.",
-        "en": "Draw a round tummy on the body."
+        "en": "Draw a round tummy on the body.",
+        "ar": "ارسم بطنًا مستديرًا على الجسم.",
+        "id": "Gambar perut bulat di badannya.",
+        "it": "Disegna un pancino rotondo sul corpo.",
+        "ja": "からだにまるいおなかをかこう。",
+        "ko": "몸에 둥근 배를 그려요.",
+        "pl": "Narysuj na ciele okrągły brzuszek."
       },
       "strokes": [
         {
@@ -665,7 +719,13 @@
       "mode": "eraseGuides",
       "instruction": {
         "tr": "Yardımcı çizgiyi silgiyle hafifçe sil.",
-        "en": "Gently erase the helper line."
+        "en": "Gently erase the helper line.",
+        "ar": "امسح الخط المساعد بلطف.",
+        "id": "Hapus garis bantu pelan-pelan.",
+        "it": "Cancella piano la linea di aiuto.",
+        "ja": "たすけ線を消しゴムでそっと消そう。",
+        "ko": "도움선을 지우개로 살살 지워요.",
+        "pl": "Delikatnie zetrzyj linię pomocniczą."
       },
       "strokes": [],
       "durationMs": 1500
@@ -675,7 +735,13 @@
       "mode": "freeform",
       "instruction": {
         "tr": "Şimdi sıra sende! Tavşanına bir havuç ya da bir fiyonk çiz.",
-        "en": "Your turn! Draw your rabbit a carrot or a bow."
+        "en": "Your turn! Draw your rabbit a carrot or a bow.",
+        "ar": "دورك الآن! ارسم لأرنبك جزرة أو فيونكة.",
+        "id": "Giliranmu! Gambarkan wortel atau pita untuk kelincimu.",
+        "it": "Tocca a te! Disegna una carota o un fiocco per il tuo coniglio.",
+        "ja": "きみのばん！うさぎににんじんやリボンをかいてあげよう。",
+        "ko": "이제 네 차례! 토끼에게 당근이나 리본을 그려 줘요.",
+        "pl": "Teraz ty! Narysuj królikowi marchewkę albo kokardę."
       },
       "strokes": [],
       "durationMs": 3000

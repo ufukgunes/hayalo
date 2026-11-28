@@ -8,7 +8,13 @@
   "free": false,
   "title": {
     "tr": "Kuş",
-    "en": "Bird"
+    "en": "Bird",
+    "ar": "عصفور",
+    "id": "Burung",
+    "it": "Uccellino",
+    "ja": "ことり",
+    "ko": "새",
+    "pl": "Ptaszek"
   },
   "skills": [
     "circle",
@@ -20,7 +26,13 @@
       "id": "s1",
       "instruction": {
         "tr": "Hafifçe büyük bir daire çiz. Kuş bu dairenin içine sığacak.",
-        "en": "Lightly draw a big circle. The bird will fit inside it."
+        "en": "Lightly draw a big circle. The bird will fit inside it.",
+        "ar": "ارسم دائرة كبيرة بخفة. سيتّسع العصفور داخلها.",
+        "id": "Gambar lingkaran besar dengan tipis. Burungnya akan muat di dalamnya.",
+        "it": "Disegna leggero un grande cerchio. L'uccellino ci starà dentro.",
+        "ja": "うすく大きなまるをかこう。ことりはこの中におさまるよ。",
+        "ko": "커다란 동그라미를 연하게 그려요. 새가 그 안에 쏙 들어가요.",
+        "pl": "Narysuj lekko duże koło. Ptaszek zmieści się w środku."
       },
       "strokes": [
         {
@@ -74,7 +86,13 @@
       "id": "s2",
       "instruction": {
         "tr": "Tombul, oval bir gövde çiz.",
-        "en": "Draw a plump oval body."
+        "en": "Draw a plump oval body.",
+        "ar": "ارسم جسمًا بيضويًا ممتلئًا.",
+        "id": "Gambar badan oval yang gemuk.",
+        "it": "Disegna un corpo ovale e paffuto.",
+        "ja": "ふっくらしただ円のからだをかこう。",
+        "ko": "통통한 타원 몸을 그려요.",
+        "pl": "Narysuj pulchne owalne ciało."
       },
       "strokes": [
         {
@@ -127,7 +145,13 @@
       "id": "s3",
       "instruction": {
         "tr": "Gövdenin sağ üstüne yuvarlak bir kafa çiz.",
-        "en": "Draw a round head at the top right of the body."
+        "en": "Draw a round head at the top right of the body.",
+        "ar": "ارسم رأسًا مستديرًا في أعلى يمين الجسم.",
+        "id": "Gambar kepala bulat di kanan atas badan.",
+        "it": "Disegna una testa rotonda in alto a destra del corpo.",
+        "ja": "からだの右上にまるい頭をかこう。",
+        "ko": "몸의 오른쪽 위에 둥근 머리를 그려요.",
+        "pl": "Narysuj okrągłą głowę w prawym górnym rogu ciała."
       },
       "strokes": [
         {
@@ -180,7 +204,13 @@
       "id": "s4",
       "instruction": {
         "tr": "Kafaya sivri bir gaga ve bir göz ekle.",
-        "en": "Add a pointy beak and an eye to the head."
+        "en": "Add a pointy beak and an eye to the head.",
+        "ar": "أضف إلى الرأس منقارًا مدببًا وعينًا.",
+        "id": "Tambahkan paruh lancip dan mata di kepalanya.",
+        "it": "Aggiungi alla testa un becco a punta e un occhio.",
+        "ja": "頭に、とがったくちばしと目をつけよう。",
+        "ko": "머리에 뾰족한 부리와 눈을 붙여요.",
+        "pl": "Dodaj na głowie spiczasty dziób i oko."
       },
       "strokes": [
         {
@@ -285,7 +315,13 @@
       "id": "s5",
       "instruction": {
         "tr": "Sırtından yukarı kalkmış bir kanat çiz.",
-        "en": "Draw a wing rising up from its back."
+        "en": "Draw a wing rising up from its back.",
+        "ar": "ارسم جناحًا يرتفع من ظهره.",
+        "id": "Gambar sayap yang terangkat dari punggungnya.",
+        "it": "Disegna un'ala che si alza dalla schiena.",
+        "ja": "せなかから上にのびるはねをかこう。",
+        "ko": "등에서 위로 솟은 날개를 그려요.",
+        "pl": "Narysuj skrzydło uniesione z grzbietu."
       },
       "strokes": [
         {
@@ -327,7 +363,13 @@
       "id": "s6",
       "instruction": {
         "tr": "Arkasına yelpaze gibi bir kuyruk çiz.",
-        "en": "Draw a tail like a fan at the back."
+        "en": "Draw a tail like a fan at the back.",
+        "ar": "ارسم في الخلف ذيلًا مثل المروحة.",
+        "id": "Gambar ekor seperti kipas di belakang.",
+        "it": "Disegna dietro una coda a ventaglio.",
+        "ja": "うしろに、せんすみたいなしっぽをかこう。",
+        "ko": "뒤에 부채 같은 꼬리를 그려요.",
+        "pl": "Narysuj z tyłu ogon jak wachlarz."
       },
       "strokes": [
         {
@@ -348,7 +390,13 @@
       "id": "s7",
       "instruction": {
         "tr": "Altına iki ince bacak çiz.",
-        "en": "Draw two thin legs underneath."
+        "en": "Draw two thin legs underneath.",
+        "ar": "ارسم في الأسفل رجلين رفيعتين.",
+        "id": "Gambar dua kaki tipis di bawahnya.",
+        "it": "Disegna sotto due zampette sottili.",
+        "ja": "下に、細い足を2本かこう。",
+        "ko": "아래에 가는 다리 두 개를 그려요.",
+        "pl": "Narysuj pod spodem dwie cienkie nóżki."
       },
       "strokes": [
         {
@@ -393,7 +441,13 @@
       "mode": "eraseGuides",
       "instruction": {
         "tr": "Yardımcı çizgiyi silgiyle hafifçe sil.",
-        "en": "Gently erase the helper line."
+        "en": "Gently erase the helper line.",
+        "ar": "امسح الخط المساعد بلطف.",
+        "id": "Hapus garis bantu pelan-pelan.",
+        "it": "Cancella piano la linea di aiuto.",
+        "ja": "たすけ線を消しゴムでそっと消そう。",
+        "ko": "도움선을 지우개로 살살 지워요.",
+        "pl": "Delikatnie zetrzyj linię pomocniczą."
       },
       "strokes": [],
       "durationMs": 1500
@@ -403,7 +457,13 @@
       "mode": "freeform",
       "instruction": {
         "tr": "Şimdi sıra sende! Kuşunun tüylerini renklendir.",
-        "en": "Your turn! Colour in your bird's feathers."
+        "en": "Your turn! Colour in your bird's feathers.",
+        "ar": "دورك الآن! لوّن ريش العصفور.",
+        "id": "Giliranmu! Warnai bulu burungmu.",
+        "it": "Tocca a te! Colora le piume del tuo uccellino.",
+        "ja": "きみのばん！ことりの羽に色をぬろう。",
+        "ko": "이제 네 차례! 새의 깃털을 색칠해요.",
+        "pl": "Teraz ty! Pokoloruj piórka ptaszka."
       },
       "strokes": [],
       "durationMs": 3000

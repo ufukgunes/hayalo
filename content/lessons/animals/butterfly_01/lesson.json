@@ -8,7 +8,13 @@
   "free": false,
   "title": {
     "tr": "Kelebek",
-    "en": "Butterfly"
+    "en": "Butterfly",
+    "ar": "فراشة",
+    "id": "Kupu-kupu",
+    "it": "Farfalla",
+    "ja": "ちょうちょ",
+    "ko": "나비",
+    "pl": "Motyl"
   },
   "skills": [
     "oval",
@@ -20,7 +26,13 @@
       "id": "s1",
       "instruction": {
         "tr": "Kâğıdın ortasından aşağı hafifçe bir çizgi çiz.",
-        "en": "Lightly draw a line down the middle of the paper."
+        "en": "Lightly draw a line down the middle of the paper.",
+        "ar": "ارسم بخفة خطًا من الأعلى إلى الأسفل في منتصف الورقة.",
+        "id": "Gambar garis tipis dari atas ke bawah di tengah kertas.",
+        "it": "Disegna leggero una linea dall'alto in basso, al centro del foglio.",
+        "ja": "紙のまんなかに、上から下へうすく線をひこう。",
+        "ko": "종이 가운데에 위에서 아래로 연하게 선을 그어요.",
+        "pl": "Narysuj lekko linię z góry na dół przez środek kartki."
       },
       "strokes": [
         {
@@ -39,7 +51,13 @@
       "id": "s2",
       "instruction": {
         "tr": "Çizginin üstüne ince uzun bir gövde çiz.",
-        "en": "Draw a long thin body on the line."
+        "en": "Draw a long thin body on the line.",
+        "ar": "ارسم جسمًا طويلًا رفيعًا على الخط.",
+        "id": "Gambar badan panjang yang tipis di atas garis.",
+        "it": "Disegna un corpo lungo e sottile sulla linea.",
+        "ja": "線の上に、細長いからだをかこう。",
+        "ko": "선 위에 길고 가는 몸을 그려요.",
+        "pl": "Narysuj na linii długie cienkie ciało."
       },
       "strokes": [
         {
@@ -92,7 +110,13 @@
       "id": "s3",
       "instruction": {
         "tr": "Gövdenin tepesine yuvarlak bir kafa çiz.",
-        "en": "Draw a round head on top of the body."
+        "en": "Draw a round head on top of the body.",
+        "ar": "ارسم رأسًا مستديرًا فوق الجسم.",
+        "id": "Gambar kepala bulat di atas badan.",
+        "it": "Disegna una testa rotonda in cima al corpo.",
+        "ja": "からだの上にまるい頭をかこう。",
+        "ko": "몸 위에 둥근 머리를 그려요.",
+        "pl": "Narysuj okrągłą głowę na górze ciała."
       },
       "strokes": [
         {
@@ -145,7 +169,13 @@
       "id": "s4",
       "instruction": {
         "tr": "İki yana kocaman üst kanatlar çiz.",
-        "en": "Draw two big upper wings, one on each side."
+        "en": "Draw two big upper wings, one on each side.",
+        "ar": "ارسم جناحين علويين كبيرين، واحدًا على كل جانب.",
+        "id": "Gambar dua sayap atas yang besar, satu di setiap sisi.",
+        "it": "Disegna due grandi ali superiori, una per lato.",
+        "ja": "りょうがわに、大きな上のはねを1つずつかこう。",
+        "ko": "양쪽에 커다란 윗날개를 하나씩 그려요.",
+        "pl": "Narysuj dwa duże górne skrzydła, po jednym z każdej strony."
       },
       "strokes": [
         {
@@ -239,7 +269,13 @@
       "id": "s5",
       "instruction": {
         "tr": "Altlarına daha küçük iki kanat ekle.",
-        "en": "Add two smaller wings below them."
+        "en": "Add two smaller wings below them.",
+        "ar": "أضف تحتهما جناحين أصغر.",
+        "id": "Tambahkan dua sayap yang lebih kecil di bawahnya.",
+        "it": "Aggiungi sotto due ali più piccole.",
+        "ja": "その下に、小さめのはねを2つつけよう。",
+        "ko": "그 아래에 조금 작은 날개 두 개를 붙여요.",
+        "pl": "Dodaj pod nimi dwa mniejsze skrzydła."
       },
       "strokes": [
         {
@@ -323,7 +359,13 @@
       "id": "s6",
       "instruction": {
         "tr": "Kafaya iki anten, iki göz ve bir gülümseme çiz.",
-        "en": "Give the head two antennae, two eyes and a smile."
+        "en": "Give the head two antennae, two eyes and a smile.",
+        "ar": "ارسم على الرأس قرنَي استشعار وعينين وابتسامة.",
+        "id": "Beri kepalanya dua antena, dua mata, dan senyum.",
+        "it": "Dai alla testa due antenne, due occhi e un sorriso.",
+        "ja": "頭に、しょっかく2本、目2つ、えがおをかこう。",
+        "ko": "머리에 더듬이 두 개, 눈 두 개, 미소를 그려요.",
+        "pl": "Narysuj na głowie dwa czułki, dwoje oczu i uśmiech."
       },
       "strokes": [
         {
@@ -474,7 +516,13 @@
       "id": "s7",
       "instruction": {
         "tr": "Kanatlara yuvarlak desenler çiz. İki taraf aynı olsun.",
-        "en": "Draw round patterns on the wings. Make both sides the same."
+        "en": "Draw round patterns on the wings. Make both sides the same.",
+        "ar": "ارسم زخارف مستديرة على الأجنحة. اجعل الجانبين متشابهين.",
+        "id": "Gambar pola bulat di sayapnya. Buat kedua sisi sama.",
+        "it": "Disegna motivi rotondi sulle ali. Fai i due lati uguali.",
+        "ja": "はねにまるいもようをかこう。りょうがわ同じにしてね。",
+        "ko": "날개에 동그란 무늬를 그려요. 양쪽을 똑같이 해요.",
+        "pl": "Narysuj okrągłe wzory na skrzydłach. Obie strony mają być takie same."
       },
       "strokes": [
         {
@@ -657,7 +705,13 @@
       "mode": "eraseGuides",
       "instruction": {
         "tr": "Yardımcı çizgiyi silgiyle hafifçe sil.",
-        "en": "Gently erase the helper line."
+        "en": "Gently erase the helper line.",
+        "ar": "امسح الخط المساعد بلطف.",
+        "id": "Hapus garis bantu pelan-pelan.",
+        "it": "Cancella piano la linea di aiuto.",
+        "ja": "たすけ線を消しゴムでそっと消そう。",
+        "ko": "도움선을 지우개로 살살 지워요.",
+        "pl": "Delikatnie zetrzyj linię pomocniczą."
       },
       "strokes": [],
       "durationMs": 1500
@@ -667,7 +721,13 @@
       "mode": "freeform",
       "instruction": {
         "tr": "Şimdi sıra sende! Kanatları kendi desenlerinle süsle.",
-        "en": "Your turn! Decorate the wings with your own patterns."
+        "en": "Your turn! Decorate the wings with your own patterns.",
+        "ar": "دورك الآن! زيّن الأجنحة بزخارفك.",
+        "id": "Giliranmu! Hias sayapnya dengan polamu sendiri.",
+        "it": "Tocca a te! Decora le ali con i tuoi motivi.",
+        "ja": "きみのばん！じぶんのもようではねをかざろう。",
+        "ko": "이제 네 차례! 너만의 무늬로 날개를 꾸며요.",
+        "pl": "Teraz ty! Ozdób skrzydła własnymi wzorami."
       },
       "strokes": [],
       "durationMs": 3000
