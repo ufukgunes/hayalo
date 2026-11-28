@@ -57,16 +57,16 @@
           "introductoryOffer" : {
             "internalID" : "6C1A2F44",
             "paymentMode" : "free",
-            "subscriptionPeriod" : "P3D"
+            "subscriptionPeriod" : "P1W"
           },
           "localizations" : [
             {
-              "description" : "Every drawing in Kalemo for the whole family. 3 days free.",
+              "description" : "Every drawing in Kalemo for the whole family. 7 days free.",
               "displayName" : "Kalemo yearly",
               "locale" : "en_US"
             },
             {
-              "description" : "Kalemo'daki bütün çizimler, bütün aile için. 3 gün ücretsiz.",
+              "description" : "Kalemo'daki bütün çizimler, bütün aile için. 7 gün ücretsiz.",
               "displayName" : "Kalemo yıllık",
               "locale" : "tr"
             }

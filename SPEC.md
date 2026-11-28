@@ -205,12 +205,16 @@ Fotoğraflar uygulama belgeler dizininde. Yedekleme: iOS'ta iCloud cihaz yedeği
 
 | Product ID | Tür | ABD fiyatı |
 |---|---|---|
-| `family_yearly` | Otomatik yenilenen abonelik, 3 gün deneme | 39,99 $ |
+| `family_yearly` | Otomatik yenilenen abonelik, 7 gün deneme | 39,99 $ |
 | `family_monthly` | Otomatik yenilenen abonelik | 7,99 $ |
 | `family_lifetime` | Non-consumable | 79,99 $ |
 
 - Fiyatlar mağaza panelinden yönetilir. TR, BR, IN, ID, EG için elle düşük bölgesel fiyat (kod değişikliği gerekmez).
+- **Deneme:** 7 gün, yalnız yıllıkta (rakiplerin hepsi 7 gün veriyor; deneme uzadıkça dönüşüm artıyor). Süre mağazadan okunmuyor: mağaza panelindeki ayar, ARB `paywallTrial`, `ios/Runner/Kalemo.storekit` (`P1W`) ve `store/` açıklamaları birlikte değişir.
 - **Ücretsiz içerik:** her yolun ilk dersi + haftada 1 dönen ücretsiz ders (`weekKey` = ISO hafta).
+- **Hiçbir zaman ücretli olmayanlar:** çizimi canlandırma (ders dışı kendi çizimleri dahil), video paylaşımı, galeri, Benim Dünyam, ebeveyn paneli. Ücretli olan yalnızca derslerin kilidi (`needsPurchase`). Büyüme organik (§11): paylaşılan her video reklamdır, canlanma kilitlenmez.
+- **Fiyat stratejisi:** lansman yukarıdaki fiyatlarla. Fiyatlar rakiplerin çok altında (Simply Draw aile ~144 $/yıl, Sago Mini 59,99 $/yıl); "uygun fiyat" farklılaştırıcı (§1) ama gereğinden ucuz kalınmaz. Lansmandan 6–8 hafta sonra yıllık 49,99 $ denenir (Faz 7): mevcut aboneler eski fiyatta kalır, 4 hafta önce/sonra indirme→ödeme ve deneme→ödeme oranları karşılaştırılır, gelir düşerse geri alınır. Aylık 7,99 $ kalır: yıllık 49,99 $ olsa da 12 ay aylık ödemenin (95,88 $) yaklaşık yarısı, yani yıllık açıkça cazip kalır. Ömür boyu korunur: abonelikten çekinen aileler (özellikle TR) için.
+- **Rakip özeti** (araştırma 2026-11-28, ABD App Store): Simply Draw (en yakın ve en başarılı rakip: tek ücretsiz ders → paywall, aile planı 5 profil, 7 gün deneme yalnız yıllıkta, 4,7 puan / 854 bin değerlendirme). Toca Boca World (ücretsiz çekirdek + tek seferlik 0,99–3,99 $ paketler, her cuma hediye, abonelik yok). Sago Mini World (yalnız abonelik). Art for Kids Hub (5,99 $/ay, 64,99 $/yıl, 7 gün deneme). Quiver (kâğıttaki boyama 3B canlanıyor; parça parça paketler, seyrek içerik: 3,6 puan / 258 değerlendirme, tutmadı). Başarılıların hepsi reklamsız ve bunu mağaza metninde öne çıkarıyor.
 - **Paywall zamanı:** ilk dersin canlanma ekranından sonra, ebeveyn kapısıyla, ebeveyne yönelik metinle ("Çocuğunuz ilk çizimini bitirdi"). Kapatılabilir; çocuk ücretsiz içerikle devam eder.
 - **Doğrulama:** iOS'ta StoreKit 2'nin yerleşik doğrulaması (`unverified` = geçersiz). Android'de Play Billing purchase state + acknowledge. Sunucu yok. Korsanlık riski bilinçli olarak kabul edilir.
 - **Geri yükleme** ayarlarda. Offer code desteği (StoreKit 2, `in_app_purchase_storekit` ≥ 0.4.9).
@@ -352,7 +356,7 @@ Faz 5 notları:
 - Gölge koleksiyonu: o sahneye ait, çocuğun henüz çizmediği dersler siluet olarak sahnenin altında durur; dokununca ders açılır, sırası gelmemişse uyarı, ücretliyse kapı + paywall.
 - Ücretsiz içerik: her yolun ilk dersi + JSON'da `free: true` olan dersler + her ISO haftasında bir ücretli ders (yol sırasında dönen, haftanın anahtarına göre sabit seçim; seçildiği an `FreeLessonGrant`'a yazılır, içerik güncellemesi hafta ortasında geri almaz). Haftanın hediye dersi sıra kilidine takılmaz.
 - Haritada rozetler: kilit (sıra), yıldız (ücretli), hediye (haftanın dersi), tik (bitti), "tekrar dene" (≥ 30 gün önce bitti, §6.9).
-- Paywall: ebeveyne yönelik metin; yalnızca kapıdan geçilerek açılır, her zaman kapatılabilir. İlk dersin canlanma ekranından çıkarken bir kez sunulur (`paywallShown`); çocuk kapıyı geçemezse oyuna devam eder. Ürünler mağazadan yerelleştirilmiş fiyatla gelir; yıllık (3 gün deneme) üstte. Mağazaya ulaşılamazsa bunu söyler, ücretsiz dersler açık kalır.
+- Paywall: ebeveyne yönelik metin; yalnızca kapıdan geçilerek açılır, her zaman kapatılabilir. İlk dersin canlanma ekranından çıkarken bir kez sunulur (`paywallShown`); çocuk kapıyı geçemezse oyuna devam eder. Ürünler mağazadan yerelleştirilmiş fiyatla gelir; yıllık (7 gün deneme; ilk sürümde 3 gündü) üstte. Mağazaya ulaşılamazsa bunu söyler, ücretsiz dersler açık kalır.
 - Satın alma doğrulaması cihazda: iOS'ta StoreKit 2 `currentEntitlements` (doğrulanmamış işlemler zaten düşer), Android'de Play `purchased` durumu + acknowledge. Açılışta ve geri yüklemede mağazanın güncel durumu sorulur; süresi biten/iade edilen abonelik kilidi geri getirir. Mağazaya ulaşılamazsa önbellek (`Entitlement`) korunur. Korsanlık riski §8'deki gibi kabul.
 - `in_app_purchase` (+ `_android`, `_storekit`) eklendi: §2'de seçili, ağ trafiği yalnız mağaza (kural 2). Arkasından başka ağ paketi gelmiyor. Uygulama içi değerlendirme (`in_app_review`) ve dış linkler (gizlilik sayfası) Faz 6'ya kaldı; ayarlarda gizlilik özeti uygulama içinde gösteriliyor.
 - Ebeveyn paneli: profil seçimi, bu haftaki çizim dakikası (oynatıcıda geçen süre; tek seferde en fazla 1 saat sayılır), öğrenilen ders sayısı, beceriler (ders `skills`), "o zaman / şimdi" (aynı ders ≥ 30 gün arayla çizildiyse ilk ve son çizim yan yana), son çizimler. Portföy kartı (§11) diğer uygulamalar olmadığı için yok.
@@ -364,6 +368,7 @@ Faz 5 notları:
 **Faz 6 — İçerik ve yumuşak lansman (hafta 11–12)**
 - [ ] Deniz yolu: 15 ders, tr+en, seslendirmeli. **15 ders tr+en hazır (14'ü kodla üretilmiş taslak); seslendirme kayıtları yok.**
 - [ ] Mağaza ekran görüntüleri ve metinleri (tr/en), gizlilik politikası sayfası. **Metinler, gizlilik ve destek sayfaları hazır; ekran görüntüleri yok; iletişim e-postası ve URL'ler yer tutucu.**
+- [ ] Mağaza ürünleri: App Store Connect ve Play Console'da `family_yearly` (7 gün deneme), `family_monthly`, `family_lifetime`; tek abonelik grubu; TR ve diğer bölgesel fiyatlar (§8). Test hesabıyla gerçek satın alma, geri yükleme, iptal/süre bitimi ve teklif kodu denenir (şimdiye kadar hiç denenmedi).
 - [ ] TestFlight + Play internal → TR yumuşak lansman. (Mağaza hesapları gerekiyor.)
 - **Kapı:** 7. gün tutma ≥ %10 ve indirme→ödeme ≥ %3 (mağaza panellerinden). Geçmezse global lansman bekler.
 
@@ -390,6 +395,9 @@ Faz 6 notları:
 - [ ] Hayvanlar + Sevimli Nesneler yolları (toplam 45 ders), yeni diller: ar, it, pl, id, ja, ko.
 - [ ] Yerel kültür paketleri: her dil için o kültüre özgü bir yol (TR: Van kedisi, lale, simit, 23 Nisan…). Global rakiplerin üretmediği içerik.
 - [ ] Yazdırılabilir çalışma sayfaları, sınıf modu (v2).
+- [ ] İçerik takvimi: ayda en az bir yeni ders paketi (indirilebilir paket ya da güncelleme). Abonelik bununla haklı çıkar (Simply Draw "her hafta yeni ders" vaat ediyor; Quiver'da içerik seyrek kaldı ve uygulama tutmadı). En az 3 aylık hazır ders stoğu olunca mağaza metnine ve paywall'a "Her ay yeni çizimler" eklenir. Daha önce eklenmez: tutulmayan vaat kötü yorum ve iade getirir. Kültür paketleri aboneliğe dahildir.
+- [ ] Fiyat denemesi: yıllık 49,99 $ (§8 fiyat stratejisi). Yalnız mağaza paneli; kod değişmez.
+- [ ] (Deney, v2) Aboneliği olmayan aileye tek seferlik kültür paketi (~2,99 $, non-consumable, Toca Boca modeli). Ancak abonelik verileri oturduktan sonra ve paywall'da "abonelik mi, paket mi" karışıklığı yaratmayacak bir akışla. Toca modeli çok büyük bir kitleyle işliyor; tek kişilik yayıncıda iki modeli birden yönetmek karmaşık.
 
 ---
 

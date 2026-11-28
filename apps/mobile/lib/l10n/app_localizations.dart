@@ -845,7 +845,7 @@ abstract class AppLocalizations {
   /// No description provided for @paywallTrial.
   ///
   /// In en, this message translates to:
-  /// **'3 days free, then yearly'**
+  /// **'7 days free, then yearly'**
   String get paywallTrial;
 
   /// No description provided for @paywallLegal.

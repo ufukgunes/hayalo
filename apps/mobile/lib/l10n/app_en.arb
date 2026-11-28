@@ -165,7 +165,7 @@
   "paywallYearly": "Yearly",
   "paywallMonthly": "Monthly",
   "paywallLifetime": "Forever (one payment)",
-  "paywallTrial": "3 days free, then yearly",
+  "paywallTrial": "7 days free, then yearly",
   "paywallLegal": "Subscriptions renew automatically and can be cancelled any time in the store account settings.",
   "gateWords": "Type this number in digits: {words}",
   "gateHundreds": "one hundred, two hundred, three hundred, four hundred, five hundred, six hundred, seven hundred, eight hundred, nine hundred",

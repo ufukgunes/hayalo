@@ -405,7 +405,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get paywallLifetime => 'Forever (one payment)';
 
   @override
-  String get paywallTrial => '3 days free, then yearly';
+  String get paywallTrial => '7 days free, then yearly';
 
   @override
   String get paywallLegal =>

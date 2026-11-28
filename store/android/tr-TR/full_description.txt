@@ -1,5 +1,7 @@
 Kalemo, 6–10 yaş arası çocuklara gerçek kâğıt ve kalemle adım adım çizmeyi öğretir. Çizim bitince fotoğrafı çekilir ve çocuğun kendi çizimi ekranda canlanır: balık yüzer, yengeç yürür, vatoz kanat çırpar.
 
+Reklam yok, hesap yok, çizmek için internet gerekmez. Tek satın alma 5 çocuğa kadar yeter.
+
 EKRANA DEĞİL, KÂĞIDA
 Kalemo'da çizim ekranda yapılmaz. Her adım ekranda yavaşça çizilir, çocuk aynısını kendi kâğıdına çizer. Böylece kalem tutma, şekil ve oran becerileri gerçek kâğıt üzerinde gelişir.
 
@@ -26,6 +28,6 @@ GÜVENLİ VE ÖZEL
 Deniz yolunda 15 ders: balık, denizyıldızı, deniz kabuğu, denizanası, balon balığı, yengeç, ahtapot, deniz kaplumbağası, balina, yelkenli, fok, yunus, denizatı, vatoz ve köpekbalığı. Yeni yollar yolda.
 
 FİYAT
-İlk ders ücretsiz; her hafta bir ders de hediye olarak açılır. Tüm dersler için aylık ya da yıllık aile aboneliği (yıllıkta 3 gün deneme) veya tek seferlik satın alma. Bir satın alma tüm çocuk profillerini kapsar. Abonelik, dönem bitmeden en az 24 saat önce iptal edilmezse yenilenir; Google Play abonelik ayarlarından yönetilip iptal edilebilir.
+İlk ders ücretsiz; her hafta bir ders de hediye olarak açılır. Çocuğun ders dışında kendi hayalinden çizdiği resimler de canlanır ve paylaşılabilir; bunun için satın alma gerekmez. Tüm dersler için aylık ya da yıllık aile aboneliği (yıllıkta 7 gün deneme) veya tek seferlik satın alma. Bir satın alma tüm çocuk profillerini kapsar. Abonelik, dönem bitmeden en az 24 saat önce iptal edilmezse yenilenir; Google Play abonelik ayarlarından yönetilip iptal edilebilir.
 
 Gizlilik politikası: PRIVACY_URL

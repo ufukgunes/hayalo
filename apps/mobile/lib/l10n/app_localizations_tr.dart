@@ -404,7 +404,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get paywallLifetime => 'Ömür boyu (tek ödeme)';
 
   @override
-  String get paywallTrial => '3 gün ücretsiz, sonra yıllık';
+  String get paywallTrial => '7 gün ücretsiz, sonra yıllık';
 
   @override
   String get paywallLegal =>

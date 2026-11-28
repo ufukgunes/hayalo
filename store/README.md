@@ -36,7 +36,7 @@ short description 80, descriptions 4000 characters. All drafts fit.
 | Play target age groups | 6–8 and 9–12 (Families policy) |
 | Play Data safety | No data collected, no data shared |
 | Ads | No |
-| Contains in-app purchases | Yes: `family_monthly`, `family_yearly` (3-day trial), `family_lifetime` |
+| Contains in-app purchases | Yes: `family_monthly`, `family_yearly` (7-day trial), `family_lifetime` |
 
 ## Screenshots
 
