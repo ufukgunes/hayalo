@@ -11,6 +11,7 @@ class LearningPath {
     required this.title,
     required this.lessons,
     this.scene,
+    this.locales = const [],
   });
 
   final String id;
@@ -23,11 +24,19 @@ class LearningPath {
   /// Default "My World" scene for this path.
   final String? scene;
 
+  /// Languages this path is shown in; empty: every language. A culture path
+  /// (simit, tulips, April 23rd) belongs to its own language (SPEC Faz 7).
+  final List<String> locales;
+
+  /// Whether a child using the app in [lang] sees this path.
+  bool shownIn(String? lang) => locales.isEmpty || locales.contains(lang);
+
   Map<String, Object?> toJson() => {
     'id': id,
     'order': order,
     'title': title.toJson(),
     if (scene != null) 'scene': scene,
+    if (locales.isNotEmpty) 'locales': List.of(locales),
     'lessons': List.of(lessons),
   };
 }

@@ -468,11 +468,12 @@ class AppController extends Notifier<AppState> {
       state.progress,
       weeklyFree: state.weeklyFree,
     );
+    final shown = content.pathsFor(state.settings.locale);
     final lessonId = pickQuestLesson(
       content: content,
       paths: [
-        ...content.paths.where((p) => profile.interests.contains(p.id)),
-        ...content.paths.where((p) => !profile.interests.contains(p.id)),
+        ...shown.where((p) => profile.interests.contains(p.id)),
+        ...shown.where((p) => !profile.interests.contains(p.id)),
       ],
       profileId: profile.id,
       day: day,

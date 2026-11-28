@@ -97,7 +97,7 @@ class BadgesScreen extends ConsumerWidget {
         crossAxisSpacing: 12,
         childAspectRatio: 1.05,
         children: [
-          for (final id in allBadges(content))
+          for (final id in allBadges(content, context.lang))
             _BadgeTile(
               key: Key('badge-$id'),
               info: badgeInfo(l10n, content, context.lang, id),

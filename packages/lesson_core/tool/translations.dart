@@ -26,10 +26,15 @@ import 'package:lesson_core/lesson_core.dart';
 const String _dir = 'content/i18n';
 
 class _Lesson {
-  _Lesson(this.file, this.json);
+  _Lesson(this.file, this.json, this.locales);
 
   final File file;
   final Map<String, Object?> json;
+
+  /// Languages its path is shown in; empty: all (a culture path has one).
+  final List<String> locales;
+
+  bool shownIn(String lang) => locales.isEmpty || locales.contains(lang);
 
   String get id => json['id']! as String;
   List<Map<String, Object?>> get steps =>
@@ -49,7 +54,11 @@ List<_Lesson> _lessons(Map<String, Object?> paths) => [
           'content/lessons/${id.substring(0, dot)}/${id.substring(dot + 1)}'
           '/lesson.json',
         );
-        return _Lesson(file, _read(file));
+        return _Lesson(
+          file,
+          _read(file),
+          ((p['locales'] as List?) ?? const []).cast<String>(),
+        );
       }(),
 ];
 
@@ -90,7 +99,7 @@ void main(List<String> args) {
             (p['title']! as Map)[l] = title;
           }
         }
-        for (final lesson in lessons) {
+        for (final lesson in lessons.where((x) => x.shownIn(l))) {
           final title = titles[lesson.id];
           if (title != null && title.isNotEmpty) {
             (lesson.json['title']! as Map)[l] = title;
@@ -135,7 +144,8 @@ void main(List<String> args) {
       final oldTitles = _map(old, 'titles');
       final oldTexts = _map(old, 'texts');
       final texts = <String, String>{};
-      for (final lesson in lessons) {
+      final shown = lessons.where((x) => x.shownIn(l)).toList();
+      for (final lesson in shown) {
         for (final step in lesson.steps) {
           final en = _en(step['instruction']! as Map<String, Object?>);
           texts.putIfAbsent(en, () => oldTexts[en] ?? '');
@@ -146,7 +156,7 @@ void main(List<String> args) {
         ..writeAsStringSync(
           '${const JsonEncoder.withIndent('  ').convert({
             'paths': {for (final p in (paths['paths']! as List).cast<Map<String, Object?>>()) p['id']! as String: oldPaths[p['id']] ?? ''},
-            'titles': {for (final lesson in lessons) lesson.id: oldTitles[lesson.id] ?? ''},
+            'titles': {for (final lesson in shown) lesson.id: oldTitles[lesson.id] ?? ''},
             'texts': texts,
           })}\n',
         );
@@ -157,14 +167,13 @@ void main(List<String> args) {
         final t = _read(f);
         final titles = _map(t, 'titles');
         final texts = _map(t, 'texts');
+        final shown = lessons.where((x) => x.shownIn(lang(f))).toList();
         final needed = {
-          for (final lesson in lessons)
+          for (final lesson in shown)
             for (final step in lesson.steps)
               _en(step['instruction']! as Map<String, Object?>),
         };
-        final noTitle = lessons
-            .where((l) => (titles[l.id] ?? '').isEmpty)
-            .length;
+        final noTitle = shown.where((l) => (titles[l.id] ?? '').isEmpty).length;
         final noText = needed.where((e) => (texts[e] ?? '').isEmpty).length;
         stdout.writeln('${lang(f)}: $noTitle titles, $noText texts missing');
       }

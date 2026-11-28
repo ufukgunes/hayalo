@@ -115,7 +115,7 @@ Future<SiteReport> generateSite({
   for (final copy in copies) {
     final taken = <String>{};
     final map = slugs[copy.lang] = {};
-    for (final l in lessons) {
+    for (final l in lessons.where((l) => l.path.shownIn(copy.lang))) {
       var slug = slugify(l.lesson.title.resolve(copy.lang));
       if (slug.isEmpty) slug = _idName(l.lesson.id);
       if (!taken.add(slug)) {
@@ -146,21 +146,28 @@ Future<SiteReport> generateSite({
 
   for (final copy in copies) {
     final lang = copy.lang;
+    // Culture paths only in their own language (SPEC Faz 7).
+    final shown = [
+      for (final l in lessons)
+        if (l.path.shownIn(lang)) l,
+    ];
     // The lesson pages.
-    for (final (i, l) in lessons.indexed) {
+    for (final (i, l) in shown.indexed) {
       final lesson = l.lesson;
       final rel = lessonPath(lang, lesson.id);
       final alternates = {
-        for (final c in copies) c.lang: '$base${lessonPath(c.lang, lesson.id)}',
+        for (final c in copies)
+          if (l.path.shownIn(c.lang))
+            c.lang: '$base${lessonPath(c.lang, lesson.id)}',
       };
       final related = [
-        for (final o in lessons)
+        for (final o in shown)
           if (o.path.id == l.path.id && o.lesson.id != lesson.id) o,
       ];
       // Neighbours first, so every lesson links to the next one.
       related.sort(
-        (a, b) => (lessons.indexOf(a) - i).abs().compareTo(
-          (lessons.indexOf(b) - i).abs(),
+        (a, b) => (shown.indexOf(a) - i).abs().compareTo(
+          (shown.indexOf(b) - i).abs(),
         ),
       );
       final pdfName = '${slugs[lang]![lesson.id]}.pdf';
@@ -202,7 +209,7 @@ Future<SiteReport> generateSite({
         rel: rel,
         url: '$base$rel',
         alternates: indexAlternates,
-        lessons: [for (final l in lessons) (l, lessonPath(lang, l.lesson.id))],
+        lessons: [for (final l in shown) (l, lessonPath(lang, l.lesson.id))],
       ),
     );
     report.pages.add('${rel}index.html');

@@ -46,7 +46,7 @@ class WorldScreen extends ConsumerWidget {
     ];
     final drawn = {for (final a in app.artworks) a.lessonId};
     final shadows = [
-      for (final path in content.paths)
+      for (final path in content.pathsFor(context.lang))
         for (final lesson in content.lessonsOf(path))
           if (content.animFor(lesson.id).scene == scene &&
               !drawn.contains(lesson.id))

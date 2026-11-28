@@ -96,6 +96,27 @@
         "cute.teddy_01",
         "cute.train_01"
       ]
+    },
+    {
+      "id": "turkiye",
+      "order": 4,
+      "title": {
+        "tr": "Türkiye'den",
+        "en": "From Türkiye"
+      },
+      "scene": "room",
+      "locales": [
+        "tr"
+      ],
+      "lessons": [
+        "turkiye.tulip_01",
+        "turkiye.simit_01",
+        "turkiye.tea_glass_01",
+        "turkiye.van_cat_01",
+        "turkiye.kite_01",
+        "turkiye.hot_air_balloon_01",
+        "turkiye.seagull_01"
+      ]
     }
   ]
 }

@@ -162,7 +162,7 @@ void main() {
       ),
       {'path_animals'},
     );
-    expect(allBadges(content), containsAll(['path_sea', 'path_animals']));
+    expect(allBadges(content, 'tr'), containsAll(['path_sea', 'path_animals']));
   });
 
   testWidgets('a task done with a drawing that came alive: celebrated, '

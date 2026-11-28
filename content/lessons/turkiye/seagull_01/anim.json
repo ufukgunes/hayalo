@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "preset": "fly",
+  "regions": [
+    {
+      "id": "wing_back",
+      "polygon": [
+        [230, 280],
+        [470, 280],
+        [470, 500],
+        [230, 500]
+      ],
+      "motion": "flap",
+      "pivot": [440, 490]
+    },
+    {
+      "id": "wing_front",
+      "polygon": [
+        [500, 250],
+        [700, 250],
+        [700, 485],
+        [500, 485]
+      ],
+      "motion": "flap",
+      "pivot": [540, 480]
+    }
+  ],
+  "params": {
+    "amplitude": 0.08,
+    "speed": 1.0
+  },
+  "scene": "sky"
+}

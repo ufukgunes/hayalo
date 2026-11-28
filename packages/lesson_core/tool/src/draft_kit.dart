@@ -188,6 +188,7 @@ class LessonDraft {
     this.regions = const [],
     this.amplitude = 0.08,
     this.scene,
+    this.season,
   });
 
   final String name;
@@ -202,6 +203,9 @@ class LessonDraft {
 
   /// "My World" scene, when not the path's own.
   final String? scene;
+
+  /// Seasonal pack (SPEC §11), e.g. `april23`.
+  final String? season;
 }
 
 AnimRegion region(
@@ -232,6 +236,7 @@ void writeDrafts(
   required Map<String, String> title,
   required int order,
   List<String> keep = const [],
+  List<String> locales = const [],
 }) {
   final force = args.contains('--force');
   if (!File('content/paths.json').existsSync()) {
@@ -269,6 +274,7 @@ void writeDrafts(
       steps: steps.steps,
       template: const LessonTemplate(bbox: BBox(0, 0, 1000, 1000)),
       animation: 'anim.json',
+      season: d.season,
     );
     final json = draft.toJson()
       ..['template'] = buildTemplate(draft.steps).toJson();
@@ -308,6 +314,7 @@ void writeDrafts(
   final existing = list.where((p) => p['id'] == pathId).firstOrNull;
   if (existing != null) {
     existing['lessons'] = lessons;
+    if (locales.isNotEmpty) existing['locales'] = locales;
   } else {
     list
       ..add({
@@ -315,6 +322,7 @@ void writeDrafts(
         'order': order,
         'title': title,
         'scene': scene,
+        if (locales.isNotEmpty) 'locales': locales,
         'lessons': lessons,
       })
       ..sort((a, b) => (a['order']! as int).compareTo(b['order']! as int));

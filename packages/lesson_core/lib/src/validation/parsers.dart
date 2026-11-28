@@ -8,6 +8,7 @@ import '../model/localized_text.dart';
 import 'json_reader.dart';
 import 'parse_result.dart';
 
+final RegExp _locale = RegExp(r'^[a-z]{2,3}$');
 final RegExp _slug = RegExp(r'^[a-z0-9_]+$');
 final RegExp _lessonId = RegExp(r'^[a-z0-9_]+\.[a-z0-9_]+$');
 
@@ -554,6 +555,19 @@ ParseResult<PathCatalog> parsePathCatalog(
         requiredLocales: requiredLocales,
       );
       final scene = r.string(m, 'scene', p, required: false, pattern: _slug);
+      final locales = <String>[];
+      final localesRaw = m['locales'];
+      if (localesRaw != null) {
+        if (localesRaw is! List ||
+            localesRaw.any((l) => l is! String || !_locale.hasMatch(l))) {
+          r.error(
+            JsonReader.key(p, 'locales'),
+            'must be a list of language codes like "tr"',
+          );
+        } else {
+          locales.addAll(localesRaw.cast<String>());
+        }
+      }
       final lessonsRaw = r.list(m, 'lessons', p);
       final lessons = <String>[];
       if (lessonsRaw != null) {
@@ -579,6 +593,7 @@ ParseResult<PathCatalog> parsePathCatalog(
             title: title,
             lessons: lessons,
             scene: scene,
+            locales: locales,
           ),
         );
       }

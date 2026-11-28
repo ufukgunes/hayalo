@@ -210,10 +210,9 @@ class _ParentScreenState extends ConsumerState<ParentScreen> {
                             if (e.value.status == LessonStatus.done)
                               content.lesson(e.key),
                         ].nonNulls.toList();
-                        final total = content.paths.fold(
-                          0,
-                          (sum, p) => sum + p.lessons.length,
-                        );
+                        final total = content
+                            .pathsFor(context.lang)
+                            .fold(0, (sum, p) => sum + p.lessons.length);
                         final skills = {
                           for (final lesson in done) ...lesson.skills,
                         };

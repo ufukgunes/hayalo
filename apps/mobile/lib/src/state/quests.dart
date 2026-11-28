@@ -71,8 +71,9 @@ int questStreak(Map<String, DailyQuest> quests, DateTime today) {
   return streak;
 }
 
-/// Every badge there is, in the order the badge shelf shows them.
-List<String> allBadges(ContentCatalog content) => [
+/// Every badge a child using the app in [lang] can earn, in the order the
+/// badge shelf shows them.
+List<String> allBadges(ContentCatalog content, String? lang) => [
   'first_drawing',
   'drawings_5',
   'drawings_20',
@@ -80,7 +81,7 @@ List<String> allBadges(ContentCatalog content) => [
   'quests_3',
   'quests_10',
   'world_10',
-  for (final path in content.paths) 'path_${path.id}',
+  for (final path in content.pathsFor(lang)) 'path_${path.id}',
 ];
 
 /// The badges the child's data has earned so far.

@@ -1,0 +1,312 @@
+{
+  "schema": 1,
+  "id": "turkiye.hot_air_balloon_01",
+  "path": "turkiye",
+  "order": 6,
+  "difficulty": 3,
+  "ageMin": 6,
+  "free": false,
+  "title": {
+    "tr": "Kapadokya Balonu",
+    "en": "Cappadocia Balloon"
+  },
+  "skills": [
+    "curve",
+    "square",
+    "line"
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "instruction": {
+        "tr": "Kâğıdın ortasından aşağı hafifçe bir çizgi çiz.",
+        "en": "Lightly draw a line down the middle of the paper."
+      },
+      "strokes": [
+        {
+          "points": [
+            [500, 120],
+            [500, 760]
+          ],
+          "width": 4,
+          "tool": "pencil",
+          "kind": "guide"
+        }
+      ],
+      "durationMs": 2308
+    },
+    {
+      "id": "s2",
+      "instruction": {
+        "tr": "Altı daralan kocaman bir balon çiz.",
+        "en": "Draw a huge balloon that gets narrower at the bottom."
+      },
+      "strokes": [
+        {
+          "points": [
+            [400, 520],
+            [387, 507],
+            [367, 489],
+            [345, 467],
+            [325, 444],
+            [310, 420],
+            [300, 396],
+            [293, 369],
+            [288, 342],
+            [287, 315],
+            [290, 290],
+            [297, 266],
+            [308, 241],
+            [323, 218],
+            [340, 197],
+            [360, 180],
+            [384, 166],
+            [411, 155],
+            [441, 147],
+            [471, 142],
+            [500, 140],
+            [529, 142],
+            [559, 147],
+            [589, 155],
+            [616, 166],
+            [640, 180],
+            [660, 197],
+            [677, 218],
+            [692, 241],
+            [703, 266],
+            [710, 290],
+            [713, 315],
+            [712, 342],
+            [707, 369],
+            [700, 396],
+            [690, 420],
+            [675, 444],
+            [655, 467],
+            [633, 489],
+            [613, 507],
+            [600, 520]
+          ],
+          "width": 8,
+          "tool": "pencil"
+        },
+        {
+          "points": [
+            [400, 520],
+            [600, 520]
+          ],
+          "width": 8,
+          "tool": "pencil"
+        }
+      ],
+      "durationMs": 3757
+    },
+    {
+      "id": "s3",
+      "instruction": {
+        "tr": "Balonun üstüne yukarıdan aşağı üç eğri çizgi çiz.",
+        "en": "Draw three curved lines down the balloon."
+      },
+      "strokes": [
+        {
+          "points": [
+            [450, 520],
+            [442, 494],
+            [431, 457],
+            [418, 414],
+            [407, 370],
+            [402, 330],
+            [403, 292],
+            [410, 252],
+            [418, 215],
+            [427, 183],
+            [432, 160]
+          ],
+          "width": 6,
+          "tool": "pencil"
+        },
+        {
+          "points": [
+            [500, 140],
+            [500, 520]
+          ],
+          "width": 6,
+          "tool": "pencil"
+        },
+        {
+          "points": [
+            [550, 520],
+            [558, 494],
+            [569, 457],
+            [582, 414],
+            [593, 370],
+            [598, 330],
+            [597, 292],
+            [590, 252],
+            [582, 215],
+            [573, 183],
+            [568, 160]
+          ],
+          "width": 6,
+          "tool": "pencil"
+        }
+      ],
+      "durationMs": 3362
+    },
+    {
+      "id": "s4",
+      "instruction": {
+        "tr": "Altına iki ip çiz.",
+        "en": "Draw two ropes underneath."
+      },
+      "strokes": [
+        {
+          "points": [
+            [420, 522],
+            [446, 640]
+          ],
+          "width": 6,
+          "tool": "pencil"
+        },
+        {
+          "points": [
+            [580, 522],
+            [554, 640]
+          ],
+          "width": 6,
+          "tool": "pencil"
+        }
+      ],
+      "durationMs": 1432
+    },
+    {
+      "id": "s5",
+      "instruction": {
+        "tr": "İplerin ucuna bir sepet çiz.",
+        "en": "Draw a basket at the end of the ropes."
+      },
+      "strokes": [
+        {
+          "points": [
+            [440, 640],
+            [560, 640],
+            [560, 722],
+            [440, 722],
+            [440, 640]
+          ],
+          "width": 8,
+          "tool": "pencil"
+        }
+      ],
+      "durationMs": 1789
+    },
+    {
+      "id": "s6",
+      "instruction": {
+        "tr": "Sepete hasır gibi çizgiler çiz.",
+        "en": "Draw lines on the basket, like wicker."
+      },
+      "strokes": [
+        {
+          "points": [
+            [440, 672],
+            [560, 672]
+          ],
+          "width": 5,
+          "tool": "pencil"
+        },
+        {
+          "points": [
+            [480, 640],
+            [480, 722]
+          ],
+          "width": 5,
+          "tool": "pencil"
+        },
+        {
+          "points": [
+            [520, 640],
+            [520, 722]
+          ],
+          "width": 5,
+          "tool": "pencil"
+        }
+      ],
+      "durationMs": 1525
+    },
+    {
+      "id": "s7",
+      "mode": "eraseGuides",
+      "instruction": {
+        "tr": "Yardımcı çizgiyi silgiyle hafifçe sil.",
+        "en": "Gently erase the helper line."
+      },
+      "strokes": [],
+      "durationMs": 1500
+    },
+    {
+      "id": "s8",
+      "mode": "freeform",
+      "instruction": {
+        "tr": "Şimdi sıra sende! Altına Kapadokya'nın peri bacalarını çiz.",
+        "en": "Your turn! Draw the fairy chimneys of Cappadocia below it."
+      },
+      "strokes": [],
+      "durationMs": 3000
+    }
+  ],
+  "template": {
+    "silhouette": [
+      [
+        [478, 138],
+        [522, 138],
+        [526, 142],
+        [570, 146],
+        [630, 170],
+        [678, 214],
+        [698, 246],
+        [714, 294],
+        [714, 350],
+        [710, 354],
+        [706, 386],
+        [690, 426],
+        [674, 450],
+        [602, 522],
+        [586, 522],
+        [578, 530],
+        [574, 562],
+        [554, 638],
+        [554, 662],
+        [562, 670],
+        [562, 694],
+        [546, 714],
+        [530, 722],
+        [470, 722],
+        [442, 702],
+        [438, 694],
+        [438, 602],
+        [434, 598],
+        [422, 530],
+        [414, 522],
+        [398, 522],
+        [326, 450],
+        [302, 410],
+        [286, 350],
+        [286, 294],
+        [290, 278],
+        [302, 246],
+        [322, 214],
+        [358, 178],
+        [394, 158],
+        [430, 146],
+        [474, 142]
+      ]
+    ],
+    "bbox": [
+      283,
+      136,
+      717,
+      726
+    ]
+  },
+  "animation": "anim.json"
+}

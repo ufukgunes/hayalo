@@ -112,8 +112,13 @@ void main() {
     String read(String rel) => File(p.join(out.path, rel)).readAsStringSync();
 
     test('has a page and a worksheet per lesson and language', () {
-      expect(report.pages, hasLength(lessons.length * 2 + 2));
-      expect(report.worksheets, hasLength(lessons.length * 2));
+      // Culture paths are built in their own language only.
+      final everywhere = lessons.where((l) => l.path.locales.isEmpty).length;
+      final turkish = lessons.where((l) => l.path.shownIn('tr')).length;
+      expect(report.pages, hasLength(turkish + everywhere + 2));
+      expect(report.worksheets, hasLength(turkish + everywhere));
+      expect(report.pages, contains('cizim/simit/index.html'));
+      expect(report.pages.where((p) => p.contains('simit')), hasLength(1));
       expect(report.pages, contains('cizim/balik/index.html'));
       expect(report.pages, contains('en/draw/fish/index.html'));
       expect(report.pages, contains('cizim/index.html'));

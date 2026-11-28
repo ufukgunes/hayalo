@@ -119,5 +119,19 @@ void main() {
       pathAt(json, 1)['lessons'] = ['forest.owl_01'];
       expect(parsePathCatalog(json).errors.single.path, 'paths[1].id');
     });
+
+    test('a path for some languages only', () {
+      final json = catalog();
+      pathAt(json, 1)['locales'] = ['tr'];
+      final paths = parsePathCatalog(json).value!.paths;
+      final culture = paths.firstWhere((p) => p.locales.isNotEmpty);
+      expect(culture.shownIn('tr'), isTrue);
+      expect(culture.shownIn('en'), isFalse);
+      expect(paths.firstWhere((p) => p.locales.isEmpty).shownIn('ja'), isTrue);
+      expect(culture.toJson()['locales'], ['tr']);
+
+      pathAt(json, 1)['locales'] = ['Turkish'];
+      expect(parsePathCatalog(json).errors.single.path, 'paths[1].locales');
+    });
   });
 }

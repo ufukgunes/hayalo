@@ -13,11 +13,23 @@ void main() {
     final content = (await tester.runAsync(
       () => ContentCatalog.load(rootBundle),
     ))!;
-    expect(content.paths.map((p) => p.id), ['sea', 'animals', 'cute']);
+    expect(content.paths.map((p) => p.id), [
+      'sea',
+      'animals',
+      'cute',
+      'turkiye',
+    ]);
     for (final path in content.paths) {
-      expect(path.lessons, hasLength(15), reason: path.id);
+      expect(
+        path.lessons,
+        hasLength(path.locales.isEmpty ? 15 : greaterThan(5)),
+        reason: path.id,
+      );
       expect(content.lesson(path.lessons.first)!.free, isTrue);
     }
+    // The culture path is for Turkish only.
+    expect(content.pathsFor('tr').map((p) => p.id), contains('turkiye'));
+    expect(content.pathsFor('ja').map((p) => p.id), isNot(contains('turkiye')));
 
     final app = createTestApp(content: content)..screen = const Size(390, 2400);
     await app.pump(tester);
@@ -30,6 +42,11 @@ void main() {
       300,
     );
     expect(find.byKey(const Key('lesson-cute.apple_01')), findsOneWidget);
+    await tester.scrollUntilVisible(
+      find.byKey(const Key('lesson-turkiye.simit_01')),
+      300,
+    );
+    await screenshot(tester, 'p7_map_turkiye');
   });
 
   for (final (lang, title) in [('ar', 'سمكة'), ('ja', 'さかな')]) {

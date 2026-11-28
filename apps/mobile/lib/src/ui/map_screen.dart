@@ -38,8 +38,8 @@ class _MapScreenState extends ConsumerState<MapScreen> {
     // Paths the child is interested in come first.
     final interests = profile?.interests ?? const <String>[];
     final paths = [
-      ...content.paths.where((p) => interests.contains(p.id)),
-      ...content.paths.where((p) => !interests.contains(p.id)),
+      ...content.pathsFor(context.lang).where((p) => interests.contains(p.id)),
+      ...content.pathsFor(context.lang).where((p) => !interests.contains(p.id)),
     ];
     final hasLessons = paths.any((p) => p.lessons.isNotEmpty);
 

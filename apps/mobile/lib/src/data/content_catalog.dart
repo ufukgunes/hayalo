@@ -29,6 +29,7 @@ class ContentCatalog {
              order: p.order,
              title: p.title,
              scene: p.scene,
+             locales: p.locales,
              lessons: [
                for (final id in p.lessons)
                  if (lessons.containsKey(id)) id,
@@ -116,6 +117,13 @@ class ContentCatalog {
 
   /// Sorted by order; each lists only the lessons that loaded.
   final List<LearningPath> paths;
+
+  /// The paths a child using the app in [lang] sees: every path but the
+  /// culture paths of other languages.
+  List<LearningPath> pathsFor(String? lang) => [
+    for (final p in paths)
+      if (p.shownIn(lang)) p,
+  ];
   final Map<String, Lesson> _lessons;
   final Map<String, AnimSpec> _anims;
   final Map<String, LessonGeometry> _geometry = {};

@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "preset": "wiggle",
+  "regions": [
+    {
+      "id": "tail",
+      "polygon": [
+        [600, 640],
+        [800, 640],
+        [800, 800],
+        [600, 800]
+      ],
+      "motion": "swing",
+      "pivot": [610, 740]
+    }
+  ],
+  "params": {
+    "amplitude": 0.08,
+    "speed": 1.0
+  },
+  "scene": "room"
+}

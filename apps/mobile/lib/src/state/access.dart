@@ -38,8 +38,9 @@ bool isFreeLesson(ContentCatalog content, Lesson lesson) =>
 /// The lesson given away in [weekKey]: rotates through the paid lessons in
 /// path order, the same on every device. `null` when nothing is paid.
 String? pickWeeklyFree(ContentCatalog content, String weekKey) {
+  // Paths for every language only: the gift is the same on every device.
   final paid = [
-    for (final path in content.paths)
+    for (final path in content.paths.where((p) => p.locales.isEmpty))
       for (final lesson in content.lessonsOf(path))
         if (!isFreeLesson(content, lesson)) lesson.id,
   ];

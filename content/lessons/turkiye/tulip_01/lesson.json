@@ -1,0 +1,302 @@
+{
+  "schema": 1,
+  "id": "turkiye.tulip_01",
+  "path": "turkiye",
+  "order": 1,
+  "difficulty": 1,
+  "ageMin": 5,
+  "free": true,
+  "title": {
+    "tr": "Lale",
+    "en": "Tulip"
+  },
+  "skills": [
+    "curve",
+    "zigzag",
+    "symmetry"
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "instruction": {
+        "tr": "Kâğıdın ortasından aşağı hafifçe bir çizgi çiz.",
+        "en": "Lightly draw a line down the middle of the paper."
+      },
+      "strokes": [
+        {
+          "points": [
+            [500, 150],
+            [500, 850]
+          ],
+          "width": 4,
+          "tool": "pencil",
+          "kind": "guide"
+        }
+      ],
+      "durationMs": 2440
+    },
+    {
+      "id": "s2",
+      "instruction": {
+        "tr": "Üst tarafa bir fincan gibi, altı yuvarlak bir çiçek çiz.",
+        "en": "Near the top, draw a flower like a cup with a round bottom."
+      },
+      "strokes": [
+        {
+          "points": [
+            [402, 250],
+            [400, 266],
+            [396, 288],
+            [393, 314],
+            [391, 339],
+            [392, 360],
+            [396, 377],
+            [402, 393],
+            [410, 407],
+            [420, 420],
+            [430, 430],
+            [442, 438],
+            [456, 444],
+            [470, 449],
+            [485, 451],
+            [500, 452],
+            [515, 451],
+            [530, 449],
+            [544, 444],
+            [558, 438],
+            [570, 430],
+            [580, 420],
+            [590, 407],
+            [598, 393],
+            [604, 377],
+            [608, 360],
+            [609, 339],
+            [607, 314],
+            [604, 288],
+            [600, 266],
+            [598, 250]
+          ],
+          "width": 8,
+          "tool": "pencil"
+        }
+      ],
+      "durationMs": 2073
+    },
+    {
+      "id": "s3",
+      "instruction": {
+        "tr": "Tepesine üç sivri taç yaprak çiz.",
+        "en": "Draw three pointy petals across the top."
+      },
+      "strokes": [
+        {
+          "points": [
+            [402, 250],
+            [452, 318],
+            [500, 222],
+            [548, 318],
+            [598, 250]
+          ],
+          "width": 8,
+          "tool": "pencil"
+        }
+      ],
+      "durationMs": 1744
+    },
+    {
+      "id": "s4",
+      "instruction": {
+        "tr": "Ortadaki yaprağı bir çizgiyle belirt.",
+        "en": "Mark the middle petal with a line."
+      },
+      "strokes": [
+        {
+          "points": [
+            [500, 300],
+            [497, 310],
+            [493, 323],
+            [489, 339],
+            [485, 355],
+            [484, 370],
+            [485, 385],
+            [489, 401],
+            [493, 417],
+            [497, 430],
+            [500, 440]
+          ],
+          "width": 6,
+          "tool": "pencil"
+        }
+      ],
+      "durationMs": 1217
+    },
+    {
+      "id": "s5",
+      "instruction": {
+        "tr": "Aşağı uzun, ince bir sap çiz: yan yana iki çizgi.",
+        "en": "Draw a long thin stem going down: two lines side by side."
+      },
+      "strokes": [
+        {
+          "points": [
+            [484, 448],
+            [486, 760],
+            [514, 760],
+            [516, 448]
+          ],
+          "width": 8,
+          "tool": "pencil"
+        }
+      ],
+      "durationMs": 2334
+    },
+    {
+      "id": "s6",
+      "instruction": {
+        "tr": "Sapın iki yanına uzun, sivri yapraklar ekle.",
+        "en": "Add long pointed leaves on both sides of the stem."
+      },
+      "strokes": [
+        {
+          "points": [
+            [486, 740],
+            [476, 732],
+            [463, 722],
+            [447, 709],
+            [432, 695],
+            [420, 680],
+            [410, 662],
+            [401, 639],
+            [394, 617],
+            [391, 600],
+            [392, 590],
+            [400, 591],
+            [414, 600],
+            [431, 614],
+            [448, 628],
+            [460, 640],
+            [468, 649],
+            [475, 659],
+            [479, 667],
+            [483, 675],
+            [486, 680]
+          ],
+          "width": 8,
+          "tool": "pencil"
+        },
+        {
+          "points": [
+            [514, 700],
+            [524, 691],
+            [537, 678],
+            [553, 663],
+            [568, 646],
+            [580, 630],
+            [590, 611],
+            [598, 588],
+            [605, 566],
+            [609, 549],
+            [608, 540],
+            [601, 543],
+            [587, 554],
+            [572, 570],
+            [556, 587],
+            [544, 600],
+            [535, 610],
+            [528, 619],
+            [522, 628],
+            [518, 635],
+            [514, 640]
+          ],
+          "width": 8,
+          "tool": "pencil"
+        }
+      ],
+      "durationMs": 2329
+    },
+    {
+      "id": "s7",
+      "mode": "eraseGuides",
+      "instruction": {
+        "tr": "Yardımcı çizgiyi silgiyle hafifçe sil.",
+        "en": "Gently erase the helper line."
+      },
+      "strokes": [],
+      "durationMs": 1500
+    },
+    {
+      "id": "s8",
+      "mode": "freeform",
+      "instruction": {
+        "tr": "Şimdi sıra sende! Laleni renklendir ya da yanına bir lale daha çiz.",
+        "en": "Your turn! Colour your tulip or draw another one next to it."
+      },
+      "strokes": [],
+      "durationMs": 3000
+    }
+  ],
+  "template": {
+    "silhouette": [
+      [
+        [402, 246],
+        [434, 282],
+        [462, 282],
+        [490, 246],
+        [510, 246],
+        [538, 286],
+        [566, 286],
+        [594, 250],
+        [598, 246],
+        [602, 250],
+        [602, 274],
+        [610, 306],
+        [610, 366],
+        [606, 382],
+        [586, 418],
+        [558, 442],
+        [526, 450],
+        [518, 458],
+        [518, 590],
+        [522, 594],
+        [546, 594],
+        [582, 554],
+        [606, 538],
+        [610, 542],
+        [610, 558],
+        [586, 626],
+        [566, 654],
+        [514, 702],
+        [514, 726],
+        [502, 762],
+        [498, 762],
+        [490, 742],
+        [478, 738],
+        [430, 698],
+        [410, 670],
+        [390, 614],
+        [390, 590],
+        [402, 590],
+        [458, 634],
+        [482, 634],
+        [486, 630],
+        [482, 458],
+        [474, 450],
+        [462, 450],
+        [430, 434],
+        [414, 418],
+        [394, 382],
+        [390, 366],
+        [390, 306],
+        [394, 302],
+        [398, 250]
+      ]
+    ],
+    "bbox": [
+      387,
+      218,
+      613,
+      764
+    ]
+  },
+  "animation": "anim.json"
+}
