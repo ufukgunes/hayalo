@@ -1,222 +1,17 @@
 // Generates first drafts of the sea path lessons (SPEC Faz 6) from simple
-// geometric parts: ellipses, arcs and smooth curves through a few points.
-// The drafts are meant to be opened and refined in Studio; once a lesson has
-// been edited there, do not regenerate it.
+// geometric parts (tool/src/draft_kit.dart). The drafts are meant to be
+// opened and refined in Studio; once a lesson has been edited there, do not
+// regenerate it.
 //
 // Existing lesson folders are left alone unless `--force` is given.
 //
 // Run from the repo root with Flutter's Dart:
 //   dart run packages/lesson_core/tool/gen_sea_path.dart [--force]
-import 'dart:convert';
-import 'dart:io';
 import 'dart:math' as math;
 
 import 'package:lesson_core/lesson_core.dart';
 
-typedef Pt = LessonPoint;
-
-// --- geometry ---------------------------------------------------------------
-
-double _rad(double deg) => deg * math.pi / 180;
-
-/// Arc of an ellipse from [a0] to [a1] degrees (screen coordinates: 0 =
-/// right, 90 = down). About one point per 10 degrees.
-List<Pt> arc(double cx, double cy, double rx, double ry, double a0, double a1) {
-  final n = math.max(4, ((a1 - a0).abs() / 10).ceil());
-  return [
-    for (var i = 0; i <= n; i++)
-      Pt(
-        cx + rx * math.cos(_rad(a0 + (a1 - a0) * i / n)),
-        cy + ry * math.sin(_rad(a0 + (a1 - a0) * i / n)),
-      ),
-  ];
-}
-
-/// A closed ellipse starting (and ending) at [start] degrees.
-List<Pt> ellipse(
-  double cx,
-  double cy,
-  double rx,
-  double ry, {
-  double start = 180,
-}) => arc(cx, cy, rx, ry, start, start + 360);
-
-List<Pt> circle(double cx, double cy, double r, {double start = 180}) =>
-    ellipse(cx, cy, r, r, start: start);
-
-List<Pt> pts(List<List<num>> raw) => [
-  for (final p in raw) Pt(p[0].toDouble(), p[1].toDouble()),
-];
-
-/// Smooth curve through [raw] (Catmull-Rom). [closed] joins the last point
-/// back to the first.
-List<Pt> curve(List<List<num>> raw, {bool closed = false, int samples = 5}) {
-  final p = pts(raw);
-  final out = <Pt>[];
-  final n = p.length;
-  final segments = closed ? n : n - 1;
-  Pt at(int i) => closed ? p[i % n] : p[i.clamp(0, n - 1)];
-  for (var s = 0; s < segments; s++) {
-    final p0 = at(s - 1 + (closed ? n : 0));
-    final p1 = at(s);
-    final p2 = at(s + 1);
-    final p3 = at(s + 2);
-    for (var k = 0; k < samples; k++) {
-      final t = k / samples;
-      final t2 = t * t;
-      final t3 = t2 * t;
-      double f(double a, double b, double c, double d) =>
-          0.5 *
-          (2 * b +
-              (-a + c) * t +
-              (2 * a - 5 * b + 4 * c - d) * t2 +
-              (-a + 3 * b - 3 * c + d) * t3);
-      out.add(Pt(f(p0.x, p1.x, p2.x, p3.x), f(p0.y, p1.y, p2.y, p3.y)));
-    }
-  }
-  out.add(closed ? p.first : p.last);
-  return out;
-}
-
-/// A wavy line from ([x0], [y]) to ([x1], [y]) with [waves] full waves.
-List<Pt> wave(double x0, double x1, double y, double amp, int waves) {
-  final n = waves * 8;
-  return [
-    for (var i = 0; i <= n; i++)
-      Pt(
-        x0 + (x1 - x0) * i / n,
-        y - amp * math.sin(2 * math.pi * waves * i / n),
-      ),
-  ];
-}
-
-/// A wavy line from [from] to [to] with [waves] full waves sideways.
-List<Pt> wavyLine(Pt from, Pt to, double amp, int waves) {
-  final dx = to.x - from.x;
-  final dy = to.y - from.y;
-  final len = math.sqrt(dx * dx + dy * dy);
-  final nx = -dy / len;
-  final ny = dx / len;
-  final n = waves * 8;
-  return [
-    for (var i = 0; i <= n; i++)
-      Pt(
-        from.x + dx * i / n + nx * amp * math.sin(2 * math.pi * waves * i / n),
-        from.y + dy * i / n + ny * amp * math.sin(2 * math.pi * waves * i / n),
-      ),
-  ];
-}
-
-List<Pt> mirrorX(List<Pt> p) => [for (final q in p) Pt(1000 - q.x, q.y)];
-
-List<Pt> mirrorY(List<Pt> p, [double axis = 500]) => [
-  for (final q in p) Pt(q.x, 2 * axis - q.y),
-];
-
-// --- lesson building --------------------------------------------------------
-
-Pt _round(Pt p) => Pt(
-  p.x.roundToDouble().clamp(0, kCanvasSize),
-  p.y.roundToDouble().clamp(0, kCanvasSize),
-);
-
-Stroke line(List<Pt> p, {double width = 8}) =>
-    Stroke(points: [for (final q in p) _round(q)], width: width);
-
-Stroke guide(List<Pt> p) => Stroke(
-  points: [for (final q in p) _round(q)],
-  width: 4,
-  kind: StrokeKind.guide,
-);
-
-double _length(List<Stroke> strokes) {
-  var total = 0.0;
-  for (final s in strokes) {
-    for (var i = 1; i < s.points.length; i++) {
-      final a = s.points[i - 1];
-      final b = s.points[i];
-      total += math.sqrt(math.pow(b.x - a.x, 2) + math.pow(b.y - a.y, 2));
-    }
-  }
-  return total;
-}
-
-class LessonSteps {
-  final List<LessonStep> steps = [];
-
-  String get _id => 's${steps.length + 1}';
-
-  void draw(String tr, String en, List<Stroke> strokes) {
-    final ms = (900 + _length(strokes) * 2.2).clamp(1200, 6000).round();
-    steps.add(
-      LessonStep(
-        id: _id,
-        instruction: LocalizedText({'tr': tr, 'en': en}),
-        strokes: strokes,
-        durationMs: ms,
-      ),
-    );
-  }
-
-  void erase() => steps.add(
-    LessonStep(
-      id: _id,
-      mode: StepMode.eraseGuides,
-      instruction: const LocalizedText({
-        'tr': 'Yardımcı çizgiyi silgiyle hafifçe sil.',
-        'en': 'Gently erase the helper line.',
-      }),
-      strokes: const [],
-      durationMs: 1500,
-    ),
-  );
-
-  void free(String tr, String en) => steps.add(
-    LessonStep(
-      id: _id,
-      mode: StepMode.freeform,
-      instruction: LocalizedText({'tr': tr, 'en': en}),
-      strokes: const [],
-      durationMs: 3000,
-    ),
-  );
-}
-
-class LessonDraft {
-  LessonDraft({
-    required this.name,
-    required this.difficulty,
-    required this.titleTr,
-    required this.titleEn,
-    required this.skills,
-    required this.steps,
-    required this.preset,
-    this.regions = const [],
-    this.amplitude = 0.08,
-  });
-
-  final String name;
-  final int difficulty;
-  final String titleTr;
-  final String titleEn;
-  final List<String> skills;
-  final void Function(LessonSteps) steps;
-  final AnimPreset preset;
-  final List<AnimRegion> regions;
-  final double amplitude;
-}
-
-AnimRegion region(
-  String id,
-  List<List<num>> polygon,
-  RegionMotion motion,
-  List<num> pivot,
-) => AnimRegion(
-  id: id,
-  polygon: pts(polygon),
-  motion: motion,
-  pivot: Pt(pivot[0].toDouble(), pivot[1].toDouble()),
-);
+import 'src/draft_kit.dart';
 
 // --- the lessons ------------------------------------------------------------
 
@@ -232,8 +27,8 @@ final List<LessonDraft> drafts = [
       final star = curve([
         for (var k = 0; k < 10; k++)
           [
-            500 + (k.isEven ? 290 : 135) * math.cos(_rad(-90 + k * 36.0)),
-            520 + (k.isEven ? 290 : 135) * math.sin(_rad(-90 + k * 36.0)),
+            500 + (k.isEven ? 290 : 135) * math.cos(rad(-90 + k * 36.0)),
+            520 + (k.isEven ? 290 : 135) * math.sin(rad(-90 + k * 36.0)),
           ],
       ], closed: true);
       s
@@ -270,8 +65,8 @@ final List<LessonDraft> drafts = [
             for (var k = 0; k < 5; k++)
               line(
                 circle(
-                  500 + 200 * math.cos(_rad(-90 + k * 72.0)),
-                  520 + 200 * math.sin(_rad(-90 + k * 72.0)),
+                  500 + 200 * math.cos(rad(-90 + k * 72.0)),
+                  520 + 200 * math.sin(rad(-90 + k * 72.0)),
                   16,
                 ),
                 width: 6,
@@ -299,7 +94,7 @@ final List<LessonDraft> drafts = [
       for (var i = 0; i <= 50; i++) {
         final a = a0 + (a1 - a0) * i / 50;
         final r = 290 + 28 * math.sin(math.pi * ((i % 10) / 10)).abs();
-        top.add(Pt(500 + r * math.cos(_rad(a)), 600 + r * math.sin(_rad(a))));
+        top.add(Pt(500 + r * math.cos(rad(a)), 600 + r * math.sin(rad(a))));
       }
       final left = top.first;
       final right = top.last;
@@ -336,8 +131,8 @@ final List<LessonDraft> drafts = [
               line([
                 const Pt(500, 745),
                 Pt(
-                  500 + 270 * math.cos(_rad(a0 + (a1 - a0) * i / 5)),
-                  600 + 270 * math.sin(_rad(a0 + (a1 - a0) * i / 5)),
+                  500 + 270 * math.cos(rad(a0 + (a1 - a0) * i / 5)),
+                  600 + 270 * math.sin(rad(a0 + (a1 - a0) * i / 5)),
                 ),
               ], width: 6),
           ],
@@ -464,15 +259,9 @@ final List<LessonDraft> drafts = [
     ],
     steps: (s) {
       List<Pt> spike(double a) => [
-        Pt(
-          470 + 200 * math.cos(_rad(a - 7)),
-          500 + 200 * math.sin(_rad(a - 7)),
-        ),
-        Pt(470 + 250 * math.cos(_rad(a)), 500 + 250 * math.sin(_rad(a))),
-        Pt(
-          470 + 200 * math.cos(_rad(a + 7)),
-          500 + 200 * math.sin(_rad(a + 7)),
-        ),
+        Pt(470 + 200 * math.cos(rad(a - 7)), 500 + 200 * math.sin(rad(a - 7))),
+        Pt(470 + 250 * math.cos(rad(a)), 500 + 250 * math.sin(rad(a))),
+        Pt(470 + 200 * math.cos(rad(a + 7)), 500 + 200 * math.sin(rad(a + 7))),
       ];
       s
         ..draw(
@@ -844,8 +633,8 @@ final List<LessonDraft> drafts = [
       final hex = [
         for (var k = 0; k <= 6; k++)
           Pt(
-            520 + 72 * math.cos(_rad(k * 60.0)),
-            500 + 72 * math.sin(_rad(k * 60.0)),
+            520 + 72 * math.cos(rad(k * 60.0)),
+            500 + 72 * math.sin(rad(k * 60.0)),
           ),
       ];
       s
@@ -905,8 +694,8 @@ final List<LessonDraft> drafts = [
               line([
                 hex[k],
                 Pt(
-                  520 + 210 * math.cos(_rad(k * 60.0)),
-                  500 + 152 * math.sin(_rad(k * 60.0)),
+                  520 + 210 * math.cos(rad(k * 60.0)),
+                  500 + 152 * math.sin(rad(k * 60.0)),
                 ),
               ], width: 6),
           ],
@@ -1936,72 +1725,12 @@ final List<LessonDraft> drafts = [
 
 // --- output -----------------------------------------------------------------
 
-void main(List<String> args) {
-  final force = args.contains('--force');
-  final root = Directory('content/lessons/sea');
-  if (!root.existsSync()) {
-    stderr.writeln('Run from the repo root.');
-    exitCode = 2;
-    return;
-  }
-
-  for (final (i, d) in drafts.indexed) {
-    final dir = Directory('${root.path}/${d.name}');
-    if (dir.existsSync() && !force) {
-      stdout.writeln('keep  sea.${d.name}');
-      continue;
-    }
-    final steps = LessonSteps();
-    d.steps(steps);
-    final draft = Lesson(
-      id: 'sea.${d.name}',
-      path: 'sea',
-      order: i + 2, // sea.fish_01 is lesson 1.
-      difficulty: d.difficulty,
-      ageMin: d.difficulty <= 2 ? 5 : (d.difficulty <= 4 ? 6 : 7),
-      free: false,
-      title: LocalizedText({'tr': d.titleTr, 'en': d.titleEn}),
-      skills: d.skills,
-      steps: steps.steps,
-      template: const LessonTemplate(bbox: BBox(0, 0, 1000, 1000)),
-      animation: 'anim.json',
-    );
-    final json = draft.toJson()
-      ..['template'] = buildTemplate(draft.steps).toJson();
-    final anim = AnimSpec(
-      preset: d.preset,
-      scene: 'ocean',
-      regions: d.regions,
-      params: AnimParams(amplitude: d.amplitude),
-    );
-
-    final lessonText = encodeContentJson(json);
-    final animText = encodeContentJson(anim.toJson());
-    final check = decodeLesson(lessonText);
-    final animCheck = decodeAnimSpec(animText);
-    final issues = [...check.issues, ...animCheck.issues];
-    if (check.value == null || animCheck.value == null) {
-      stderr.writeln('FAIL  sea.${d.name}: ${issues.join('; ')}');
-      exitCode = 1;
-      continue;
-    }
-    dir.createSync(recursive: true);
-    File('${dir.path}/lesson.json').writeAsStringSync(lessonText);
-    File('${dir.path}/anim.json').writeAsStringSync(animText);
-    stdout.writeln(
-      'write sea.${d.name}: ${draft.steps.length} steps'
-      '${issues.isEmpty ? '' : ' (${issues.join('; ')})'}',
-    );
-  }
-
-  // Keep paths.json in step: the sea path lists every sea lesson in order.
-  final pathsFile = File('content/paths.json');
-  final paths =
-      jsonDecode(pathsFile.readAsStringSync()) as Map<String, Object?>;
-  for (final p in (paths['paths']! as List).cast<Map<String, Object?>>()) {
-    if (p['id'] == 'sea') {
-      p['lessons'] = ['sea.fish_01', for (final d in drafts) 'sea.${d.name}'];
-    }
-  }
-  pathsFile.writeAsStringSync(encodeContentJson(paths));
-}
+void main(List<String> args) => writeDrafts(
+  args,
+  pathId: 'sea',
+  scene: 'ocean',
+  drafts: drafts,
+  title: const {'tr': 'Deniz', 'en': 'Sea'},
+  order: 1,
+  keep: const ['sea.fish_01'], // Written by hand (Faz 0).
+);
