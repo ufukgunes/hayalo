@@ -69,7 +69,7 @@ void main() {
     }
   });
 
-  test('presets pick their own deformer; spin wiggles for now', () {
+  test('presets pick their own deformer', () {
     DrawingDeformer of(AnimPreset p) => buildDeformer(mesh: mesh, preset: p);
     expect(of(AnimPreset.swim), isA<SwimDeformer>());
     expect(of(AnimPreset.hop), isA<HopDeformer>());
@@ -77,7 +77,22 @@ void main() {
     expect(of(AnimPreset.sticker), isA<StickerDeformer>());
     expect(of(AnimPreset.walk), isA<WalkDeformer>());
     expect(of(AnimPreset.fly), isA<FlyDeformer>());
-    expect(of(AnimPreset.spin), isA<WiggleDeformer>());
+    expect(of(AnimPreset.spin), isA<SpinDeformer>());
+  });
+
+  test('spin turns once per loop around the middle', () {
+    final d = SpinDeformer(mesh);
+    final rest = mesh.rest;
+    final quarter = frame(d, mesh, kAnimLoopSeconds / 4);
+    final cx = mesh.width / 2;
+    final cy = mesh.height / 2;
+    for (var i = 0; i < mesh.vertexCount; i++) {
+      // A quarter turn clockwise on screen: (dx, dy) → (−dy, dx).
+      final dx = rest[i * 2] - cx;
+      final dy = rest[i * 2 + 1] - cy;
+      expect(quarter[i * 2], closeTo(cx - dy, 1e-3));
+      expect(quarter[i * 2 + 1], closeTo(cy + dx, 1e-3));
+    }
   });
 
   test('hop never sinks below the ground and leaves it in the air', () {

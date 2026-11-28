@@ -150,9 +150,14 @@ Future<LiveDrawing?> loadArtworkDrawing(
   }
 }
 
-/// Room around a drawing for its motion (the hop needs the most).
+/// Room around a drawing for its motion (a hop or a whole turn needs the
+/// most).
 double drawingPadding(AnimPreset preset) =>
-    preset == AnimPreset.hop ? 0.22 : 0.12;
+    preset == AnimPreset.hop || preset == AnimPreset.spin ? 0.22 : 0.12;
+
+/// Presets that twinkle: the sticker fallback and the spin.
+bool sparkles(AnimPreset preset) =>
+    preset == AnimPreset.sticker || preset == AnimPreset.spin;
 
 /// Shows an artwork moving with its preset. Until it is ready the plain
 /// photo is shown; a drawing that could not be processed rocks as a sticker
@@ -239,7 +244,7 @@ class _LiveDrawingViewState extends ConsumerState<LiveDrawingView>
         padding: drawingPadding(drawing.preset),
         repaint: _seconds,
       ),
-      foregroundPainter: drawing.preset == AnimPreset.sticker
+      foregroundPainter: sparkles(drawing.preset)
           ? _SparklePainter(_seconds)
           : null,
       child: const SizedBox.expand(),
@@ -247,7 +252,7 @@ class _LiveDrawingViewState extends ConsumerState<LiveDrawingView>
   }
 }
 
-/// Twinkling stars around a sticker-tier drawing, [seconds] into its loop.
+/// Twinkling stars around a drawing, [seconds] into its loop.
 void paintSparkles(Canvas canvas, Size size, double seconds) {
   const stars = [
     (0.12, 0.18, 0.0),

@@ -127,6 +127,24 @@ class LessonTemplate {
   };
 }
 
+/// Skills a lesson can teach. The parent panel shows each by its own name
+/// (ARB `skill…`), so a new one needs a translation there too.
+const List<String> kSkills = [
+  'circle',
+  'oval',
+  'triangle',
+  'square',
+  'line',
+  'curve',
+  'arc',
+  'wavy_line',
+  'zigzag',
+  'spiral',
+  'star',
+  'pattern',
+  'symmetry',
+];
+
 class Lesson {
   const Lesson({
     required this.id,

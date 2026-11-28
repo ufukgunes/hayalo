@@ -112,9 +112,7 @@ void paintClipFrame(
     positions: positions,
     padding: drawingPadding(drawing.preset),
   ).paint(canvas, area.size);
-  if (drawing.preset == AnimPreset.sticker) {
-    paintSparkles(canvas, area.size, seconds);
-  }
+  if (sparkles(drawing.preset)) paintSparkles(canvas, area.size, seconds);
   canvas.restore();
 
   _paintBadge(canvas, look);

@@ -48,10 +48,10 @@ DrawingDeformer buildDeformer({
       return WalkDeformer(mesh, params: params, regions: bindings);
     case AnimPreset.fly:
       return FlyDeformer(mesh, params: params, regions: bindings);
-    // spin has no motion of its own yet; it comes alive as a jelly wiggle.
     case AnimPreset.wiggle:
-    case AnimPreset.spin:
       return WiggleDeformer(mesh, params: params, regions: bindings);
+    case AnimPreset.spin:
+      return SpinDeformer(mesh, params: params, regions: bindings);
   }
 }
 
@@ -147,6 +147,46 @@ class WiggleDeformer implements DrawingDeformer {
       final dx = sway * (math.pow(h, 1.5) * lean + 0.22 * h * ripple);
       out[i * 2] = cx + (x - cx) * sx + dx;
       out[i * 2 + 1] = ground - (ground - y) * sy;
+    }
+  }
+}
+
+/// `spin` preset: one whole turn per loop around the drawing's middle, with
+/// a little twinkle in size (suns, stars, wheels). Regions move first, in
+/// the drawing's own frame.
+class SpinDeformer implements DrawingDeformer {
+  SpinDeformer(
+    this.mesh, {
+    this.params = const AnimParams(),
+    this.regions = const [],
+  });
+
+  final DrawingMesh mesh;
+  final AnimParams params;
+  final List<RegionBinding> regions;
+
+  @override
+  void apply(double seconds, Float32List out) {
+    final rest = mesh.rest;
+    final time = seconds * params.speed;
+    final k = params.amplitude / 0.08;
+    final amp = params.amplitude * mesh.height;
+    final angle = 2 * math.pi * time / kAnimLoopSeconds;
+    final scale = 1 + 0.04 * k * math.sin(2 * math.pi * 2 * time);
+    final c = math.cos(angle) * scale;
+    final s = math.sin(angle) * scale;
+    final px = mesh.width / 2;
+    final py = mesh.height / 2;
+    for (var i = 0; i < mesh.vertexCount; i++) {
+      var x = rest[i * 2];
+      var y = rest[i * 2 + 1];
+      for (final r in regions) {
+        (x, y) = r.move(i, x, y, time, k, amp);
+      }
+      final dx = x - px;
+      final dy = y - py;
+      out[i * 2] = px + dx * c - dy * s;
+      out[i * 2 + 1] = py + dx * s + dy * c;
     }
   }
 }

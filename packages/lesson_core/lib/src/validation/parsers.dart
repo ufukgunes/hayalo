@@ -133,6 +133,13 @@ List<String>? _skills(JsonReader r, Map<String, Object?> root) {
     final v = raw[i];
     if (v is String && _slug.hasMatch(v)) {
       out.add(v);
+      if (!kSkills.contains(v)) {
+        r.warning(
+          JsonReader.index('skills', i),
+          '"$v" is not one of the skills the parent panel knows '
+          '(${kSkills.join(', ')})',
+        );
+      }
     } else {
       r.error(JsonReader.index('skills', i), 'must be a lowercase slug');
     }
