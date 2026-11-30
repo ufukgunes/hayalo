@@ -1,16 +1,17 @@
-"""Creates Hayalo's in-app products in App Store Connect (SPEC §8) through the
-App Store Connect API. Safe to run again: existing products are kept and only
-missing parts (localizations, price, availability, trial, review screenshot)
-are added.
+"""Creates and prices Hayalo's in-app products in App Store Connect (SPEC §8)
+through the App Store Connect API. Safe to run again: existing products are
+kept; missing parts are added and prices that differ from PRICES are changed.
 
 usage:
-  python -I tools/app_store/products.py prices         TRY price points near the planned prices
-  python -I tools/app_store/products.py apply SCREENSHOT.png
-      SCREENSHOT is the paywall, shown to App Review for every product.
+  python -I tools/app_store/products.py apply [SCREENSHOT.png]
+      SCREENSHOT is the paywall, shown to App Review for every product
+      (uploaded only where none is set yet).
+
+Pricing: every territory except EXCLUDED. The USA price is the base; other
+territories get Apple's equalized price, except the ones listed under
+"manual" (local currency; TUR exact, the others the nearest price point).
 
 Uses the key from tools/ios_signing/asc.py (%USERPROFILE%\\.hayalo\\).
-Territories: Türkiye only for the first release (SPEC Faz 6 soft launch);
-add more in TERRITORIES and PRICES, then run `apply` again.
 """
 import hashlib
 import importlib.util
@@ -25,15 +26,24 @@ _spec = importlib.util.spec_from_file_location(
 asc = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(asc)
 call = asc.call
+V2 = "https://api.appstoreconnect.apple.com/v2"
 
-TERRITORIES = ["TUR"]
-# Customer prices per territory (local currency), SPEC §8 "elle düşük bölgesel fiyat".
+BASE = "USA"
+# China mainland needs an ICP filing, a security assessment and an AIGC
+# declaration before an app may be sold there.
+EXCLUDED = {"CHN"}
+EXACT = {"USA", "TUR"}  # prices the user chose; anywhere else the nearest point is fine
 PRICES = {
-    "family_monthly": {"TUR": "139.99"},
-    "family_yearly": {"TUR": "699.99"},
-    "family_lifetime": {"TUR": "999.99"},
+    "family_monthly": {"USA": "7.99",
+                       "manual": {"TUR": "139.99", "BRA": "19.90", "IND": "199", "IDN": "49000", "EGY": "149.99"}},
+    "family_yearly": {"USA": "39.99",
+                      "manual": {"TUR": "699.99", "BRA": "99.90", "IND": "999", "IDN": "249000", "EGY": "749.99"}},
+    "family_lifetime": {"USA": "79.99",
+                        "manual": {"TUR": "999.99", "BRA": "199.90", "IND": "1999", "IDN": "499000", "EGY": "1499.99"}},
 }
-GROUP = {"reference": "Hayalo Aile", "names": {"tr": "Hayalo Aile", "en-US": "Hayalo Family"}}
+# Group display name and the app name shown in the subscription settings, per locale.
+GROUP = {"reference": "Hayalo Aile", "names": {"tr": ("Hayalo Aile", "Hayalo: Çiz, Canlansın"),
+                                               "en-US": ("Hayalo Family", "Hayalo: Draw & Animate")}}
 SUBSCRIPTIONS = [
     {"productId": "family_yearly", "name": "Family Yearly", "period": "ONE_YEAR", "level": 1,
      "trial": "ONE_WEEK",
@@ -52,31 +62,37 @@ REVIEW_NOTE = ("Unlocks every lesson for all child profiles on the device. The p
                "parental gate (a multiplication or a number written in words).")
 
 
-def app_id(cfg):
-    return call(cfg, "GET", f"/apps?filter[bundleId]={asc.BUNDLE_ID}")["data"][0]["id"]
-
-
 def rel(kind, id_):
     return {"data": {"type": kind, "id": id_}}
 
 
 def all_pages(cfg, path):
-    out = []
+    out, included = [], []
     while path:
         page = call(cfg, "GET", path)
         out += page["data"]
+        included += page.get("included", [])
         path = page.get("links", {}).get("next")
-    return out
+    return out, included
 
 
-def price_point(cfg, points_path, territory, price):
-    points = all_pages(cfg, f"{points_path}?filter[territory]={territory}&limit=200")
-    for p in points:
-        if p["attributes"]["customerPrice"] == price:
-            return p["id"]
-    near = sorted(points, key=lambda p: abs(float(p["attributes"]["customerPrice"]) - float(price)))[:6]
-    sys.exit(f"no {territory} price point {price}; nearest: "
-             + ", ".join(p["attributes"]["customerPrice"] for p in near))
+def territories(cfg):
+    data, _ = all_pages(cfg, "/territories?limit=200")
+    return sorted(t["id"] for t in data if t["id"] not in EXCLUDED)
+
+
+def pick_point(cfg, points_path, territory, price):
+    """(point id, customer price) for `price` in `territory`."""
+    points, _ = all_pages(cfg, f"{points_path}?filter[territory]={territory}&limit=200")
+    exact = [p for p in points if float(p["attributes"]["customerPrice"]) == float(price)]
+    if exact:
+        return exact[0]["id"], exact[0]["attributes"]["customerPrice"]
+    near = sorted(points, key=lambda p: abs(float(p["attributes"]["customerPrice"]) - float(price)))
+    if territory in EXACT or not near:
+        sys.exit(f"no {territory} price point {price}; nearest: "
+                 + ", ".join(p["attributes"]["customerPrice"] for p in near[:6]))
+    print(f"  {territory}: {price} is not a price point, using {near[0]['attributes']['customerPrice']}")
+    return near[0]["id"], near[0]["attributes"]["customerPrice"]
 
 
 def upload_screenshot(cfg, kind, rel_name, owner_kind, owner_id, png):
@@ -105,8 +121,23 @@ def ensure_localizations(cfg, existing_path, create_kind, owner_rel, owner_kind,
         print("  localization", locale)
 
 
+def subscription_targets(cfg, sid, pid, where):
+    """{territory: (point id, price)}: equalized from the USA price, manual where set."""
+    base_id, base_price = pick_point(cfg, f"/subscriptions/{sid}/pricePoints", BASE, PRICES[pid]["USA"])
+    eq, _ = all_pages(cfg, f"/subscriptionPricePoints/{base_id}/equalizations?limit=200&include=territory")
+    targets = {BASE: (base_id, base_price)}
+    for p in eq:
+        t = p["relationships"]["territory"]["data"]["id"]
+        targets[t] = (p["id"], p["attributes"]["customerPrice"])
+    for t, price in PRICES[pid]["manual"].items():
+        targets[t] = pick_point(cfg, f"/subscriptions/{sid}/pricePoints", t, price)
+    return {t: v for t, v in targets.items() if t in where}
+
+
 def apply(cfg, png):
-    app = app_id(cfg)
+    app = call(cfg, "GET", f"/apps?filter[bundleId]={asc.BUNDLE_ID}")["data"][0]["id"]
+    where = territories(cfg)
+    print(len(where), "territories (all but", ", ".join(sorted(EXCLUDED)) + ")")
 
     groups = call(cfg, "GET", f"/apps/{app}/subscriptionGroups?limit=50")["data"]
     group = next((g for g in groups if g["attributes"]["referenceName"] == GROUP["reference"]), None)
@@ -115,14 +146,20 @@ def apply(cfg, png):
             "attributes": {"referenceName": GROUP["reference"]},
             "relationships": {"app": rel("apps", app)}}})["data"]
         print("created subscription group", GROUP["reference"])
-    have = {l["attributes"]["locale"] for l in
+    have = {l["attributes"]["locale"]: l for l in
             call(cfg, "GET", f"/subscriptionGroups/{group['id']}/subscriptionGroupLocalizations")["data"]}
-    for locale, name in GROUP["names"].items():
+    for locale, (name, app_name) in GROUP["names"].items():
+        attrs = {"name": name, "customAppName": app_name}
         if locale not in have:
             call(cfg, "POST", "/subscriptionGroupLocalizations", {"data": {
-                "type": "subscriptionGroupLocalizations", "attributes": {"name": name, "locale": locale},
+                "type": "subscriptionGroupLocalizations", "attributes": {**attrs, "locale": locale},
                 "relationships": {"subscriptionGroup": rel("subscriptionGroups", group["id"])}}})
             print("  group localization", locale)
+        elif any(have[locale]["attributes"].get(k) != v for k, v in attrs.items()):
+            lid = have[locale]["id"]
+            call(cfg, "PATCH", f"/subscriptionGroupLocalizations/{lid}", {"data": {
+                "type": "subscriptionGroupLocalizations", "id": lid, "attributes": attrs}})
+            print("  group localization updated", locale)
 
     subs = {s["attributes"]["productId"]: s for s in
             call(cfg, "GET", f"/subscriptionGroups/{group['id']}/subscriptions?limit=50")["data"]}
@@ -137,57 +174,54 @@ def apply(cfg, png):
                 "relationships": {"group": rel("subscriptionGroups", group["id"])}}})["data"]
             print("created subscription", pid)
         else:
-            print("subscription exists", pid)
+            print("subscription", pid)
         sid = sub["id"]
         ensure_localizations(cfg, f"/subscriptions/{sid}/subscriptionLocalizations",
                              "subscriptionLocalizations", "subscription", "subscriptions", sid, spec["texts"])
 
         # Availability first: a price is refused for a territory the
         # subscription is not available in.
-        try:
-            call(cfg, "POST", "/subscriptionAvailabilities", {"data": {"type": "subscriptionAvailabilities",
-                "attributes": {"availableInNewTerritories": False},
-                "relationships": {"subscription": rel("subscriptions", sid),
-                                  "availableTerritories": {"data": [{"type": "territories", "id": t}
-                                                                    for t in TERRITORIES]}}}})
-            print("  availability", TERRITORIES)
-        except SystemExit as e:
-            print("  availability not changed:", e)
+        call(cfg, "POST", "/subscriptionAvailabilities", {"data": {"type": "subscriptionAvailabilities",
+            "attributes": {"availableInNewTerritories": True},
+            "relationships": {"subscription": rel("subscriptions", sid),
+                              "availableTerritories": {"data": [{"type": "territories", "id": t} for t in where]}}}})
+        print("  available in", len(where), "territories")
 
-        current = call(cfg, "GET", f"/subscriptions/{sid}/prices?include=territory,subscriptionPricePoint&limit=200")
-        point_price = {i["id"]: i["attributes"]["customerPrice"] for i in current.get("included", [])
-                       if i["type"] == "subscriptionPricePoints"}
-        priced = {}
-        for p in current["data"]:
-            if p["attributes"].get("startDate"):
-                continue  # a scheduled future change, not the current price
-            priced[p["relationships"]["territory"]["data"]["id"]] = \
-                point_price.get(p["relationships"]["subscriptionPricePoint"]["data"]["id"])
-        for territory in TERRITORIES:
-            wanted = PRICES[pid][territory]
-            if territory in priced and float(priced[territory] or 0) == float(wanted):
+        rows, inc = all_pages(cfg, f"/subscriptions/{sid}/prices?include=territory,subscriptionPricePoint&limit=200")
+        point_price = {i["id"]: i["attributes"]["customerPrice"] for i in inc if i["type"] == "subscriptionPricePoints"}
+        current = {}
+        for p in rows:
+            if not p["attributes"].get("startDate"):  # skip scheduled future changes
+                current[p["relationships"]["territory"]["data"]["id"]] = \
+                    point_price.get(p["relationships"]["subscriptionPricePoint"]["data"]["id"])
+        changed = 0
+        for t, (point, price) in subscription_targets(cfg, sid, pid, where).items():
+            if t in current and current[t] is not None and float(current[t]) == float(price):
                 continue
-            point = price_point(cfg, f"/subscriptions/{sid}/pricePoints", territory, wanted)
             call(cfg, "POST", "/subscriptionPrices", {"data": {"type": "subscriptionPrices",
                 "attributes": {"startDate": None, "preserveCurrentPrice": False},
                 "relationships": {"subscription": rel("subscriptions", sid),
                                   "subscriptionPricePoint": rel("subscriptionPricePoints", point),
-                                  "territory": rel("territories", territory)}}})
-            print("  price", territory, PRICES[pid][territory])
+                                  "territory": rel("territories", t)}}})
+            changed += 1
+        print(f"  prices set in {changed} territories (USA {PRICES[pid]['USA']}, "
+              + ", ".join(f"{t} {p}" for t, p in PRICES[pid]["manual"].items()) + ")")
 
         if spec["trial"]:
-            offers = call(cfg, "GET", f"/subscriptions/{sid}/introductoryOffers?include=territory&limit=200")["data"]
+            offers, inc = all_pages(cfg, f"/subscriptions/{sid}/introductoryOffers?include=territory&limit=200")
             offered = {o["relationships"]["territory"]["data"]["id"] for o in offers
                        if o["relationships"].get("territory", {}).get("data")}
-            for territory in TERRITORIES:
-                if territory in offered:
+            added = 0
+            for t in where:
+                if t in offered:
                     continue
                 call(cfg, "POST", "/subscriptionIntroductoryOffers", {"data": {
                     "type": "subscriptionIntroductoryOffers",
                     "attributes": {"duration": spec["trial"], "offerMode": "FREE_TRIAL", "numberOfPeriods": 1},
                     "relationships": {"subscription": rel("subscriptions", sid),
-                                      "territory": rel("territories", territory)}}})
-                print("  free trial", spec["trial"], territory)
+                                      "territory": rel("territories", t)}}})
+                added += 1
+            print(f"  free trial {spec['trial']} added in {added} territories")
 
         shot = call(cfg, "GET", f"/subscriptions/{sid}/appStoreReviewScreenshot")["data"]
         if not shot and png:
@@ -199,7 +233,7 @@ def apply(cfg, png):
     pid = LIFETIME["productId"]
     iap = iaps.get(pid)
     if not iap:
-        iap = call(cfg, "POST", "https://api.appstoreconnect.apple.com/v2/inAppPurchases", {"data": {
+        iap = call(cfg, "POST", f"{V2}/inAppPurchases", {"data": {
             "type": "inAppPurchases",
             "attributes": {"name": LIFETIME["name"], "productId": pid,
                            "inAppPurchaseType": "NON_CONSUMABLE", "familySharable": False,
@@ -207,68 +241,37 @@ def apply(cfg, png):
             "relationships": {"app": rel("apps", app)}}})["data"]
         print("created in-app purchase", pid)
     else:
-        print("in-app purchase exists", pid)
+        print("in-app purchase", pid)
     iid = iap["id"]
-    ensure_localizations(cfg, f"https://api.appstoreconnect.apple.com/v2/inAppPurchases/{iid}/inAppPurchaseLocalizations",
+    ensure_localizations(cfg, f"{V2}/inAppPurchases/{iid}/inAppPurchaseLocalizations",
                          "inAppPurchaseLocalizations", "inAppPurchaseV2", "inAppPurchases", iid, LIFETIME["texts"])
-    base_price = None
-    try:
-        schedule = call(cfg, "GET", f"https://api.appstoreconnect.apple.com/v2/inAppPurchases/{iid}/iapPriceSchedule").get("data")
-        manual = call(cfg, "GET", f"/inAppPurchasePriceSchedules/{schedule['id']}/manualPrices"
-                                  f"?include=inAppPurchasePricePoint&limit=50")
-        prices_now = [i["attributes"]["customerPrice"] for i in manual.get("included", [])
-                      if i["type"] == "inAppPurchasePricePoints"]
-        base_price = prices_now[0] if prices_now else None
-    except SystemExit as e:  # 404 until a schedule exists
-        if "404" not in str(e):
-            raise
-    if base_price is None or float(base_price) != float(PRICES[pid][TERRITORIES[0]]):
-        # Posting a schedule replaces the old one.
-        base = TERRITORIES[0]
-        point = price_point(cfg, f"https://api.appstoreconnect.apple.com/v2/inAppPurchases/{iid}/pricePoints",
-                            base, PRICES[pid][base])
-        call(cfg, "POST", "/inAppPurchasePriceSchedules", {
-            "data": {"type": "inAppPurchasePriceSchedules", "relationships": {
-                "inAppPurchase": rel("inAppPurchases", iid),
-                "baseTerritory": rel("territories", base),
-                "manualPrices": {"data": [{"type": "inAppPurchasePrices", "id": "${price}"}]}}},
-            "included": [{"type": "inAppPurchasePrices", "id": "${price}",
-                          "attributes": {"startDate": None},
-                          "relationships": {"inAppPurchasePricePoint": rel("inAppPurchasePricePoints", point)}}]})
-        print("  price", base, PRICES[pid][base])
-    try:
-        call(cfg, "POST", "/inAppPurchaseAvailabilities", {"data": {"type": "inAppPurchaseAvailabilities",
-            "attributes": {"availableInNewTerritories": False},
-            "relationships": {"inAppPurchase": rel("inAppPurchases", iid),
-                              "availableTerritories": {"data": [{"type": "territories", "id": t}
-                                                                for t in TERRITORIES]}}}})
-        print("  availability", TERRITORIES)
-    except SystemExit as e:
-        print("  availability not changed:", e)
-    shot = call(cfg, "GET", f"https://api.appstoreconnect.apple.com/v2/inAppPurchases/{iid}/appStoreReviewScreenshot")["data"]
+    call(cfg, "POST", "/inAppPurchaseAvailabilities", {"data": {"type": "inAppPurchaseAvailabilities",
+        "attributes": {"availableInNewTerritories": True},
+        "relationships": {"inAppPurchase": rel("inAppPurchases", iid),
+                          "availableTerritories": {"data": [{"type": "territories", "id": t} for t in where]}}}})
+    print("  available in", len(where), "territories")
+    # One schedule: USA is the base (Apple equalizes the rest), manual prices override.
+    wanted = {BASE: PRICES[pid]["USA"], **PRICES[pid]["manual"]}
+    manual, included = [], []
+    for i, (t, price) in enumerate(wanted.items()):
+        point, _ = pick_point(cfg, f"{V2}/inAppPurchases/{iid}/pricePoints", t, price)
+        manual.append({"type": "inAppPurchasePrices", "id": f"${{p{i}}}"})
+        included.append({"type": "inAppPurchasePrices", "id": f"${{p{i}}}", "attributes": {"startDate": None},
+                         "relationships": {"inAppPurchasePricePoint": rel("inAppPurchasePricePoints", point)}})
+    call(cfg, "POST", "/inAppPurchasePriceSchedules", {
+        "data": {"type": "inAppPurchasePriceSchedules", "relationships": {
+            "inAppPurchase": rel("inAppPurchases", iid),
+            "baseTerritory": rel("territories", BASE),
+            "manualPrices": {"data": manual}}},
+        "included": included})
+    print("  price schedule: base USA", PRICES[pid]["USA"], "+", ", ".join(PRICES[pid]["manual"]))
+    shot = call(cfg, "GET", f"{V2}/inAppPurchases/{iid}/appStoreReviewScreenshot")["data"]
     if not shot and png:
         upload_screenshot(cfg, "inAppPurchaseAppStoreReviewScreenshots", "inAppPurchaseV2",
                           "inAppPurchases", iid, png)
 
 
-def prices(cfg):
-    """Shows TRY price points around the planned prices (uses any subscription)."""
-    app = app_id(cfg)
-    groups = call(cfg, "GET", f"/apps/{app}/subscriptionGroups?limit=50")["data"]
-    subs = call(cfg, "GET", f"/subscriptionGroups/{groups[0]['id']}/subscriptions")["data"] if groups else []
-    if not subs:
-        sys.exit("run apply first (price points hang off a product)")
-    points = all_pages(cfg, f"/subscriptions/{subs[0]['id']}/pricePoints?filter[territory]=TUR&limit=200")
-    values = sorted(float(p["attributes"]["customerPrice"]) for p in points)
-    print("TUR price points between 50 and 2500:",
-          ", ".join(f"{v:.2f}" for v in values if 50 <= v <= 2500))
-
-
 if __name__ == "__main__":
-    if len(sys.argv) < 2 or sys.argv[1] not in ("apply", "prices"):
+    if len(sys.argv) < 2 or sys.argv[1] != "apply":
         sys.exit(__doc__)
-    cfg = asc.config()
-    if sys.argv[1] == "prices":
-        prices(cfg)
-    else:
-        apply(cfg, pathlib.Path(sys.argv[2]) if len(sys.argv) > 2 else None)
+    apply(asc.config(), pathlib.Path(sys.argv[2]) if len(sys.argv) > 2 else None)

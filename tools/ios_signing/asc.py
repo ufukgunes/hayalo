@@ -83,8 +83,20 @@ def der_to_raw(sig):
     return parts[0] + parts[1]
 
 
+_tokens = {}
+
+
 def token(cfg):
+    """A token lives 20 minutes; reuse it for 15 (one openssl run per token)."""
     now = int(time.time())
+    cached = _tokens.get(cfg["ASC_KEY_ID"])
+    if cached and now - cached[0] < 900:
+        return cached[1]
+    _tokens[cfg["ASC_KEY_ID"]] = (now, _new_token(cfg, now))
+    return _tokens[cfg["ASC_KEY_ID"]][1]
+
+
+def _new_token(cfg, now):
     header = b64url(json.dumps({"alg": "ES256", "kid": cfg["ASC_KEY_ID"], "typ": "JWT"}).encode())
     payload = b64url(json.dumps({
         "iss": cfg["ASC_ISSUER_ID"], "iat": now, "exp": now + 1200,

@@ -5,8 +5,10 @@ version that is still being prepared.
 
 usage: python -I tools/app_store/listing.py
 
+Also sets the app free and available everywhere but EXCLUDED.
+
 Not covered by the API, done in App Store Connect by hand: App Privacy
-("Data Not Collected"), app price and availability, review contact details.
+("Data Not Collected"), review contact details, the EU trader status (DSA).
 """
 import importlib.util
 import pathlib
@@ -92,8 +94,13 @@ for folder, (locale, marketing) in LOCALES.items():
             "supportUrl": text(folder, "support_url"), "marketingUrl": marketing})
 
 # Free app (purchases are in-app), shown only in TERRITORIES (TR soft launch).
-TERRITORIES = ["TUR"]
+# Free app (purchases are in-app). Available everywhere except EXCLUDED: China
+# mainland needs an ICP filing, a security assessment and an AIGC declaration.
+# The EU also needs the account's trader status (Business > Compliance > DSA).
+EXCLUDED = {"CHN"}
 V2 = "https://api.appstoreconnect.apple.com/v2"
+every = [t["id"] for t in call(cfg, "GET", "/territories?limit=200")["data"]]
+TERRITORIES = ["TUR"] + sorted(t for t in every if t not in EXCLUDED and t != "TUR")
 try:
     schedule = call(cfg, "GET", f"/apps/{app['id']}/appPriceSchedule").get("data")
     # A new app has an empty schedule: it only counts once it holds a price.
@@ -117,9 +124,8 @@ else:
     print("price schedule exists")
 try:
     # Every territory must be listed, available or not.
-    every = [t["id"] for t in call(cfg, "GET", "/territories?limit=200")["data"]]
     call(cfg, "POST", f"{V2}/appAvailabilities", {"data": {"type": "appAvailabilities",
-        "attributes": {"availableInNewTerritories": False},
+        "attributes": {"availableInNewTerritories": True},
         "relationships": {"app": {"data": {"type": "apps", "id": app["id"]}},
                           "territoryAvailabilities": {"data": [{"type": "territoryAvailabilities", "id": f"${{{t}}}"}
                                                                for t in every]}}},
@@ -127,9 +133,22 @@ try:
                       "attributes": {"available": t in TERRITORIES, "releaseDate": None, "preOrderEnabled": False},
                       "relationships": {"territory": {"data": {"type": "territories", "id": t}}}}
                      for t in every]})
-    print("availability:", TERRITORIES, "of", len(every), "territories")
+    print("availability:", len(TERRITORIES), "of", len(every), "territories")
 except SystemExit as e:
-    if "already exists" in str(e):
-        print("availability exists (change it in App Store Connect > Pricing and Availability)")
-    else:
+    if "already exists" not in str(e):
         raise
+    # Change the existing one territory by territory.
+    availability = call(cfg, "GET", f"/apps/{app['id']}/appAvailabilityV2")["data"]
+    path = f"{V2}/appAvailabilities/{availability['id']}/territoryAvailabilities?include=territory&limit=200"
+    changed = 0
+    while path:
+        page = call(cfg, "GET", path)
+        for ta in page["data"]:
+            t = ta["relationships"]["territory"]["data"]["id"]
+            wanted = t in TERRITORIES
+            if ta["attributes"]["available"] != wanted:
+                call(cfg, "PATCH", f"/territoryAvailabilities/{ta['id']}", {"data": {
+                    "type": "territoryAvailabilities", "id": ta["id"], "attributes": {"available": wanted}}})
+                changed += 1
+        path = page.get("links", {}).get("next")
+    print(f"availability: {len(TERRITORIES)} of {len(every)} territories ({changed} changed)")
