@@ -1,7 +1,7 @@
 name: hayalo
 description: "Hayalo: draw on paper, watch it come alive."
 publish_to: none
-version: 0.1.0+1
+version: 1.0.0+1
 resolution: workspace
 
 environment:
