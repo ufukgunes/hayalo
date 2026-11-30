@@ -6,7 +6,8 @@ name: Site
 # source in the repository settings first.
 on:
   push:
-    branches: [main]
+    branches: [main, phase-7-growth]
+    paths: ['site/**', 'tools/site_gen/**', 'content/**', '.github/workflows/pages.yml']
   workflow_dispatch:
 
 permissions:

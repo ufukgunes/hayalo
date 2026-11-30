@@ -42,7 +42,8 @@ The app is called **Hayalo** (renamed from Kalemo on 2026-11-28, see SPEC §13);
 - Narration is generated with Azure TTS, voice Ava (multilingual, chosen by the user's daughter): `python -I tools/narration_tts/narrate.py en-US-AvaMultilingualNeural tr en`, then `narration.dart link`. The key lives outside the repo in `%USERPROFILE%\.hayalo\azure-speech.env`; never print it or copy it into the repo. Delete a step's mp3 to regenerate it after its text changes.
 - Narration by hand: `narration.dart script` writes the recording script (`content/narration/<locale>.md`); recordings saved as `audio/<locale>/<step>.m4a` in the lesson folder are wired in with `narration.dart link`.
 - App icons are rendered from the mascot by `flutter test tool/render_icons.dart` (from `apps/mobile`); iOS/App Store icons are written without an alpha channel.
-- `site/` (privacy, support, home; tr root + `en/`) and `store/` (fastlane-layout listings) hold placeholders (`CONTACT_EMAIL`, `PRIVACY_URL`, `SUPPORT_URL`) until the user provides them. Keep the privacy policy in step with what the app stores or sends.
+- `site/` (privacy, support, home; tr root + `en/`) is published at https://ufukgunes.github.io/hayalo/ (`pages.yml`); the App Store listing links its privacy and support pages, so keep those paths. Contact address: ufukgunes@msn.com. Keep the privacy policy in step with what the app stores or sends.
+- `store/ios/<locale>/` is the App Store listing text (uploaded through the App Store Connect API); keep it in step with the content (lesson counts, narration).
 
 ## mobile (SPEC §6–7)
 - `apps/mobile` (package `hayalo`): Riverpod + go_router + drift. All user data sits in one `AppState` (`src/state/app_state.dart`), loaded before the first frame and written through to the database by `AppController`.
