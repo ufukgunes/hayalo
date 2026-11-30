@@ -113,6 +113,10 @@ jobs:
             --build-number=${{ github.run_number }} \
             --export-options-plist="$RUNNER_TEMP/ExportOptions.plist"
           ls -la build/ios/ipa
+          # Without the OpenCV library the app builds and runs, but every
+          # drawing silently stays a sticker (happened once on Android).
+          unzip -l build/ios/ipa/*.ipa | grep -iE "Frameworks/[^/]*dartcv[^/]*/" | head -3 \
+            || { echo "::error::the dartcv (OpenCV) framework is missing from the IPA"; exit 1; }
 
       - name: Upload to App Store Connect
         env:

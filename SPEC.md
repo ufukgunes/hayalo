@@ -366,10 +366,10 @@ Faz 5 notları:
 - Şema 3 (migration ile): `WorldItem`, `ParentStats`, `Entitlement`, `FreeLessonGrant`, `AppSettings.paywallShown`.
 
 **Faz 6 — İçerik ve yumuşak lansman (hafta 11–12)**
-- [ ] Deniz yolu: 15 ders, tr+en, seslendirmeli. **15 ders tr+en hazır (14'ü kodla üretilmiş taslak); seslendirme kayıtları yok.**
+- [x] Deniz yolu: 15 ders, tr+en, seslendirmeli. **15 ders tr+en hazır (14'ü kodla üretilmiş taslak). Seslendirme: bütün yolların tr+en adımları Azure TTS ile (aşağıda).**
 - [ ] Mağaza ekran görüntüleri ve metinleri (tr/en), gizlilik politikası sayfası. **Metinler, gizlilik ve destek sayfaları hazır; ekran görüntüleri yok; iletişim e-postası ve URL'ler yer tutucu.**
 - [ ] Mağaza ürünleri: App Store Connect ve Play Console'da `family_yearly` (7 gün deneme), `family_monthly`, `family_lifetime`; tek abonelik grubu; TR ve diğer bölgesel fiyatlar (§8). Test hesabıyla gerçek satın alma, geri yükleme, iptal/süre bitimi ve teklif kodu denenir (şimdiye kadar hiç denenmedi).
-- [ ] TestFlight + Play internal → TR yumuşak lansman. (Mağaza hesapları gerekiyor.)
+- [ ] TestFlight + Play internal → TR yumuşak lansman. **iOS önce (Play'in yeni kişisel hesaplara 12 test kullanıcısı × 14 gün kuralı yüzünden): 0.1.0 (1) TestFlight'ta, iPhone'da henüz denenmedi. Play bekliyor.**
 - **Kapı:** 7. gün tutma ≥ %10 ve indirme→ödeme ≥ %3 (mağaza panellerinden). Geçmezse global lansman bekler.
 
 Faz 6 notları:
@@ -387,6 +387,10 @@ Faz 6 notları:
 - Seslendirme hazırlığı: `dart run packages/lesson_core/tool/narration.dart script` her dil için okunacak metni ve dosya adını yazar (`content/narration/tr.md`, `en.md`; dil başına 124 adım). Kayıtlar `lessons/<yol>/<ders>/audio/<dil>/<adım>.m4a` olarak konup `narration.dart link` çalıştırılınca `lesson.json` ve `content/pubspec.yaml` güncellenir.
 - İkon: `apps/mobile/tool/render_icons.dart` (`flutter test tool/render_icons.dart`) kodla çizilen maskottan yer tutucu ikonları üretir: Android eski ve adaptive ikon, iOS seti (alfa kanalsız), `store/icon_512.png`, `store/icon_1024.png`. Gerçek çizim gelince değiştirilecek.
 - Gerçek telefon (Xiaomi 15 Ultra, Snapdragon 8 Elite; orta seviye değil, üst seviye): arm64 profil derlemesi OpenCV dahil 18 dk sürdü ve önbellekte. Telefon kurulumdan önce bağlantıdan çıktığı için **ölçüm yapılamadı**. Telefonda iş profili var: `flutter drive` için `--device-user 0` gerekir.
+- **Seslendirme:** Azure TTS, ses Ava (çok dilli; kullanıcının kızı seçti), Türkçe için `xml:lang="tr-TR"`. 851 mp3 (tr+en, her yol), `tools/narration_tts/narrate.py` üretir, `narration.dart link` bağlar. Kızın kulağıyla yanlış okunan kelime listesi bekleniyor (SSML ile düzeltilir). Diğer 6 dil için seslendirme yok; ses düğmesi sesi olmayan derste görünmez.
+- **Telefonda gezinti düzeltmeleri:** oynatıcıda çizim dersin çizgilerine sığdırılıyor (küçük kalıyordu), hatırlatma anahtarı kaldırıldı (bildirim yokken iş yapmıyordu), görev o gün bitmiş dersi seçmiyor, kapının sayıları zorlaştı, dünya düğmesi ilk yolun sahnesini açıyor. Test derlemesi için `--dart-define=HAYALO_UNLOCK_ALL=true` bütün dersleri açar (mağazaya giden derlemede yok).
+- **iOS (Mac yok):** `.github/workflows/ios.yml` GitHub'ın `macos-26` makinesinde (Xcode 26.6) derler, elle imzalar, TestFlight'a yükler; `ios-*` etiketiyle başlar. İlk derleme 18 dk (OpenCV dahil; önbellek sonrası daha kısa). Sertifika, profil ve gizli anahtarlar `tools/ios_signing/asc.py` ile (App Store Connect API, Admin anahtarı "Hayalo CI"); sertifika 30.11.2027'de biter. Uygulama kaydı "Hayalo: Çiz, Canlansın", birincil dil Türkçe. İç test grubu "Ev" her derlemeyi alır. Apple uyarısı: Nisan 2027'den sonra iOS 27 SDK (Xcode 27) gerekecek. Depo açık (github.com/ufukgunes/hayalo; ücretsiz Mac dakikası ve Pages için), LICENSE tüm hakları saklı tutar.
+- **Apple hesabı kişisel:** satıcı adı kişinin kendi adı. AB'de satış yapan kişisel hesabın adresi ve telefonu mağazada görünür (DSA); ilk yayın yalnız Türkiye önerildi.
 
 **Faz 7 — Büyüme (lansman sonrası)**
 - [x] MP4 dışa aktarma (platform channel). **Android'de telefonda ölçüldü; iOS kodu yazıldı, derlenmedi (Mac yok).**
