@@ -29,9 +29,9 @@ call = asc.call
 TERRITORIES = ["TUR"]
 # Customer prices per territory (local currency), SPEC §8 "elle düşük bölgesel fiyat".
 PRICES = {
-    "family_monthly": {"TUR": "149.99"},
-    "family_yearly": {"TUR": "749.99"},
-    "family_lifetime": {"TUR": "1499.99"},
+    "family_monthly": {"TUR": "139.99"},
+    "family_yearly": {"TUR": "699.99"},
+    "family_lifetime": {"TUR": "999.99"},
 }
 GROUP = {"reference": "Hayalo Aile", "names": {"tr": "Hayalo Aile", "en-US": "Hayalo Family"}}
 SUBSCRIPTIONS = [
@@ -154,12 +154,20 @@ def apply(cfg, png):
         except SystemExit as e:
             print("  availability not changed:", e)
 
-        priced = {p["relationships"]["territory"]["data"]["id"] for p in
-                  call(cfg, "GET", f"/subscriptions/{sid}/prices?include=territory&limit=200")["data"]}
+        current = call(cfg, "GET", f"/subscriptions/{sid}/prices?include=territory,subscriptionPricePoint&limit=200")
+        point_price = {i["id"]: i["attributes"]["customerPrice"] for i in current.get("included", [])
+                       if i["type"] == "subscriptionPricePoints"}
+        priced = {}
+        for p in current["data"]:
+            if p["attributes"].get("startDate"):
+                continue  # a scheduled future change, not the current price
+            priced[p["relationships"]["territory"]["data"]["id"]] = \
+                point_price.get(p["relationships"]["subscriptionPricePoint"]["data"]["id"])
         for territory in TERRITORIES:
-            if territory in priced:
+            wanted = PRICES[pid][territory]
+            if territory in priced and float(priced[territory] or 0) == float(wanted):
                 continue
-            point = price_point(cfg, f"/subscriptions/{sid}/pricePoints", territory, PRICES[pid][territory])
+            point = price_point(cfg, f"/subscriptions/{sid}/pricePoints", territory, wanted)
             call(cfg, "POST", "/subscriptionPrices", {"data": {"type": "subscriptionPrices",
                 "attributes": {"startDate": None, "preserveCurrentPrice": False},
                 "relationships": {"subscription": rel("subscriptions", sid),
@@ -203,13 +211,19 @@ def apply(cfg, png):
     iid = iap["id"]
     ensure_localizations(cfg, f"https://api.appstoreconnect.apple.com/v2/inAppPurchases/{iid}/inAppPurchaseLocalizations",
                          "inAppPurchaseLocalizations", "inAppPurchaseV2", "inAppPurchases", iid, LIFETIME["texts"])
+    base_price = None
     try:
-        scheduled = bool(call(cfg, "GET", f"https://api.appstoreconnect.apple.com/v2/inAppPurchases/{iid}/iapPriceSchedule").get("data"))
+        schedule = call(cfg, "GET", f"https://api.appstoreconnect.apple.com/v2/inAppPurchases/{iid}/iapPriceSchedule").get("data")
+        manual = call(cfg, "GET", f"/inAppPurchasePriceSchedules/{schedule['id']}/manualPrices"
+                                  f"?include=inAppPurchasePricePoint&limit=50")
+        prices_now = [i["attributes"]["customerPrice"] for i in manual.get("included", [])
+                      if i["type"] == "inAppPurchasePricePoints"]
+        base_price = prices_now[0] if prices_now else None
     except SystemExit as e:  # 404 until a schedule exists
         if "404" not in str(e):
             raise
-        scheduled = False
-    if not scheduled:
+    if base_price is None or float(base_price) != float(PRICES[pid][TERRITORIES[0]]):
+        # Posting a schedule replaces the old one.
         base = TERRITORIES[0]
         point = price_point(cfg, f"https://api.appstoreconnect.apple.com/v2/inAppPurchases/{iid}/pricePoints",
                             base, PRICES[pid][base])
