@@ -19,6 +19,9 @@ usage:
   python -I tools/ios_signing/asc.py secrets OWNER/REPO
       Stores the certificate, profile and API key as GitHub Actions secrets
       (gh CLI) for .github/workflows/ios.yml.
+  python -I tools/ios_signing/asc.py testflight
+      Makes the internal TestFlight group "Ev" (every build) and adds the
+      team's App Store Connect users to it.
 
 The certificate expires after a year: run `setup` again (it makes a new one
 and a new profile), then `secrets`.
@@ -185,6 +188,35 @@ def setup(cfg):
     print("created profile", PROFILE_NAME, "in", OUT)
 
 
+def testflight(cfg):
+    """Internal TestFlight group that gets every build, with every App Store
+    Connect user of the team in it (internal testers need no beta review)."""
+    apps = call(cfg, "GET", f"/apps?filter[bundleId]={BUNDLE_ID}")["data"]
+    if not apps:
+        sys.exit("no app record for " + BUNDLE_ID)
+    app_id = apps[0]["id"]
+    groups = call(cfg, "GET", f"/apps/{app_id}/betaGroups?limit=50")["data"]
+    group = next((g for g in groups if g["attributes"].get("isInternalGroup")), None)
+    if not group:
+        group = call(cfg, "POST", "/betaGroups", {"data": {"type": "betaGroups",
+            "attributes": {"name": "Ev", "isInternalGroup": True, "hasAccessToAllBuilds": True},
+            "relationships": {"app": {"data": {"type": "apps", "id": app_id}}}}})["data"]
+        print("created internal group", group["attributes"]["name"])
+    else:
+        print("internal group exists:", group["attributes"]["name"])
+    present = {t["attributes"].get("email") for t in
+               call(cfg, "GET", f"/betaGroups/{group['id']}/betaTesters?limit=200")["data"]}
+    for user in call(cfg, "GET", "/users?limit=50")["data"]:
+        a = user["attributes"]
+        email = a.get("username")
+        if not email or email in present:
+            continue
+        call(cfg, "POST", "/betaTesters", {"data": {"type": "betaTesters",
+            "attributes": {"email": email, "firstName": a.get("firstName", ""), "lastName": a.get("lastName", "")},
+            "relationships": {"betaGroups": {"data": [{"type": "betaGroups", "id": group["id"]}]}}}})
+        print("added tester:", a.get("firstName", ""), "(" + ", ".join(a.get("roles", [])) + ")")
+
+
 def store_secrets(cfg, repo):
     def put(name, value):
         subprocess.run(["gh", "secret", "set", name, "--repo", repo], input=value.encode(),
@@ -202,13 +234,15 @@ def store_secrets(cfg, repo):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) < 2 or sys.argv[1] not in ("check", "setup", "secrets"):
+    if len(sys.argv) < 2 or sys.argv[1] not in ("check", "setup", "secrets", "testflight"):
         sys.exit(__doc__)
     cfg = config()
     if sys.argv[1] == "check":
         check(cfg)
     elif sys.argv[1] == "setup":
         setup(cfg)
+    elif sys.argv[1] == "testflight":
+        testflight(cfg)
     else:
         if len(sys.argv) != 3:
             sys.exit("usage: asc.py secrets OWNER/REPO")
