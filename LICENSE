@@ -1,0 +1,11 @@
+Copyright (c) 2026 Ufuk Güneş (Güneş Labs). All rights reserved.
+
+The source code, lessons, drawings, narration, texts and other material in
+this repository are published so they can be read. No permission is granted
+to copy, modify, distribute, publish or use them, in whole or in part, in any
+product or service, without prior written permission from the copyright
+holder.
+
+Third-party components keep their own licenses: the Dart and Flutter packages
+listed in the pubspec files, and the Roboto font (Apache License 2.0) in
+apps/mobile/assets/fonts and tools/site_gen.
