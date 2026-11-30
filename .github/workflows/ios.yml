@@ -1,0 +1,141 @@
+name: iOS → TestFlight
+
+# Builds the iOS app on a macOS runner, signs it for the App Store and uploads
+# it to App Store Connect (TestFlight). Started by pushing a tag `ios-*`
+# (git tag ios-0.1.0-1 && git push origin ios-0.1.0-1) or by hand from the
+# Actions tab. Signing material comes from repository secrets made by
+# tools/ios_signing/asc.py; see its docstring.
+
+on:
+  push:
+    tags: ['ios-*']
+  workflow_dispatch:
+
+concurrency:
+  group: ios-release
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  testflight:
+    runs-on: macos-26
+    timeout-minutes: 150
+    env:
+      TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+      ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+      ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+      PROFILE_NAME: Hayalo App Store
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Xcode
+        run: xcodebuild -version
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: 3.50.1
+          cache: true
+
+      # OpenCV is compiled from source by the dartcv4 build hook (long the
+      # first time); keep its build between runs.
+      - name: Cache native builds
+        uses: actions/cache@v4
+        with:
+          path: |
+            .dart_tool/hooks_runner
+            apps/mobile/.dart_tool/hooks_runner
+          key: hooks-ios-${{ hashFiles('pubspec.lock') }}
+          restore-keys: hooks-ios-
+
+      - name: Resolve workspace
+        run: flutter pub get
+
+      - name: Install signing certificate and profile
+        env:
+          DIST_P12: ${{ secrets.IOS_DIST_P12 }}
+          DIST_P12_PASSWORD: ${{ secrets.IOS_DIST_P12_PASSWORD }}
+          PROFILE: ${{ secrets.IOS_APPSTORE_PROFILE }}
+        run: |
+          keychain="$RUNNER_TEMP/signing.keychain-db"
+          keychain_pass="$(openssl rand -hex 16)"
+          security create-keychain -p "$keychain_pass" "$keychain"
+          security set-keychain-settings -lut 21600 "$keychain"
+          security unlock-keychain -p "$keychain_pass" "$keychain"
+          printf '%s' "$DIST_P12" | base64 --decode > "$RUNNER_TEMP/dist.p12"
+          security import "$RUNNER_TEMP/dist.p12" -P "$DIST_P12_PASSWORD" -A -t cert -f pkcs12 -k "$keychain"
+          security set-key-partition-list -S apple-tool:,apple: -k "$keychain_pass" "$keychain" > /dev/null
+          security list-keychains -d user -s "$keychain" $(security list-keychains -d user | tr -d '"')
+          rm "$RUNNER_TEMP/dist.p12"
+
+          printf '%s' "$PROFILE" | base64 --decode > "$RUNNER_TEMP/hayalo.mobileprovision"
+          uuid="$(security cms -D -i "$RUNNER_TEMP/hayalo.mobileprovision" | plutil -extract UUID raw -o - -)"
+          for dir in "$HOME/Library/MobileDevice/Provisioning Profiles" \
+                     "$HOME/Library/Developer/Xcode/UserData/Provisioning Profiles"; do
+            mkdir -p "$dir"
+            cp "$RUNNER_TEMP/hayalo.mobileprovision" "$dir/$uuid.mobileprovision"
+          done
+
+          # Runner's Release config includes this file (ios/Flutter/Release.xcconfig).
+          cat > apps/mobile/ios/Flutter/Signing.xcconfig <<EOF
+          CODE_SIGN_STYLE = Manual
+          DEVELOPMENT_TEAM = $TEAM_ID
+          CODE_SIGN_IDENTITY = Apple Distribution
+          CODE_SIGN_IDENTITY[sdk=iphoneos*] = Apple Distribution
+          PROVISIONING_PROFILE_SPECIFIER = $PROFILE_NAME
+          EOF
+
+          cat > "$RUNNER_TEMP/ExportOptions.plist" <<EOF
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0">
+          <dict>
+            <key>method</key><string>app-store-connect</string>
+            <key>teamID</key><string>$TEAM_ID</string>
+            <key>signingStyle</key><string>manual</string>
+            <key>signingCertificate</key><string>Apple Distribution</string>
+            <key>provisioningProfiles</key>
+            <dict>
+              <key>com.guneslabs.hayalo</key><string>$PROFILE_NAME</string>
+            </dict>
+            <key>uploadSymbols</key><true/>
+          </dict>
+          </plist>
+          EOF
+
+      - name: Build IPA
+        working-directory: apps/mobile
+        run: |
+          flutter build ipa --release \
+            --build-number=${{ github.run_number }} \
+            --export-options-plist="$RUNNER_TEMP/ExportOptions.plist"
+          ls -la build/ios/ipa
+
+      - name: Upload to App Store Connect
+        env:
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+        working-directory: apps/mobile
+        run: |
+          mkdir -p "$HOME/.appstoreconnect/private_keys"
+          printf '%s\n' "$ASC_KEY_P8" > "$HOME/.appstoreconnect/private_keys/AuthKey_$ASC_KEY_ID.p8"
+          xcrun altool --upload-app --type ios \
+            --file "$(ls build/ios/ipa/*.ipa | head -1)" \
+            --apiKey "$ASC_KEY_ID" --apiIssuer "$ASC_ISSUER_ID"
+
+      - name: Keep the IPA
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: hayalo-ios-${{ github.run_number }}
+          path: apps/mobile/build/ios/ipa/*.ipa
+          if-no-files-found: ignore
+          retention-days: 14
+
+      - name: Remove signing material
+        if: always()
+        run: |
+          security delete-keychain "$RUNNER_TEMP/signing.keychain-db" 2>/dev/null || true
+          rm -f apps/mobile/ios/Flutter/Signing.xcconfig "$HOME/.appstoreconnect/private_keys/"*.p8

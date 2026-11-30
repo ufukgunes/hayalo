@@ -1,1 +1,3 @@
 #include "Generated.xcconfig"
+// Written by the iOS release workflow (manual App Store signing); absent locally.
+#include? "Signing.xcconfig"

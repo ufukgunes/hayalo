@@ -72,6 +72,12 @@ The app is called **Hayalo** (renamed from Kalemo on 2026-11-28, see SPEC §13);
 - Real phone (Xiaomi 15 Ultra, arm64, has a work profile): add `--device-user 0` to `flutter drive`/`flutter run`, and `--user 0` to `adb install` / `adb shell pm grant`, or adb fails with "Shell does not have permission to access user 10". Measure with `--profile`: the arm64 profile OpenCV build is cached (18 min the first time).
 - After adding a package with native code, delete `apps/mobile/.dart_tool/flutter_build` before building: a stale cache once produced an APK without `libdartcv.so` and the pipeline silently returned nothing. Check with `unzip -l build/app/outputs/flutter-apk/app-debug.apk | grep libdartcv`.
 
+## iOS (no Mac)
+- iOS is built and uploaded to TestFlight by `.github/workflows/ios.yml` (macOS runner), started by pushing a tag `ios-*`. Signing is manual: the workflow writes `ios/Flutter/Signing.xcconfig` (gitignored, included by `Release.xcconfig`) and an ExportOptions.plist from repository secrets.
+- The certificate, profile and secrets come from `python -I tools/ios_signing/asc.py check|setup|secrets OWNER/REPO` (App Store Connect API). Its key and outputs live in `%USERPROFILE%\.hayalo\` (`app-store-connect.env`, `AuthKey_*.p8`, `ios/`); never print them or copy them into the repo.
+- The App Store app record cannot be created through the API: the user creates it in App Store Connect.
+- Permission texts are localized in `ios/Runner/<lang>.lproj/InfoPlist.strings`; a new language needs a folder there and an entry in `project.pbxproj`.
+
 ## Commands (from `packages/lesson_core`, `packages/paper_pipeline`, `apps/studio` or `apps/mobile`)
 - `flutter analyze`
 - `flutter test`

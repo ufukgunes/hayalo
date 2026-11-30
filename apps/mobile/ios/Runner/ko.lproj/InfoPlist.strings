@@ -1,0 +1,2 @@
+"NSCameraUsageDescription" = "Hayalo는 그림 사진을 찍기 위해 카메라를 사용합니다. 사진은 이 기기에만 저장됩니다.";
+"NSPhotoLibraryAddUsageDescription" = "Hayalo는 사용자가 선택할 때만 그림 동영상을 사진에 저장합니다.";

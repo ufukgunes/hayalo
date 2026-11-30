@@ -68,10 +68,20 @@
 	</array>
 	<key>NSCameraUsageDescription</key>
 	<string>Hayalo uses the camera to take photos of drawings. Photos stay on this device.</string>
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>Hayalo saves a drawing's video to your photos only when you choose to.</string>
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
 	<key>CFBundleLocalizations</key>
 	<array>
 		<string>en</string>
 		<string>tr</string>
+		<string>it</string>
+		<string>pl</string>
+		<string>id</string>
+		<string>ja</string>
+		<string>ko</string>
+		<string>ar</string>
 	</array>
 </dict>
 </plist>
