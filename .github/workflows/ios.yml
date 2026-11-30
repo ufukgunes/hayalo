@@ -125,14 +125,8 @@ jobs:
             --file "$(ls build/ios/ipa/*.ipa | head -1)" \
             --apiKey "$ASC_KEY_ID" --apiIssuer "$ASC_ISSUER_ID"
 
-      - name: Keep the IPA
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: hayalo-ios-${{ github.run_number }}
-          path: apps/mobile/build/ios/ipa/*.ipa
-          if-no-files-found: ignore
-          retention-days: 14
+      # No IPA artifact: artifacts of a public repository can be downloaded by
+      # anyone. TestFlight keeps every uploaded build.
 
       - name: Remove signing material
         if: always()
