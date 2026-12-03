@@ -7,142 +7,10 @@
 //
 // Run from the repo root with Flutter's Dart:
 //   dart run packages/lesson_core/tool/gen_dinosaurs_path.dart [--force]
-import 'dart:math' as math;
-
 import 'package:lesson_core/lesson_core.dart';
 
 import 'src/draft_kit.dart';
-
-/// A point on an ellipse at [deg] degrees (0 = right, 90 = down).
-Pt on(double cx, double cy, double rx, double ry, double deg) =>
-    Pt(cx + rx * math.cos(rad(deg)), cy + ry * math.sin(rad(deg)));
-
-/// A point of an ellipse turned by [tilt] degrees, [t] degrees along it.
-Pt tiltedAt(double cx, double cy, double rx, double ry, double tilt, double t) {
-  final x = rx * math.cos(rad(t));
-  final y = ry * math.sin(rad(t));
-  final c = math.cos(rad(tilt));
-  final s = math.sin(rad(tilt));
-  return Pt(cx + x * c - y * s, cy + x * s + y * c);
-}
-
-/// An ellipse turned by [tilt] degrees (negative: rising to the right).
-List<Pt> tilted(
-  double cx,
-  double cy,
-  double rx,
-  double ry,
-  double tilt, {
-  double start = 180,
-}) => [
-  for (var i = 0; i <= 36; i++) tiltedAt(cx, cy, rx, ry, tilt, start + i * 10),
-];
-
-/// Where a vertical line at [x] meets [outline]: its lowest point there, or
-/// the highest with [top].
-double edgeY(List<Pt> outline, double x, {bool top = false}) {
-  double? best;
-  for (var i = 1; i < outline.length; i++) {
-    final a = outline[i - 1];
-    final b = outline[i];
-    if ((a.x - x) * (b.x - x) > 0 || a.x == b.x) continue;
-    final y = a.y + (b.y - a.y) * (x - a.x) / (b.x - a.x);
-    if (best == null || (top ? y < best : y > best)) best = y;
-  }
-  return best!;
-}
-
-List<num> xy(Pt p) => [p.x, p.y];
-
-/// A leg hanging from [body] at [x]: both sides start on the body's edge
-/// (so the outline stays closed), a rounded foot at [bottom].
-List<Pt> legUnder(List<Pt> body, double x, double bottom, double half) =>
-    curve([
-      [x - half, edgeY(body, x - half) - 4],
-      [x - half - 2, bottom - half * 0.6],
-      [x, bottom],
-      [x + half + 2, bottom - half * 0.6],
-      [x + half, edgeY(body, x + half) - 4],
-    ]);
-
-/// A straight leg like a pillar under [body], with a flat foot.
-List<Pt> pillarUnder(List<Pt> body, double x, double bottom, double half) =>
-    pts([
-      [x - half, edgeY(body, x - half) - 4],
-      [x - half, bottom],
-      [x + half, bottom],
-      [x + half, edgeY(body, x + half) - 4],
-    ]);
-
-/// Triangles standing on an ellipse's edge at the [at] angles: [half]
-/// degrees wide at the base, [height] tall.
-List<Stroke> spikes(
-  double cx,
-  double cy,
-  double rx,
-  double ry,
-  List<double> at, {
-  double half = 8,
-  double height = 45,
-  double width = 7,
-}) => [
-  for (final a in at)
-    line(
-      pts([
-        xy(on(cx, cy, rx, ry, a - half)),
-        xy(on(cx, cy, rx + height, ry + height, a)),
-        xy(on(cx, cy, rx, ry, a + half)),
-      ]),
-      width: width,
-    ),
-];
-
-Stroke ground(double y, {double x0 = 160, double x1 = 840}) => guide(
-  pts([
-    [x0, y],
-    [x1, y],
-  ]),
-);
-
-Stroke middle({double y0 = 200, double y1 = 820}) => guide(
-  pts([
-    [500, y0],
-    [500, y1],
-  ]),
-);
-
-/// An eye: a circle with a dot looking forward.
-List<Stroke> eye(double x, double y, double r, {double dx = 0}) => [
-  line(circle(x, y, r), width: 6),
-  line(circle(x + dx, y + r * 0.15, r * 0.4), width: 6),
-];
-
-/// A small smile under ([x], [y]).
-Stroke smile(double x, double y, double rx, double ry) =>
-    line(arc(x, y, rx, ry, 20, 160), width: 6);
-
-AnimRegion box(
-  String id,
-  double x0,
-  double y0,
-  double x1,
-  double y1,
-  RegionMotion motion,
-  List<num> pivot,
-) => region(
-  id,
-  [
-    [x0, y0],
-    [x1, y0],
-    [x1, y1],
-    [x0, y1],
-  ],
-  motion,
-  pivot,
-);
-
-const _groundTr = 'Kâğıdın altına hafifçe yatay bir çizgi çiz: yer burası.';
-const _groundEn = 'Lightly draw a line near the bottom: the ground.';
+import 'src/figure_kit.dart';
 
 final List<LessonDraft> drafts = [
   // --- 1: egg -----------------------------------------------------------------
@@ -160,7 +28,7 @@ final List<LessonDraft> drafts = [
       // The shell below the crack: the egg cut at y = 480.
       final shell = arc(500, 560, 190, 240, 199.5, -19.5);
       s
-        ..draw(_groundTr, _groundEn, [ground(800)])
+        ..draw(groundTr, groundEn, [ground(800)])
         ..draw(
           'Yumurtanın alt yarısını çiz: kocaman bir U harfi gibi.',
           'Draw the bottom half of the egg, like a big letter U.',
@@ -234,7 +102,7 @@ final List<LessonDraft> drafts = [
     steps: (s) {
       final body = ellipse(470, 600, 170, 140);
       s
-        ..draw(_groundTr, _groundEn, [ground(785)])
+        ..draw(groundTr, groundEn, [ground(785)])
         ..draw(
           'Büyük bir oval çiz: dinozorun gövdesi.',
           'Draw a big oval: the dinosaur\'s body.',
@@ -306,7 +174,7 @@ final List<LessonDraft> drafts = [
     steps: (s) {
       final body = ellipse(470, 560, 230, 150);
       s
-        ..draw(_groundTr, _groundEn, [ground(790)])
+        ..draw(groundTr, groundEn, [ground(790)])
         ..draw(
           'Kocaman bir oval çiz: stegozorun gövdesi.',
           'Draw a huge oval: the stegosaurus\'s body.',
@@ -631,7 +499,7 @@ final List<LessonDraft> drafts = [
     steps: (s) {
       final body = ellipse(420, 570, 200, 135);
       s
-        ..draw(_groundTr, _groundEn, [ground(790)])
+        ..draw(groundTr, groundEn, [ground(790)])
         ..draw(
           'Kocaman bir oval çiz: triseratopsun gövdesi.',
           'Draw a huge oval: the triceratops\'s body.',
@@ -748,7 +616,7 @@ final List<LessonDraft> drafts = [
         ]).skip(1),
       ];
       s
-        ..draw(_groundTr, _groundEn, [ground(780)])
+        ..draw(groundTr, groundEn, [ground(780)])
         ..draw(
           'Yarım daireye benzeyen geniş bir gövde çiz.',
           'Draw a wide body that looks like half a circle.',
@@ -965,7 +833,7 @@ final List<LessonDraft> drafts = [
       final body = tilted(cx, cy, rx, ry, tilt);
       Pt b(double t) => tiltedAt(cx, cy, rx, ry, tilt, t);
       s
-        ..draw(_groundTr, _groundEn, [ground(800)])
+        ..draw(groundTr, groundEn, [ground(800)])
         ..draw(
           'Yana yatık büyük bir oval çiz: gövde.',
           'Draw a big tilted oval: the body.',
@@ -1107,7 +975,7 @@ final List<LessonDraft> drafts = [
         xy(s1),
       ]);
       s
-        ..draw(_groundTr, _groundEn, [ground(800)])
+        ..draw(groundTr, groundEn, [ground(800)])
         ..draw(
           'Uzun bir oval çiz: spinozorun gövdesi.',
           'Draw a long oval: the spinosaurus\'s body.',

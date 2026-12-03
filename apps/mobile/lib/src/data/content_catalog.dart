@@ -13,29 +13,47 @@ const AnimSpec kFreeDrawingAnim = AnimSpec(
 /// Every lesson the app can show, loaded once at startup.
 ///
 /// Lessons that are missing, invalid or from a newer schema are left out
-/// (hidden), never a crash: SPEC §4.
+/// (hidden), never a crash: SPEC §4. So is a monthly pack before its day
+/// ([LearningPath.from], checked against [today], by default the device's
+/// date at startup): to the rest of the app it is not there yet.
 class ContentCatalog {
-  ContentCatalog({
+  factory ContentCatalog({
     required List<LearningPath> paths,
     required Map<String, Lesson> lessons,
     Map<String, AnimSpec> anims = const {},
-    this.root = kContentRoot,
-  }) : _lessons = lessons,
-       _anims = anims,
-       paths = [
-         for (final p in paths)
-           LearningPath(
-             id: p.id,
-             order: p.order,
-             title: p.title,
-             scene: p.scene,
-             locales: p.locales,
-             lessons: [
-               for (final id in p.lessons)
-                 if (lessons.containsKey(id)) id,
-             ],
-           ),
-       ];
+    String root = kContentRoot,
+    DateTime? today,
+  }) {
+    final day = today ?? DateTime.now();
+    final out = [
+      for (final p in paths)
+        if (p.outOn(day))
+          LearningPath(
+            id: p.id,
+            order: p.order,
+            title: p.title,
+            scene: p.scene,
+            locales: p.locales,
+            from: p.from,
+            lessons: [
+              for (final id in p.lessons)
+                if (lessons.containsKey(id)) id,
+            ],
+          ),
+    ];
+    final shown = {for (final p in out) ...p.lessons};
+    return ContentCatalog._(
+      out,
+      {
+        for (final e in lessons.entries)
+          if (shown.contains(e.key)) e.key: e.value,
+      },
+      anims,
+      root,
+    );
+  }
+
+  ContentCatalog._(this.paths, this._lessons, this._anims, this.root);
 
   /// Builds a catalog from JSON sources (`lessonSources` keyed by lesson id).
   factory ContentCatalog.fromSources(
@@ -43,6 +61,7 @@ class ContentCatalog {
     Map<String, String> lessonSources, {
     Map<String, String> animSources = const {},
     String root = kContentRoot,
+    DateTime? today,
   }) {
     final catalog = decodePathCatalog(pathsSource).value;
     final lessons = <String, Lesson>{};
@@ -66,12 +85,14 @@ class ContentCatalog {
       lessons: lessons,
       anims: anims,
       root: root,
+      today: today,
     );
   }
 
   static Future<ContentCatalog> load(
     AssetBundle bundle, {
     String root = kContentRoot,
+    DateTime? today,
   }) async {
     final pathsSource = await _tryLoad(bundle, '${root}paths.json');
     if (pathsSource == null) {
@@ -98,6 +119,7 @@ class ContentCatalog {
       sources,
       animSources: animSources,
       root: root,
+      today: today,
     );
   }
 

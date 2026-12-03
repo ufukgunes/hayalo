@@ -28,7 +28,12 @@ const Map<String, String> kInterestEmoji = {
   'animals': '🦁',
   'cute': '🧁',
   'dinosaurs': '🦕',
+  'space': '🚀',
+  'fairy': '🦄',
 };
+
+/// Offered from the start; a monthly pack's interest once the pack is out.
+const Set<String> _alwaysInterests = {'sea', 'animals', 'cute', 'dinosaurs'};
 
 /// First launch, done together with a parent (SPEC §6.12):
 /// language → paper & pencil → child profile → interests → first lesson.
@@ -161,6 +166,12 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
       'animals': l10n.interestAnimals,
       'cute': l10n.interestCute,
       'dinosaurs': l10n.interestDinosaurs,
+      'space': l10n.interestSpace,
+      'fairy': l10n.interestFairy,
+    };
+    // A monthly pack is offered once it is out.
+    final out = {
+      for (final p in ref.read(contentProvider).pathsFor(context.lang)) p.id,
     };
     return CenteredScroll(
       children: [
@@ -168,7 +179,9 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
         const SizedBox(height: 4),
         Text(l10n.onboardingInterestsHint, textAlign: TextAlign.center),
         const SizedBox(height: 20),
-        for (final id in kInterestEmoji.keys) ...[
+        for (final id in kInterestEmoji.keys.where(
+          (id) => _alwaysInterests.contains(id) || out.contains(id),
+        )) ...[
           _InterestCard(
             key: Key('interest-$id'),
             emoji: kInterestEmoji[id]!,

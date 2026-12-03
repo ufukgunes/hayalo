@@ -64,6 +64,12 @@ class AppLocalizationsAr extends AppLocalizations {
   String get interestDinosaurs => 'الديناصورات';
 
   @override
+  String get interestSpace => 'الفضاء';
+
+  @override
+  String get interestFairy => 'الحكايات';
+
+  @override
   String get profileName => 'الاسم';
 
   @override
@@ -272,6 +278,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get sceneValley => 'وادي الديناصورات';
+
+  @override
+  String get sceneSpace => 'الفضاء';
+
+  @override
+  String get sceneFairyland => 'أرض الحكايات';
 
   @override
   String get aliveAddWorld => 'أضف إلى عالمي';

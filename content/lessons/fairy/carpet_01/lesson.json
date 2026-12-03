@@ -1,0 +1,402 @@
+{
+  "schema": 1,
+  "id": "fairy.carpet_01",
+  "path": "fairy",
+  "order": 6,
+  "difficulty": 2,
+  "ageMin": 5,
+  "free": false,
+  "title": {
+    "tr": "Uçan Halı",
+    "en": "Flying Carpet",
+    "ar": "البساط الطائر",
+    "id": "Karpet Terbang",
+    "it": "Tappeto volante",
+    "ja": "まほうのじゅうたん",
+    "ko": "하늘을 나는 양탄자",
+    "pl": "Latający dywan"
+  },
+  "skills": [
+    "wavy_line",
+    "line",
+    "pattern"
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "instruction": {
+        "tr": "Kâğıdın ortasına hafifçe eğik bir çizgi çiz.",
+        "en": "Lightly draw a slanted line across the middle of the paper.",
+        "ar": "ارسم بخفة خطًا مائلًا عبر وسط الورقة.",
+        "id": "Gambar tipis garis miring di tengah kertas.",
+        "it": "Disegna leggero una linea obliqua al centro del foglio.",
+        "ja": "紙のまんなかに、うすくななめの線をひこう。",
+        "ko": "종이 가운데에 비스듬한 선을 연하게 그려요.",
+        "pl": "Narysuj lekko ukośną linię przez środek kartki."
+      },
+      "audio": {
+        "tr": "audio/tr/s1.mp3",
+        "en": "audio/en/s1.mp3"
+      },
+      "strokes": [
+        {
+          "points": [
+            [190, 540],
+            [830, 480]
+          ],
+          "width": 4,
+          "tool": "pencil",
+          "kind": "guide"
+        }
+      ],
+      "durationMs": 2314
+    },
+    {
+      "id": "s2",
+      "instruction": {
+        "tr": "Dalgalı uzun bir çizgi çiz: halının üst kenarı.",
+        "en": "Draw a long wavy line: the top edge of the carpet.",
+        "ar": "ارسم خطًا متموجًا طويلًا: الحافة العليا للبساط.",
+        "id": "Gambar garis bergelombang yang panjang: tepi atas karpet.",
+        "it": "Disegna una linea lunga e ondulata: il bordo di sopra del tappeto.",
+        "ja": "長いなみなみの線をかこう。じゅうたんの上のふちだよ。",
+        "ko": "긴 물결선을 그려요. 양탄자의 위쪽 가장자리예요.",
+        "pl": "Narysuj długą falistą linię: górny brzeg dywanu."
+      },
+      "audio": {
+        "tr": "audio/tr/s2.mp3",
+        "en": "audio/en/s2.mp3"
+      },
+      "strokes": [
+        {
+          "points": [
+            [200, 470],
+            [239, 482],
+            [277, 484],
+            [314, 474],
+            [350, 455],
+            [386, 436],
+            [423, 426],
+            [461, 428],
+            [500, 440],
+            [539, 452],
+            [577, 454],
+            [614, 444],
+            [650, 425],
+            [686, 406],
+            [723, 396],
+            [761, 398],
+            [800, 410]
+          ],
+          "width": 8,
+          "tool": "pencil"
+        }
+      ],
+      "durationMs": 2289
+    },
+    {
+      "id": "s3",
+      "instruction": {
+        "tr": "Altına ona benzeyen ikinci bir dalgalı çizgi çiz.",
+        "en": "Draw a second wavy line just like it below.",
+        "ar": "ارسم تحته خطًا متموجًا ثانيًا مثله.",
+        "id": "Gambar garis bergelombang kedua yang sama di bawahnya.",
+        "it": "Disegna sotto una seconda linea ondulata uguale.",
+        "ja": "その下に、同じようななみなみの線をもう1本かこう。",
+        "ko": "그 아래에 똑같은 물결선을 하나 더 그려요.",
+        "pl": "Narysuj pod spodem drugą, taką samą falistą linię."
+      },
+      "audio": {
+        "tr": "audio/tr/s3.mp3",
+        "en": "audio/en/s3.mp3"
+      },
+      "strokes": [
+        {
+          "points": [
+            [220, 610],
+            [259, 622],
+            [297, 624],
+            [334, 614],
+            [370, 595],
+            [406, 576],
+            [443, 566],
+            [481, 568],
+            [520, 580],
+            [559, 592],
+            [597, 594],
+            [634, 584],
+            [670, 565],
+            [706, 546],
+            [743, 536],
+            [781, 538],
+            [820, 550]
+          ],
+          "width": 8,
+          "tool": "pencil"
+        }
+      ],
+      "durationMs": 2289
+    },
+    {
+      "id": "s4",
+      "instruction": {
+        "tr": "İki ucu kısa çizgilerle birleştir.",
+        "en": "Join the two ends with short lines.",
+        "ar": "صِل الطرفين بخطوط قصيرة.",
+        "id": "Hubungkan kedua ujungnya dengan garis pendek.",
+        "it": "Unisci le due estremità con delle linee corte.",
+        "ja": "りょうはしを、みじかい線でつなごう。",
+        "ko": "양 끝을 짧은 선으로 이어요.",
+        "pl": "Połącz oba końce krótkimi liniami."
+      },
+      "audio": {
+        "tr": "audio/tr/s4.mp3",
+        "en": "audio/en/s4.mp3"
+      },
+      "strokes": [
+        {
+          "points": [
+            [200, 470],
+            [205, 505],
+            [210, 540],
+            [215, 575],
+            [220, 610]
+          ],
+          "width": 8,
+          "tool": "pencil"
+        },
+        {
+          "points": [
+            [800, 410],
+            [805, 445],
+            [810, 480],
+            [815, 515],
+            [820, 550]
+          ],
+          "width": 8,
+          "tool": "pencil"
+        }
+      ],
+      "durationMs": 1522
+    },
+    {
+      "id": "s5",
+      "instruction": {
+        "tr": "Kısa kenarlara püsküller çiz.",
+        "en": "Draw tassels on the short sides.",
+        "ar": "ارسم شراشيب على الجانبين القصيرين.",
+        "id": "Gambar rumbai di sisi yang pendek.",
+        "it": "Disegna le frange sui lati corti.",
+        "ja": "みじかいほうのはしに、ふさをかこう。",
+        "ko": "짧은 쪽 가장자리에 술을 그려요.",
+        "pl": "Narysuj frędzle na krótkich bokach."
+      },
+      "audio": {
+        "tr": "audio/tr/s5.mp3",
+        "en": "audio/en/s5.mp3"
+      },
+      "strokes": [
+        {
+          "points": [
+            [203, 491],
+            [161, 497]
+          ],
+          "width": 6,
+          "tool": "pencil"
+        },
+        {
+          "points": [
+            [210, 540],
+            [168, 546]
+          ],
+          "width": 6,
+          "tool": "pencil"
+        },
+        {
+          "points": [
+            [217, 589],
+            [175, 595]
+          ],
+          "width": 6,
+          "tool": "pencil"
+        },
+        {
+          "points": [
+            [803, 431],
+            [845, 437]
+          ],
+          "width": 6,
+          "tool": "pencil"
+        },
+        {
+          "points": [
+            [810, 480],
+            [852, 486]
+          ],
+          "width": 6,
+          "tool": "pencil"
+        },
+        {
+          "points": [
+            [817, 529],
+            [859, 535]
+          ],
+          "width": 6,
+          "tool": "pencil"
+        }
+      ],
+      "durationMs": 1460
+    },
+    {
+      "id": "s6",
+      "instruction": {
+        "tr": "Ortasına bir baklava dilimi çiz.",
+        "en": "Draw a diamond in the middle.",
+        "ar": "ارسم معيّنًا في الوسط.",
+        "id": "Gambar bentuk belah ketupat di tengah.",
+        "it": "Disegna un rombo al centro.",
+        "ja": "まんなかに、ひしがたをかこう。",
+        "ko": "가운데에 마름모를 그려요.",
+        "pl": "Narysuj na środku romb."
+      },
+      "audio": {
+        "tr": "audio/tr/s6.mp3",
+        "en": "audio/en/s6.mp3"
+      },
+      "strokes": [
+        {
+          "points": [
+            [510, 472],
+            [525, 482],
+            [540, 491],
+            [555, 501],
+            [570, 510],
+            [555, 520],
+            [540, 529],
+            [525, 539],
+            [510, 548],
+            [495, 539],
+            [480, 529],
+            [465, 520],
+            [450, 510],
+            [465, 501],
+            [480, 491],
+            [495, 482],
+            [510, 472]
+          ],
+          "width": 7,
+          "tool": "pencil"
+        }
+      ],
+      "durationMs": 1525
+    },
+    {
+      "id": "s7",
+      "mode": "eraseGuides",
+      "instruction": {
+        "tr": "Yardımcı çizgiyi silgiyle hafifçe sil.",
+        "en": "Gently erase the helper line.",
+        "ar": "امسح الخط المساعد بلطف.",
+        "id": "Hapus garis bantu pelan-pelan.",
+        "it": "Cancella piano la linea di aiuto.",
+        "ja": "たすけ線を消しゴムでそっと消そう。",
+        "ko": "도움선을 지우개로 살살 지워요.",
+        "pl": "Delikatnie zetrzyj linię pomocniczą."
+      },
+      "audio": {
+        "tr": "audio/tr/s7.mp3",
+        "en": "audio/en/s7.mp3"
+      },
+      "strokes": [],
+      "durationMs": 1500
+    },
+    {
+      "id": "s8",
+      "mode": "freeform",
+      "instruction": {
+        "tr": "Şimdi sıra sende! Halının üstüne bir yolcu çiz: belki sensin!",
+        "en": "Your turn! Draw someone riding the carpet: maybe you!",
+        "ar": "دورك الآن! ارسم شخصًا يركب البساط: ربما أنت!",
+        "id": "Giliranmu! Gambar seseorang yang menaiki karpet: mungkin kamu!",
+        "it": "Tocca a te! Disegna qualcuno sul tappeto: magari tu!",
+        "ja": "きみのばん！じゅうたんにのっている人をかこう。きみかもね！",
+        "ko": "이제 네 차례! 양탄자에 탄 사람을 그려요. 어쩌면 너일지도!",
+        "pl": "Teraz ty! Narysuj kogoś na dywanie: może to ty!"
+      },
+      "audio": {
+        "tr": "audio/tr/s8.mp3",
+        "en": "audio/en/s8.mp3"
+      },
+      "strokes": [],
+      "durationMs": 3000
+    }
+  ],
+  "template": {
+    "silhouette": [
+      [
+        [722, 394],
+        [750, 394],
+        [798, 406],
+        [802, 422],
+        [810, 430],
+        [842, 434],
+        [846, 438],
+        [814, 438],
+        [810, 442],
+        [810, 474],
+        [818, 482],
+        [854, 486],
+        [822, 486],
+        [818, 490],
+        [818, 526],
+        [822, 530],
+        [858, 534],
+        [826, 534],
+        [822, 550],
+        [770, 538],
+        [722, 542],
+        [610, 594],
+        [558, 594],
+        [482, 570],
+        [430, 570],
+        [406, 578],
+        [330, 618],
+        [298, 626],
+        [270, 626],
+        [222, 614],
+        [214, 594],
+        [174, 594],
+        [206, 590],
+        [210, 586],
+        [210, 550],
+        [206, 546],
+        [166, 546],
+        [202, 542],
+        [206, 538],
+        [206, 514],
+        [198, 498],
+        [162, 498],
+        [162, 494],
+        [194, 490],
+        [198, 486],
+        [198, 470],
+        [250, 482],
+        [298, 478],
+        [410, 426],
+        [462, 426],
+        [538, 450],
+        [590, 450],
+        [614, 442],
+        [690, 402],
+        [718, 398]
+      ]
+    ],
+    "bbox": [
+      158,
+      392,
+      862,
+      628
+    ]
+  },
+  "animation": "anim.json"
+}

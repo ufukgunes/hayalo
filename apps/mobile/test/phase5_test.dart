@@ -190,7 +190,11 @@ void main() {
     await tester.tap(find.byKey(const Key('shadow-animals.dog_01')));
     await tester.pump();
     expect(find.text('Önce bundan önceki çizimi bitir.'), findsOneWidget);
-    await tester.pump(const Duration(seconds: 5));
+    // The snack bar sits over the scene chips until it has slid away: its
+    // timer starts once it is in, so time has to pass frame by frame.
+    for (var i = 0; i < 14; i++) {
+      await tester.pump(const Duration(milliseconds: 500));
+    }
 
     // Another scene: nobody there yet.
     await tester.tap(find.byKey(const Key('scene-forest')));

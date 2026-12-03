@@ -28,6 +28,10 @@ short description 80, descriptions 4000 characters. All drafts fit.
 - The descriptions list the four paths (55 lessons, dinosaurs included; the
   Turkish one adds the "Türkiye'den" path), the My World scenes and
   narration. Update them when content changes.
+- Monthly packs with a `from` date in `content/paths.json` (space, fairy
+  tales) are not in the texts until they are out. On a pack's day: change
+  the promotional text (it can change any time) and put the pack in the
+  description with the next app version.
 - The iOS app is iPhone-only for the first release (no iPad screenshots
   needed). iPad support can be added later, never removed again.
 - Screenshots: not made yet (see below).

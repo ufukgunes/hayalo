@@ -32,8 +32,9 @@ class SiteReport {
 }
 
 /// Reads `paths.json` and the lessons it lists, in order. Lessons that do
-/// not parse stop the build: a broken page must not go live.
-List<SiteLesson> loadLessons(Directory content) {
+/// not parse stop the build: a broken page must not go live. A monthly pack
+/// is left out before its day ([today], by default now), as in the app.
+List<SiteLesson> loadLessons(Directory content, {DateTime? today}) {
   final catalog = decodePathCatalog(
     File(p.join(content.path, 'paths.json')).readAsStringSync(),
   );
@@ -41,8 +42,11 @@ List<SiteLesson> loadLessons(Directory content) {
     throw StateError('paths.json: ${catalog.issues.join('; ')}');
   }
   final out = <SiteLesson>[];
-  final paths = [...catalog.value!.paths]
-    ..sort((a, b) => a.order.compareTo(b.order));
+  final day = today ?? DateTime.now();
+  final paths = [
+    for (final p in catalog.value!.paths)
+      if (p.outOn(day)) p,
+  ]..sort((a, b) => a.order.compareTo(b.order));
   for (final path in paths) {
     for (final id in path.lessons) {
       final dot = id.indexOf('.');
@@ -103,9 +107,10 @@ Future<SiteReport> generateSite({
   List<String>? locales,
   String? appStoreUrl,
   String? playUrl,
+  DateTime? today,
 }) async {
   final base = baseUrl.endsWith('/') ? baseUrl : '$baseUrl/';
-  final lessons = loadLessons(content);
+  final lessons = loadLessons(content, today: today);
   final copies = [for (final l in locales ?? kSiteCopy.keys) kSiteCopy[l]!];
   // A worksheet with a character its fonts lack would print a hole: stop
   // before anything is written.

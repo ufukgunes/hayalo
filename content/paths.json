@@ -144,6 +144,62 @@
         "dinosaurs.trex_01",
         "dinosaurs.spinosaurus_01"
       ]
+    },
+    {
+      "id": "space",
+      "order": 6,
+      "title": {
+        "tr": "Uzay",
+        "en": "Space",
+        "ar": "الفضاء",
+        "id": "Luar Angkasa",
+        "it": "Spazio",
+        "ja": "うちゅう",
+        "ko": "우주",
+        "pl": "Kosmos"
+      },
+      "scene": "space",
+      "lessons": [
+        "space.star_01",
+        "space.moon_01",
+        "space.earth_01",
+        "space.alien_01",
+        "space.ufo_01",
+        "space.comet_01",
+        "space.saturn_01",
+        "space.satellite_01",
+        "space.rover_01",
+        "space.astronaut_01"
+      ],
+      "from": "2027-01-15"
+    },
+    {
+      "id": "fairy",
+      "order": 7,
+      "title": {
+        "tr": "Masallar",
+        "en": "Fairy Tales",
+        "ar": "الحكايات",
+        "id": "Dongeng",
+        "it": "Fiabe",
+        "ja": "おとぎばなし",
+        "ko": "동화",
+        "pl": "Baśnie"
+      },
+      "scene": "fairyland",
+      "lessons": [
+        "fairy.wand_01",
+        "fairy.crown_01",
+        "fairy.ghost_01",
+        "fairy.potion_01",
+        "fairy.chest_01",
+        "fairy.carpet_01",
+        "fairy.lamp_01",
+        "fairy.castle_01",
+        "fairy.unicorn_01",
+        "fairy.dragon_01"
+      ],
+      "from": "2027-02-15"
     }
   ]
 }

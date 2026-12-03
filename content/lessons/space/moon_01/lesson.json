@@ -1,0 +1,340 @@
+{
+  "schema": 1,
+  "id": "space.moon_01",
+  "path": "space",
+  "order": 2,
+  "difficulty": 1,
+  "ageMin": 5,
+  "free": false,
+  "title": {
+    "tr": "Ay",
+    "en": "Moon",
+    "ar": "القمر",
+    "id": "Bulan",
+    "it": "Luna",
+    "ja": "おつきさま",
+    "ko": "달",
+    "pl": "Księżyc"
+  },
+  "skills": [
+    "circle",
+    "arc",
+    "curve"
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "instruction": {
+        "tr": "Hafifçe büyük bir daire çiz.",
+        "en": "Lightly draw a big circle.",
+        "ar": "ارسم بخفة دائرة كبيرة.",
+        "id": "Gambar tipis sebuah lingkaran besar.",
+        "it": "Disegna leggero un grande cerchio.",
+        "ja": "うすく、大きなまるをかこう。",
+        "ko": "커다란 원을 연하게 그려요.",
+        "pl": "Narysuj lekko duże koło."
+      },
+      "audio": {
+        "tr": "audio/tr/s1.mp3",
+        "en": "audio/en/s1.mp3"
+      },
+      "strokes": [
+        {
+          "points": [
+            [230, 500],
+            [234, 453],
+            [246, 408],
+            [266, 365],
+            [293, 326],
+            [326, 293],
+            [365, 266],
+            [408, 246],
+            [453, 234],
+            [500, 230],
+            [547, 234],
+            [592, 246],
+            [635, 266],
+            [674, 293],
+            [707, 326],
+            [734, 365],
+            [754, 408],
+            [766, 453],
+            [770, 500],
+            [766, 547],
+            [754, 592],
+            [734, 635],
+            [707, 674],
+            [674, 707],
+            [635, 734],
+            [592, 754],
+            [547, 766],
+            [500, 770],
+            [453, 766],
+            [408, 754],
+            [365, 734],
+            [326, 707],
+            [293, 674],
+            [266, 635],
+            [246, 592],
+            [234, 547],
+            [230, 500]
+          ],
+          "width": 4,
+          "tool": "pencil",
+          "kind": "guide"
+        }
+      ],
+      "durationMs": 4630
+    },
+    {
+      "id": "s2",
+      "instruction": {
+        "tr": "Dairenin sol kenarı boyunca koyu bir yay çiz.",
+        "en": "Draw a dark curve along the left side of the circle.",
+        "ar": "ارسم منحنى داكنًا على طول الجهة اليسرى من الدائرة.",
+        "id": "Gambar lengkungan tebal di sepanjang sisi kiri lingkaran.",
+        "it": "Disegna una curva scura lungo il lato sinistro del cerchio.",
+        "ja": "まるの左がわにそって、こいカーブをかこう。",
+        "ko": "원의 왼쪽을 따라 진한 곡선을 그려요.",
+        "pl": "Narysuj ciemny łuk wzdłuż lewej strony koła."
+      },
+      "audio": {
+        "tr": "audio/tr/s2.mp3",
+        "en": "audio/en/s2.mp3"
+      },
+      "strokes": [
+        {
+          "points": [
+            [627, 738],
+            [584, 757],
+            [539, 767],
+            [493, 770],
+            [447, 765],
+            [403, 752],
+            [361, 731],
+            [323, 704],
+            [291, 671],
+            [265, 633],
+            [246, 591],
+            [234, 546],
+            [230, 500],
+            [234, 454],
+            [246, 409],
+            [265, 367],
+            [291, 329],
+            [323, 296],
+            [361, 269],
+            [403, 248],
+            [447, 235],
+            [493, 230],
+            [539, 233],
+            [584, 243],
+            [627, 262]
+          ],
+          "width": 8,
+          "tool": "pencil"
+        }
+      ],
+      "durationMs": 3345
+    },
+    {
+      "id": "s3",
+      "instruction": {
+        "tr": "Ayı, içeri doğru kıvrılan ikinci bir çizgiyle kapat: hilal oldu!",
+        "en": "Close the moon with a second line curving inward: a crescent!",
+        "ar": "أغلق القمر بخط ثانٍ ينحني إلى الداخل: صار هلالًا!",
+        "id": "Tutup bulan dengan garis kedua yang melengkung ke dalam: bulan sabit!",
+        "it": "Chiudi la luna con una seconda linea curva verso l'interno: una falce di luna!",
+        "ja": "内がわにまがる2本目の線でとじよう。みかづきのできあがり！",
+        "ko": "안쪽으로 휘어지는 두 번째 선으로 달을 닫아요. 초승달이에요!",
+        "pl": "Zamknij księżyc drugą linią wygiętą do środka: rogal!"
+      },
+      "audio": {
+        "tr": "audio/tr/s3.mp3",
+        "en": "audio/en/s3.mp3"
+      },
+      "strokes": [
+        {
+          "points": [
+            [627, 262],
+            [611, 269],
+            [589, 279],
+            [564, 292],
+            [540, 309],
+            [520, 330],
+            [504, 357],
+            [490, 391],
+            [479, 427],
+            [471, 464],
+            [468, 500],
+            [471, 536],
+            [479, 573],
+            [490, 609],
+            [504, 643],
+            [520, 670],
+            [540, 691],
+            [564, 708],
+            [589, 721],
+            [611, 731],
+            [627, 738]
+          ],
+          "width": 8,
+          "tool": "pencil"
+        }
+      ],
+      "durationMs": 2255
+    },
+    {
+      "id": "s4",
+      "instruction": {
+        "tr": "Uykulu bir göz ve bir gülümseme çiz.",
+        "en": "Draw a sleepy eye and a smile.",
+        "ar": "ارسم عينًا ناعسة وابتسامة.",
+        "id": "Gambar mata mengantuk dan senyuman.",
+        "it": "Disegna un occhio assonnato e un sorriso.",
+        "ja": "ねむそうな目とえがおをかこう。",
+        "ko": "졸린 눈과 미소를 그려요.",
+        "pl": "Narysuj śpiące oko i uśmiech."
+      },
+      "audio": {
+        "tr": "audio/tr/s4.mp3",
+        "en": "audio/en/s4.mp3"
+      },
+      "strokes": [
+        {
+          "points": [
+            [420, 446],
+            [418, 449],
+            [415, 452],
+            [411, 454],
+            [407, 456],
+            [402, 457],
+            [397, 458],
+            [392, 458],
+            [387, 458],
+            [382, 457],
+            [377, 456],
+            [373, 454],
+            [369, 452],
+            [366, 449],
+            [364, 446]
+          ],
+          "width": 7,
+          "tool": "pencil"
+        },
+        {
+          "points": [
+            [418, 561],
+            [415, 565],
+            [411, 569],
+            [406, 572],
+            [401, 575],
+            [395, 576],
+            [389, 578],
+            [382, 578],
+            [375, 578],
+            [369, 576],
+            [363, 575],
+            [358, 572],
+            [353, 569],
+            [349, 565],
+            [346, 561]
+          ],
+          "width": 6,
+          "tool": "pencil"
+        }
+      ],
+      "durationMs": 1224
+    },
+    {
+      "id": "s5",
+      "mode": "eraseGuides",
+      "instruction": {
+        "tr": "Yardımcı çizgiyi silgiyle hafifçe sil.",
+        "en": "Gently erase the helper line.",
+        "ar": "امسح الخط المساعد بلطف.",
+        "id": "Hapus garis bantu pelan-pelan.",
+        "it": "Cancella piano la linea di aiuto.",
+        "ja": "たすけ線を消しゴムでそっと消そう。",
+        "ko": "도움선을 지우개로 살살 지워요.",
+        "pl": "Delikatnie zetrzyj linię pomocniczą."
+      },
+      "audio": {
+        "tr": "audio/tr/s5.mp3",
+        "en": "audio/en/s5.mp3"
+      },
+      "strokes": [],
+      "durationMs": 1500
+    },
+    {
+      "id": "s6",
+      "mode": "freeform",
+      "instruction": {
+        "tr": "Şimdi sıra sende! Ayın etrafına yıldızlar çiz.",
+        "en": "Your turn! Draw stars around the moon.",
+        "ar": "دورك الآن! ارسم نجومًا حول القمر.",
+        "id": "Giliranmu! Gambar bintang-bintang di sekitar bulan.",
+        "it": "Tocca a te! Disegna delle stelle intorno alla luna.",
+        "ja": "きみのばん！おつきさまのまわりにほしをかこう。",
+        "ko": "이제 네 차례! 달 주위에 별을 그려요.",
+        "pl": "Teraz ty! Narysuj gwiazdy wokół księżyca."
+      },
+      "audio": {
+        "tr": "audio/tr/s6.mp3",
+        "en": "audio/en/s6.mp3"
+      },
+      "strokes": [],
+      "durationMs": 3000
+    }
+  ],
+  "template": {
+    "silhouette": [
+      [
+        [462, 230],
+        [538, 230],
+        [598, 246],
+        [630, 262],
+        [570, 290],
+        [526, 326],
+        [498, 374],
+        [474, 454],
+        [474, 474],
+        [470, 478],
+        [474, 546],
+        [490, 606],
+        [514, 658],
+        [558, 702],
+        [630, 738],
+        [598, 754],
+        [538, 770],
+        [462, 770],
+        [458, 766],
+        [426, 762],
+        [354, 730],
+        [326, 710],
+        [290, 674],
+        [258, 626],
+        [238, 574],
+        [234, 542],
+        [230, 538],
+        [230, 462],
+        [234, 458],
+        [234, 442],
+        [258, 374],
+        [278, 342],
+        [326, 290],
+        [354, 270],
+        [402, 246],
+        [442, 234],
+        [458, 234]
+      ]
+    ],
+    "bbox": [
+      226,
+      226,
+      631,
+      774
+    ]
+  },
+  "animation": "anim.json"
+}

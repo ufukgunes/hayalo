@@ -64,6 +64,12 @@ class AppLocalizationsId extends AppLocalizations {
   String get interestDinosaurs => 'Dinosaurus';
 
   @override
+  String get interestSpace => 'Luar angkasa';
+
+  @override
+  String get interestFairy => 'Dongeng';
+
+  @override
   String get profileName => 'Nama';
 
   @override
@@ -275,6 +281,12 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get sceneValley => 'Lembah Dino';
+
+  @override
+  String get sceneSpace => 'Luar Angkasa';
+
+  @override
+  String get sceneFairyland => 'Negeri Dongeng';
 
   @override
   String get aliveAddWorld => 'Tambah ke duniaku';

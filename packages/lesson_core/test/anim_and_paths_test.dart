@@ -133,5 +133,29 @@ void main() {
       pathAt(json, 1)['locales'] = ['Turkish'];
       expect(parsePathCatalog(json).errors.single.path, 'paths[1].locales');
     });
+
+    test('a monthly pack is out from its day on', () {
+      final json = catalog();
+      pathAt(json, 1)['from'] = '2027-01-15';
+      final paths = parsePathCatalog(json).value!.paths;
+      final pack = paths.firstWhere((p) => p.from != null);
+      expect(pack.outOn(DateTime(2027, 1, 14, 23, 59)), isFalse);
+      expect(pack.outOn(DateTime(2027, 1, 15)), isTrue);
+      expect(pack.outOn(DateTime(2027, 3)), isTrue);
+      expect(
+        paths.firstWhere((p) => p.from == null).outOn(DateTime(2000)),
+        isTrue,
+      );
+      expect(pack.toJson()['from'], '2027-01-15');
+
+      for (final bad in ['15.01.2027', '2027-02-30', '2027-1-5']) {
+        pathAt(json, 1)['from'] = bad;
+        expect(
+          parsePathCatalog(json).errors.single.path,
+          'paths[1].from',
+          reason: bad,
+        );
+      }
+    });
   });
 }

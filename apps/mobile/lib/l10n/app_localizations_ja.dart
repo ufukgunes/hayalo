@@ -64,6 +64,12 @@ class AppLocalizationsJa extends AppLocalizations {
   String get interestDinosaurs => 'きょうりゅう';
 
   @override
+  String get interestSpace => 'うちゅう';
+
+  @override
+  String get interestFairy => 'おとぎばなし';
+
+  @override
   String get profileName => 'なまえ';
 
   @override
@@ -269,6 +275,12 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get sceneValley => 'きょうりゅうの谷';
+
+  @override
+  String get sceneSpace => 'うちゅう';
+
+  @override
+  String get sceneFairyland => 'おとぎの国';
 
   @override
   String get aliveAddWorld => 'マイワールドにいれる';

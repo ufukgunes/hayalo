@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "preset": "walk",
+  "regions": [
+    {
+      "id": "legs_front",
+      "polygon": [
+        [455, 630],
+        [610, 630],
+        [610, 815],
+        [455, 815]
+      ],
+      "motion": "swing",
+      "pivot": [530, 650]
+    },
+    {
+      "id": "legs_back",
+      "polygon": [
+        [280, 630],
+        [430, 630],
+        [430, 815],
+        [280, 815]
+      ],
+      "motion": "swing",
+      "pivot": [355, 650]
+    },
+    {
+      "id": "tail",
+      "polygon": [
+        [140, 500],
+        [266, 500],
+        [266, 730],
+        [140, 730]
+      ],
+      "motion": "swing",
+      "pivot": [266, 555]
+    }
+  ],
+  "params": {
+    "amplitude": 0.08,
+    "speed": 1.0
+  },
+  "scene": "fairyland"
+}

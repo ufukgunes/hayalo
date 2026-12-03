@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "preset": "fly",
+  "regions": [],
+  "params": {
+    "amplitude": 0.06,
+    "speed": 1.0
+  },
+  "scene": "fairyland"
+}

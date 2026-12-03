@@ -218,6 +218,18 @@ abstract class AppLocalizations {
   /// **'Dinosaurs'**
   String get interestDinosaurs;
 
+  /// No description provided for @interestSpace.
+  ///
+  /// In en, this message translates to:
+  /// **'Space'**
+  String get interestSpace;
+
+  /// No description provided for @interestFairy.
+  ///
+  /// In en, this message translates to:
+  /// **'Fairy tales'**
+  String get interestFairy;
+
   /// No description provided for @profileName.
   ///
   /// In en, this message translates to:
@@ -607,6 +619,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Dino Valley'**
   String get sceneValley;
+
+  /// No description provided for @sceneSpace.
+  ///
+  /// In en, this message translates to:
+  /// **'Space'**
+  String get sceneSpace;
+
+  /// No description provided for @sceneFairyland.
+  ///
+  /// In en, this message translates to:
+  /// **'Fairyland'**
+  String get sceneFairyland;
 
   /// No description provided for @aliveAddWorld.
   ///

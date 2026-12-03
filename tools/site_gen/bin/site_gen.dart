@@ -18,6 +18,12 @@ Future<void> main(List<String> args) async {
     ..addOption('out', defaultsTo: 'build/site', help: 'Output directory.')
     ..addOption('app-store-url', help: 'App Store listing (store button).')
     ..addOption('play-url', help: 'Google Play listing (store button).')
+    ..addOption(
+      'today',
+      help:
+          'Build the site as on this day (YYYY-MM-DD), e.g. to look at a '
+          'monthly pack before it is out.',
+    )
     ..addFlag('help', abbr: 'h', negatable: false);
   final options = parser.parse(args);
   if (options.flag('help')) {
@@ -34,6 +40,10 @@ Future<void> main(List<String> args) async {
     fonts: loadFonts(Directory(p.join(root, 'tools', 'site_gen', 'fonts'))),
     appStoreUrl: options.option('app-store-url'),
     playUrl: options.option('play-url'),
+    today: switch (options.option('today')) {
+      null => null,
+      final day => DateTime.parse(day),
+    },
   );
   stdout.writeln(
     '${report.pages.length} pages and ${report.worksheets.length} '

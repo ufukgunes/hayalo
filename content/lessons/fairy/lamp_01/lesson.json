@@ -1,0 +1,543 @@
+{
+  "schema": 1,
+  "id": "fairy.lamp_01",
+  "path": "fairy",
+  "order": 7,
+  "difficulty": 3,
+  "ageMin": 6,
+  "free": false,
+  "title": {
+    "tr": "Sihirli Lamba",
+    "en": "Magic Lamp",
+    "ar": "المصباح السحري",
+    "id": "Lampu Ajaib",
+    "it": "Lampada magica",
+    "ja": "まほうのランプ",
+    "ko": "요술 램프",
+    "pl": "Magiczna lampa"
+  },
+  "skills": [
+    "oval",
+    "curve",
+    "circle"
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "instruction": {
+        "tr": "Kâğıdın altına hafifçe yatay bir çizgi çiz: yer burası.",
+        "en": "Lightly draw a line near the bottom: the ground.",
+        "ar": "ارسم بخفة خطًا قرب الأسفل: هذه الأرض.",
+        "id": "Gambar garis tipis di dekat bagian bawah: itu tanah.",
+        "it": "Disegna leggero una linea vicino al fondo: il terreno.",
+        "ja": "下のほうにうすく線をひこう。これがじめん。",
+        "ko": "아래쪽에 연하게 선을 그어요. 땅이에요.",
+        "pl": "Narysuj lekko linię przy dole kartki: to ziemia."
+      },
+      "audio": {
+        "tr": "audio/tr/s1.mp3",
+        "en": "audio/en/s1.mp3"
+      },
+      "strokes": [
+        {
+          "points": [
+            [160, 738],
+            [840, 738]
+          ],
+          "width": 4,
+          "tool": "pencil",
+          "kind": "guide"
+        }
+      ],
+      "durationMs": 2396
+    },
+    {
+      "id": "s2",
+      "instruction": {
+        "tr": "Yassı bir oval çiz: lambanın gövdesi.",
+        "en": "Draw a flat oval: the body of the lamp.",
+        "ar": "ارسم شكلًا بيضويًا مسطحًا: جسم المصباح.",
+        "id": "Gambar oval pipih: badan lampu.",
+        "it": "Disegna un ovale schiacciato: il corpo della lampada.",
+        "ja": "ひらたいだ円をかこう。ランプのからだだよ。",
+        "ko": "납작한 타원을 그려요. 램프의 몸통이에요.",
+        "pl": "Narysuj płaski owal: korpus lampy."
+      },
+      "audio": {
+        "tr": "audio/tr/s2.mp3",
+        "en": "audio/en/s2.mp3"
+      },
+      "strokes": [
+        {
+          "points": [
+            [280, 600],
+            [283, 585],
+            [291, 571],
+            [305, 558],
+            [324, 545],
+            [348, 535],
+            [375, 526],
+            [405, 520],
+            [437, 516],
+            [470, 515],
+            [503, 516],
+            [535, 520],
+            [565, 526],
+            [592, 535],
+            [616, 545],
+            [635, 558],
+            [649, 571],
+            [657, 585],
+            [660, 600],
+            [657, 615],
+            [649, 629],
+            [635, 642],
+            [616, 655],
+            [592, 665],
+            [565, 674],
+            [535, 680],
+            [503, 684],
+            [470, 685],
+            [437, 684],
+            [405, 680],
+            [375, 674],
+            [348, 665],
+            [324, 655],
+            [305, 643],
+            [291, 629],
+            [283, 615],
+            [280, 600]
+          ],
+          "width": 8,
+          "tool": "pencil"
+        }
+      ],
+      "durationMs": 2870
+    },
+    {
+      "id": "s3",
+      "instruction": {
+        "tr": "Sağa doğru uzanıp yukarı kıvrılan bir ağız çiz.",
+        "en": "Draw a spout that reaches out to the right and curls up.",
+        "ar": "ارسم فوهة تمتد إلى اليمين ثم تلتف إلى الأعلى.",
+        "id": "Gambar corong yang memanjang ke kanan lalu melengkung ke atas.",
+        "it": "Disegna un beccuccio che va verso destra e si piega in su.",
+        "ja": "右へのびて上にくるんとまがる、そそぎ口をかこう。",
+        "ko": "오른쪽으로 뻗었다가 위로 휘어지는 주둥이를 그려요.",
+        "pl": "Narysuj dzióbek, który sięga w prawo i wygina się w górę."
+      },
+      "audio": {
+        "tr": "audio/tr/s3.mp3",
+        "en": "audio/en/s3.mp3"
+      },
+      "strokes": [
+        {
+          "points": [
+            [627, 552],
+            [639, 550],
+            [656, 547],
+            [676, 543],
+            [696, 537],
+            [715, 530],
+            [732, 519],
+            [750, 505],
+            [767, 490],
+            [783, 476],
+            [795, 468],
+            [805, 464],
+            [813, 463],
+            [818, 464],
+            [820, 469],
+            [818, 478],
+            [811, 493],
+            [799, 513],
+            [784, 535],
+            [767, 557],
+            [750, 575],
+            [730, 589],
+            [707, 602],
+            [684, 613],
+            [664, 621],
+            [649, 628]
+          ],
+          "width": 8,
+          "tool": "pencil"
+        }
+      ],
+      "durationMs": 1922
+    },
+    {
+      "id": "s4",
+      "instruction": {
+        "tr": "Sola halka gibi bir kulp çiz.",
+        "en": "Draw a handle like a ring on the left.",
+        "ar": "ارسم على اليسار مقبضًا مثل الحلقة.",
+        "id": "Gambar pegangan seperti cincin di kiri.",
+        "it": "Disegna a sinistra un manico ad anello.",
+        "ja": "左に、わのような取っ手をかこう。",
+        "ko": "왼쪽에 고리 같은 손잡이를 그려요.",
+        "pl": "Narysuj z lewej strony uchwyt jak obręcz."
+      },
+      "audio": {
+        "tr": "audio/tr/s4.mp3",
+        "en": "audio/en/s4.mp3"
+      },
+      "strokes": [
+        {
+          "points": [
+            [297, 565],
+            [283, 560],
+            [262, 552],
+            [238, 544],
+            [216, 539],
+            [200, 540],
+            [189, 548],
+            [181, 562],
+            [176, 579],
+            [174, 596],
+            [175, 610],
+            [181, 622],
+            [190, 635],
+            [203, 646],
+            [217, 655],
+            [230, 660],
+            [245, 660],
+            [261, 656],
+            [278, 650],
+            [292, 644],
+            [302, 640]
+          ],
+          "width": 8,
+          "tool": "pencil"
+        },
+        {
+          "points": [
+            [283, 585],
+            [275, 582],
+            [263, 578],
+            [250, 574],
+            [237, 571],
+            [228, 572],
+            [222, 577],
+            [217, 585],
+            [214, 594],
+            [213, 604],
+            [214, 612],
+            [218, 619],
+            [224, 625],
+            [232, 631],
+            [240, 636],
+            [248, 638],
+            [256, 637],
+            [265, 634],
+            [274, 629],
+            [281, 625],
+            [286, 622]
+          ],
+          "width": 6,
+          "tool": "pencil"
+        }
+      ],
+      "durationMs": 2044
+    },
+    {
+      "id": "s5",
+      "instruction": {
+        "tr": "Üstüne küçük bir kapak, tepesine de bir top çiz.",
+        "en": "Draw a little lid on top with a ball on it.",
+        "ar": "ارسم في الأعلى غطاءً صغيرًا فوقه كرة.",
+        "id": "Gambar tutup kecil di atas dengan bola di puncaknya.",
+        "it": "Disegna sopra un coperchietto con una pallina.",
+        "ja": "上に小さなふたをかいて、てっぺんにたまをつけよう。",
+        "ko": "위쪽에 작은 뚜껑을 그리고 꼭대기에 공을 달아요.",
+        "pl": "Narysuj na górze małą pokrywkę z kulką."
+      },
+      "audio": {
+        "tr": "audio/tr/s5.mp3",
+        "en": "audio/en/s5.mp3"
+      },
+      "strokes": [
+        {
+          "points": [
+            [400, 522],
+            [401, 513],
+            [404, 504],
+            [409, 496],
+            [416, 489],
+            [425, 482],
+            [435, 477],
+            [446, 473],
+            [458, 471],
+            [470, 470],
+            [482, 471],
+            [494, 473],
+            [505, 477],
+            [515, 482],
+            [524, 489],
+            [531, 496],
+            [536, 504],
+            [539, 513],
+            [540, 522]
+          ],
+          "width": 8,
+          "tool": "pencil"
+        },
+        {
+          "points": [
+            [470, 470],
+            [467, 470],
+            [464, 469],
+            [461, 468],
+            [458, 466],
+            [456, 464],
+            [454, 461],
+            [453, 458],
+            [452, 455],
+            [452, 452],
+            [452, 449],
+            [453, 446],
+            [454, 443],
+            [456, 440],
+            [458, 438],
+            [461, 436],
+            [464, 435],
+            [467, 434],
+            [470, 434],
+            [473, 434],
+            [476, 435],
+            [479, 436],
+            [482, 438],
+            [484, 440],
+            [486, 443],
+            [487, 446],
+            [488, 449],
+            [488, 452],
+            [488, 455],
+            [487, 458],
+            [486, 461],
+            [484, 464],
+            [482, 466],
+            [479, 468],
+            [476, 469],
+            [473, 470],
+            [470, 470]
+          ],
+          "width": 8,
+          "tool": "pencil"
+        }
+      ],
+      "durationMs": 1576
+    },
+    {
+      "id": "s6",
+      "instruction": {
+        "tr": "Altına kısa bir ayak çiz.",
+        "en": "Draw a short foot underneath.",
+        "ar": "ارسم في الأسفل قاعدة قصيرة.",
+        "id": "Gambar kaki pendek di bawahnya.",
+        "it": "Disegna sotto un piedino corto.",
+        "ja": "下に、みじかい台をかこう。",
+        "ko": "아래에 짧은 받침을 그려요.",
+        "pl": "Narysuj pod spodem krótką nóżkę."
+      },
+      "audio": {
+        "tr": "audio/tr/s6.mp3",
+        "en": "audio/en/s6.mp3"
+      },
+      "strokes": [
+        {
+          "points": [
+            [420, 679],
+            [413, 697],
+            [407, 716],
+            [400, 735],
+            [423, 735],
+            [447, 735],
+            [470, 735],
+            [493, 735],
+            [517, 735],
+            [540, 735],
+            [533, 716],
+            [527, 697],
+            [520, 679]
+          ],
+          "width": 8,
+          "tool": "pencil"
+        }
+      ],
+      "durationMs": 1470
+    },
+    {
+      "id": "s7",
+      "instruction": {
+        "tr": "Ağzından yükselen kıvrımlı bir duman çiz.",
+        "en": "Draw curly smoke rising from the spout.",
+        "ar": "ارسم دخانًا ملتويًا يتصاعد من الفوهة.",
+        "id": "Gambar asap keriting yang naik dari corong.",
+        "it": "Disegna del fumo arricciato che esce dal beccuccio.",
+        "ja": "そそぎ口から、くるくるのけむりが出るようにかこう。",
+        "ko": "주둥이에서 피어오르는 꼬불꼬불한 연기를 그려요.",
+        "pl": "Narysuj kręty dym unoszący się z dzióbka."
+      },
+      "audio": {
+        "tr": "audio/tr/s7.mp3",
+        "en": "audio/en/s7.mp3"
+      },
+      "strokes": [
+        {
+          "points": [
+            [808, 452],
+            [803, 442],
+            [794, 428],
+            [786, 412],
+            [779, 395],
+            [778, 380],
+            [785, 367],
+            [797, 355],
+            [812, 343],
+            [824, 331],
+            [830, 318],
+            [826, 305],
+            [816, 291],
+            [804, 277],
+            [794, 263],
+            [790, 250],
+            [795, 237],
+            [807, 223],
+            [821, 209],
+            [833, 198],
+            [842, 190]
+          ],
+          "width": 7,
+          "tool": "pencil"
+        }
+      ],
+      "durationMs": 1608
+    },
+    {
+      "id": "s8",
+      "mode": "eraseGuides",
+      "instruction": {
+        "tr": "Yardımcı çizgiyi silgiyle hafifçe sil.",
+        "en": "Gently erase the helper line.",
+        "ar": "امسح الخط المساعد بلطف.",
+        "id": "Hapus garis bantu pelan-pelan.",
+        "it": "Cancella piano la linea di aiuto.",
+        "ja": "たすけ線を消しゴムでそっと消そう。",
+        "ko": "도움선을 지우개로 살살 지워요.",
+        "pl": "Delikatnie zetrzyj linię pomocniczą."
+      },
+      "audio": {
+        "tr": "audio/tr/s8.mp3",
+        "en": "audio/en/s8.mp3"
+      },
+      "strokes": [],
+      "durationMs": 1500
+    },
+    {
+      "id": "s9",
+      "mode": "freeform",
+      "instruction": {
+        "tr": "Şimdi sıra sende! Lambanı desenlerle süsle.",
+        "en": "Your turn! Decorate your lamp with patterns.",
+        "ar": "دورك الآن! زيّن مصباحك بالزخارف.",
+        "id": "Giliranmu! Hias lampumu dengan pola.",
+        "it": "Tocca a te! Decora la tua lampada con dei motivi.",
+        "ja": "きみのばん！ランプをもようでかざろう。",
+        "ko": "이제 네 차례! 램프를 무늬로 꾸며요.",
+        "pl": "Teraz ty! Ozdób lampę wzorami."
+      },
+      "audio": {
+        "tr": "audio/tr/s9.mp3",
+        "en": "audio/en/s9.mp3"
+      },
+      "strokes": [],
+      "durationMs": 3000
+    }
+  ],
+  "template": {
+    "silhouette": [
+      [
+        [838, 190],
+        [842, 194],
+        [798, 238],
+        [798, 266],
+        [822, 294],
+        [830, 310],
+        [830, 326],
+        [782, 374],
+        [782, 402],
+        [806, 442],
+        [810, 458],
+        [822, 466],
+        [810, 502],
+        [774, 554],
+        [746, 582],
+        [722, 598],
+        [650, 630],
+        [630, 650],
+        [598, 666],
+        [538, 682],
+        [534, 686],
+        [534, 714],
+        [538, 718],
+        [538, 734],
+        [534, 738],
+        [406, 738],
+        [402, 734],
+        [406, 686],
+        [394, 678],
+        [378, 678],
+        [342, 666],
+        [314, 650],
+        [282, 650],
+        [250, 662],
+        [226, 662],
+        [198, 646],
+        [182, 630],
+        [174, 614],
+        [174, 574],
+        [182, 554],
+        [198, 538],
+        [226, 538],
+        [270, 554],
+        [306, 554],
+        [342, 534],
+        [378, 522],
+        [394, 522],
+        [406, 494],
+        [426, 478],
+        [442, 474],
+        [450, 466],
+        [454, 438],
+        [470, 430],
+        [486, 438],
+        [490, 466],
+        [534, 494],
+        [546, 522],
+        [562, 522],
+        [598, 534],
+        [618, 546],
+        [678, 542],
+        [726, 522],
+        [798, 462],
+        [798, 438],
+        [778, 398],
+        [778, 374],
+        [822, 330],
+        [822, 302],
+        [798, 274],
+        [790, 258],
+        [790, 242],
+        [834, 194]
+      ]
+    ],
+    "bbox": [
+      170,
+      186,
+      846,
+      740
+    ]
+  },
+  "animation": "anim.json"
+}

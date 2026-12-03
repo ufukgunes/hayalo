@@ -23,6 +23,10 @@ const Map<String, (Color, Color)> kSceneColors = {
   'sky': (Color(0xFFE4F1FF), Color(0xFFA9CDF5)),
   'room': (Color(0xFFFFF3DC), Color(0xFFFFDFA8)),
   'valley': (Color(0xFFFFEBD6), Color(0xFFC3DFA0)),
+  // Light enough for the dark text of the alive screen and the clip; the
+  // world scene paints its own night sky.
+  'space': (Color(0xFFE6E3FF), Color(0xFFB8B1EE)),
+  'fairyland': (Color(0xFFFFE6F2), Color(0xFFE5D4FF)),
 };
 
 /// The wow moment (SPEC §6.6): the photographed drawing moves on screen,

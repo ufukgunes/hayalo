@@ -16,7 +16,18 @@ import 'theme.dart';
 import 'widgets.dart';
 
 /// Scenes of "My World", in the order of their tabs.
-const List<String> kWorldScenes = ['ocean', 'forest', 'sky', 'room', 'valley'];
+const List<String> kWorldScenes = [
+  'ocean',
+  'forest',
+  'sky',
+  'room',
+  'valley',
+  'space',
+  'fairyland',
+];
+
+/// Always offered; the others once a path that is out uses them.
+const Set<String> _alwaysScenes = {'ocean', 'forest', 'sky', 'room'};
 
 const Map<String, String> _sceneEmoji = {
   'ocean': '🌊',
@@ -24,6 +35,8 @@ const Map<String, String> _sceneEmoji = {
   'sky': '☁️',
   'room': '🏠',
   'valley': '🌋',
+  'space': '🪐',
+  'fairyland': '🏰',
 };
 
 /// "My World" (SPEC §6.7): the drawings live in their scenes and move with
@@ -59,7 +72,19 @@ class WorldScreen extends ConsumerWidget {
       'sky': l10n.sceneSky,
       'room': l10n.sceneRoom,
       'valley': l10n.sceneValley,
+      'space': l10n.sceneSpace,
+      'fairyland': l10n.sceneFairyland,
     };
+    // A monthly pack's scene appears with the pack.
+    final used = {
+      for (final path in content.pathsFor(context.lang))
+        for (final id in path.lessons) content.animFor(id).scene,
+      for (final item in app.world.values) item.sceneId,
+    };
+    final scenes = [
+      for (final s in kWorldScenes)
+        if (_alwaysScenes.contains(s) || used.contains(s) || s == scene) s,
+    ];
 
     return Scaffold(
       body: Stack(
@@ -152,19 +177,23 @@ class WorldScreen extends ConsumerWidget {
           Align(
             alignment: Alignment.bottomCenter,
             child: SafeArea(
-              child: Padding(
+              // One row that scrolls sideways: the shadows sit just above.
+              child: SingleChildScrollView(
+                scrollDirection: Axis.horizontal,
                 padding: const EdgeInsets.all(12),
-                child: Wrap(
-                  spacing: 8,
-                  alignment: WrapAlignment.center,
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
                   children: [
-                    for (final s in kWorldScenes)
-                      ChoiceChip(
-                        key: Key('scene-$s'),
-                        avatar: Text(_sceneEmoji[s]!),
-                        label: Text(names[s]!),
-                        selected: s == scene,
-                        onSelected: (_) => context.go('/world?scene=$s'),
+                    for (final s in scenes)
+                      Padding(
+                        padding: const EdgeInsetsDirectional.only(end: 8),
+                        child: ChoiceChip(
+                          key: Key('scene-$s'),
+                          avatar: Text(_sceneEmoji[s]!),
+                          label: Text(names[s]!),
+                          selected: s == scene,
+                          onSelected: (_) => context.go('/world?scene=$s'),
+                        ),
                       ),
                   ],
                 ),
@@ -410,6 +439,126 @@ class ScenePainter extends CustomPainter {
             ..drawCircle(Offset(w * x, h * y), w * 0.07, paint)
             ..drawCircle(Offset(w * (x + 0.07), h * y), w * 0.09, paint)
             ..drawCircle(Offset(w * (x + 0.15), h * y), w * 0.06, paint);
+        }
+      case 'space':
+        // A night sky with stars, a ringed planet and the moon's surface.
+        canvas.drawRect(
+          rect,
+          Paint()
+            ..shader = const LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              colors: [Color(0xFF26305E), Color(0xFF4A4C8F)],
+            ).createShader(rect),
+        );
+        paint.color = const Color(0xFFFFF6C8);
+        for (final (x, y, r) in [
+          (0.1, 0.12, 2.5),
+          (0.3, 0.07, 2.0),
+          (0.52, 0.17, 3.0),
+          (0.9, 0.42, 2.5),
+          (0.14, 0.38, 2.0),
+          (0.42, 0.31, 1.8),
+          (0.68, 0.5, 2.2),
+          (0.24, 0.6, 2.5),
+          (0.86, 0.63, 2.0),
+          (0.55, 0.68, 1.8),
+          (0.06, 0.76, 2.2),
+        ]) {
+          canvas.drawCircle(Offset(w * x, h * y), r * w / 200, paint);
+        }
+        final planet = Offset(w * 0.78, h * 0.2);
+        paint.color = const Color(0xFFE9A66B);
+        canvas.drawCircle(planet, w * 0.09, paint);
+        canvas.drawOval(
+          Rect.fromCenter(center: planet, width: w * 0.34, height: w * 0.07),
+          Paint()
+            ..style = PaintingStyle.stroke
+            ..strokeWidth = w * 0.014
+            ..color = const Color(0xFFF6D19B),
+        );
+        paint.color = const Color(0xFFB8B3C9);
+        canvas.drawOval(
+          Rect.fromLTWH(-w * 0.2, h * 0.8, w * 1.4, h * 0.4),
+          paint,
+        );
+        paint.color = const Color(0xFF9F99B5);
+        for (final (x, y, r) in [(0.2, 0.86, 0.07), (0.56, 0.88, 0.05)]) {
+          canvas.drawOval(
+            Rect.fromCenter(
+              center: Offset(w * x, h * y),
+              width: w * r * 2,
+              height: w * r,
+            ),
+            paint,
+          );
+        }
+      case 'fairyland':
+        // A rainbow over green hills, a little castle on the far one.
+        for (final (i, c) in const [
+          Color(0xFFF4A6A6),
+          Color(0xFFF9D38C),
+          Color(0xFFF6EE9B),
+          Color(0xFFB5E3A5),
+          Color(0xFFA8D2F5),
+          Color(0xFFC9B6F2),
+        ].indexed) {
+          final d = w * (1.25 - i * 0.07);
+          canvas.drawArc(
+            Rect.fromCenter(
+              center: Offset(w * 0.42, h * 0.72),
+              width: d,
+              height: d,
+            ),
+            math.pi,
+            math.pi,
+            false,
+            Paint()
+              ..style = PaintingStyle.stroke
+              ..strokeWidth = w * 0.035
+              ..color = c,
+          );
+        }
+        paint.color = const Color(0xFF9ED39A);
+        canvas.drawOval(
+          Rect.fromLTWH(-w * 0.3, h * 0.69, w * 1.0, h * 0.5),
+          paint,
+        );
+        paint.color = const Color(0xFFE8D8F5);
+        canvas
+          ..drawRect(Rect.fromLTWH(w * 0.7, h * 0.6, w * 0.16, h * 0.09), paint)
+          ..drawRect(
+            Rect.fromLTWH(w * 0.67, h * 0.56, w * 0.05, h * 0.13),
+            paint,
+          )
+          ..drawRect(
+            Rect.fromLTWH(w * 0.84, h * 0.56, w * 0.05, h * 0.13),
+            paint,
+          );
+        paint.color = const Color(0xFFD98FB5);
+        for (final x in [0.695, 0.865]) {
+          canvas.drawPath(
+            Path()
+              ..moveTo(w * (x - 0.035), h * 0.56)
+              ..lineTo(w * x, h * 0.52)
+              ..lineTo(w * (x + 0.035), h * 0.56)
+              ..close(),
+            paint,
+          );
+        }
+        paint.color = const Color(0xFF8CC98A);
+        canvas.drawOval(
+          Rect.fromLTWH(w * 0.25, h * 0.68, w * 1.0, h * 0.5),
+          paint,
+        );
+        paint.color = const Color(0xCCFFFFFF);
+        for (final (x, y) in [
+          (0.15, 0.2),
+          (0.6, 0.12),
+          (0.88, 0.3),
+          (0.3, 0.45),
+        ]) {
+          canvas.drawCircle(Offset(w * x, h * y), w * 0.012, paint);
         }
       case 'valley':
         // A smoking volcano behind, a palm tree and ferns in front.

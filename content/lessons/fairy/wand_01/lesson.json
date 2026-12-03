@@ -1,0 +1,443 @@
+{
+  "schema": 1,
+  "id": "fairy.wand_01",
+  "path": "fairy",
+  "order": 1,
+  "difficulty": 1,
+  "ageMin": 5,
+  "free": true,
+  "title": {
+    "tr": "Sihirli Değnek",
+    "en": "Magic Wand",
+    "ar": "عصا سحرية",
+    "id": "Tongkat Sihir",
+    "it": "Bacchetta magica",
+    "ja": "まほうのつえ",
+    "ko": "요술봉",
+    "pl": "Magiczna różdżka"
+  },
+  "skills": [
+    "star",
+    "line",
+    "pattern"
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "instruction": {
+        "tr": "Kâğıdın ortasından aşağı hafifçe bir çizgi çiz.",
+        "en": "Lightly draw a line down the middle of the paper.",
+        "ar": "ارسم بخفة خطًا من الأعلى إلى الأسفل في منتصف الورقة.",
+        "id": "Gambar garis tipis dari atas ke bawah di tengah kertas.",
+        "it": "Disegna leggero una linea dall'alto in basso, al centro del foglio.",
+        "ja": "紙のまんなかに、上から下へうすく線をひこう。",
+        "ko": "종이 가운데에 위에서 아래로 연하게 선을 그어요.",
+        "pl": "Narysuj lekko linię z góry na dół przez środek kartki."
+      },
+      "audio": {
+        "tr": "audio/tr/s1.mp3",
+        "en": "audio/en/s1.mp3"
+      },
+      "strokes": [
+        {
+          "points": [
+            [500, 130],
+            [500, 830]
+          ],
+          "width": 4,
+          "tool": "pencil",
+          "kind": "guide"
+        }
+      ],
+      "durationMs": 2440
+    },
+    {
+      "id": "s2",
+      "instruction": {
+        "tr": "Üst tarafa beş köşeli bir yıldız çiz.",
+        "en": "Draw a five-pointed star near the top.",
+        "ar": "ارسم في الأعلى نجمة خماسية.",
+        "id": "Gambar bintang bersudut lima di bagian atas.",
+        "it": "Disegna in alto una stella a cinque punte.",
+        "ja": "上のほうに、5つのかどがあるほしをかこう。",
+        "ko": "위쪽에 뿔이 다섯 개인 별을 그려요.",
+        "pl": "Narysuj u góry pięcioramienną gwiazdę."
+      },
+      "audio": {
+        "tr": "audio/tr/s2.mp3",
+        "en": "audio/en/s2.mp3"
+      },
+      "strokes": [
+        {
+          "points": [
+            [500, 150],
+            [515, 186],
+            [529, 223],
+            [544, 259],
+            [583, 262],
+            [622, 265],
+            [662, 267],
+            [632, 293],
+            [601, 318],
+            [571, 343],
+            [581, 381],
+            [590, 419],
+            [600, 458],
+            [567, 437],
+            [533, 416],
+            [500, 395],
+            [467, 416],
+            [433, 437],
+            [400, 458],
+            [410, 419],
+            [419, 381],
+            [429, 343],
+            [399, 318],
+            [368, 293],
+            [338, 267],
+            [378, 265],
+            [417, 262],
+            [456, 259],
+            [471, 223],
+            [485, 186],
+            [500, 150]
+          ],
+          "width": 8,
+          "tool": "pencil"
+        }
+      ],
+      "durationMs": 3501
+    },
+    {
+      "id": "s3",
+      "instruction": {
+        "tr": "Yıldızın altından aşağı uzanan bir çubuk çiz: iki çizgiyle.",
+        "en": "Draw a stick going down from the star, with two lines.",
+        "ar": "ارسم عصا نازلة من النجمة بخطين.",
+        "id": "Gambar tongkat yang turun dari bintang, dengan dua garis.",
+        "it": "Disegna un bastoncino che scende dalla stella, con due linee.",
+        "ja": "ほしから下へのびるぼうを、2本の線でかこう。",
+        "ko": "별에서 아래로 내려가는 막대를 선 두 개로 그려요.",
+        "pl": "Narysuj patyczek w dół od gwiazdy, z dwóch linii."
+      },
+      "audio": {
+        "tr": "audio/tr/s3.mp3",
+        "en": "audio/en/s3.mp3"
+      },
+      "strokes": [
+        {
+          "points": [
+            [478, 409],
+            [478, 448],
+            [478, 487],
+            [478, 526],
+            [478, 565],
+            [478, 605],
+            [478, 644],
+            [478, 683],
+            [478, 722],
+            [478, 761],
+            [478, 800],
+            [478, 804],
+            [479, 808],
+            [481, 811],
+            [483, 814],
+            [486, 817],
+            [489, 819],
+            [492, 821],
+            [496, 822],
+            [500, 822],
+            [504, 822],
+            [508, 821],
+            [511, 819],
+            [514, 817],
+            [517, 814],
+            [519, 811],
+            [521, 808],
+            [522, 804],
+            [522, 800],
+            [522, 761],
+            [522, 722],
+            [522, 683],
+            [522, 644],
+            [522, 605],
+            [522, 565],
+            [522, 526],
+            [522, 487],
+            [522, 448],
+            [522, 409]
+          ],
+          "width": 8,
+          "tool": "pencil"
+        }
+      ],
+      "durationMs": 2774
+    },
+    {
+      "id": "s4",
+      "instruction": {
+        "tr": "Çubuğa eğik çizgiler çiz: şeritli olsun.",
+        "en": "Draw slanted lines on the stick to give it stripes.",
+        "ar": "ارسم خطوطًا مائلة على العصا لتصير مخططة.",
+        "id": "Gambar garis miring di tongkat agar bergaris-garis.",
+        "it": "Disegna delle linee oblique sul bastoncino per fare le strisce.",
+        "ja": "ぼうに、ななめの線をかいて、しまもようにしよう。",
+        "ko": "막대에 비스듬한 선을 그어 줄무늬를 만들어요.",
+        "pl": "Narysuj na patyczku ukośne linie, żeby miał paski."
+      },
+      "audio": {
+        "tr": "audio/tr/s4.mp3",
+        "en": "audio/en/s4.mp3"
+      },
+      "strokes": [
+        {
+          "points": [
+            [480, 500],
+            [520, 474]
+          ],
+          "width": 6,
+          "tool": "pencil"
+        },
+        {
+          "points": [
+            [480, 580],
+            [520, 554]
+          ],
+          "width": 6,
+          "tool": "pencil"
+        },
+        {
+          "points": [
+            [480, 660],
+            [520, 634]
+          ],
+          "width": 6,
+          "tool": "pencil"
+        },
+        {
+          "points": [
+            [480, 740],
+            [520, 714]
+          ],
+          "width": 6,
+          "tool": "pencil"
+        }
+      ],
+      "durationMs": 1320
+    },
+    {
+      "id": "s5",
+      "instruction": {
+        "tr": "Yıldızın etrafına küçük parıltılar çiz.",
+        "en": "Draw little sparkles around the star.",
+        "ar": "ارسم لمعات صغيرة حول النجمة.",
+        "id": "Gambar kilauan kecil di sekitar bintang.",
+        "it": "Disegna dei piccoli brillantini intorno alla stella.",
+        "ja": "ほしのまわりに、小さなキラキラをかこう。",
+        "ko": "별 주위에 작은 반짝이를 그려요.",
+        "pl": "Narysuj wokół gwiazdy małe iskierki."
+      },
+      "audio": {
+        "tr": "audio/tr/s5.mp3",
+        "en": "audio/en/s5.mp3"
+      },
+      "strokes": [
+        {
+          "points": [
+            [264, 220],
+            [316, 220]
+          ],
+          "width": 6,
+          "tool": "pencil"
+        },
+        {
+          "points": [
+            [290, 194],
+            [290, 246]
+          ],
+          "width": 6,
+          "tool": "pencil"
+        },
+        {
+          "points": [
+            [686, 240],
+            [738, 240]
+          ],
+          "width": 6,
+          "tool": "pencil"
+        },
+        {
+          "points": [
+            [712, 214],
+            [712, 266]
+          ],
+          "width": 6,
+          "tool": "pencil"
+        },
+        {
+          "points": [
+            [300, 470],
+            [340, 470]
+          ],
+          "width": 6,
+          "tool": "pencil"
+        },
+        {
+          "points": [
+            [320, 450],
+            [320, 490]
+          ],
+          "width": 6,
+          "tool": "pencil"
+        },
+        {
+          "points": [
+            [670, 480],
+            [710, 480]
+          ],
+          "width": 6,
+          "tool": "pencil"
+        },
+        {
+          "points": [
+            [690, 460],
+            [690, 500]
+          ],
+          "width": 6,
+          "tool": "pencil"
+        }
+      ],
+      "durationMs": 1710
+    },
+    {
+      "id": "s6",
+      "mode": "eraseGuides",
+      "instruction": {
+        "tr": "Yardımcı çizgiyi silgiyle hafifçe sil.",
+        "en": "Gently erase the helper line.",
+        "ar": "امسح الخط المساعد بلطف.",
+        "id": "Hapus garis bantu pelan-pelan.",
+        "it": "Cancella piano la linea di aiuto.",
+        "ja": "たすけ線を消しゴムでそっと消そう。",
+        "ko": "도움선을 지우개로 살살 지워요.",
+        "pl": "Delikatnie zetrzyj linię pomocniczą."
+      },
+      "audio": {
+        "tr": "audio/tr/s6.mp3",
+        "en": "audio/en/s6.mp3"
+      },
+      "strokes": [],
+      "durationMs": 1500
+    },
+    {
+      "id": "s7",
+      "mode": "freeform",
+      "instruction": {
+        "tr": "Şimdi sıra sende! Değneğine bir yüz ya da bir kurdele çiz.",
+        "en": "Your turn! Give your wand a face or a ribbon.",
+        "ar": "دورك الآن! أعطِ عصاك وجهًا أو شريطًا.",
+        "id": "Giliranmu! Beri tongkatmu wajah atau pita.",
+        "it": "Tocca a te! Disegna sulla tua bacchetta una faccina o un nastro.",
+        "ja": "きみのばん！つえに顔かリボンをつけよう。",
+        "ko": "이제 네 차례! 요술봉에 얼굴이나 리본을 그려 줘요.",
+        "pl": "Teraz ty! Narysuj różdżce buzię albo wstążkę."
+      },
+      "audio": {
+        "tr": "audio/tr/s7.mp3",
+        "en": "audio/en/s7.mp3"
+      },
+      "strokes": [],
+      "durationMs": 3000
+    }
+  ],
+  "template": {
+    "silhouette": [
+      [
+        [498, 150],
+        [502, 150],
+        [514, 174],
+        [538, 242],
+        [554, 258],
+        [642, 262],
+        [654, 266],
+        [654, 278],
+        [578, 342],
+        [578, 366],
+        [590, 402],
+        [598, 450],
+        [590, 454],
+        [554, 430],
+        [526, 430],
+        [522, 434],
+        [522, 470],
+        [526, 474],
+        [522, 478],
+        [522, 522],
+        [526, 526],
+        [522, 530],
+        [522, 666],
+        [526, 670],
+        [522, 674],
+        [522, 718],
+        [526, 722],
+        [522, 726],
+        [522, 770],
+        [526, 774],
+        [526, 802],
+        [518, 818],
+        [502, 826],
+        [482, 818],
+        [474, 802],
+        [474, 774],
+        [478, 770],
+        [478, 726],
+        [474, 722],
+        [478, 718],
+        [478, 530],
+        [474, 526],
+        [478, 522],
+        [478, 434],
+        [474, 430],
+        [446, 430],
+        [410, 454],
+        [402, 450],
+        [410, 402],
+        [422, 366],
+        [422, 342],
+        [346, 278],
+        [346, 266],
+        [358, 262],
+        [446, 258],
+        [462, 242],
+        [486, 174],
+        [498, 154]
+      ],
+      [
+        [710, 214],
+        [714, 214],
+        [714, 234],
+        [718, 238],
+        [738, 238],
+        [738, 242],
+        [718, 242],
+        [714, 246],
+        [714, 266],
+        [710, 266],
+        [710, 246],
+        [706, 242],
+        [686, 242],
+        [686, 238],
+        [706, 238],
+        [710, 234],
+        [710, 218]
+      ]
+    ],
+    "bbox": [
+      261,
+      146,
+      741,
+      827
+    ]
+  },
+  "animation": "anim.json"
+}

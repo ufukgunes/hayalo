@@ -1,0 +1,413 @@
+{
+  "schema": 1,
+  "id": "fairy.chest_01",
+  "path": "fairy",
+  "order": 5,
+  "difficulty": 2,
+  "ageMin": 5,
+  "free": false,
+  "title": {
+    "tr": "Hazine Sandığı",
+    "en": "Treasure Chest",
+    "ar": "صندوق الكنز",
+    "id": "Peti Harta Karun",
+    "it": "Forziere del tesoro",
+    "ja": "たからばこ",
+    "ko": "보물 상자",
+    "pl": "Skrzynia skarbów"
+  },
+  "skills": [
+    "square",
+    "arc",
+    "line"
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "instruction": {
+        "tr": "Kâğıdın altına hafifçe yatay bir çizgi çiz: yer burası.",
+        "en": "Lightly draw a line near the bottom: the ground.",
+        "ar": "ارسم بخفة خطًا قرب الأسفل: هذه الأرض.",
+        "id": "Gambar garis tipis di dekat bagian bawah: itu tanah.",
+        "it": "Disegna leggero una linea vicino al fondo: il terreno.",
+        "ja": "下のほうにうすく線をひこう。これがじめん。",
+        "ko": "아래쪽에 연하게 선을 그어요. 땅이에요.",
+        "pl": "Narysuj lekko linię przy dole kartki: to ziemia."
+      },
+      "audio": {
+        "tr": "audio/tr/s1.mp3",
+        "en": "audio/en/s1.mp3"
+      },
+      "strokes": [
+        {
+          "points": [
+            [160, 768],
+            [840, 768]
+          ],
+          "width": 4,
+          "tool": "pencil",
+          "kind": "guide"
+        }
+      ],
+      "durationMs": 2396
+    },
+    {
+      "id": "s2",
+      "instruction": {
+        "tr": "Büyük bir dikdörtgen çiz: sandığın gövdesi.",
+        "en": "Draw a big rectangle: the body of the chest.",
+        "ar": "ارسم مستطيلًا كبيرًا: جسم الصندوق.",
+        "id": "Gambar persegi panjang besar: badan peti.",
+        "it": "Disegna un grande rettangolo: il corpo del forziere.",
+        "ja": "大きな四角をかこう。たからばこのはこだよ。",
+        "ko": "커다란 네모를 그려요. 상자의 몸통이에요.",
+        "pl": "Narysuj duży prostokąt: skrzynię."
+      },
+      "audio": {
+        "tr": "audio/tr/s2.mp3",
+        "en": "audio/en/s2.mp3"
+      },
+      "strokes": [
+        {
+          "points": [
+            [260, 520],
+            [300, 520],
+            [340, 520],
+            [380, 520],
+            [420, 520],
+            [460, 520],
+            [500, 520],
+            [540, 520],
+            [580, 520],
+            [620, 520],
+            [660, 520],
+            [700, 520],
+            [740, 520],
+            [740, 555],
+            [740, 590],
+            [740, 625],
+            [740, 660],
+            [740, 695],
+            [740, 730],
+            [740, 765],
+            [700, 765],
+            [660, 765],
+            [620, 765],
+            [580, 765],
+            [540, 765],
+            [500, 765],
+            [460, 765],
+            [420, 765],
+            [380, 765],
+            [340, 765],
+            [300, 765],
+            [260, 765],
+            [260, 730],
+            [260, 695],
+            [260, 660],
+            [260, 625],
+            [260, 590],
+            [260, 555],
+            [260, 520]
+          ],
+          "width": 8,
+          "tool": "pencil"
+        }
+      ],
+      "durationMs": 4090
+    },
+    {
+      "id": "s3",
+      "instruction": {
+        "tr": "Üstüne kubbe gibi bir kapak çiz.",
+        "en": "Draw a lid like a dome on top.",
+        "ar": "ارسم في الأعلى غطاءً مثل القبة.",
+        "id": "Gambar tutup seperti kubah di atasnya.",
+        "it": "Disegna sopra un coperchio a cupola.",
+        "ja": "上に、ドームのようなふたをかこう。",
+        "ko": "위쪽에 둥근 지붕 같은 뚜껑을 그려요.",
+        "pl": "Narysuj na górze wieko jak kopułę."
+      },
+      "audio": {
+        "tr": "audio/tr/s3.mp3",
+        "en": "audio/en/s3.mp3"
+      },
+      "strokes": [
+        {
+          "points": [
+            [260, 520],
+            [264, 496],
+            [274, 472],
+            [292, 450],
+            [316, 430],
+            [346, 413],
+            [380, 399],
+            [418, 388],
+            [458, 382],
+            [500, 380],
+            [542, 382],
+            [582, 388],
+            [620, 399],
+            [654, 413],
+            [684, 430],
+            [708, 450],
+            [726, 472],
+            [736, 496],
+            [740, 520]
+          ],
+          "width": 8,
+          "tool": "pencil"
+        }
+      ],
+      "durationMs": 2235
+    },
+    {
+      "id": "s4",
+      "instruction": {
+        "tr": "Sandığa iki şerit çiz: her biri iki çizgi.",
+        "en": "Draw two straps on the chest, each with two lines.",
+        "ar": "ارسم على الصندوق شريطين، كل واحد بخطين.",
+        "id": "Gambar dua tali pada peti, masing-masing dua garis.",
+        "it": "Disegna sul forziere due fasce, ognuna con due linee.",
+        "ja": "はこに、2本の線でできたおびを2つかこう。",
+        "ko": "상자에 선 두 개로 된 띠를 두 개 그려요.",
+        "pl": "Narysuj na skrzyni dwa pasy, każdy z dwóch linii."
+      },
+      "audio": {
+        "tr": "audio/tr/s4.mp3",
+        "en": "audio/en/s4.mp3"
+      },
+      "strokes": [
+        {
+          "points": [
+            [330, 425],
+            [330, 463],
+            [330, 501],
+            [330, 538],
+            [330, 576],
+            [330, 614],
+            [330, 652],
+            [330, 689],
+            [330, 727],
+            [330, 765]
+          ],
+          "width": 7,
+          "tool": "pencil"
+        },
+        {
+          "points": [
+            [365, 408],
+            [365, 448],
+            [365, 487],
+            [365, 527],
+            [365, 567],
+            [365, 606],
+            [365, 646],
+            [365, 686],
+            [365, 725],
+            [365, 765]
+          ],
+          "width": 7,
+          "tool": "pencil"
+        },
+        {
+          "points": [
+            [635, 408],
+            [635, 448],
+            [635, 487],
+            [635, 527],
+            [635, 567],
+            [635, 606],
+            [635, 646],
+            [635, 686],
+            [635, 725],
+            [635, 765]
+          ],
+          "width": 7,
+          "tool": "pencil"
+        },
+        {
+          "points": [
+            [670, 425],
+            [670, 463],
+            [670, 501],
+            [670, 538],
+            [670, 576],
+            [670, 614],
+            [670, 652],
+            [670, 689],
+            [670, 727],
+            [670, 765]
+          ],
+          "width": 7,
+          "tool": "pencil"
+        }
+      ],
+      "durationMs": 3967
+    },
+    {
+      "id": "s5",
+      "instruction": {
+        "tr": "Ortaya bir kilit çiz: küçük bir kare ve anahtar deliği.",
+        "en": "Draw a lock in the middle: a small square and a keyhole.",
+        "ar": "ارسم قفلًا في الوسط: مربعًا صغيرًا وثقب مفتاح.",
+        "id": "Gambar gembok di tengah: persegi kecil dan lubang kunci.",
+        "it": "Disegna una serratura al centro: un quadratino e il buco della chiave.",
+        "ja": "まんなかに、かぎをかこう。小さな四角と、かぎあなだよ。",
+        "ko": "가운데에 자물쇠를 그려요. 작은 네모와 열쇠 구멍이에요.",
+        "pl": "Narysuj na środku zamek: mały kwadrat i dziurkę od klucza."
+      },
+      "audio": {
+        "tr": "audio/tr/s5.mp3",
+        "en": "audio/en/s5.mp3"
+      },
+      "strokes": [
+        {
+          "points": [
+            [462, 488],
+            [500, 488],
+            [538, 488],
+            [538, 518],
+            [538, 548],
+            [538, 578],
+            [500, 578],
+            [462, 578],
+            [462, 548],
+            [462, 518],
+            [462, 488]
+          ],
+          "width": 7,
+          "tool": "pencil"
+        },
+        {
+          "points": [
+            [490, 520],
+            [490, 518],
+            [491, 517],
+            [491, 515],
+            [492, 514],
+            [494, 512],
+            [495, 511],
+            [497, 511],
+            [498, 510],
+            [500, 510],
+            [502, 510],
+            [503, 511],
+            [505, 511],
+            [506, 512],
+            [508, 514],
+            [509, 515],
+            [509, 517],
+            [510, 518],
+            [510, 520],
+            [510, 522],
+            [509, 523],
+            [509, 525],
+            [508, 526],
+            [506, 528],
+            [505, 529],
+            [503, 529],
+            [502, 530],
+            [500, 530],
+            [498, 530],
+            [497, 529],
+            [495, 529],
+            [494, 528],
+            [492, 526],
+            [491, 525],
+            [491, 523],
+            [490, 522],
+            [490, 520]
+          ],
+          "width": 6,
+          "tool": "pencil"
+        },
+        {
+          "points": [
+            [500, 530],
+            [500, 556]
+          ],
+          "width": 6,
+          "tool": "pencil"
+        }
+      ],
+      "durationMs": 1833
+    },
+    {
+      "id": "s6",
+      "mode": "eraseGuides",
+      "instruction": {
+        "tr": "Yardımcı çizgiyi silgiyle hafifçe sil.",
+        "en": "Gently erase the helper line.",
+        "ar": "امسح الخط المساعد بلطف.",
+        "id": "Hapus garis bantu pelan-pelan.",
+        "it": "Cancella piano la linea di aiuto.",
+        "ja": "たすけ線を消しゴムでそっと消そう。",
+        "ko": "도움선을 지우개로 살살 지워요.",
+        "pl": "Delikatnie zetrzyj linię pomocniczą."
+      },
+      "audio": {
+        "tr": "audio/tr/s6.mp3",
+        "en": "audio/en/s6.mp3"
+      },
+      "strokes": [],
+      "durationMs": 1500
+    },
+    {
+      "id": "s7",
+      "mode": "freeform",
+      "instruction": {
+        "tr": "Şimdi sıra sende! Sandığın etrafına altınlar ve mücevherler çiz.",
+        "en": "Your turn! Draw gold coins and jewels around the chest.",
+        "ar": "دورك الآن! ارسم نقودًا ذهبية وجواهر حول الصندوق.",
+        "id": "Giliranmu! Gambar koin emas dan permata di sekitar peti.",
+        "it": "Tocca a te! Disegna monete d'oro e gioielli intorno al forziere.",
+        "ja": "きみのばん！はこのまわりに、きんかや宝石をかこう。",
+        "ko": "이제 네 차례! 상자 주위에 금화와 보석을 그려요.",
+        "pl": "Teraz ty! Narysuj wokół skrzyni złote monety i klejnoty."
+      },
+      "audio": {
+        "tr": "audio/tr/s7.mp3",
+        "en": "audio/en/s7.mp3"
+      },
+      "strokes": [],
+      "durationMs": 3000
+    }
+  ],
+  "template": {
+    "silhouette": [
+      [
+        [466, 378],
+        [534, 378],
+        [538, 382],
+        [566, 382],
+        [570, 386],
+        [602, 390],
+        [670, 418],
+        [694, 434],
+        [722, 462],
+        [734, 482],
+        [742, 510],
+        [742, 754],
+        [738, 762],
+        [730, 766],
+        [270, 766],
+        [262, 762],
+        [258, 754],
+        [258, 510],
+        [270, 474],
+        [306, 434],
+        [354, 406],
+        [414, 386],
+        [462, 382]
+      ]
+    ],
+    "bbox": [
+      256,
+      376,
+      744,
+      770
+    ]
+  },
+  "animation": "anim.json"
+}

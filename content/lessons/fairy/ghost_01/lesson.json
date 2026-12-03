@@ -1,0 +1,487 @@
+{
+  "schema": 1,
+  "id": "fairy.ghost_01",
+  "path": "fairy",
+  "order": 3,
+  "difficulty": 1,
+  "ageMin": 5,
+  "free": false,
+  "title": {
+    "tr": "Sevimli Hayalet",
+    "en": "Friendly Ghost",
+    "ar": "شبح لطيف",
+    "id": "Hantu Lucu",
+    "it": "Fantasmino",
+    "ja": "やさしいおばけ",
+    "ko": "귀여운 유령",
+    "pl": "Miły duszek"
+  },
+  "skills": [
+    "arc",
+    "wavy_line",
+    "oval"
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "instruction": {
+        "tr": "Kâğıdın ortasından aşağı hafifçe bir çizgi çiz.",
+        "en": "Lightly draw a line down the middle of the paper.",
+        "ar": "ارسم بخفة خطًا من الأعلى إلى الأسفل في منتصف الورقة.",
+        "id": "Gambar garis tipis dari atas ke bawah di tengah kertas.",
+        "it": "Disegna leggero una linea dall'alto in basso, al centro del foglio.",
+        "ja": "紙のまんなかに、上から下へうすく線をひこう。",
+        "ko": "종이 가운데에 위에서 아래로 연하게 선을 그어요.",
+        "pl": "Narysuj lekko linię z góry na dół przez środek kartki."
+      },
+      "audio": {
+        "tr": "audio/tr/s1.mp3",
+        "en": "audio/en/s1.mp3"
+      },
+      "strokes": [
+        {
+          "points": [
+            [500, 220],
+            [500, 790]
+          ],
+          "width": 4,
+          "tool": "pencil",
+          "kind": "guide"
+        }
+      ],
+      "durationMs": 2154
+    },
+    {
+      "id": "s2",
+      "instruction": {
+        "tr": "Yuvarlak bir kafa çiz, iki yanından aşağı düz çizgiler indir.",
+        "en": "Draw a round head with straight lines going down from both sides.",
+        "ar": "ارسم رأسًا مستديرًا وخطين مستقيمين نازلين من الجانبين.",
+        "id": "Gambar kepala bulat dengan garis lurus turun dari kedua sisi.",
+        "it": "Disegna una testa rotonda con due linee dritte che scendono dai lati.",
+        "ja": "まるい頭をかいて、りょうがわから下へまっすぐな線をひこう。",
+        "ko": "둥근 머리를 그리고 양쪽에서 아래로 곧은 선을 그어요.",
+        "pl": "Narysuj okrągłą głowę i proste linie w dół po obu stronach."
+      },
+      "audio": {
+        "tr": "audio/tr/s2.mp3",
+        "en": "audio/en/s2.mp3"
+      },
+      "strokes": [
+        {
+          "points": [
+            [330, 700],
+            [330, 662],
+            [330, 623],
+            [330, 585],
+            [330, 547],
+            [330, 508],
+            [330, 470],
+            [333, 440],
+            [340, 412],
+            [353, 385],
+            [370, 361],
+            [391, 340],
+            [415, 323],
+            [442, 310],
+            [470, 303],
+            [500, 300],
+            [530, 303],
+            [558, 310],
+            [585, 323],
+            [609, 340],
+            [630, 361],
+            [647, 385],
+            [660, 412],
+            [667, 440],
+            [670, 470],
+            [670, 508],
+            [670, 547],
+            [670, 585],
+            [670, 623],
+            [670, 662],
+            [670, 700]
+          ],
+          "width": 8,
+          "tool": "pencil"
+        }
+      ],
+      "durationMs": 3084
+    },
+    {
+      "id": "s3",
+      "instruction": {
+        "tr": "Altını dalgalı bir çizgiyle kapat.",
+        "en": "Close the bottom with a wavy line.",
+        "ar": "أغلق الأسفل بخط متموج.",
+        "id": "Tutup bagian bawah dengan garis bergelombang.",
+        "it": "Chiudi il fondo con una linea ondulata.",
+        "ja": "下を、なみなみの線でとじよう。",
+        "ko": "아래쪽을 물결선으로 닫아요.",
+        "pl": "Zamknij dół falistą linią."
+      },
+      "audio": {
+        "tr": "audio/tr/s3.mp3",
+        "en": "audio/en/s3.mp3"
+      },
+      "strokes": [
+        {
+          "points": [
+            [670, 700],
+            [656, 679],
+            [642, 670],
+            [628, 679],
+            [613, 700],
+            [599, 721],
+            [585, 730],
+            [571, 721],
+            [557, 700],
+            [543, 679],
+            [528, 670],
+            [514, 679],
+            [500, 700],
+            [486, 721],
+            [472, 730],
+            [458, 721],
+            [443, 700],
+            [429, 679],
+            [415, 670],
+            [401, 679],
+            [387, 700],
+            [373, 721],
+            [358, 730],
+            [344, 721],
+            [330, 700]
+          ],
+          "width": 8,
+          "tool": "pencil"
+        }
+      ],
+      "durationMs": 2012
+    },
+    {
+      "id": "s4",
+      "instruction": {
+        "tr": "İki yana küçük kollar çiz.",
+        "en": "Draw little arms on both sides.",
+        "ar": "ارسم ذراعين صغيرتين على الجانبين.",
+        "id": "Gambar lengan kecil di kedua sisi.",
+        "it": "Disegna ai due lati delle braccine.",
+        "ja": "りょうがわに、小さなうでをかこう。",
+        "ko": "양쪽에 작은 팔을 그려요.",
+        "pl": "Narysuj po obu stronach małe rączki."
+      },
+      "audio": {
+        "tr": "audio/tr/s4.mp3",
+        "en": "audio/en/s4.mp3"
+      },
+      "strokes": [
+        {
+          "points": [
+            [332, 545],
+            [323, 547],
+            [310, 551],
+            [295, 555],
+            [282, 559],
+            [272, 565],
+            [266, 572],
+            [262, 581],
+            [260, 590],
+            [260, 599],
+            [262, 605],
+            [267, 609],
+            [274, 612],
+            [283, 614],
+            [292, 615],
+            [300, 615],
+            [307, 613],
+            [314, 610],
+            [321, 606],
+            [327, 602],
+            [331, 600]
+          ],
+          "width": 8,
+          "tool": "pencil"
+        },
+        {
+          "points": [
+            [668, 545],
+            [677, 547],
+            [690, 551],
+            [705, 555],
+            [718, 559],
+            [728, 565],
+            [734, 572],
+            [738, 581],
+            [740, 590],
+            [740, 599],
+            [738, 605],
+            [733, 609],
+            [726, 612],
+            [717, 614],
+            [708, 615],
+            [700, 615],
+            [693, 613],
+            [686, 610],
+            [679, 606],
+            [673, 602],
+            [669, 600]
+          ],
+          "width": 8,
+          "tool": "pencil"
+        }
+      ],
+      "durationMs": 1701
+    },
+    {
+      "id": "s5",
+      "instruction": {
+        "tr": "İki oval göz ve yuvarlak bir ağız çiz.",
+        "en": "Draw two oval eyes and a round mouth.",
+        "ar": "ارسم عينين بيضويتين وفمًا مستديرًا.",
+        "id": "Gambar dua mata oval dan mulut bulat.",
+        "it": "Disegna due occhi ovali e una bocca rotonda.",
+        "ja": "だ円の目を2つと、まるい口をかこう。",
+        "ko": "타원 모양 눈 두 개와 동그란 입을 그려요.",
+        "pl": "Narysuj dwoje owalnych oczu i okrągłą buzię."
+      },
+      "audio": {
+        "tr": "audio/tr/s5.mp3",
+        "en": "audio/en/s5.mp3"
+      },
+      "strokes": [
+        {
+          "points": [
+            [433, 450],
+            [433, 444],
+            [434, 439],
+            [436, 434],
+            [438, 429],
+            [441, 425],
+            [444, 422],
+            [447, 420],
+            [451, 418],
+            [455, 418],
+            [459, 418],
+            [463, 420],
+            [466, 422],
+            [469, 425],
+            [472, 429],
+            [474, 434],
+            [476, 439],
+            [477, 444],
+            [477, 450],
+            [477, 456],
+            [476, 461],
+            [474, 466],
+            [472, 471],
+            [469, 475],
+            [466, 478],
+            [463, 480],
+            [459, 482],
+            [455, 482],
+            [451, 482],
+            [447, 480],
+            [444, 478],
+            [441, 475],
+            [438, 471],
+            [436, 466],
+            [434, 461],
+            [433, 456],
+            [433, 450]
+          ],
+          "width": 7,
+          "tool": "pencil"
+        },
+        {
+          "points": [
+            [523, 450],
+            [523, 444],
+            [524, 439],
+            [526, 434],
+            [528, 429],
+            [531, 425],
+            [534, 422],
+            [537, 420],
+            [541, 418],
+            [545, 418],
+            [549, 418],
+            [553, 420],
+            [556, 422],
+            [559, 425],
+            [562, 429],
+            [564, 434],
+            [566, 439],
+            [567, 444],
+            [567, 450],
+            [567, 456],
+            [566, 461],
+            [564, 466],
+            [562, 471],
+            [559, 475],
+            [556, 478],
+            [553, 480],
+            [549, 482],
+            [545, 482],
+            [541, 482],
+            [537, 480],
+            [534, 478],
+            [531, 475],
+            [528, 471],
+            [526, 466],
+            [524, 461],
+            [523, 456],
+            [523, 450]
+          ],
+          "width": 7,
+          "tool": "pencil"
+        },
+        {
+          "points": [
+            [478, 528],
+            [478, 524],
+            [479, 520],
+            [481, 517],
+            [483, 514],
+            [486, 511],
+            [489, 509],
+            [492, 507],
+            [496, 506],
+            [500, 506],
+            [504, 506],
+            [508, 507],
+            [511, 509],
+            [514, 511],
+            [517, 514],
+            [519, 517],
+            [521, 520],
+            [522, 524],
+            [522, 528],
+            [522, 532],
+            [521, 536],
+            [519, 539],
+            [517, 542],
+            [514, 545],
+            [511, 547],
+            [508, 549],
+            [504, 550],
+            [500, 550],
+            [496, 550],
+            [492, 549],
+            [489, 547],
+            [486, 545],
+            [483, 542],
+            [481, 539],
+            [479, 536],
+            [478, 532],
+            [478, 528]
+          ],
+          "width": 7,
+          "tool": "pencil"
+        }
+      ],
+      "durationMs": 1967
+    },
+    {
+      "id": "s6",
+      "mode": "eraseGuides",
+      "instruction": {
+        "tr": "Yardımcı çizgiyi silgiyle hafifçe sil.",
+        "en": "Gently erase the helper line.",
+        "ar": "امسح الخط المساعد بلطف.",
+        "id": "Hapus garis bantu pelan-pelan.",
+        "it": "Cancella piano la linea di aiuto.",
+        "ja": "たすけ線を消しゴムでそっと消そう。",
+        "ko": "도움선을 지우개로 살살 지워요.",
+        "pl": "Delikatnie zetrzyj linię pomocniczą."
+      },
+      "audio": {
+        "tr": "audio/tr/s6.mp3",
+        "en": "audio/en/s6.mp3"
+      },
+      "strokes": [],
+      "durationMs": 1500
+    },
+    {
+      "id": "s7",
+      "mode": "freeform",
+      "instruction": {
+        "tr": "Şimdi sıra sende! Hayaletine bir şapka ya da papyon çiz.",
+        "en": "Your turn! Give your ghost a hat or a bow tie.",
+        "ar": "دورك الآن! أعطِ شبحك قبعة أو ربطة عنق على شكل فراشة.",
+        "id": "Giliranmu! Beri hantumu topi atau dasi kupu-kupu.",
+        "it": "Tocca a te! Disegna al tuo fantasmino un cappello o un papillon.",
+        "ja": "きみのばん！おばけにぼうしかちょうネクタイをつけよう。",
+        "ko": "이제 네 차례! 유령에게 모자나 나비넥타이를 그려 줘요.",
+        "pl": "Teraz ty! Narysuj duszkowi kapelusz albo muszkę."
+      },
+      "audio": {
+        "tr": "audio/tr/s7.mp3",
+        "en": "audio/en/s7.mp3"
+      },
+      "strokes": [],
+      "durationMs": 3000
+    }
+  ],
+  "template": {
+    "silhouette": [
+      [
+        [482, 298],
+        [518, 298],
+        [566, 310],
+        [606, 334],
+        [638, 366],
+        [662, 410],
+        [670, 438],
+        [670, 542],
+        [702, 554],
+        [714, 554],
+        [734, 566],
+        [742, 582],
+        [742, 602],
+        [738, 610],
+        [714, 618],
+        [674, 618],
+        [670, 622],
+        [670, 702],
+        [654, 682],
+        [630, 682],
+        [602, 722],
+        [590, 730],
+        [574, 726],
+        [542, 682],
+        [518, 682],
+        [478, 730],
+        [466, 730],
+        [426, 682],
+        [402, 682],
+        [382, 714],
+        [370, 726],
+        [354, 730],
+        [330, 706],
+        [330, 622],
+        [326, 618],
+        [286, 618],
+        [262, 610],
+        [258, 582],
+        [266, 566],
+        [278, 558],
+        [330, 542],
+        [330, 438],
+        [338, 410],
+        [362, 366],
+        [394, 334],
+        [418, 318],
+        [458, 302],
+        [478, 302]
+      ]
+    ],
+    "bbox": [
+      256,
+      296,
+      744,
+      734
+    ]
+  },
+  "animation": "anim.json"
+}

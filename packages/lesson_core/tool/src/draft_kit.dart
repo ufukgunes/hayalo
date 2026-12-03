@@ -225,7 +225,8 @@ AnimRegion region(
 /// Writes [drafts] as the lessons of path [pathId] after the hand-made
 /// lessons in [keep], adds their folders to `content/pubspec.yaml`, and
 /// lists them in `content/paths.json` (creating the path with [title] and
-/// [order] if it is new). Existing lesson folders are left alone unless
+/// [order] if it is new). [from] is the day a monthly pack comes out
+/// (`2027-01-15`). Existing lesson folders are left alone unless
 /// `--force` is in [args]: once edited in Studio, a lesson must not be
 /// regenerated. Run from the repo root.
 void writeDrafts(
@@ -237,6 +238,7 @@ void writeDrafts(
   required int order,
   List<String> keep = const [],
   List<String> locales = const [],
+  String? from,
 }) {
   final force = args.contains('--force');
   if (!File('content/paths.json').existsSync()) {
@@ -315,6 +317,7 @@ void writeDrafts(
   if (existing != null) {
     existing['lessons'] = lessons;
     if (locales.isNotEmpty) existing['locales'] = locales;
+    if (from != null) existing['from'] = from;
   } else {
     list
       ..add({
@@ -323,6 +326,7 @@ void writeDrafts(
         'title': title,
         'scene': scene,
         if (locales.isNotEmpty) 'locales': locales,
+        'from': ?from,
         'lessons': lessons,
       })
       ..sort((a, b) => (a['order']! as int).compareTo(b['order']! as int));

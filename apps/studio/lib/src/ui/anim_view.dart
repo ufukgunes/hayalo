@@ -10,7 +10,15 @@ import 'package:material_ui/material_ui.dart';
 import '../controller/studio_controller.dart';
 import 'widgets.dart';
 
-const _scenes = ['ocean', 'forest', 'sky', 'room', 'valley'];
+const _scenes = [
+  'ocean',
+  'forest',
+  'sky',
+  'room',
+  'valley',
+  'space',
+  'fairyland',
+];
 
 enum _Tool { select, drawRegion, setPivot }
 

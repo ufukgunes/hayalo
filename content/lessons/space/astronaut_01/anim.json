@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "preset": "fly",
+  "regions": [
+    {
+      "id": "arm_left",
+      "polygon": [
+        [200, 440],
+        [376, 440],
+        [376, 640],
+        [200, 640]
+      ],
+      "motion": "swing",
+      "pivot": [376, 488]
+    },
+    {
+      "id": "arm_right",
+      "polygon": [
+        [624, 290],
+        [800, 290],
+        [800, 540],
+        [624, 540]
+      ],
+      "motion": "swing",
+      "pivot": [624, 488]
+    }
+  ],
+  "params": {
+    "amplitude": 0.08,
+    "speed": 1.0
+  },
+  "scene": "space"
+}

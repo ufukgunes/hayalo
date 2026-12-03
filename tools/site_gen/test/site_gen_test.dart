@@ -237,6 +237,27 @@ void main() {
     });
   });
 
+  test('a monthly pack gets its pages on its day', () {
+    final content = Directory(p.join(root, 'content'));
+    bool has(DateTime day, String id) =>
+        loadLessons(content, today: day).any((l) => l.lesson.id == id);
+    expect(has(DateTime(2027, 1, 14), 'space.star_01'), isFalse);
+    expect(has(DateTime(2027, 1, 15), 'space.star_01'), isTrue);
+    expect(has(DateTime(2027, 1, 15), 'fairy.wand_01'), isFalse);
+    expect(has(DateTime(2027, 2, 15), 'fairy.wand_01'), isTrue);
+
+    // The daily build must not fail on a pack's day for want of a glyph.
+    final fonts = loadFonts(Directory(p.join(root, 'tools/site_gen/fonts')));
+    final every = loadLessons(content, today: DateTime(2100));
+    for (final copy in kSiteCopy.values) {
+      final texts = [
+        for (final l in every.where((l) => l.path.shownIn(copy.lang)))
+          ...worksheetTexts(l.lesson, copy),
+      ];
+      expect(fonts.missing(copy.lang, texts), isEmpty, reason: copy.lang);
+    }
+  });
+
   test('a character the worksheet fonts lack stops the build', () {
     final fonts = loadFonts(Directory(p.join(root, 'tools/site_gen/fonts')));
     expect(fonts.missing('ja', ['さかなの描き方', 'Hayalo · 1.']), isEmpty);

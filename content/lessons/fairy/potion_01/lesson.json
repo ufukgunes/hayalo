@@ -1,0 +1,559 @@
+{
+  "schema": 1,
+  "id": "fairy.potion_01",
+  "path": "fairy",
+  "order": 4,
+  "difficulty": 2,
+  "ageMin": 5,
+  "free": false,
+  "title": {
+    "tr": "İksir Şişesi",
+    "en": "Magic Potion",
+    "ar": "جرعة سحرية",
+    "id": "Ramuan Ajaib",
+    "it": "Pozione magica",
+    "ja": "まほうのくすり",
+    "ko": "마법 물약",
+    "pl": "Magiczny eliksir"
+  },
+  "skills": [
+    "circle",
+    "wavy_line",
+    "square"
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "instruction": {
+        "tr": "Kâğıdın altına hafifçe yatay bir çizgi çiz: yer burası.",
+        "en": "Lightly draw a line near the bottom: the ground.",
+        "ar": "ارسم بخفة خطًا قرب الأسفل: هذه الأرض.",
+        "id": "Gambar garis tipis di dekat bagian bawah: itu tanah.",
+        "it": "Disegna leggero una linea vicino al fondo: il terreno.",
+        "ja": "下のほうにうすく線をひこう。これがじめん。",
+        "ko": "아래쪽에 연하게 선을 그어요. 땅이에요.",
+        "pl": "Narysuj lekko linię przy dole kartki: to ziemia."
+      },
+      "audio": {
+        "tr": "audio/tr/s1.mp3",
+        "en": "audio/en/s1.mp3"
+      },
+      "strokes": [
+        {
+          "points": [
+            [160, 800],
+            [840, 800]
+          ],
+          "width": 4,
+          "tool": "pencil",
+          "kind": "guide"
+        }
+      ],
+      "durationMs": 2396
+    },
+    {
+      "id": "s2",
+      "instruction": {
+        "tr": "Altı yuvarlak bir şişe çiz; üstte dar bir boğaz bırak.",
+        "en": "Draw a bottle with a round bottom, leaving a narrow neck at the top.",
+        "ar": "ارسم زجاجة قاعدتها مستديرة، واترك في الأعلى عنقًا ضيقًا.",
+        "id": "Gambar botol berdasar bulat, sisakan leher sempit di atas.",
+        "it": "Disegna una bottiglia con il fondo rotondo e lascia in alto un collo stretto.",
+        "ja": "そこがまるいびんをかこう。上には、ほそい口をのこしてね。",
+        "ko": "바닥이 둥근 병을 그려요. 위쪽에는 좁은 목을 남겨요.",
+        "pl": "Narysuj butelkę z okrągłym dnem, a u góry zostaw wąską szyjkę."
+      },
+      "audio": {
+        "tr": "audio/tr/s2.mp3",
+        "en": "audio/en/s2.mp3"
+      },
+      "strokes": [
+        {
+          "points": [
+            [562, 300],
+            [562, 335],
+            [562, 370],
+            [562, 406],
+            [562, 441],
+            [590, 454],
+            [616, 472],
+            [638, 494],
+            [656, 520],
+            [669, 548],
+            [677, 579],
+            [680, 610],
+            [677, 641],
+            [669, 672],
+            [656, 700],
+            [638, 726],
+            [616, 748],
+            [590, 766],
+            [562, 779],
+            [531, 787],
+            [500, 790],
+            [469, 787],
+            [438, 779],
+            [410, 766],
+            [384, 748],
+            [362, 726],
+            [344, 700],
+            [331, 672],
+            [323, 641],
+            [320, 610],
+            [323, 579],
+            [331, 548],
+            [344, 520],
+            [362, 494],
+            [384, 472],
+            [410, 454],
+            [438, 441],
+            [438, 406],
+            [438, 370],
+            [438, 335],
+            [438, 300]
+          ],
+          "width": 8,
+          "tool": "pencil"
+        }
+      ],
+      "durationMs": 3728
+    },
+    {
+      "id": "s3",
+      "instruction": {
+        "tr": "Boğazın ucuna ince bir dikdörtgen çiz.",
+        "en": "Draw a thin rectangle at the top of the neck.",
+        "ar": "ارسم مستطيلًا رفيعًا في أعلى العنق.",
+        "id": "Gambar persegi panjang tipis di ujung leher.",
+        "it": "Disegna in cima al collo un rettangolo sottile.",
+        "ja": "口のてっぺんに、ほそい四角をかこう。",
+        "ko": "병목 끝에 얇은 네모를 그려요.",
+        "pl": "Narysuj na końcu szyjki cienki prostokąt."
+      },
+      "audio": {
+        "tr": "audio/tr/s3.mp3",
+        "en": "audio/en/s3.mp3"
+      },
+      "strokes": [
+        {
+          "points": [
+            [420, 268],
+            [460, 268],
+            [500, 268],
+            [540, 268],
+            [580, 268],
+            [580, 302],
+            [540, 302],
+            [500, 302],
+            [460, 302],
+            [420, 302],
+            [420, 268]
+          ],
+          "width": 8,
+          "tool": "pencil"
+        }
+      ],
+      "durationMs": 1754
+    },
+    {
+      "id": "s4",
+      "instruction": {
+        "tr": "Üstüne bir mantar tıpa çiz.",
+        "en": "Draw a cork on top.",
+        "ar": "ارسم سدادة فلين في الأعلى.",
+        "id": "Gambar sumbat gabus di atasnya.",
+        "it": "Disegna sopra un tappo di sughero.",
+        "ja": "上に、コルクのせんをかこう。",
+        "ko": "위쪽에 코르크 마개를 그려요.",
+        "pl": "Narysuj na górze korek."
+      },
+      "audio": {
+        "tr": "audio/tr/s4.mp3",
+        "en": "audio/en/s4.mp3"
+      },
+      "strokes": [
+        {
+          "points": [
+            [530, 200],
+            [533, 200],
+            [536, 201],
+            [539, 202],
+            [542, 204],
+            [544, 206],
+            [546, 209],
+            [547, 212],
+            [548, 215],
+            [548, 218],
+            [548, 252],
+            [548, 255],
+            [547, 258],
+            [546, 261],
+            [544, 264],
+            [542, 266],
+            [539, 268],
+            [536, 269],
+            [533, 270],
+            [530, 270],
+            [470, 270],
+            [467, 270],
+            [464, 269],
+            [461, 268],
+            [458, 266],
+            [456, 264],
+            [454, 261],
+            [453, 258],
+            [452, 255],
+            [452, 252],
+            [452, 218],
+            [452, 215],
+            [453, 212],
+            [454, 209],
+            [456, 206],
+            [458, 204],
+            [461, 202],
+            [464, 201],
+            [467, 200],
+            [470, 200],
+            [530, 200]
+          ],
+          "width": 8,
+          "tool": "pencil"
+        }
+      ],
+      "durationMs": 1566
+    },
+    {
+      "id": "s5",
+      "instruction": {
+        "tr": "Şişenin içine dalgalı bir çizgi çiz: sihirli iksir.",
+        "en": "Draw a wavy line inside the bottle: the magic potion.",
+        "ar": "ارسم خطًا متموجًا داخل الزجاجة: الجرعة السحرية.",
+        "id": "Gambar garis bergelombang di dalam botol: ramuan ajaib.",
+        "it": "Disegna una linea ondulata dentro la bottiglia: la pozione magica.",
+        "ja": "びんの中に、なみなみの線をかこう。まほうのくすりだよ。",
+        "ko": "병 안에 물결선을 그려요. 마법 물약이에요.",
+        "pl": "Narysuj w butelce falistą linię: magiczny eliksir."
+      },
+      "audio": {
+        "tr": "audio/tr/s5.mp3",
+        "en": "audio/en/s5.mp3"
+      },
+      "strokes": [
+        {
+          "points": [
+            [328, 560],
+            [350, 549],
+            [371, 544],
+            [393, 549],
+            [414, 560],
+            [436, 571],
+            [457, 576],
+            [479, 571],
+            [500, 560],
+            [522, 549],
+            [543, 544],
+            [565, 549],
+            [586, 560],
+            [608, 571],
+            [629, 576],
+            [651, 571],
+            [672, 560]
+          ],
+          "width": 8,
+          "tool": "pencil"
+        }
+      ],
+      "durationMs": 1714
+    },
+    {
+      "id": "s6",
+      "instruction": {
+        "tr": "İksirin içine kabarcıklar çiz.",
+        "en": "Draw bubbles in the potion.",
+        "ar": "ارسم فقاعات في الجرعة.",
+        "id": "Gambar gelembung di dalam ramuan.",
+        "it": "Disegna delle bolle nella pozione.",
+        "ja": "くすりの中に、あわをかこう。",
+        "ko": "물약 안에 거품을 그려요.",
+        "pl": "Narysuj bąbelki w eliksirze."
+      },
+      "audio": {
+        "tr": "audio/tr/s6.mp3",
+        "en": "audio/en/s6.mp3"
+      },
+      "strokes": [
+        {
+          "points": [
+            [424, 650],
+            [424, 646],
+            [425, 642],
+            [427, 638],
+            [430, 635],
+            [433, 632],
+            [436, 629],
+            [440, 627],
+            [444, 626],
+            [448, 626],
+            [452, 626],
+            [456, 627],
+            [460, 629],
+            [463, 632],
+            [466, 635],
+            [469, 638],
+            [471, 642],
+            [472, 646],
+            [472, 650],
+            [472, 654],
+            [471, 658],
+            [469, 662],
+            [466, 665],
+            [463, 668],
+            [460, 671],
+            [456, 673],
+            [452, 674],
+            [448, 674],
+            [444, 674],
+            [440, 673],
+            [436, 671],
+            [433, 668],
+            [430, 665],
+            [427, 662],
+            [425, 658],
+            [424, 654],
+            [424, 650]
+          ],
+          "width": 6,
+          "tool": "pencil"
+        },
+        {
+          "points": [
+            [529, 690],
+            [529, 687],
+            [530, 685],
+            [531, 682],
+            [533, 680],
+            [535, 678],
+            [537, 676],
+            [540, 675],
+            [542, 674],
+            [545, 674],
+            [548, 674],
+            [550, 675],
+            [553, 676],
+            [555, 678],
+            [557, 680],
+            [559, 682],
+            [560, 685],
+            [561, 687],
+            [561, 690],
+            [561, 693],
+            [560, 695],
+            [559, 698],
+            [557, 700],
+            [555, 702],
+            [553, 704],
+            [550, 705],
+            [548, 706],
+            [545, 706],
+            [542, 706],
+            [540, 705],
+            [537, 704],
+            [535, 702],
+            [533, 700],
+            [531, 698],
+            [530, 695],
+            [529, 693],
+            [529, 690]
+          ],
+          "width": 6,
+          "tool": "pencil"
+        },
+        {
+          "points": [
+            [513, 612],
+            [513, 610],
+            [514, 608],
+            [515, 606],
+            [516, 604],
+            [517, 603],
+            [519, 602],
+            [521, 601],
+            [523, 600],
+            [525, 600],
+            [527, 600],
+            [529, 601],
+            [531, 602],
+            [533, 603],
+            [534, 604],
+            [535, 606],
+            [536, 608],
+            [537, 610],
+            [537, 612],
+            [537, 614],
+            [536, 616],
+            [535, 618],
+            [534, 620],
+            [533, 621],
+            [531, 622],
+            [529, 623],
+            [527, 624],
+            [525, 624],
+            [523, 624],
+            [521, 623],
+            [519, 622],
+            [517, 621],
+            [516, 620],
+            [515, 618],
+            [514, 616],
+            [513, 614],
+            [513, 612]
+          ],
+          "width": 6,
+          "tool": "pencil"
+        },
+        {
+          "points": [
+            [590, 640],
+            [590, 638],
+            [591, 637],
+            [591, 635],
+            [592, 634],
+            [594, 632],
+            [595, 631],
+            [597, 631],
+            [598, 630],
+            [600, 630],
+            [602, 630],
+            [603, 631],
+            [605, 631],
+            [606, 632],
+            [608, 634],
+            [609, 635],
+            [609, 637],
+            [610, 638],
+            [610, 640],
+            [610, 642],
+            [609, 643],
+            [609, 645],
+            [608, 646],
+            [606, 648],
+            [605, 649],
+            [603, 649],
+            [602, 650],
+            [600, 650],
+            [598, 650],
+            [597, 649],
+            [595, 649],
+            [594, 648],
+            [592, 646],
+            [591, 645],
+            [591, 643],
+            [590, 642],
+            [590, 640]
+          ],
+          "width": 6,
+          "tool": "pencil"
+        }
+      ],
+      "durationMs": 1767
+    },
+    {
+      "id": "s7",
+      "mode": "eraseGuides",
+      "instruction": {
+        "tr": "Yardımcı çizgiyi silgiyle hafifçe sil.",
+        "en": "Gently erase the helper line.",
+        "ar": "امسح الخط المساعد بلطف.",
+        "id": "Hapus garis bantu pelan-pelan.",
+        "it": "Cancella piano la linea di aiuto.",
+        "ja": "たすけ線を消しゴムでそっと消そう。",
+        "ko": "도움선을 지우개로 살살 지워요.",
+        "pl": "Delikatnie zetrzyj linię pomocniczą."
+      },
+      "audio": {
+        "tr": "audio/tr/s7.mp3",
+        "en": "audio/en/s7.mp3"
+      },
+      "strokes": [],
+      "durationMs": 1500
+    },
+    {
+      "id": "s8",
+      "mode": "freeform",
+      "instruction": {
+        "tr": "Şimdi sıra sende! Şişeye bir etiket ve yıldızlar çiz.",
+        "en": "Your turn! Draw a label and stars on the bottle.",
+        "ar": "دورك الآن! ارسم على الزجاجة ملصقًا ونجومًا.",
+        "id": "Giliranmu! Gambar label dan bintang-bintang di botol.",
+        "it": "Tocca a te! Disegna un'etichetta e delle stelle sulla bottiglia.",
+        "ja": "きみのばん！びんにラベルとほしをかこう。",
+        "ko": "이제 네 차례! 병에 이름표와 별을 그려요.",
+        "pl": "Teraz ty! Narysuj na butelce etykietę i gwiazdki."
+      },
+      "audio": {
+        "tr": "audio/tr/s8.mp3",
+        "en": "audio/en/s8.mp3"
+      },
+      "strokes": [],
+      "durationMs": 3000
+    }
+  ],
+  "template": {
+    "silhouette": [
+      [
+        [462, 198],
+        [538, 198],
+        [550, 210],
+        [550, 262],
+        [554, 266],
+        [570, 266],
+        [582, 278],
+        [582, 294],
+        [562, 306],
+        [562, 422],
+        [566, 434],
+        [578, 446],
+        [618, 470],
+        [642, 494],
+        [670, 542],
+        [682, 594],
+        [682, 626],
+        [678, 630],
+        [674, 666],
+        [642, 726],
+        [618, 750],
+        [582, 774],
+        [530, 790],
+        [450, 786],
+        [418, 774],
+        [382, 750],
+        [358, 726],
+        [342, 702],
+        [326, 666],
+        [322, 630],
+        [318, 626],
+        [322, 570],
+        [342, 518],
+        [358, 494],
+        [382, 470],
+        [422, 446],
+        [434, 434],
+        [438, 422],
+        [438, 306],
+        [418, 294],
+        [418, 266],
+        [446, 266],
+        [450, 262],
+        [450, 210],
+        [458, 202]
+      ]
+    ],
+    "bbox": [
+      316,
+      196,
+      684,
+      794
+    ]
+  },
+  "animation": "anim.json"
+}

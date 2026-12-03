@@ -11,6 +11,7 @@ import 'parse_result.dart';
 final RegExp _locale = RegExp(r'^[a-z]{2,3}$');
 final RegExp _slug = RegExp(r'^[a-z0-9_]+$');
 final RegExp _lessonId = RegExp(r'^[a-z0-9_]+\.[a-z0-9_]+$');
+final RegExp _day = RegExp(r'^\d{4}-\d{2}-\d{2}$');
 
 const double _maxStrokeWidth = 100;
 const int _maxStepDurationMs = 60000;
@@ -568,6 +569,11 @@ ParseResult<PathCatalog> parsePathCatalog(
           locales.addAll(localesRaw.cast<String>());
         }
       }
+      final fromRaw = r.string(m, 'from', p, required: false, pattern: _day);
+      final from = fromRaw == null ? null : DateTime.tryParse(fromRaw);
+      if (fromRaw != null && (from == null || formatDay(from) != fromRaw)) {
+        r.error(JsonReader.key(p, 'from'), 'is not a date like "2027-01-15"');
+      }
       final lessonsRaw = r.list(m, 'lessons', p);
       final lessons = <String>[];
       if (lessonsRaw != null) {
@@ -594,6 +600,7 @@ ParseResult<PathCatalog> parsePathCatalog(
             lessons: lessons,
             scene: scene,
             locales: locales,
+            from: from,
           ),
         );
       }

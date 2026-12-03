@@ -64,6 +64,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get interestDinosaurs => 'Dinosaurs';
 
   @override
+  String get interestSpace => 'Space';
+
+  @override
+  String get interestFairy => 'Fairy tales';
+
+  @override
   String get profileName => 'Name';
 
   @override
@@ -275,6 +281,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sceneValley => 'Dino Valley';
+
+  @override
+  String get sceneSpace => 'Space';
+
+  @override
+  String get sceneFairyland => 'Fairyland';
 
   @override
   String get aliveAddWorld => 'Add to my world';

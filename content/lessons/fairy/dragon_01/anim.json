@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "preset": "fly",
+  "regions": [
+    {
+      "id": "wing",
+      "polygon": [
+        [200, 180],
+        [540, 180],
+        [540, 470],
+        [200, 470]
+      ],
+      "motion": "flap",
+      "pivot": [500, 470]
+    },
+    {
+      "id": "tail",
+      "polygon": [
+        [60, 560],
+        [300, 560],
+        [300, 780],
+        [60, 780]
+      ],
+      "motion": "swing",
+      "pivot": [300, 610]
+    }
+  ],
+  "params": {
+    "amplitude": 0.08,
+    "speed": 1.0
+  },
+  "scene": "fairyland"
+}

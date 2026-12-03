@@ -9,6 +9,9 @@ on:
     branches: [main, phase-7-growth]
     paths: ['site/**', 'tools/site_gen/**', 'content/**', '.github/workflows/pages.yml']
   workflow_dispatch:
+  # Daily, so a monthly pack's pages go live on its day (paths.json "from").
+  schedule:
+    - cron: '30 3 * * *'
 
 permissions:
   contents: read

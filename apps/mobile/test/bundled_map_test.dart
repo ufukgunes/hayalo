@@ -9,10 +9,10 @@ import 'support.dart';
 void main() {
   setUpAll(loadFonts);
 
-  testWidgets('the bundled content: four paths for everyone and a Turkish '
-      'one, each with its first lesson free', (tester) async {
+  testWidgets('the bundled content at launch: four paths for everyone and a '
+      'Turkish one, each with its first lesson free', (tester) async {
     final content = (await tester.runAsync(
-      () => ContentCatalog.load(rootBundle),
+      () => ContentCatalog.load(rootBundle, today: DateTime(2026, 12, 20)),
     ))!;
     const sizes = {
       'sea': 15,
@@ -67,7 +67,56 @@ void main() {
       findsNothing,
     );
     expect(find.byKey(const Key('scene-valley')), findsOneWidget);
+    // The packs to come have no scene yet.
+    expect(find.byKey(const Key('scene-space')), findsNothing);
     await screenshot(tester, 'p7_world_valley');
+  });
+
+  testWidgets('monthly packs come out on their day: space, then fairy tales', (
+    tester,
+  ) async {
+    Future<ContentCatalog> on(DateTime day) async => (await tester.runAsync(
+      () => ContentCatalog.load(rootBundle, today: day),
+    ))!;
+    List<String> ids(ContentCatalog c) => [for (final p in c.paths) p.id];
+
+    final launch = await on(DateTime(2027, 1, 14));
+    expect(ids(launch), isNot(contains('space')));
+    expect(launch.lesson('space.star_01'), isNull);
+    final january = await on(DateTime(2027, 1, 15));
+    expect(ids(january), contains('space'));
+    expect(ids(january), isNot(contains('fairy')));
+    final content = await on(DateTime(2027, 2, 15));
+    expect(ids(content).sublist(5), ['space', 'fairy']);
+    for (final id in ['space', 'fairy']) {
+      final path = content.paths.firstWhere((p) => p.id == id);
+      expect(path.lessons, hasLength(10), reason: id);
+      expect(content.lesson(path.lessons.first)!.free, isTrue, reason: id);
+    }
+    expect(content.animFor('space.astronaut_01').scene, 'space');
+    expect(content.animFor('fairy.dragon_01').scene, 'fairyland');
+
+    // Once out, onboarding offers them and My World has their scenes.
+    final app = createTestApp(content: content)..screen = const Size(390, 1400);
+    await app.pump(tester);
+    await onboard(tester, interests: const ['space']);
+    expect(find.byKey(const Key('player-canvas')), findsOneWidget);
+    await tapKey(tester, 'player-close');
+    for (final (scene, shadow) in [
+      ('space', 'space.star_01'),
+      ('fairyland', 'fairy.wand_01'),
+    ]) {
+      GoRouter.of(
+        tester.element(find.byKey(const Key('map-gallery'))),
+      ).go('/world?scene=$scene');
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 400));
+      expect(find.byKey(Key('shadow-$shadow')), findsOneWidget);
+      await screenshot(tester, 'p7_world_$scene');
+      GoRouter.of(tester.element(find.byKey(Key('scene-$scene')))).go('/');
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 400));
+    }
   });
 
   for (final (lang, title) in [('ar', 'سمكة'), ('ja', 'さかな')]) {

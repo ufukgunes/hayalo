@@ -1,0 +1,689 @@
+{
+  "schema": 1,
+  "id": "space.satellite_01",
+  "path": "space",
+  "order": 8,
+  "difficulty": 3,
+  "ageMin": 6,
+  "free": false,
+  "title": {
+    "tr": "Uydu",
+    "en": "Satellite",
+    "ar": "قمر صناعي",
+    "id": "Satelit",
+    "it": "Satellite",
+    "ja": "じんこうえいせい",
+    "ko": "인공위성",
+    "pl": "Satelita"
+  },
+  "skills": [
+    "square",
+    "line",
+    "symmetry"
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "instruction": {
+        "tr": "Kâğıdın ortasına hafifçe bir artı çiz.",
+        "en": "Lightly draw a plus sign in the middle of the paper.",
+        "ar": "ارسم بخفة علامة زائد في وسط الورقة.",
+        "id": "Gambar tipis tanda tambah di tengah kertas.",
+        "it": "Disegna leggero un segno più al centro del foglio.",
+        "ja": "紙のまんなかに、うすくプラスの形をかこう。",
+        "ko": "종이 가운데에 더하기 표시를 연하게 그려요.",
+        "pl": "Narysuj lekko plus na środku kartki."
+      },
+      "audio": {
+        "tr": "audio/tr/s1.mp3",
+        "en": "audio/en/s1.mp3"
+      },
+      "strokes": [
+        {
+          "points": [
+            [500, 180],
+            [500, 820]
+          ],
+          "width": 4,
+          "tool": "pencil",
+          "kind": "guide"
+        },
+        {
+          "points": [
+            [180, 500],
+            [820, 500]
+          ],
+          "width": 4,
+          "tool": "pencil",
+          "kind": "guide"
+        }
+      ],
+      "durationMs": 3716
+    },
+    {
+      "id": "s2",
+      "instruction": {
+        "tr": "Ortaya bir kare çiz: uydunun gövdesi.",
+        "en": "Draw a square in the middle: the satellite's body.",
+        "ar": "ارسم مربعًا في الوسط: جسم القمر الصناعي.",
+        "id": "Gambar persegi di tengah: badan satelit.",
+        "it": "Disegna un quadrato al centro: il corpo del satellite.",
+        "ja": "まんなかに四角をかこう。えいせいのからだだよ。",
+        "ko": "가운데에 네모를 그려요. 인공위성의 몸이에요.",
+        "pl": "Narysuj na środku kwadrat: ciało satelity."
+      },
+      "audio": {
+        "tr": "audio/tr/s2.mp3",
+        "en": "audio/en/s2.mp3"
+      },
+      "strokes": [
+        {
+          "points": [
+            [420, 420],
+            [460, 420],
+            [500, 420],
+            [540, 420],
+            [580, 420],
+            [580, 460],
+            [580, 500],
+            [580, 540],
+            [580, 580],
+            [540, 580],
+            [500, 580],
+            [460, 580],
+            [420, 580],
+            [420, 540],
+            [420, 500],
+            [420, 460],
+            [420, 420]
+          ],
+          "width": 8,
+          "tool": "pencil"
+        }
+      ],
+      "durationMs": 2308
+    },
+    {
+      "id": "s3",
+      "instruction": {
+        "tr": "İki yana birer uzun dikdörtgen çiz: güneş panelleri.",
+        "en": "Draw a long rectangle on each side: the solar panels.",
+        "ar": "ارسم مستطيلًا طويلًا على كل جانب: الألواح الشمسية.",
+        "id": "Gambar persegi panjang di setiap sisi: panel surya.",
+        "it": "Disegna un rettangolo lungo a ogni lato: i pannelli solari.",
+        "ja": "りょうがわに長い四角をかこう。たいようパネルだよ。",
+        "ko": "양쪽에 긴 네모를 하나씩 그려요. 태양 전지판이에요.",
+        "pl": "Narysuj po obu stronach długi prostokąt: panele słoneczne."
+      },
+      "audio": {
+        "tr": "audio/tr/s3.mp3",
+        "en": "audio/en/s3.mp3"
+      },
+      "strokes": [
+        {
+          "points": [
+            [150, 440],
+            [185, 440],
+            [220, 440],
+            [255, 440],
+            [290, 440],
+            [325, 440],
+            [360, 440],
+            [360, 480],
+            [360, 520],
+            [360, 560],
+            [325, 560],
+            [290, 560],
+            [255, 560],
+            [220, 560],
+            [185, 560],
+            [150, 560],
+            [150, 520],
+            [150, 480],
+            [150, 440]
+          ],
+          "width": 8,
+          "tool": "pencil"
+        },
+        {
+          "points": [
+            [640, 440],
+            [675, 440],
+            [710, 440],
+            [745, 440],
+            [780, 440],
+            [815, 440],
+            [850, 440],
+            [850, 480],
+            [850, 520],
+            [850, 560],
+            [815, 560],
+            [780, 560],
+            [745, 560],
+            [710, 560],
+            [675, 560],
+            [640, 560],
+            [640, 520],
+            [640, 480],
+            [640, 440]
+          ],
+          "width": 8,
+          "tool": "pencil"
+        }
+      ],
+      "durationMs": 3804
+    },
+    {
+      "id": "s4",
+      "instruction": {
+        "tr": "Panelleri gövdeye ikişer kısa çizgiyle bağla.",
+        "en": "Join each panel to the body with two short lines.",
+        "ar": "صِل كل لوح بالجسم بخطين قصيرين.",
+        "id": "Hubungkan setiap panel ke badan dengan dua garis pendek.",
+        "it": "Unisci ogni pannello al corpo con due linee corte.",
+        "ja": "パネルとからだを、みじかい線2本ずつでつなごう。",
+        "ko": "짧은 선 두 개씩으로 전지판과 몸을 이어요.",
+        "pl": "Połącz każdy panel z ciałem dwiema krótkimi liniami."
+      },
+      "audio": {
+        "tr": "audio/tr/s4.mp3",
+        "en": "audio/en/s4.mp3"
+      },
+      "strokes": [
+        {
+          "points": [
+            [360, 470],
+            [420, 470]
+          ],
+          "width": 8,
+          "tool": "pencil"
+        },
+        {
+          "points": [
+            [580, 470],
+            [640, 470]
+          ],
+          "width": 8,
+          "tool": "pencil"
+        },
+        {
+          "points": [
+            [360, 530],
+            [420, 530]
+          ],
+          "width": 8,
+          "tool": "pencil"
+        },
+        {
+          "points": [
+            [580, 530],
+            [640, 530]
+          ],
+          "width": 8,
+          "tool": "pencil"
+        }
+      ],
+      "durationMs": 1428
+    },
+    {
+      "id": "s5",
+      "instruction": {
+        "tr": "Panellerin içine çizgiler çizerek küçük kareler yap.",
+        "en": "Draw lines inside the panels to make little squares.",
+        "ar": "ارسم خطوطًا داخل الألواح لتصنع مربعات صغيرة.",
+        "id": "Gambar garis di dalam panel agar jadi kotak-kotak kecil.",
+        "it": "Disegna delle linee dentro i pannelli per fare dei quadratini.",
+        "ja": "パネルの中に線をかいて、小さな四角をつくろう。",
+        "ko": "전지판 안에 선을 그어 작은 네모를 만들어요.",
+        "pl": "Narysuj linie w panelach, żeby powstały małe kwadraty."
+      },
+      "audio": {
+        "tr": "audio/tr/s5.mp3",
+        "en": "audio/en/s5.mp3"
+      },
+      "strokes": [
+        {
+          "points": [
+            [220, 440],
+            [220, 560]
+          ],
+          "width": 6,
+          "tool": "pencil"
+        },
+        {
+          "points": [
+            [290, 440],
+            [290, 560]
+          ],
+          "width": 6,
+          "tool": "pencil"
+        },
+        {
+          "points": [
+            [150, 500],
+            [360, 500]
+          ],
+          "width": 6,
+          "tool": "pencil"
+        },
+        {
+          "points": [
+            [710, 440],
+            [710, 560]
+          ],
+          "width": 6,
+          "tool": "pencil"
+        },
+        {
+          "points": [
+            [780, 440],
+            [780, 560]
+          ],
+          "width": 6,
+          "tool": "pencil"
+        },
+        {
+          "points": [
+            [640, 500],
+            [850, 500]
+          ],
+          "width": 6,
+          "tool": "pencil"
+        }
+      ],
+      "durationMs": 2880
+    },
+    {
+      "id": "s6",
+      "instruction": {
+        "tr": "Tepesine ucu yuvarlak bir anten çiz.",
+        "en": "Draw an antenna with a round tip on top.",
+        "ar": "ارسم في الأعلى هوائيًا بطرف مستدير.",
+        "id": "Gambar antena berujung bulat di atasnya.",
+        "it": "Disegna sopra un'antenna con la punta rotonda.",
+        "ja": "上に、先がまるいアンテナをかこう。",
+        "ko": "위쪽에 끝이 동그란 안테나를 그려요.",
+        "pl": "Narysuj na górze antenę z okrągłym końcem."
+      },
+      "audio": {
+        "tr": "audio/tr/s6.mp3",
+        "en": "audio/en/s6.mp3"
+      },
+      "strokes": [
+        {
+          "points": [
+            [500, 420],
+            [500, 345]
+          ],
+          "width": 7,
+          "tool": "pencil"
+        },
+        {
+          "points": [
+            [482, 328],
+            [482, 325],
+            [483, 322],
+            [484, 319],
+            [486, 316],
+            [488, 314],
+            [491, 312],
+            [494, 311],
+            [497, 310],
+            [500, 310],
+            [503, 310],
+            [506, 311],
+            [509, 312],
+            [512, 314],
+            [514, 316],
+            [516, 319],
+            [517, 322],
+            [518, 325],
+            [518, 328],
+            [518, 331],
+            [517, 334],
+            [516, 337],
+            [514, 340],
+            [512, 342],
+            [509, 344],
+            [506, 345],
+            [503, 346],
+            [500, 346],
+            [497, 346],
+            [494, 345],
+            [491, 344],
+            [488, 342],
+            [486, 340],
+            [484, 337],
+            [483, 334],
+            [482, 331],
+            [482, 328]
+          ],
+          "width": 7,
+          "tool": "pencil"
+        }
+      ],
+      "durationMs": 1317
+    },
+    {
+      "id": "s7",
+      "instruction": {
+        "tr": "Gövdeye iki göz ve bir gülümseme çiz.",
+        "en": "Give the body two eyes and a smile.",
+        "ar": "ارسم على الجسم عينين وابتسامة.",
+        "id": "Beri badannya dua mata dan senyuman.",
+        "it": "Disegna sul corpo due occhi e un sorriso.",
+        "ja": "からだに、目を2つとえがおをかこう。",
+        "ko": "몸에 눈 두 개와 미소를 그려요.",
+        "pl": "Narysuj na ciele dwoje oczu i uśmiech."
+      },
+      "audio": {
+        "tr": "audio/tr/s7.mp3",
+        "en": "audio/en/s7.mp3"
+      },
+      "strokes": [
+        {
+          "points": [
+            [456, 485],
+            [456, 483],
+            [457, 480],
+            [458, 478],
+            [459, 476],
+            [461, 474],
+            [463, 473],
+            [465, 472],
+            [468, 471],
+            [470, 471],
+            [472, 471],
+            [475, 472],
+            [477, 473],
+            [479, 474],
+            [481, 476],
+            [482, 478],
+            [483, 480],
+            [484, 483],
+            [484, 485],
+            [484, 487],
+            [483, 490],
+            [482, 492],
+            [481, 494],
+            [479, 496],
+            [477, 497],
+            [475, 498],
+            [472, 499],
+            [470, 499],
+            [468, 499],
+            [465, 498],
+            [463, 497],
+            [461, 496],
+            [459, 494],
+            [458, 492],
+            [457, 490],
+            [456, 487],
+            [456, 485]
+          ],
+          "width": 6,
+          "tool": "pencil"
+        },
+        {
+          "points": [
+            [464, 487],
+            [464, 486],
+            [465, 485],
+            [465, 484],
+            [466, 484],
+            [466, 483],
+            [467, 482],
+            [468, 482],
+            [469, 482],
+            [470, 482],
+            [471, 482],
+            [472, 482],
+            [473, 482],
+            [474, 483],
+            [474, 484],
+            [475, 484],
+            [475, 485],
+            [476, 486],
+            [476, 487],
+            [476, 488],
+            [475, 489],
+            [475, 490],
+            [474, 491],
+            [474, 491],
+            [473, 492],
+            [472, 492],
+            [471, 493],
+            [470, 493],
+            [469, 493],
+            [468, 492],
+            [467, 492],
+            [466, 491],
+            [466, 491],
+            [465, 490],
+            [465, 489],
+            [464, 488],
+            [464, 487]
+          ],
+          "width": 6,
+          "tool": "pencil"
+        },
+        {
+          "points": [
+            [516, 485],
+            [516, 483],
+            [517, 480],
+            [518, 478],
+            [519, 476],
+            [521, 474],
+            [523, 473],
+            [525, 472],
+            [528, 471],
+            [530, 471],
+            [532, 471],
+            [535, 472],
+            [537, 473],
+            [539, 474],
+            [541, 476],
+            [542, 478],
+            [543, 480],
+            [544, 483],
+            [544, 485],
+            [544, 487],
+            [543, 490],
+            [542, 492],
+            [541, 494],
+            [539, 496],
+            [537, 497],
+            [535, 498],
+            [532, 499],
+            [530, 499],
+            [528, 499],
+            [525, 498],
+            [523, 497],
+            [521, 496],
+            [519, 494],
+            [518, 492],
+            [517, 490],
+            [516, 487],
+            [516, 485]
+          ],
+          "width": 6,
+          "tool": "pencil"
+        },
+        {
+          "points": [
+            [524, 487],
+            [524, 486],
+            [525, 485],
+            [525, 484],
+            [526, 484],
+            [526, 483],
+            [527, 482],
+            [528, 482],
+            [529, 482],
+            [530, 482],
+            [531, 482],
+            [532, 482],
+            [533, 482],
+            [534, 483],
+            [534, 484],
+            [535, 484],
+            [535, 485],
+            [536, 486],
+            [536, 487],
+            [536, 488],
+            [535, 489],
+            [535, 490],
+            [534, 491],
+            [534, 491],
+            [533, 492],
+            [532, 492],
+            [531, 493],
+            [530, 493],
+            [529, 493],
+            [528, 492],
+            [527, 492],
+            [526, 491],
+            [526, 491],
+            [525, 490],
+            [525, 489],
+            [524, 488],
+            [524, 487]
+          ],
+          "width": 6,
+          "tool": "pencil"
+        },
+        {
+          "points": [
+            [528, 526],
+            [526, 529],
+            [523, 532],
+            [519, 534],
+            [515, 536],
+            [510, 537],
+            [505, 538],
+            [500, 538],
+            [495, 538],
+            [490, 537],
+            [485, 536],
+            [481, 534],
+            [477, 532],
+            [474, 529],
+            [472, 526]
+          ],
+          "width": 6,
+          "tool": "pencil"
+        }
+      ],
+      "durationMs": 1601
+    },
+    {
+      "id": "s8",
+      "mode": "eraseGuides",
+      "instruction": {
+        "tr": "Yardımcı çizgiyi silgiyle hafifçe sil.",
+        "en": "Gently erase the helper line.",
+        "ar": "امسح الخط المساعد بلطف.",
+        "id": "Hapus garis bantu pelan-pelan.",
+        "it": "Cancella piano la linea di aiuto.",
+        "ja": "たすけ線を消しゴムでそっと消そう。",
+        "ko": "도움선을 지우개로 살살 지워요.",
+        "pl": "Delikatnie zetrzyj linię pomocniczą."
+      },
+      "audio": {
+        "tr": "audio/tr/s8.mp3",
+        "en": "audio/en/s8.mp3"
+      },
+      "strokes": [],
+      "durationMs": 1500
+    },
+    {
+      "id": "s9",
+      "mode": "freeform",
+      "instruction": {
+        "tr": "Şimdi sıra sende! Uydunun etrafına yıldızlar ve gezegenler çiz.",
+        "en": "Your turn! Draw stars and planets around the satellite.",
+        "ar": "دورك الآن! ارسم نجومًا وكواكب حول القمر الصناعي.",
+        "id": "Giliranmu! Gambar bintang dan planet di sekitar satelit.",
+        "it": "Tocca a te! Disegna stelle e pianeti intorno al satellite.",
+        "ja": "きみのばん！えいせいのまわりに、ほしやわくせいをかこう。",
+        "ko": "이제 네 차례! 인공위성 주위에 별과 행성을 그려요.",
+        "pl": "Teraz ty! Narysuj wokół satelity gwiazdy i planety."
+      },
+      "audio": {
+        "tr": "audio/tr/s9.mp3",
+        "en": "audio/en/s9.mp3"
+      },
+      "strokes": [],
+      "durationMs": 3000
+    }
+  ],
+  "template": {
+    "silhouette": [
+      [
+        [490, 310],
+        [510, 310],
+        [518, 318],
+        [518, 338],
+        [502, 350],
+        [502, 414],
+        [506, 418],
+        [570, 418],
+        [582, 430],
+        [582, 462],
+        [586, 466],
+        [634, 466],
+        [638, 462],
+        [638, 438],
+        [842, 438],
+        [850, 446],
+        [850, 466],
+        [854, 470],
+        [850, 554],
+        [842, 562],
+        [650, 562],
+        [642, 558],
+        [634, 534],
+        [586, 534],
+        [582, 538],
+        [582, 570],
+        [570, 582],
+        [430, 582],
+        [418, 570],
+        [418, 538],
+        [414, 534],
+        [366, 534],
+        [358, 558],
+        [350, 562],
+        [158, 562],
+        [150, 554],
+        [150, 514],
+        [146, 510],
+        [150, 506],
+        [150, 474],
+        [146, 470],
+        [146, 442],
+        [150, 438],
+        [350, 438],
+        [358, 442],
+        [366, 466],
+        [414, 466],
+        [418, 462],
+        [418, 418],
+        [494, 418],
+        [498, 414],
+        [498, 350],
+        [482, 338],
+        [482, 318],
+        [486, 314]
+      ]
+    ],
+    "bbox": [
+      146,
+      306,
+      855,
+      585
+    ]
+  },
+  "animation": "anim.json"
+}
