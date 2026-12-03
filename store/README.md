@@ -12,7 +12,10 @@ Drafts in the fastlane layout, so `deliver` (App Store) and `supply`
 - Only tr and en mention narration (the other languages have no audio) and
   only tr lists the Türkiye path. The six other languages are my
   translations and link the English privacy and support pages.
-- `android/<locale>/`: `title`, `short_description`, `full_description`.
+- `android/<locale>/`: `title`, `short_description`, `full_description`
+  (Play locale names: `tr-TR`, `ja-JP`, `ar`…). The full description is the
+  iOS one with the subscription sentence pointing at Google Play instead of
+  the App Store; change both together.
 
 Limits: name/title/subtitle 30, keywords 100, promotional text 170, Play
 short description 80, descriptions 4000 characters. All drafts fit.

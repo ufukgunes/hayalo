@@ -5,11 +5,14 @@ Reklam yok, hesap yok, çizmek için internet gerekmez. Tek satın alma 5 çocu�
 EKRANA DEĞİL, KÂĞIDA
 Hayalo'da çizim ekranda yapılmaz. Her adım ekranda yavaşça çizilir, çocuk aynısını kendi kâğıdına çizer. Böylece kalem tutma, şekil ve oran becerileri gerçek kâğıt üzerinde gelişir.
 
+SESLİ ANLATIM
+Her adım sesli okunur; okumayı henüz sökmemiş çocuklar da kendi başına çizebilir.
+
 ÇİZİMİ CANLANIR
 Bitmiş çizimin fotoğrafını çekin: Hayalo kâğıdı bulur, çizimi ayırır ve hareket ettirir. Her çocuğun çizimi farklıdır ve hepsi canlanır. Derse benzeyen çizimlerde kuyruk, kanat ve bacaklar ayrıca hareket eder.
 
 BENİM DÜNYAM
-Canlanan çizimler okyanusta, ormanda ya da gökyüzünde yaşamaya devam eder. Çocuk onları sürükleyip yerleştirir; henüz çizilmemiş hayvanlar gölge olarak bekler.
+Canlanan çizimler okyanusta, ormanda, gökyüzünde ya da odada yaşamaya devam eder. Çocuk onları sürükleyip yerleştirir; henüz çizilmemiş hayvanlar gölge olarak bekler.
 
 İZ MODU
 Kamera görüntüsünün üstünde dersin çizgileri yarı saydam görünür; çocuk kâğıda bakarak çizgileri takip eder. Solak çocuklar için çizgiler aynalanabilir.
@@ -25,9 +28,13 @@ GÜVENLİ VE ÖZEL
 • Çizmek için internet gerekmez.
 
 İÇERİK
-Deniz yolunda 15 ders: balık, denizyıldızı, deniz kabuğu, denizanası, balon balığı, yengeç, ahtapot, deniz kaplumbağası, balina, yelkenli, fok, yunus, denizatı, vatoz ve köpekbalığı. Yeni yollar yolda.
+Üç yolda 45 ders, Türkçede bir yol daha:
+• Deniz: balık, denizyıldızı, ahtapot, deniz kaplumbağası, yunus, köpekbalığı ve dahası (15 ders).
+• Hayvanlar: kedi, tırtıl, kelebek, tavşan, baykuş, fil, zürafa ve dahası (15 ders).
+• Sevimli nesneler: elma, dondurma, gökkuşağı, roket, robot, tren ve dahası (15 ders).
+• Türkiye'den: lale, simit, çay bardağı, Van kedisi, uçurtma, Kapadokya balonu, martı (7 ders).
 
 FİYAT
 İlk ders ücretsiz; her hafta bir ders de hediye olarak açılır. Çocuğun ders dışında kendi hayalinden çizdiği resimler de canlanır ve paylaşılabilir; bunun için satın alma gerekmez. Tüm dersler için aylık ya da yıllık aile aboneliği (yıllıkta 7 gün deneme) veya tek seferlik satın alma. Bir satın alma tüm çocuk profillerini kapsar. Abonelik, dönem bitmeden en az 24 saat önce iptal edilmezse yenilenir; Google Play abonelik ayarlarından yönetilip iptal edilebilir.
 
-Gizlilik politikası: PRIVACY_URL
+Gizlilik politikası: https://ufukgunes.github.io/hayalo/gizlilik.html

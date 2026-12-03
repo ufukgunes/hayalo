@@ -5,11 +5,14 @@ No ads, no account, no internet needed to draw. One purchase covers up to 5 chil
 ON PAPER, NOT ON THE SCREEN
 In Hayalo, children don't draw on the screen. Each step is drawn slowly on screen and the child copies it onto their own paper, building pencil control, shapes and proportions on real paper.
 
+READ ALOUD
+Every step is read aloud, so children who can't read yet can still draw on their own.
+
 DRAWINGS COME ALIVE
 Take a photo of the finished drawing: Hayalo finds the paper, cuts out the drawing and makes it move. Every child's drawing is different, and every one comes alive. When a drawing looks like the lesson, its tail, wings and legs move on their own.
 
 MY WORLD
-Drawings that came alive keep living in the ocean, the forest or the sky. Children drag them into place; animals not drawn yet wait as shadows.
+Drawings that came alive keep living in the ocean, the forest, the sky or a room. Children drag them into place; animals not drawn yet wait as shadows.
 
 TRACE MODE
 The lesson's lines appear half see-through over the camera picture, so children can follow them while looking at the paper. Lines can be mirrored for left-handed children.
@@ -25,9 +28,12 @@ SAFE AND PRIVATE
 • No internet needed to draw.
 
 CONTENT
-15 lessons on the sea path: fish, starfish, seashell, jellyfish, pufferfish, crab, octopus, sea turtle, whale, sailboat, seal, dolphin, seahorse, manta ray and shark. More paths are on the way.
+45 lessons on three paths:
+• Sea: fish, starfish, octopus, sea turtle, dolphin, shark and more (15 lessons).
+• Animals: cat, caterpillar, butterfly, rabbit, owl, elephant, giraffe and more (15 lessons).
+• Cute things: apple, ice cream, rainbow, rocket, robot, train and more (15 lessons).
 
 PRICING
 The first lesson is free, and one more lesson opens as a gift every week. Drawings children make up on their own, outside the lessons, also come alive and can be shared, with no purchase needed. All lessons with a monthly or yearly family subscription (7-day trial on yearly) or a one-time purchase. One purchase covers every child profile. Subscriptions renew unless cancelled at least 24 hours before the end of the period, and can be managed and cancelled in your Google Play subscription settings.
 
-Privacy policy: PRIVACY_URL
+Privacy policy: https://ufukgunes.github.io/hayalo/en/privacy.html
