@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "preset": "wiggle",
+  "regions": [
+    {
+      "id": "head",
+      "polygon": [
+        [380, 285],
+        [620, 285],
+        [620, 472],
+        [380, 472]
+      ],
+      "motion": "swing",
+      "pivot": [500, 476]
+    }
+  ],
+  "params": {
+    "amplitude": 0.08,
+    "speed": 1.0
+  },
+  "scene": "valley"
+}

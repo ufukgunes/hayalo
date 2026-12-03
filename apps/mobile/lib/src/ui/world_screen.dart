@@ -16,13 +16,14 @@ import 'theme.dart';
 import 'widgets.dart';
 
 /// Scenes of "My World", in the order of their tabs.
-const List<String> kWorldScenes = ['ocean', 'forest', 'sky', 'room'];
+const List<String> kWorldScenes = ['ocean', 'forest', 'sky', 'room', 'valley'];
 
 const Map<String, String> _sceneEmoji = {
   'ocean': '🌊',
   'forest': '🌳',
   'sky': '☁️',
   'room': '🏠',
+  'valley': '🌋',
 };
 
 /// "My World" (SPEC §6.7): the drawings live in their scenes and move with
@@ -57,6 +58,7 @@ class WorldScreen extends ConsumerWidget {
       'forest': l10n.sceneForest,
       'sky': l10n.sceneSky,
       'room': l10n.sceneRoom,
+      'valley': l10n.sceneValley,
     };
 
     return Scaffold(
@@ -408,6 +410,61 @@ class ScenePainter extends CustomPainter {
             ..drawCircle(Offset(w * x, h * y), w * 0.07, paint)
             ..drawCircle(Offset(w * (x + 0.07), h * y), w * 0.09, paint)
             ..drawCircle(Offset(w * (x + 0.15), h * y), w * 0.06, paint);
+        }
+      case 'valley':
+        // A smoking volcano behind, a palm tree and ferns in front.
+        paint.color = const Color(0xFFA47551);
+        canvas.drawPath(
+          Path()
+            ..moveTo(w * 0.42, h * 0.73)
+            ..lineTo(w * 0.62, h * 0.4)
+            ..lineTo(w * 0.74, h * 0.4)
+            ..lineTo(w * 0.96, h * 0.73)
+            ..close(),
+          paint,
+        );
+        paint.color = const Color(0xFFF4845F);
+        canvas.drawPath(
+          Path()
+            ..moveTo(w * 0.62, h * 0.4)
+            ..lineTo(w * 0.74, h * 0.4)
+            ..lineTo(w * 0.72, h * 0.47)
+            ..lineTo(w * 0.69, h * 0.43)
+            ..lineTo(w * 0.66, h * 0.49)
+            ..lineTo(w * 0.64, h * 0.44)
+            ..close(),
+          paint,
+        );
+        paint.color = const Color(0xAAFFFFFF);
+        canvas
+          ..drawCircle(Offset(w * 0.68, h * 0.35), w * 0.045, paint)
+          ..drawCircle(Offset(w * 0.73, h * 0.29), w * 0.06, paint)
+          ..drawCircle(Offset(w * 0.8, h * 0.23), w * 0.075, paint);
+        paint.color = const Color(0xFF8DBF6A);
+        canvas.drawRect(Rect.fromLTWH(0, h * 0.72, w, h * 0.28), paint);
+        paint.color = const Color(0xFF8D6E63);
+        canvas.drawRect(
+          Rect.fromLTWH(w * 0.16 - 7, h * 0.5, 14, h * 0.23),
+          paint,
+        );
+        paint.color = const Color(0xFF4F9D5D);
+        for (final a in [-2.9, -2.3, -1.7, -1.1, -0.5]) {
+          canvas
+            ..save()
+            ..translate(w * 0.16, h * 0.5)
+            ..rotate(a)
+            ..drawOval(Rect.fromLTWH(0, -w * 0.025, w * 0.15, w * 0.05), paint)
+            ..restore();
+        }
+        for (final x in [0.06, 0.34, 0.9]) {
+          canvas.drawOval(
+            Rect.fromCenter(
+              center: Offset(w * x, h * 0.73),
+              width: w * 0.14,
+              height: w * 0.07,
+            ),
+            paint,
+          );
         }
       default:
         paint.color = const Color(0xFFE9C46A);

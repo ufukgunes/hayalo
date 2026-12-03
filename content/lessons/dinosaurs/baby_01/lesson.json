@@ -1,0 +1,645 @@
+{
+  "schema": 1,
+  "id": "dinosaurs.baby_01",
+  "path": "dinosaurs",
+  "order": 2,
+  "difficulty": 1,
+  "ageMin": 5,
+  "free": false,
+  "title": {
+    "tr": "Bebek Dinozor",
+    "en": "Baby Dinosaur",
+    "ar": "ديناصور صغير",
+    "id": "Bayi Dinosaurus",
+    "it": "Dinosauro cucciolo",
+    "ja": "あかちゃんきょうりゅう",
+    "ko": "아기 공룡",
+    "pl": "Mały dinozaur"
+  },
+  "skills": [
+    "oval",
+    "circle",
+    "zigzag"
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "instruction": {
+        "tr": "Kâğıdın altına hafifçe yatay bir çizgi çiz: yer burası.",
+        "en": "Lightly draw a line near the bottom: the ground.",
+        "ar": "ارسم بخفة خطًا قرب الأسفل: هذه الأرض.",
+        "id": "Gambar garis tipis di dekat bagian bawah: itu tanah.",
+        "it": "Disegna leggero una linea vicino al fondo: il terreno.",
+        "ja": "下のほうにうすく線をひこう。これがじめん。",
+        "ko": "아래쪽에 연하게 선을 그어요. 땅이에요.",
+        "pl": "Narysuj lekko linię przy dole kartki: to ziemia."
+      },
+      "audio": {
+        "tr": "audio/tr/s1.mp3",
+        "en": "audio/en/s1.mp3"
+      },
+      "strokes": [
+        {
+          "points": [
+            [160, 785],
+            [840, 785]
+          ],
+          "width": 4,
+          "tool": "pencil",
+          "kind": "guide"
+        }
+      ],
+      "durationMs": 2396
+    },
+    {
+      "id": "s2",
+      "instruction": {
+        "tr": "Büyük bir oval çiz: dinozorun gövdesi.",
+        "en": "Draw a big oval: the dinosaur's body.",
+        "ar": "ارسم شكلًا بيضويًا كبيرًا: جسم الديناصور.",
+        "id": "Gambar oval besar: badan dinosaurus.",
+        "it": "Disegna un grande ovale: il corpo del dinosauro.",
+        "ja": "大きなだ円をかこう。きょうりゅうのからだだよ。",
+        "ko": "커다란 타원을 그려요. 공룡의 몸이에요.",
+        "pl": "Narysuj duży owal: ciało dinozaura."
+      },
+      "audio": {
+        "tr": "audio/tr/s2.mp3",
+        "en": "audio/en/s2.mp3"
+      },
+      "strokes": [
+        {
+          "points": [
+            [300, 600],
+            [303, 576],
+            [310, 552],
+            [323, 530],
+            [340, 510],
+            [361, 493],
+            [385, 479],
+            [412, 468],
+            [440, 462],
+            [470, 460],
+            [500, 462],
+            [528, 468],
+            [555, 479],
+            [579, 493],
+            [600, 510],
+            [617, 530],
+            [630, 552],
+            [637, 576],
+            [640, 600],
+            [637, 624],
+            [630, 648],
+            [617, 670],
+            [600, 690],
+            [579, 707],
+            [555, 721],
+            [528, 732],
+            [500, 738],
+            [470, 740],
+            [440, 738],
+            [412, 732],
+            [385, 721],
+            [361, 707],
+            [340, 690],
+            [323, 670],
+            [310, 648],
+            [303, 624],
+            [300, 600]
+          ],
+          "width": 8,
+          "tool": "pencil"
+        }
+      ],
+      "durationMs": 3044
+    },
+    {
+      "id": "s3",
+      "instruction": {
+        "tr": "Gövdenin sağ üstüne yuvarlak bir kafa çiz.",
+        "en": "Draw a round head at the top right of the body.",
+        "ar": "ارسم رأسًا مستديرًا في أعلى يمين الجسم.",
+        "id": "Gambar kepala bulat di kanan atas badan.",
+        "it": "Disegna una testa rotonda in alto a destra del corpo.",
+        "ja": "からだの右上にまるい頭をかこう。",
+        "ko": "몸의 오른쪽 위에 둥근 머리를 그려요.",
+        "pl": "Narysuj okrągłą głowę w prawym górnym rogu ciała."
+      },
+      "audio": {
+        "tr": "audio/tr/s3.mp3",
+        "en": "audio/en/s3.mp3"
+      },
+      "strokes": [
+        {
+          "points": [
+            [630, 537],
+            [612, 535],
+            [594, 531],
+            [578, 523],
+            [563, 512],
+            [550, 499],
+            [539, 485],
+            [531, 468],
+            [527, 450],
+            [525, 432],
+            [527, 414],
+            [531, 396],
+            [539, 380],
+            [550, 365],
+            [563, 352],
+            [578, 341],
+            [594, 333],
+            [612, 329],
+            [630, 327],
+            [648, 329],
+            [666, 333],
+            [683, 341],
+            [697, 352],
+            [710, 365],
+            [721, 379],
+            [729, 396],
+            [733, 414],
+            [735, 432],
+            [733, 450],
+            [729, 468],
+            [721, 484],
+            [710, 499],
+            [697, 512],
+            [683, 523],
+            [666, 531],
+            [648, 535],
+            [630, 537]
+          ],
+          "width": 8,
+          "tool": "pencil"
+        }
+      ],
+      "durationMs": 2348
+    },
+    {
+      "id": "s4",
+      "instruction": {
+        "tr": "Arkasına ucu sivri bir kuyruk ekle.",
+        "en": "Add a pointy tail at the back.",
+        "ar": "أضف ذيلًا مدببًا في الخلف.",
+        "id": "Tambahkan ekor runcing di belakang.",
+        "it": "Aggiungi dietro una coda a punta.",
+        "ja": "うしろに、先のとがったしっぽをつけよう。",
+        "ko": "뒤쪽에 뾰족한 꼬리를 붙여요.",
+        "pl": "Dodaj z tyłu spiczasty ogon."
+      },
+      "audio": {
+        "tr": "audio/tr/s4.mp3",
+        "en": "audio/en/s4.mp3"
+      },
+      "strokes": [
+        {
+          "points": [
+            [311, 550],
+            [300, 553],
+            [283, 558],
+            [264, 564],
+            [244, 573],
+            [225, 585],
+            [205, 603],
+            [182, 627],
+            [160, 652],
+            [145, 675],
+            [140, 690],
+            [149, 697],
+            [170, 699],
+            [197, 696],
+            [223, 692],
+            [245, 688],
+            [262, 682],
+            [278, 674],
+            [292, 666],
+            [304, 658],
+            [312, 652]
+          ],
+          "width": 8,
+          "tool": "pencil"
+        }
+      ],
+      "durationMs": 1813
+    },
+    {
+      "id": "s5",
+      "instruction": {
+        "tr": "Gövdenin altına iki tombul bacak çiz.",
+        "en": "Draw two chubby legs under the body.",
+        "ar": "ارسم رجلين ممتلئتين تحت الجسم.",
+        "id": "Gambar dua kaki gemuk di bawah badan.",
+        "it": "Disegna sotto il corpo due zampe cicciottelle.",
+        "ja": "からだの下に、ぽっちゃりした足を2本かこう。",
+        "ko": "몸 아래에 통통한 다리 두 개를 그려요.",
+        "pl": "Narysuj pod ciałem dwie pulchne łapki."
+      },
+      "audio": {
+        "tr": "audio/tr/s5.mp3",
+        "en": "audio/en/s5.mp3"
+      },
+      "strokes": [
+        {
+          "points": [
+            [365, 706],
+            [364, 713],
+            [362, 723],
+            [361, 735],
+            [361, 747],
+            [363, 756],
+            [369, 763],
+            [377, 770],
+            [386, 775],
+            [396, 779],
+            [405, 780],
+            [414, 778],
+            [424, 774],
+            [433, 768],
+            [441, 761],
+            [447, 756],
+            [449, 751],
+            [449, 746],
+            [448, 741],
+            [446, 737],
+            [445, 734]
+          ],
+          "width": 8,
+          "tool": "pencil"
+        },
+        {
+          "points": [
+            [505, 733],
+            [504, 736],
+            [502, 740],
+            [501, 745],
+            [501, 751],
+            [503, 756],
+            [509, 762],
+            [517, 768],
+            [526, 774],
+            [536, 778],
+            [545, 780],
+            [554, 779],
+            [564, 775],
+            [573, 770],
+            [581, 764],
+            [587, 756],
+            [589, 746],
+            [589, 733],
+            [588, 719],
+            [586, 707],
+            [585, 699]
+          ],
+          "width": 8,
+          "tool": "pencil"
+        }
+      ],
+      "durationMs": 1678
+    },
+    {
+      "id": "s6",
+      "instruction": {
+        "tr": "Sırtına küçük üçgen dikenler çiz.",
+        "en": "Draw little triangle spikes along its back.",
+        "ar": "ارسم أشواكًا صغيرة مثلثة على طول ظهره.",
+        "id": "Gambar duri kecil berbentuk segitiga di sepanjang punggungnya.",
+        "it": "Disegna lungo la schiena delle piccole punte a triangolo.",
+        "ja": "せなかにそって、小さな三角のトゲをかこう。",
+        "ko": "등을 따라 작은 세모 가시를 그려요.",
+        "pl": "Narysuj na grzbiecie małe trójkątne kolce."
+      },
+      "audio": {
+        "tr": "audio/tr/s6.mp3",
+        "en": "audio/en/s6.mp3"
+      },
+      "strokes": [
+        {
+          "points": [
+            [312, 548],
+            [292, 505],
+            [344, 506]
+          ],
+          "width": 7,
+          "tool": "pencil"
+        },
+        {
+          "points": [
+            [352, 499],
+            [353, 451],
+            [401, 472]
+          ],
+          "width": 7,
+          "tool": "pencil"
+        },
+        {
+          "points": [
+            [412, 468],
+            [434, 423],
+            [470, 460]
+          ],
+          "width": 7,
+          "tool": "pencil"
+        },
+        {
+          "points": [
+            [482, 460],
+            [521, 425],
+            [539, 472]
+          ],
+          "width": 7,
+          "tool": "pencil"
+        }
+      ],
+      "durationMs": 1789
+    },
+    {
+      "id": "s7",
+      "instruction": {
+        "tr": "Kafaya bir göz, bir burun deliği ve kocaman bir gülümseme çiz.",
+        "en": "Give the head an eye, a nostril and a big smile.",
+        "ar": "ارسم على الرأس عينًا وفتحة أنف وابتسامة كبيرة.",
+        "id": "Beri kepalanya mata, lubang hidung, dan senyum lebar.",
+        "it": "Disegna sulla testa un occhio, una narice e un grande sorriso.",
+        "ja": "頭に、目と鼻のあなと大きなえがおをかこう。",
+        "ko": "머리에 눈, 콧구멍, 커다란 미소를 그려요.",
+        "pl": "Narysuj na głowie oko, dziurkę w nosie i duży uśmiech."
+      },
+      "audio": {
+        "tr": "audio/tr/s7.mp3",
+        "en": "audio/en/s7.mp3"
+      },
+      "strokes": [
+        {
+          "points": [
+            [644, 408],
+            [644, 405],
+            [645, 402],
+            [646, 399],
+            [648, 396],
+            [650, 394],
+            [653, 392],
+            [656, 391],
+            [659, 390],
+            [662, 390],
+            [665, 390],
+            [668, 391],
+            [671, 392],
+            [674, 394],
+            [676, 396],
+            [678, 399],
+            [679, 402],
+            [680, 405],
+            [680, 408],
+            [680, 411],
+            [679, 414],
+            [678, 417],
+            [676, 420],
+            [674, 422],
+            [671, 424],
+            [668, 425],
+            [665, 426],
+            [662, 426],
+            [659, 426],
+            [656, 425],
+            [653, 424],
+            [650, 422],
+            [648, 420],
+            [646, 417],
+            [645, 414],
+            [644, 411],
+            [644, 408]
+          ],
+          "width": 6,
+          "tool": "pencil"
+        },
+        {
+          "points": [
+            [659, 411],
+            [659, 409],
+            [659, 408],
+            [660, 407],
+            [660, 406],
+            [661, 405],
+            [662, 404],
+            [664, 404],
+            [665, 404],
+            [666, 404],
+            [667, 404],
+            [668, 404],
+            [670, 404],
+            [671, 405],
+            [672, 406],
+            [672, 407],
+            [673, 408],
+            [673, 409],
+            [673, 411],
+            [673, 412],
+            [673, 413],
+            [672, 414],
+            [672, 415],
+            [671, 416],
+            [670, 417],
+            [668, 417],
+            [667, 418],
+            [666, 418],
+            [665, 418],
+            [664, 417],
+            [662, 417],
+            [661, 416],
+            [660, 415],
+            [660, 414],
+            [659, 413],
+            [659, 412],
+            [659, 411]
+          ],
+          "width": 6,
+          "tool": "pencil"
+        },
+        {
+          "points": [
+            [711, 424],
+            [711, 423],
+            [711, 422],
+            [712, 422],
+            [712, 421],
+            [713, 420],
+            [714, 420],
+            [714, 419],
+            [715, 419],
+            [716, 419],
+            [717, 419],
+            [718, 419],
+            [719, 420],
+            [719, 420],
+            [720, 421],
+            [720, 422],
+            [721, 422],
+            [721, 423],
+            [721, 424],
+            [721, 425],
+            [721, 426],
+            [720, 427],
+            [720, 427],
+            [719, 428],
+            [719, 428],
+            [718, 429],
+            [717, 429],
+            [716, 429],
+            [715, 429],
+            [714, 429],
+            [714, 428],
+            [713, 428],
+            [712, 427],
+            [712, 427],
+            [711, 426],
+            [711, 425],
+            [711, 424]
+          ],
+          "width": 6,
+          "tool": "pencil"
+        },
+        {
+          "points": [
+            [714, 464],
+            [711, 468],
+            [706, 471],
+            [701, 474],
+            [695, 477],
+            [687, 478],
+            [680, 480],
+            [672, 480],
+            [664, 480],
+            [657, 478],
+            [650, 477],
+            [643, 474],
+            [638, 471],
+            [633, 468],
+            [630, 464]
+          ],
+          "width": 6,
+          "tool": "pencil"
+        }
+      ],
+      "durationMs": 1541
+    },
+    {
+      "id": "s8",
+      "mode": "eraseGuides",
+      "instruction": {
+        "tr": "Yardımcı çizgiyi silgiyle hafifçe sil.",
+        "en": "Gently erase the helper line.",
+        "ar": "امسح الخط المساعد بلطف.",
+        "id": "Hapus garis bantu pelan-pelan.",
+        "it": "Cancella piano la linea di aiuto.",
+        "ja": "たすけ線を消しゴムでそっと消そう。",
+        "ko": "도움선을 지우개로 살살 지워요.",
+        "pl": "Delikatnie zetrzyj linię pomocniczą."
+      },
+      "audio": {
+        "tr": "audio/tr/s8.mp3",
+        "en": "audio/en/s8.mp3"
+      },
+      "strokes": [],
+      "durationMs": 1500
+    },
+    {
+      "id": "s9",
+      "mode": "freeform",
+      "instruction": {
+        "tr": "Şimdi sıra sende! Bebek dinozora benekler çiz.",
+        "en": "Your turn! Give your baby dinosaur spots.",
+        "ar": "دورك الآن! أعطِ ديناصورك الصغير بقعًا.",
+        "id": "Giliranmu! Beri bayi dinosaurusmu bintik-bintik.",
+        "it": "Tocca a te! Fai al tuo dinosauro cucciolo delle macchie.",
+        "ja": "きみのばん！あかちゃんきょうりゅうにてんてんもようをつけよう。",
+        "ko": "이제 네 차례! 아기 공룡에게 점무늬를 그려 줘요.",
+        "pl": "Teraz ty! Narysuj małemu dinozaurowi kropki."
+      },
+      "audio": {
+        "tr": "audio/tr/s9.mp3",
+        "en": "audio/en/s9.mp3"
+      },
+      "strokes": [],
+      "durationMs": 3000
+    }
+  ],
+  "template": {
+    "silhouette": [
+      [
+        [610, 326],
+        [650, 326],
+        [690, 342],
+        [726, 382],
+        [734, 402],
+        [738, 438],
+        [734, 442],
+        [730, 474],
+        [718, 494],
+        [690, 522],
+        [638, 542],
+        [638, 582],
+        [642, 586],
+        [638, 634],
+        [618, 674],
+        [590, 702],
+        [590, 754],
+        [578, 770],
+        [554, 782],
+        [538, 782],
+        [514, 770],
+        [498, 754],
+        [494, 742],
+        [454, 742],
+        [450, 754],
+        [430, 774],
+        [410, 782],
+        [394, 782],
+        [378, 774],
+        [362, 758],
+        [358, 750],
+        [358, 710],
+        [318, 666],
+        [294, 666],
+        [262, 686],
+        [210, 698],
+        [162, 702],
+        [146, 698],
+        [138, 690],
+        [142, 674],
+        [158, 650],
+        [214, 590],
+        [242, 570],
+        [294, 554],
+        [302, 546],
+        [302, 514],
+        [306, 506],
+        [346, 502],
+        [350, 498],
+        [350, 482],
+        [362, 458],
+        [410, 462],
+        [438, 434],
+        [446, 434],
+        [462, 450],
+        [490, 450],
+        [510, 438],
+        [518, 438],
+        [526, 422],
+        [530, 390],
+        [542, 370],
+        [578, 338],
+        [594, 330],
+        [606, 330]
+      ]
+    ],
+    "bbox": [
+      136,
+      323,
+      739,
+      784
+    ]
+  },
+  "animation": "anim.json"
+}

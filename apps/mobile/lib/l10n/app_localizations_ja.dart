@@ -61,6 +61,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get interestCute => 'かわいいもの';
 
   @override
+  String get interestDinosaurs => 'きょうりゅう';
+
+  @override
   String get profileName => 'なまえ';
 
   @override
@@ -263,6 +266,9 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get sceneRoom => 'おへや';
+
+  @override
+  String get sceneValley => 'きょうりゅうの谷';
 
   @override
   String get aliveAddWorld => 'マイワールドにいれる';

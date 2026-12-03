@@ -27,6 +27,7 @@ const Map<String, String> kInterestEmoji = {
   'sea': '🐟',
   'animals': '🦁',
   'cute': '🧁',
+  'dinosaurs': '🦕',
 };
 
 /// First launch, done together with a parent (SPEC §6.12):
@@ -159,6 +160,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
       'sea': l10n.interestSea,
       'animals': l10n.interestAnimals,
       'cute': l10n.interestCute,
+      'dinosaurs': l10n.interestDinosaurs,
     };
     return CenteredScroll(
       children: [

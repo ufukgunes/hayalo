@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "preset": "walk",
+  "regions": [
+    {
+      "id": "legs_front",
+      "polygon": [
+        [420, 640],
+        [560, 640],
+        [560, 830],
+        [420, 830]
+      ],
+      "motion": "swing",
+      "pivot": [485, 660]
+    },
+    {
+      "id": "legs_back",
+      "polygon": [
+        [245, 640],
+        [385, 640],
+        [385, 830],
+        [245, 830]
+      ],
+      "motion": "swing",
+      "pivot": [315, 660]
+    }
+  ],
+  "params": {
+    "amplitude": 0.08,
+    "speed": 1.0
+  },
+  "scene": "valley"
+}

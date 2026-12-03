@@ -61,6 +61,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get interestCute => '귀여운 것들';
 
   @override
+  String get interestDinosaurs => '공룡';
+
+  @override
   String get profileName => '이름';
 
   @override
@@ -262,6 +265,9 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get sceneRoom => '방';
+
+  @override
+  String get sceneValley => '공룡 계곡';
 
   @override
   String get aliveAddWorld => '나의 세상에 넣기';

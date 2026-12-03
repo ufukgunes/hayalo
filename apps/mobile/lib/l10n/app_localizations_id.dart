@@ -61,6 +61,9 @@ class AppLocalizationsId extends AppLocalizations {
   String get interestCute => 'Benda lucu';
 
   @override
+  String get interestDinosaurs => 'Dinosaurus';
+
+  @override
   String get profileName => 'Nama';
 
   @override
@@ -269,6 +272,9 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get sceneRoom => 'Kamar';
+
+  @override
+  String get sceneValley => 'Lembah Dino';
 
   @override
   String get aliveAddWorld => 'Tambah ke duniaku';

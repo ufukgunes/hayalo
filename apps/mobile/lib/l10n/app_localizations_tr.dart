@@ -61,6 +61,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get interestCute => 'Sevimli nesneler';
 
   @override
+  String get interestDinosaurs => 'Dinozorlar';
+
+  @override
   String get profileName => 'Ad';
 
   @override
@@ -268,6 +271,9 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get sceneRoom => 'Oda';
+
+  @override
+  String get sceneValley => 'Dinozor Vadisi';
 
   @override
   String get aliveAddWorld => 'Dünyama ekle';

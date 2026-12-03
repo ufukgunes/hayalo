@@ -212,6 +212,12 @@ abstract class AppLocalizations {
   /// **'Cute things'**
   String get interestCute;
 
+  /// No description provided for @interestDinosaurs.
+  ///
+  /// In en, this message translates to:
+  /// **'Dinosaurs'**
+  String get interestDinosaurs;
+
   /// No description provided for @profileName.
   ///
   /// In en, this message translates to:
@@ -595,6 +601,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Room'**
   String get sceneRoom;
+
+  /// No description provided for @sceneValley.
+  ///
+  /// In en, this message translates to:
+  /// **'Dino Valley'**
+  String get sceneValley;
 
   /// No description provided for @aliveAddWorld.
   ///

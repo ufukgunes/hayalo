@@ -61,6 +61,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get interestCute => 'Cose carine';
 
   @override
+  String get interestDinosaurs => 'Dinosauri';
+
+  @override
   String get profileName => 'Nome';
 
   @override
@@ -268,6 +271,9 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get sceneRoom => 'Camera';
+
+  @override
+  String get sceneValley => 'Valle dei dinosauri';
 
   @override
   String get aliveAddWorld => 'Aggiungi al mio mondo';

@@ -61,6 +61,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get interestCute => 'أشياء لطيفة';
 
   @override
+  String get interestDinosaurs => 'الديناصورات';
+
+  @override
   String get profileName => 'الاسم';
 
   @override
@@ -266,6 +269,9 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get sceneRoom => 'الغرفة';
+
+  @override
+  String get sceneValley => 'وادي الديناصورات';
 
   @override
   String get aliveAddWorld => 'أضف إلى عالمي';

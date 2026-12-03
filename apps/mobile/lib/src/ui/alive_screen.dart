@@ -22,6 +22,7 @@ const Map<String, (Color, Color)> kSceneColors = {
   'forest': (Color(0xFFE3F4D7), Color(0xFF9BD08B)),
   'sky': (Color(0xFFE4F1FF), Color(0xFFA9CDF5)),
   'room': (Color(0xFFFFF3DC), Color(0xFFFFDFA8)),
+  'valley': (Color(0xFFFFEBD6), Color(0xFFC3DFA0)),
 };
 
 /// The wow moment (SPEC §6.6): the photographed drawing moves on screen,

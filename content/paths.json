@@ -117,6 +117,33 @@
         "turkiye.hot_air_balloon_01",
         "turkiye.seagull_01"
       ]
+    },
+    {
+      "id": "dinosaurs",
+      "order": 5,
+      "title": {
+        "tr": "Dinozorlar",
+        "en": "Dinosaurs",
+        "ar": "الديناصورات",
+        "id": "Dinosaurus",
+        "it": "Dinosauri",
+        "ja": "きょうりゅう",
+        "ko": "공룡",
+        "pl": "Dinozaury"
+      },
+      "scene": "valley",
+      "lessons": [
+        "dinosaurs.egg_01",
+        "dinosaurs.baby_01",
+        "dinosaurs.stegosaurus_01",
+        "dinosaurs.brachiosaurus_01",
+        "dinosaurs.pteranodon_01",
+        "dinosaurs.triceratops_01",
+        "dinosaurs.ankylosaurus_01",
+        "dinosaurs.plesiosaurus_01",
+        "dinosaurs.trex_01",
+        "dinosaurs.spinosaurus_01"
+      ]
     }
   ]
 }
