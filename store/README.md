@@ -25,8 +25,9 @@ short description 80, descriptions 4000 characters. All drafts fit.
 - Privacy and support URLs point at the GitHub Pages site
   (https://ufukgunes.github.io/hayalo/); the contact address in `site/` is
   ufukgunes@msn.com.
-- The descriptions list the three paths (45 lessons; the Turkish one adds
-  the "Türkiye'den" path) and narration. Update them when content changes.
+- The descriptions list the four paths (55 lessons, dinosaurs included; the
+  Turkish one adds the "Türkiye'den" path), the My World scenes and
+  narration. Update them when content changes.
 - The iOS app is iPhone-only for the first release (no iPad screenshots
   needed). iPad support can be added later, never removed again.
 - Screenshots: not made yet (see below).
