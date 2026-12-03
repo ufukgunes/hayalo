@@ -4,7 +4,14 @@ Drafts in the fastlane layout, so `deliver` (App Store) and `supply`
 (Google Play) can upload them later:
 
 - `ios/<locale>/`: `name`, `subtitle`, `keywords`, `promotional_text`,
-  `description`, `privacy_url`, `support_url`.
+  `description`, `privacy_url`, `support_url`. Folder names are App Store
+  Connect locales (`ar-SA`, not `ar`); `tools/app_store/listing.py` uploads
+  every folder and copies `en-US` to `en-GB`, `en-AU` and `en-CA`. The
+  primary language is English: a storefront with no listing in its
+  languages shows the primary one.
+- Only tr and en mention narration (the other languages have no audio) and
+  only tr lists the Türkiye path. The six other languages are my
+  translations and link the English privacy and support pages.
 - `android/<locale>/`: `title`, `short_description`, `full_description`.
 
 Limits: name/title/subtitle 30, keywords 100, promotional text 170, Play

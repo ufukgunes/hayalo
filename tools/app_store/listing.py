@@ -25,7 +25,14 @@ call = asc.call
 VERSION = "1.0.0"  # must match pubspec.yaml's version name
 COPYRIGHT = "2026 Ufuk Güneş"
 SITE = "https://ufukgunes.github.io/hayalo"
-LOCALES = {"tr": ("tr", f"{SITE}/"), "en-US": ("en-US", f"{SITE}/en/")}  # store folder -> (ASC locale, marketing URL)
+# A storefront with no listing in its languages shows the primary language,
+# so it is English (the app record was created with Turkish).
+PRIMARY_LOCALE = "en-US"
+# ASC locale -> store folder. Every folder in store/ios is a locale of the same
+# name; the other English storefronts reuse en-US.
+LOCALES = {p.name: p.name for p in sorted((ROOT / "store" / "ios").iterdir()) if p.is_dir()}
+LOCALES |= {copy: "en-US" for copy in ("en-GB", "en-AU", "en-CA")}
+MARKETING = {"tr": f"{SITE}/"}  # the site is tr + en; everyone else gets the English page
 PRIMARY, SECONDARY = "EDUCATION", "ENTERTAINMENT"
 KIDS_AGE_BAND = "SIX_TO_EIGHT"
 # Nothing objectionable, no web access, no user content shared, no ads.
@@ -68,10 +75,15 @@ call(cfg, "PATCH", f"/appInfos/{info['id']}", {"data": {"type": "appInfos", "id"
     "relationships": {"primaryCategory": {"data": {"type": "appCategories", "id": PRIMARY}},
                       "secondaryCategory": {"data": {"type": "appCategories", "id": SECONDARY}}}}})
 print("categories:", PRIMARY, SECONDARY)
-for folder, (locale, _) in LOCALES.items():
+for locale, folder in LOCALES.items():
     upsert(f"/appInfos/{info['id']}/appInfoLocalizations", "appInfoLocalizations", "appInfo", "appInfos",
            info["id"], locale, {"name": text(folder, "name"), "subtitle": text(folder, "subtitle"),
                                 "privacyPolicyUrl": text(folder, "privacy_url")})
+# Only once that locale has a listing.
+if app["attributes"].get("primaryLocale") != PRIMARY_LOCALE:
+    call(cfg, "PATCH", f"/apps/{app['id']}", {"data": {"type": "apps", "id": app["id"],
+        "attributes": {"primaryLocale": PRIMARY_LOCALE}}})
+print("primary language:", PRIMARY_LOCALE)
 
 age = call(cfg, "GET", f"/appInfos/{info['id']}/ageRatingDeclaration")["data"]
 attrs = {k: "NONE" for k in AGE_ENUMS} | {k: False for k in AGE_FLAGS} | {"kidsAgeBand": KIDS_AGE_BAND}
@@ -86,14 +98,13 @@ version = next(v for v in call(cfg, "GET", f"/apps/{app['id']}/appStoreVersions"
 call(cfg, "PATCH", f"/appStoreVersions/{version['id']}", {"data": {"type": "appStoreVersions",
     "id": version["id"], "attributes": {"versionString": VERSION, "copyright": COPYRIGHT}}})
 print("version", VERSION, "copyright", COPYRIGHT)
-for folder, (locale, marketing) in LOCALES.items():
+for locale, folder in LOCALES.items():
     upsert(f"/appStoreVersions/{version['id']}/appStoreVersionLocalizations", "appStoreVersionLocalizations",
            "appStoreVersion", "appStoreVersions", version["id"], locale,
            {"description": text(folder, "description"), "keywords": text(folder, "keywords"),
             "promotionalText": text(folder, "promotional_text"),
-            "supportUrl": text(folder, "support_url"), "marketingUrl": marketing})
+            "supportUrl": text(folder, "support_url"), "marketingUrl": MARKETING.get(locale, f"{SITE}/en/")})
 
-# Free app (purchases are in-app), shown only in TERRITORIES (TR soft launch).
 # Free app (purchases are in-app). Available everywhere except EXCLUDED: China
 # mainland needs an ICP filing, a security assessment and an AIGC declaration.
 # The EU also needs the account's trader status (Business > Compliance > DSA).

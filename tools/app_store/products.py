@@ -41,22 +41,50 @@ PRICES = {
     "family_lifetime": {"USA": "79.99",
                         "manual": {"TUR": "999.99", "BRA": "199.90", "IND": "1999", "IDN": "499000", "EGY": "1499.99"}},
 }
-# Group display name and the app name shown in the subscription settings, per locale.
-GROUP = {"reference": "Hayalo Aile", "names": {"tr": ("Hayalo Aile", "Hayalo: Çiz, Canlansın"),
-                                               "en-US": ("Hayalo Family", "Hayalo: Draw & Animate")}}
+def english_copies(texts):
+    """The other English storefronts get the en-US texts (as in listing.py)."""
+    return texts | {copy: texts["en-US"] for copy in ("en-GB", "en-AU", "en-CA")}
+
+
+# Group display name and the app name shown in the subscription settings, per
+# locale (the app names match store/ios/<locale>/name.txt).
+GROUP = {"reference": "Hayalo Aile", "names": english_copies({
+    "tr": ("Hayalo Aile", "Hayalo: Çiz, Canlansın"),
+    "en-US": ("Hayalo Family", "Hayalo: Draw & Animate"),
+    "it": ("Hayalo Famiglia", "Hayalo: Disegna e anima"),
+    "pl": ("Hayalo Rodzina", "Hayalo: Rysuj i ożywiaj"),
+    "id": ("Hayalo Keluarga", "Hayalo: Gambar & Hidupkan"),
+    "ja": ("Hayalo ファミリー", "Hayalo: かいた絵がうごきだす"),
+    "ko": ("Hayalo 가족", "Hayalo: 그림이 살아나요"),
+    "ar-SA": ("Hayalo للعائلة", "Hayalo: ارسم وحرّك رسمتك")})}
+_ALL = {"tr": "Tüm dersler, 5 çocuğa kadar", "en-US": "All lessons, up to 5 children",
+        "it": "Tutte le lezioni, fino a 5 bambini", "pl": "Wszystkie lekcje, do 5 dzieci",
+        "id": "Semua pelajaran, hingga 5 anak", "ja": "すべてのレッスン、お子さま5人まで",
+        "ko": "모든 수업, 아이 최대 5명", "ar-SA": "كل الدروس، حتى 5 أطفال"}
+_FAMILY = {"tr": "Aile", "en-US": "Family", "it": "Famiglia", "pl": "Rodzina", "id": "Keluarga",
+           "ja": "ファミリー", "ko": "가족", "ar-SA": "العائلة"}
+_YEARLY = {"tr": "Yıllık", "en-US": "Yearly", "it": "Annuale", "pl": "Rocznie", "id": "Tahunan",
+           "ja": "年額", "ko": "연간", "ar-SA": "سنوي"}
+_MONTHLY = {"tr": "Aylık", "en-US": "Monthly", "it": "Mensile", "pl": "Miesięcznie", "id": "Bulanan",
+            "ja": "月額", "ko": "월간", "ar-SA": "شهري"}
 SUBSCRIPTIONS = [
     {"productId": "family_yearly", "name": "Family Yearly", "period": "ONE_YEAR", "level": 1,
      "trial": "ONE_WEEK",
-     "texts": {"tr": ("Aile – Yıllık", "Tüm dersler, 5 çocuğa kadar"),
-               "en-US": ("Family – Yearly", "All lessons, up to 5 children")}},
+     "texts": english_copies({l: (f"{_FAMILY[l]} – {_YEARLY[l]}", _ALL[l]) for l in _ALL})},
     {"productId": "family_monthly", "name": "Family Monthly", "period": "ONE_MONTH", "level": 1,
      "trial": None,
-     "texts": {"tr": ("Aile – Aylık", "Tüm dersler, 5 çocuğa kadar"),
-               "en-US": ("Family – Monthly", "All lessons, up to 5 children")}},
+     "texts": english_copies({l: (f"{_FAMILY[l]} – {_MONTHLY[l]}", _ALL[l]) for l in _ALL})},
 ]
 LIFETIME = {"productId": "family_lifetime", "name": "Family Lifetime",
-            "texts": {"tr": ("Aile – Ömür boyu", "Tüm dersler kalıcı, 5 çocuğa kadar"),
-                      "en-US": ("Family – Lifetime", "All lessons for good, up to 5 kids")}}
+            "texts": english_copies({
+                "tr": ("Aile – Ömür boyu", "Tüm dersler kalıcı, 5 çocuğa kadar"),
+                "en-US": ("Family – Lifetime", "All lessons for good, up to 5 kids"),
+                "it": ("Famiglia – Per sempre", "Tutte le lezioni per sempre, fino a 5 figli"),
+                "pl": ("Rodzina – Na zawsze", "Wszystkie lekcje na zawsze, do 5 dzieci"),
+                "id": ("Keluarga – Selamanya", "Semua pelajaran selamanya, hingga 5 anak"),
+                "ja": ("ファミリー – 買い切り", "すべてのレッスンをずっと、5人まで"),
+                "ko": ("가족 – 평생", "모든 수업 평생 이용, 아이 최대 5명"),
+                "ar-SA": ("العائلة – للأبد", "كل الدروس للأبد، حتى 5 أطفال")})}
 REVIEW_NOTE = ("Unlocks every lesson for all child profiles on the device. The paywall "
                "opens from the map (locked lessons) or after the first lesson, behind a "
                "parental gate (a multiplication or a number written in words).")
