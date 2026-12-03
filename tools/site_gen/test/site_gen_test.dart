@@ -113,16 +113,53 @@ void main() {
 
     test('has a page and a worksheet per lesson and language', () {
       // Culture paths are built in their own language only.
-      final everywhere = lessons.where((l) => l.path.locales.isEmpty).length;
-      final turkish = lessons.where((l) => l.path.shownIn('tr')).length;
-      expect(report.pages, hasLength(turkish + everywhere + 2));
-      expect(report.worksheets, hasLength(turkish + everywhere));
+      final shown = {
+        for (final lang in kSiteCopy.keys)
+          lang: lessons.where((l) => l.path.shownIn(lang)).length,
+      };
+      final all = shown.values.reduce((a, b) => a + b);
+      expect(report.pages, hasLength(all + kSiteCopy.length));
+      expect(report.worksheets, hasLength(all));
       expect(report.pages, contains('cizim/simit/index.html'));
       expect(report.pages.where((p) => p.contains('simit')), hasLength(1));
       expect(report.pages, contains('cizim/balik/index.html'));
       expect(report.pages, contains('en/draw/fish/index.html'));
       expect(report.pages, contains('cizim/index.html'));
       expect(report.pages, contains('en/draw/index.html'));
+      // Latin titles make the slug; other scripts use the lesson id.
+      expect(report.pages, contains('it/disegnare/pesce/index.html'));
+      expect(report.pages, contains('pl/rysowanie/zolw-morski/index.html'));
+      expect(report.pages, contains('ja/draw/fish/index.html'));
+      expect(report.pages, contains('ar/draw/index.html'));
+    });
+
+    test('languages without pages of their own', () {
+      final ja = read('ja/draw/fish/index.html');
+      expect(ja, contains('<html lang="ja">'));
+      expect(ja, contains('<h1>さかなの描き方</h1>'));
+      // The English support page, marked as English.
+      expect(ja, contains('href="../../../en/support.html" hreflang="en"'));
+      // Every language links to the others.
+      expect(ja, contains('hreflang="ar" lang="ar">العربية</a>'));
+      expect(
+        ja,
+        contains(
+          'hreflang="it" href="https://example.org/hayalo/it/disegnare/pesce/"',
+        ),
+      );
+      expect(
+        read('ar/draw/fish/index.html'),
+        contains('<html lang="ar" dir="rtl">'),
+      );
+      expect(
+        read('pl/rysowanie/ryba/index.html'),
+        contains('<h1>Ryba: jak narysować krok po kroku</h1>'),
+      );
+      // Their lesson index stands in for the home page.
+      expect(
+        read('ko/draw/index.html'),
+        contains('<a class="brand" href="../../ko/draw/index.html">'),
+      );
     });
 
     test('keeps the hand-written pages', () {
@@ -198,5 +235,15 @@ void main() {
         expect(bytes.length, lessThan(250 * 1024), reason: rel);
       }
     });
+  });
+
+  test('a character the worksheet fonts lack stops the build', () {
+    final fonts = loadFonts(Directory(p.join(root, 'tools/site_gen/fonts')));
+    expect(fonts.missing('ja', ['さかなの描き方', 'Hayalo · 1.']), isEmpty);
+    expect(fonts.missing('ar', ['طريقة رسم سمكة']), isEmpty);
+    expect(fonts.missing('tr', ['Balık nasıl çizilir?']), isEmpty);
+    // A kanji no lesson uses, and Japanese in a Latin language.
+    expect(fonts.missing('ja', ['鬱']), ['鬱']);
+    expect(fonts.missing('it', ['さ']), ['さ']);
   });
 }

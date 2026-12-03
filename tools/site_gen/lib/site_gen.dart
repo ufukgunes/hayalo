@@ -15,7 +15,7 @@ import 'src/worksheet.dart';
 
 export 'src/copy.dart' show SiteCopy, kSiteCopy;
 export 'src/drawing.dart' show svgPathData;
-export 'src/worksheet.dart' show WorksheetFonts, worksheetPdf;
+export 'src/worksheet.dart' show WorksheetFonts, worksheetPdf, worksheetTexts;
 
 /// A lesson with the path it belongs to.
 class SiteLesson {
@@ -89,7 +89,8 @@ String slugify(String text) {
 }
 
 /// The site: [staticDir] (the hand-written pages) copied into [out], plus
-/// the lesson pages for every language in [locales].
+/// the lesson pages for every language in [locales] (default: all of
+/// [kSiteCopy]).
 ///
 /// [baseUrl] makes the absolute links (canonical, hreflang, sitemap).
 /// Without [appStoreUrl] / [playUrl] the pages say the app is coming soon.
@@ -99,16 +100,30 @@ Future<SiteReport> generateSite({
   required Directory out,
   required String baseUrl,
   required WorksheetFonts fonts,
-  List<String> locales = const ['tr', 'en'],
+  List<String>? locales,
   String? appStoreUrl,
   String? playUrl,
 }) async {
   final base = baseUrl.endsWith('/') ? baseUrl : '$baseUrl/';
+  final lessons = loadLessons(content);
+  final copies = [for (final l in locales ?? kSiteCopy.keys) kSiteCopy[l]!];
+  // A worksheet with a character its fonts lack would print a hole: stop
+  // before anything is written.
+  for (final copy in copies) {
+    final missing = fonts.missing(copy.lang, [
+      for (final l in lessons.where((l) => l.path.shownIn(copy.lang)))
+        ...worksheetTexts(l.lesson, copy),
+    ]);
+    if (missing.isNotEmpty) {
+      throw StateError(
+        'The ${copy.lang} worksheet fonts lack "${missing.join()}": run '
+        'python tools/site_gen/fonts/make_fonts.py',
+      );
+    }
+  }
   if (out.existsSync()) out.deleteSync(recursive: true);
   _copyDir(staticDir, out);
-  final lessons = loadLessons(content);
   final report = SiteReport();
-  final copies = [for (final l in locales) kSiteCopy[l]!];
 
   // Slug of every lesson in every language: unique within the language.
   final slugs = <String, Map<String, String>>{};
@@ -132,10 +147,17 @@ Future<SiteReport> generateSite({
   final indexAlternates = {
     for (final c in copies) c.lang: '$base${c.section}/',
   };
-  final homeAlternates = {for (final c in copies) c.lang: '$base${c.home}'};
+  // Only the hand-written pages; languages without them borrow English
+  // support and privacy pages, listed once.
+  bool handWritten(String page) => File(p.join(out.path, page)).existsSync();
+  final homeAlternates = {
+    for (final c in copies)
+      if (handWritten(c.home)) c.lang: '$base${c.home}',
+  };
+  final listed = <String>{};
   for (final copy in copies) {
     for (final page in [copy.home, copy.support, copy.privacy]) {
-      if (File(p.join(out.path, page)).existsSync()) {
+      if (handWritten(page) && listed.add(page)) {
         sitemap.add((
           '$base$page',
           page == copy.home ? homeAlternates : const {},
@@ -288,35 +310,41 @@ String _head({
   return b.toString();
 }
 
-String _header(SiteCopy copy, String root, List<SiteCopy> copies) {
-  final other = copies.where((c) => c.lang != copy.lang);
-  final b = StringBuffer()
-    ..writeln('<header>')
-    ..writeln('  <a class="brand" href="$root${copy.home}">Hayalo</a>')
-    ..write('  <nav>')
-    ..write('<a href="$root${copy.section}/">${copy.lessons}</a>')
-    ..write('<a href="$root${copy.support}">${_supportName(copy)}</a>');
-  for (final o in other) {
+String _header(SiteCopy copy, String root) =>
+    '<header>\n'
+    '  <a class="brand" href="$root${copy.home}">Hayalo</a>\n'
+    '  <nav><a href="$root${copy.section}/">${copy.lessons}</a>'
+    '<a href="$root${copy.support}"${_borrowed(copy, copy.support)}>'
+    '${copy.supportName}</a></nav>\n'
+    '</header>\n';
+
+/// `hreflang` of a link to a page in another language (the English support
+/// and privacy pages the other languages borrow).
+String _borrowed(SiteCopy copy, String page) =>
+    page.startsWith('en/') && copy.lang != 'en' ? ' hreflang="en"' : '';
+
+/// Support, privacy, the lesson index in every other language, copyright.
+String _footer(SiteCopy copy, String root, List<SiteCopy> copies) {
+  final b = StringBuffer('<footer>\n  <p>')
+    ..write(
+      '<a href="$root${copy.support}"${_borrowed(copy, copy.support)}>'
+      '${copy.supportName}</a>',
+    )
+    ..write(
+      '<a href="$root${copy.privacy}"${_borrowed(copy, copy.privacy)}>'
+      '${copy.privacyName}</a>',
+    )
+    ..writeln('© 2026 Güneş Labs</p>')
+    ..write('  <p class="langs">');
+  for (final o in copies.where((c) => c.lang != copy.lang)) {
     b.write(
       '<a href="$root${o.section}/" hreflang="${o.lang}" lang="${o.lang}">'
       '${o.languageName}</a>',
     );
   }
-  b
-    ..writeln('</nav>')
-    ..writeln('</header>');
+  b.writeln('</p>\n</footer>\n</body>\n</html>');
   return b.toString();
 }
-
-String _supportName(SiteCopy copy) => copy.lang == 'tr' ? 'Destek' : 'Support';
-
-String _privacyName(SiteCopy copy) =>
-    copy.lang == 'tr' ? 'Gizlilik' : 'Privacy';
-
-String _footer(SiteCopy copy, String root) =>
-    '<footer>\n  <a href="$root${copy.support}">${_supportName(copy)}</a>'
-    '<a href="$root${copy.privacy}">${_privacyName(copy)}</a>'
-    '© 2026 Güneş Labs\n</footer>\n</body>\n</html>\n';
 
 String _storeButtons(SiteCopy copy, String? appStoreUrl, String? playUrl) {
   if (appStoreUrl == null && playUrl == null) {
@@ -363,7 +391,7 @@ String _lessonPage({
         root: root,
       ),
     )
-    ..write(_header(copy, root, copies))
+    ..write(_header(copy, root))
     ..writeln('<main class="lesson">')
     ..writeln(
       '  <p class="crumbs"><a href="../">${copy.lessons}</a> › '
@@ -414,7 +442,7 @@ String _lessonPage({
   }
   b
     ..writeln('</main>')
-    ..write(_footer(copy, root));
+    ..write(_footer(copy, root, copies));
   return b.toString();
 }
 
@@ -452,7 +480,7 @@ String _indexPage({
         root: root,
       ),
     )
-    ..write(_header(copy, root, copies))
+    ..write(_header(copy, root))
     ..writeln('<main>')
     ..writeln('  <h1>${copy.lessons}</h1>')
     ..writeln('  <p class="lead">${copy.lessonsIntro}</p>');
@@ -475,7 +503,7 @@ String _indexPage({
   flush();
   b
     ..writeln('</main>')
-    ..write(_footer(copy, root));
+    ..write(_footer(copy, root, copies));
   return b.toString();
 }
 
@@ -500,12 +528,24 @@ String _sitemap(List<(String, Map<String, String>)> urls) {
   return b.toString();
 }
 
-/// Roboto from `tools/site_gen/fonts/`.
-WorksheetFonts loadFonts(Directory fontsDir) => WorksheetFonts(
-  ByteData.sublistView(
-    File(p.join(fontsDir.path, 'Roboto-Regular.ttf')).readAsBytesSync(),
-  ),
-  ByteData.sublistView(
-    File(p.join(fontsDir.path, 'Roboto-Bold.ttf')).readAsBytesSync(),
-  ),
-);
+/// Languages whose worksheets need a font of their own (`fonts/`, made by
+/// `fonts/make_fonts.py`).
+const kScriptFonts = {
+  'ja': 'NotoSansJP',
+  'ko': 'NotoSansKR',
+  'ar': 'NotoSansArabic',
+};
+
+/// Roboto and the [kScriptFonts] from `tools/site_gen/fonts/`.
+WorksheetFonts loadFonts(Directory fontsDir) {
+  ByteData read(String name) =>
+      ByteData.sublistView(File(p.join(fontsDir.path, name)).readAsBytesSync());
+  return WorksheetFonts(
+    read('Roboto-Regular.ttf'),
+    read('Roboto-Bold.ttf'),
+    scripts: {
+      for (final MapEntry(key: lang, value: family) in kScriptFonts.entries)
+        lang: (read('$family-Regular.ttf'), read('$family-Bold.ttf')),
+    },
+  );
+}

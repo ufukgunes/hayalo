@@ -8,14 +8,71 @@ import 'package:pdf/widgets.dart' as pw;
 import 'copy.dart';
 import 'drawing.dart';
 
-/// Fonts embedded in the worksheets (Roboto, Apache 2.0: `fonts/`).
+/// Fonts embedded in the worksheets (`fonts/`): Roboto (Apache 2.0) for the
+/// Latin languages; for the others a Noto Sans cut down to the site's
+/// characters (OFL, `fonts/make_fonts.py`), with Roboto behind it.
 class WorksheetFonts {
-  WorksheetFonts(ByteData regular, ByteData bold)
-    : regular = pw.Font.ttf(regular),
-      bold = pw.Font.ttf(bold);
+  WorksheetFonts(
+    ByteData regular,
+    ByteData bold, {
+    Map<String, (ByteData, ByteData)> scripts = const {},
+  }) : regular = pw.Font.ttf(regular),
+       bold = pw.Font.ttf(bold),
+       _latin = _characters(regular),
+       _scripts = {
+         for (final MapEntry(key: lang, value: (r, b)) in scripts.entries)
+           lang: (pw.Font.ttf(r), pw.Font.ttf(b), _characters(r)),
+       };
 
   final pw.Font regular;
   final pw.Font bold;
+  final Set<int> _latin;
+  final Map<String, (pw.Font, pw.Font, Set<int>)> _scripts;
+
+  static Set<int> _characters(ByteData font) =>
+      TtfParser(font).charToGlyphIndexMap.keys.toSet();
+
+  pw.ThemeData theme(String lang) {
+    final script = _scripts[lang];
+    if (script == null) return pw.ThemeData.withFont(base: regular, bold: bold);
+    return pw.ThemeData.withFont(
+      base: script.$1,
+      bold: script.$2,
+      fontFallback: [regular],
+    );
+  }
+
+  /// The characters of [texts] that no font of [lang] can print.
+  List<String> missing(String lang, Iterable<String> texts) {
+    final script = _scripts[lang]?.$3 ?? const <int>{};
+    final out = <int>{};
+    for (final text in texts) {
+      for (final rune in text.runes) {
+        if (rune > 0x20 && !script.contains(rune) && !_latin.contains(rune)) {
+          out.add(rune);
+        }
+      }
+    }
+    return [for (final rune in out) String.fromCharCode(rune)];
+  }
+}
+
+/// Every text a worksheet for [lesson] prints.
+Iterable<String> worksheetTexts(Lesson lesson, SiteCopy copy) sync* {
+  final title = lesson.title.resolve(copy.lang);
+  yield copy.howTo(title);
+  yield title;
+  for (final (i, step) in lesson.steps.indexed) {
+    yield '${i + 1}. ${_stepText(step, copy)}';
+  }
+  yield copy.traceIt;
+  yield copy.drawIt;
+  yield 'Hayalo · ${copy.tagline}';
+}
+
+String _stepText(LessonStep step, SiteCopy copy) {
+  final text = step.instruction.resolve(copy.lang);
+  return text.isNotEmpty ? text : _hint(step, copy);
 }
 
 const int _stepsPerPage = 12;
@@ -38,13 +95,16 @@ Future<Uint8List> worksheetPdf(
     author: 'Güneş Labs',
     creator: 'Hayalo',
     producer: 'Hayalo site_gen',
-    theme: pw.ThemeData.withFont(base: fonts.regular, bold: fonts.bold),
+    theme: fonts.theme(copy.lang),
   );
   final dir = copy.rtl ? pw.TextDirection.rtl : pw.TextDirection.ltr;
+  // pw.Row lays out left to right whatever the language.
+  List<pw.Widget> inOrder(List<pw.Widget> row) =>
+      copy.rtl ? row.reversed.toList() : row;
 
   pw.Widget header(String text) => pw.Row(
     crossAxisAlignment: pw.CrossAxisAlignment.end,
-    children: [
+    children: inOrder([
       pw.Expanded(
         child: pw.Text(
           text,
@@ -59,12 +119,13 @@ Future<Uint8List> worksheetPdf(
       pw.Text(
         'Hayalo',
         style: pw.TextStyle(
+          font: fonts.bold, // the same in every language
           fontSize: 14,
           fontWeight: pw.FontWeight.bold,
           color: _sea,
         ),
       ),
-    ],
+    ]),
   );
 
   pw.Widget footer() => pw.Padding(
@@ -77,8 +138,6 @@ Future<Uint8List> worksheetPdf(
   );
 
   pw.Widget stepCell(int i) {
-    final step = lesson.steps[i];
-    final text = step.instruction.resolve(copy.lang);
     return pw.Container(
       margin: const pw.EdgeInsets.all(5),
       padding: const pw.EdgeInsets.all(6),
@@ -92,7 +151,7 @@ Future<Uint8List> worksheetPdf(
           _picture(stepPicture(lesson, i), frame, height: 108),
           pw.SizedBox(height: 4),
           pw.Text(
-            '${i + 1}. ${text.isNotEmpty ? text : _hint(step, copy)}',
+            '${i + 1}. ${_stepText(lesson.steps[i], copy)}',
             textDirection: dir,
             style: const pw.TextStyle(fontSize: 9.5, color: _ink),
           ),
@@ -115,10 +174,10 @@ Future<Uint8List> worksheetPdf(
             for (var row = start; row < end; row += 3)
               pw.Row(
                 crossAxisAlignment: pw.CrossAxisAlignment.start,
-                children: [
+                children: inOrder([
                   for (var i = row; i < row + 3; i++)
                     pw.Expanded(child: i < end ? stepCell(i) : pw.SizedBox()),
-                ],
+                ]),
               ),
             pw.Spacer(),
             footer(),

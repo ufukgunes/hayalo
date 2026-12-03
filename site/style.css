@@ -52,7 +52,7 @@ header {
 
 nav a {
   color: var(--sea);
-  margin-left: 14px;
+  margin-inline-start: 14px;
   white-space: nowrap;
 }
 
@@ -133,7 +133,12 @@ footer {
 }
 
 footer a {
-  margin-right: 14px;
+  margin-inline-end: 14px;
+}
+
+footer .langs a {
+  display: inline-block;
+  white-space: nowrap;
 }
 
 /* Lesson pages (written by tools/site_gen). */
@@ -203,7 +208,8 @@ figure svg {
   text-decoration: none;
   border-radius: 999px;
   padding: 10px 20px;
-  margin: 4px 8px 4px 0;
+  margin: 4px 0;
+  margin-inline-end: 8px;
 }
 
 .print {
@@ -255,6 +261,6 @@ figure svg {
   }
 
   nav a {
-    margin-left: 10px;
+    margin-inline-start: 10px;
   }
 }

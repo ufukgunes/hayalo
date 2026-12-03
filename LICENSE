@@ -7,5 +7,7 @@ product or service, without prior written permission from the copyright
 holder.
 
 Third-party components keep their own licenses: the Dart and Flutter packages
-listed in the pubspec files, and the Roboto font (Apache License 2.0) in
-apps/mobile/assets/fonts and tools/site_gen.
+listed in the pubspec files, the Roboto font (Apache License 2.0) in
+apps/mobile/assets/fonts and tools/site_gen, and the Noto Sans JP, KR and
+Arabic fonts (SIL Open Font License 1.1, tools/site_gen/fonts/OFL-*.txt) in
+tools/site_gen/fonts.
