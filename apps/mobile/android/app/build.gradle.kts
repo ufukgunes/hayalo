@@ -62,6 +62,18 @@ android {
     }
 }
 
+// abiFilters alone did not keep them out: Flutter adds its own filters and the
+// lists merge, so the bundle still carried armeabi-v7a and x86_64 plugin
+// libraries. Dropped from release packaging only; debug builds keep x86_64
+// for the emulator.
+androidComponents {
+    onVariants(selector().withBuildType("release")) { variant ->
+        variant.packaging.jniLibs.excludes.addAll(
+            listOf("lib/armeabi-v7a/**", "lib/armeabi/**", "lib/x86/**", "lib/x86_64/**")
+        )
+    }
+}
+
 kotlin {
     compilerOptions {
         jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17

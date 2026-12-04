@@ -46,6 +46,7 @@ The app is called **Hayalo** (renamed from Kalemo on 2026-11-28, see SPEC §13);
 - Narration by hand: `narration.dart script` writes the recording script (`content/narration/<locale>.md`); recordings saved as `audio/<locale>/<step>.m4a` in the lesson folder are wired in with `narration.dart link`.
 - App icons are rendered from the mascot by `flutter test tool/render_icons.dart` (from `apps/mobile`); iOS/App Store icons are written without an alpha channel.
 - `site/` (privacy, support, home; tr root + `en/`) is published at https://ufukgunes.github.io/hayalo/ (`pages.yml`); the App Store listing links its privacy and support pages, so keep those paths. Contact address: ufukgunes@msn.com. Keep the privacy policy in step with what the app stores or sends.
+- Store progress lives in `store/STATUS_IOS.md` and `store/STATUS_ANDROID.md`: when the user talks about App Store Connect, TestFlight or Play Console, read the matching file first, continue from its "Şu an" section, and update it (checklist + a dated line in "Günlük") whenever something changes. `python -I -u tools/app_store/status.py` reads the real App Store state (takes minutes). No personal data in them (public repo).
 - `store/ios/<locale>/` is the App Store listing text (uploaded through the App Store Connect API); keep it in step with the content (lesson counts, narration).
 
 ## mobile (SPEC §6–7)

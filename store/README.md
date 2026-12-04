@@ -1,5 +1,8 @@
 # Store listings (SPEC Faz 6)
 
+Where each store stands (checklist and log): `STATUS_IOS.md`,
+`STATUS_ANDROID.md`.
+
 Drafts in the fastlane layout, so `deliver` (App Store) and `supply`
 (Google Play) can upload them later:
 

@@ -77,8 +77,12 @@ def app_info(cfg, app):
         a = info["attributes"]
         r = info["relationships"]
         cat = lambda k: ((r.get(k) or {}).get("data") or {}).get("id")
+        # The Kids band lives on the age rating declaration, not on the app info.
+        age_id = ((r.get("ageRatingDeclaration") or {}).get("data") or {}).get("id")
+        band = next((i["attributes"].get("kidsAgeBand") for i in infos.get("included", [])
+                     if i["type"] == "ageRatingDeclarations" and i["id"] == age_id), None)
         print(f"  state {a.get('state') or a.get('appStoreState')} | age rating {a.get('appStoreAgeRating')}"
-              f" | Kids band {a.get('kidsAgeBand')} | categories {cat('primaryCategory')}, {cat('secondaryCategory')}")
+              f" | Kids band {band} | categories {cat('primaryCategory')}, {cat('secondaryCategory')}")
         if not cat("primaryCategory"):
             missing("primary category")
         locs, _ = pages(cfg, f"/appInfos/{info['id']}/appInfoLocalizations?limit=50")
