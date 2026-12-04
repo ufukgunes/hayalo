@@ -12,9 +12,9 @@ Son güncelleme: 2026-12-04 (status.py çıktısıyla)
 ## Şu an
 
 **Aşama:** 1.0.0 `PREPARE_FOR_SUBMISSION`, build 4 seçili, incelemeye hiç gönderilmedi.
-**Sıradaki adım:** Kullanıcı App Store Connect'te abonelik sayfasındaki uyarıyı ve
-İş bölümünü (sözleşme/vergi/banka, DSA) söyleyecek; abonelikler tamamlanınca
-`status.py` → incelemeye gönderme.
+**Sıradaki adım:** Kullanıcı DSA kararını verecek; sonra sürüme 3 ürün eklenip
+incelemeye gönderilecek (kullanıcı onayıyla). Tarayıcı: Playwright, CDP portu 9333,
+profil `%USERPROFILE%\.hayalo\browser` (giriş orada kalıcı).
 
 ## Kontrol listesi
 
@@ -23,9 +23,10 @@ Son güncelleme: 2026-12-04 (status.py çıktısıyla)
 ### Hesap
 - [x] Kişisel Apple geliştirici hesabı, API anahtarı "Hayalo CI" (`%USERPROFILE%\.hayalo\`)
 - [x] Dağıtım sertifikası (30.11.2027'de biter) ve profil
-- [?] Ücretli Uygulamalar sözleşmesi (Business → Agreements)
-- [?] Vergi formları ve banka hesabı
-- [?] AB tacir bilgisi (DSA) — girilmeden AB'de görünmez; kullanıcı kendisi girer
+- [x] Ücretli Uygulamalar sözleşmesi aktif (29.11.2026–28.11.2027); Ücretsiz Uygulamalar da
+- [x] Vergi formları (W-8BEN) ve banka hesabı (TRY) aktif
+- [ ] **AB tacir beyanı (DSA) yapılmadı** — form açık bekliyor; tacir/tacir değil kararı kullanıcının.
+  Tacir seçilirse adres, telefon, e-posta AB'deki ürün sayfasında herkese görünür.
 
 ### Uygulama kaydı
 - [x] "Hayalo: Draw & Animate", `com.guneslabs.hayalo`, ana dil en-US
@@ -46,11 +47,10 @@ Son güncelleme: 2026-12-04 (status.py çıktısıyla)
 - [ ] İncelemeye gönderildi
 
 ### Satın alma ürünleri (grup "Hayalo Aile", 11 dil)
-- [ ] `family_monthly` — `MISSING_METADATA`
-- [ ] `family_yearly` — `MISSING_METADATA` (7 gün deneme var)
-  API'ye göre ikisinde de her şey tam: 11 dilde ad+açıklama, inceleme görüntüsü (COMPLETE),
-  inceleme notu, 174 bölgede fiyat ve satış. En olası neden Ücretli Uygulamalar sözleşmesi/vergi/banka;
-  App Store Connect'te ürün sayfasının üstündeki uyarı kesin cevabı verir.
+- [x] `family_monthly`, `family_yearly` (7 gün deneme): eksik yok. Web'de "Prepare for Submission",
+  API aynı durumu `MISSING_METADATA` diye veriyor. İlk abonelik yeni bir uygulama sürümüyle
+  birlikte gönderilmeli (sürüm sayfasında "In-App Purchases and Subscriptions" bölümünden eklenir).
+- Abonelikte "Multiseat purchases: Allowed", satış: App Store + Apple Business + Apple School Manager (varsayılan)
 - [x] `family_lifetime` — `READY_TO_SUBMIT` (tek seferlik)
 - Aile Paylaşımı kapalı (bilinçli; açılınca geri kapanmaz)
 - İlk ürünler uygulamanın ilk sürümüyle birlikte incelemeye gönderilmeli
@@ -68,11 +68,11 @@ Son güncelleme: 2026-12-04 (status.py çıktısıyla)
 - [ ] Nisan 2027'den sonra iOS 27 SDK (Xcode 27) gerekecek: `ios.yml` runner'ı
 
 ## Açık sorular / engeller
-- Abonelikler neden `MISSING_METADATA`? Fiyat, satış bölgesi ve yerelleştirme tam (API);
-  App Store Connect ürün sayfası ne diyorsa buraya yaz.
 - Mac yok: iOS'a özel kod (klip kanalı, StoreKit) yalnız CI'da derleniyor, cihazda denenmedi.
 
 ## Günlük
+- 2026-12-04: Playwright ile App Store Connect'e bakıldı: abonelikler tam, sözleşme/vergi/banka
+  aktif; eksik yalnız DSA beyanı.
 - 2026-12-04: İnceleme iletişim bilgisi girildi (`listing.py`); abonelik ve İş sayfaları
   kullanıcının tarayıcısında açıldı (bu oturumda tarayıcı aracı yok).
 - 2026-12-04: Ekran görüntüleri yüklendi (5 dil), hesap sahibi "Ev" grubuna eklendi,
