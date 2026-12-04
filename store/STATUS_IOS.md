@@ -12,7 +12,7 @@ Son güncelleme: 2026-12-04 (status.py çıktısıyla)
 ## Şu an
 
 **Aşama:** 1.0.0 `PREPARE_FOR_SUBMISSION`, build 4 seçili, incelemeye hiç gönderilmedi.
-**Sıradaki adım:** Kullanıcı DSA kararını verecek; sonra sürüme 3 ürün eklenip
+**Sıradaki adım:** Kullanıcı DSA için kimlik belgesini yükleyecek; sonra sürüme 3 ürün eklenip
 incelemeye gönderilecek (kullanıcı onayıyla). Tarayıcı: Playwright, CDP portu 9333,
 profil `%USERPROFILE%\.hayalo\browser` (giriş orada kalıcı).
 
@@ -25,8 +25,9 @@ profil `%USERPROFILE%\.hayalo\browser` (giriş orada kalıcı).
 - [x] Dağıtım sertifikası (30.11.2027'de biter) ve profil
 - [x] Ücretli Uygulamalar sözleşmesi aktif (29.11.2026–28.11.2027); Ücretsiz Uygulamalar da
 - [x] Vergi formları (W-8BEN) ve banka hesabı (TRY) aktif
-- [ ] **AB tacir beyanı (DSA) yapılmadı** — form açık bekliyor; tacir/tacir değil kararı kullanıcının.
-  Tacir seçilirse adres, telefon, e-posta AB'deki ürün sayfasında herkese görünür.
+- [ ] **AB tacir beyanı (DSA): "tacir" seçildi, iletişim bilgisi girildi, e-posta doğrulandı.**
+  Kalan: kimlik belgesi yükleme (belge dili listede Türkçe yok: İngilizce/Almanca/Fransızca…).
+  İletişim bilgileri AB'deki ürün sayfasında herkese görünür.
 
 ### Uygulama kaydı
 - [x] "Hayalo: Draw & Animate", `com.guneslabs.hayalo`, ana dil en-US
@@ -71,6 +72,7 @@ profil `%USERPROFILE%\.hayalo\browser` (giriş orada kalıcı).
 - Mac yok: iOS'a özel kod (klip kanalı, StoreKit) yalnız CI'da derleniyor, cihazda denenmedi.
 
 ## Günlük
+- 2026-12-04: DSA: tacir, iletişim bilgisi girildi, e-posta doğrulandı; kimlik belgesi bekleniyor.
 - 2026-12-04: Playwright ile App Store Connect'e bakıldı: abonelikler tam, sözleşme/vergi/banka
   aktif; eksik yalnız DSA beyanı.
 - 2026-12-04: İnceleme iletişim bilgisi girildi (`listing.py`); abonelik ve İş sayfaları
