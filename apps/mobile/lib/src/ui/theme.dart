@@ -13,7 +13,9 @@ abstract final class HayaloColors {
   static const Color eraser = Color(0xFFFF8FA3);
 }
 
-ThemeData hayaloTheme() {
+/// [emojiFont]: a font family to draw emoji with where the platform brings
+/// none (the store screenshot tool); phones use their own.
+ThemeData hayaloTheme({String? emojiFont}) {
   final scheme = ColorScheme.fromSeed(
     seedColor: HayaloColors.pencil,
     primary: HayaloColors.deepSea,
@@ -23,6 +25,7 @@ ThemeData hayaloTheme() {
   final textTheme = Typography.blackMountainView.apply(
     bodyColor: HayaloColors.ink,
     displayColor: HayaloColors.ink,
+    fontFamilyFallback: emojiFont == null ? null : [emojiFont],
   );
   return ThemeData(
     colorScheme: scheme,

@@ -78,6 +78,7 @@ class HayaloApp extends StatelessWidget {
     this.clipMaker,
     this.shareFile,
     this.artBookMaker,
+    this.theme,
     super.key,
   });
 
@@ -104,6 +105,10 @@ class HayaloApp extends StatelessWidget {
   /// Makes the year-end art book; on this device by default.
   final ArtBookMaker? artBookMaker;
 
+  /// [hayaloTheme] by default; the store screenshot tool passes one with an
+  /// emoji font, which the test renderer lacks.
+  final ThemeData? theme;
+
   @override
   Widget build(BuildContext context) => ProviderScope(
     overrides: [
@@ -123,6 +128,7 @@ class HayaloApp extends StatelessWidget {
       if (shareFile != null) shareFileProvider.overrideWithValue(shareFile!),
       if (artBookMaker != null)
         artBookMakerProvider.overrideWithValue(artBookMaker!),
+      if (theme != null) themeProvider.overrideWithValue(theme!),
     ],
     child: const _HayaloRoot(),
   );
@@ -169,7 +175,7 @@ class _HayaloRootState extends ConsumerState<_HayaloRoot> {
     return MaterialApp.router(
       onGenerateTitle: (context) => context.l10n.appTitle,
       debugShowCheckedModeBanner: false,
-      theme: hayaloTheme(),
+      theme: ref.watch(themeProvider),
       // Until a language is chosen the device language decides.
       locale: locale == null ? null : Locale(locale),
       // Not `AppLocalizations.localizationsDelegates`: gen-l10n still lists
@@ -186,6 +192,8 @@ class _HayaloRootState extends ConsumerState<_HayaloRoot> {
     );
   }
 }
+
+final themeProvider = Provider<ThemeData>((ref) => hayaloTheme());
 
 final routerProvider = Provider<GoRouter>((ref) {
   final refresh = ValueNotifier<int>(0);

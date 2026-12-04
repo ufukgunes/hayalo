@@ -49,12 +49,24 @@ class FakeStore implements PurchaseService {
   final List<String> bought = [];
   bool available = true;
 
+  /// Whether the store still offers this family the yearly plan's trial.
+  bool trial = true;
+
   @override
   Future<List<StoreProduct>> loadProducts() async => available
-      ? const [
-          StoreProduct(id: 'family_monthly', title: 'Monthly', price: '₺99,99'),
-          StoreProduct(id: 'family_yearly', title: 'Yearly', price: '₺499,99'),
+      ? [
+          const StoreProduct(
+            id: 'family_monthly',
+            title: 'Monthly',
+            price: '₺99,99',
+          ),
           StoreProduct(
+            id: 'family_yearly',
+            title: 'Yearly',
+            price: '₺499,99',
+            freeTrial: trial,
+          ),
+          const StoreProduct(
             id: 'family_lifetime',
             title: 'Lifetime',
             price: '₺999,99',
@@ -222,6 +234,10 @@ class TestApp {
   /// Logical screen size (a phone by default).
   Size screen = const Size(390, 844);
 
+  /// The app's own theme unless set (the store screenshot tool sets one
+  /// that can draw emoji).
+  ThemeData? theme;
+
   /// What the fake camera returns; `null` simulates a cancelled capture.
   Uint8List? photo = samplePhoto();
 
@@ -247,6 +263,7 @@ class TestApp {
           requestReview: () async => reviews++,
           clipMaker: clips,
           artBookMaker: books,
+          theme: theme,
           shareFile: (file, {required text, origin}) async =>
               shared.add((file, text)),
           capture: (_) async {

@@ -6,13 +6,19 @@ class StoreProduct {
     required this.id,
     required this.title,
     required this.price,
+    this.freeTrial = false,
   });
 
   final String id;
   final String title;
 
-  /// Formatted by the store in the buyer's currency.
+  /// Formatted by the store in the buyer's currency. For a subscription,
+  /// what each renewal costs.
   final String price;
+
+  /// Whether the store gives this buyer a free trial before the first
+  /// payment (a family that already had one gets none).
+  final bool freeTrial;
 }
 
 /// A purchase the store has verified on the device (SPEC §8: StoreKit 2

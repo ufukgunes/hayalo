@@ -1,7 +1,20 @@
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
     id("dev.flutter.flutter-gradle-plugin")
+}
+
+// The Play upload key lives outside the repository (made once by
+// tools/android_signing/upload_key.py): %USERPROFILE%\.hayalo\android\, or
+// wherever HAYALO_KEY_PROPERTIES points.
+val keyPropertiesFile = file(
+    System.getenv("HAYALO_KEY_PROPERTIES")
+        ?: "${System.getProperty("user.home")}/.hayalo/android/key.properties"
+)
+val keyProperties = Properties().apply {
+    if (keyPropertiesFile.exists()) keyPropertiesFile.inputStream().use { load(it) }
 }
 
 android {
@@ -15,25 +28,36 @@ android {
     }
 
     defaultConfig {
-        // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
         applicationId = "com.guneslabs.hayalo"
-        // You can update the following values to match your application needs.
-        // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = flutter.minSdkVersion
         targetSdk = flutter.targetSdkVersion
-        // Uses the version code from pubspec.yaml. When using split APKs, 1000 * ABI_VERSION
-        // is added automatically by Flutter. (https://developer.android.com/studio/build/configure-apk-splits#configure-APK-versions)
-        // You can force using the value of versionCode by specifying the `-P force-version-code-ignoring-abi=true`
-        // flag during build.
+        // From pubspec.yaml's version, or --build-number / --build-name.
         versionCode = flutter.versionCode
         versionName = flutter.versionName
     }
 
+    signingConfigs {
+        if (keyPropertiesFile.exists()) {
+            create("release") {
+                keyAlias = keyProperties.getProperty("keyAlias")
+                keyPassword = keyProperties.getProperty("keyPassword")
+                storeFile = file(keyProperties.getProperty("storeFile"))
+                storePassword = keyProperties.getProperty("storePassword")
+            }
+        }
+    }
+
     buildTypes {
         release {
-            // TODO: Add your own signing config for the release build.
-            // Signing with the debug keys for now, so `flutter run --release` works.
-            signingConfig = signingConfigs.getByName("debug")
+            // Without the upload key (another machine) the debug key signs, so
+            // `flutter run --release` still works; Play refuses such a build.
+            signingConfig = signingConfigs.findByName("release") ?: signingConfigs.getByName("debug")
+            // The store bundle is arm64 only for now (`flutter build appbundle
+            // --target-platform android-arm64`): every other ABI needs its own
+            // OpenCV build. Plugins bring small libraries for all ABIs; left in,
+            // Play would offer the app to 32-bit and x86 devices, where it has
+            // no engine and cannot start.
+            ndk { abiFilters += listOf("arm64-v8a") }
         }
     }
 }

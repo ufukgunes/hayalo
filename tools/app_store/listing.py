@@ -5,10 +5,15 @@ version that is still being prepared.
 
 usage: python -I tools/app_store/listing.py
 
-Also sets the app free and available everywhere but EXCLUDED.
+Also sets the app free and available everywhere but EXCLUDED, selects the
+newest processed build and fills in the App Review details (contact and
+store/ios/review_notes.txt; the phone number comes from REVIEW_PHONE in
+%USERPROFILE%\\.hayalo\\app-store-connect.env).
 
 Not covered by the API, done in App Store Connect by hand: App Privacy
-("Data Not Collected"), review contact details, the EU trader status (DSA).
+("Data Not Collected"), the EU trader status (DSA), the screenshots (not made
+yet) and adding the first subscriptions to the version before sending it.
+`status.py` lists what is still missing.
 """
 import importlib.util
 import pathlib
@@ -163,3 +168,41 @@ except SystemExit as e:
                 changed += 1
         path = page.get("links", {}).get("next")
     print(f"availability: {len(TERRITORIES)} of {len(every)} territories ({changed} changed)")
+
+# The build App Review gets: the newest one that Apple finished processing.
+# (The version's lessons are in the binary, monthly packs included, so an
+# older build would leave a pack out on its day.)
+builds = call(cfg, "GET", f"/builds?filter[app]={app['id']}&filter[preReleaseVersion.version]={VERSION}"
+                          "&filter[processingState]=VALID&filter[expired]=false&sort=-uploadedDate&limit=1")["data"]
+if builds:
+    call(cfg, "PATCH", f"/appStoreVersions/{version['id']}/relationships/build",
+         {"data": {"type": "builds", "id": builds[0]["id"]}})
+    print("build:", builds[0]["attributes"]["version"])
+else:
+    print("build: none processed yet for", VERSION)
+
+# Who App Review may call, and how to test (store/ios/review_notes.txt). The
+# phone number is private: REVIEW_PHONE in app-store-connect.env, outside the
+# repo. Without it the contact stays incomplete and the version cannot be sent.
+review = {"contactFirstName": "Ufuk", "contactLastName": "Güneş", "contactEmail": "ufukgunes@msn.com",
+          "demoAccountRequired": False,
+          "notes": (ROOT / "store" / "ios" / "review_notes.txt").read_text(encoding="utf-8").strip()}
+try:
+    detail = call(cfg, "GET", f"/appStoreVersions/{version['id']}/appStoreReviewDetail").get("data")
+except SystemExit as e:
+    if "404" not in str(e):
+        raise
+    detail = None
+if cfg.get("REVIEW_PHONE"):  # "+90 5xx xxx xx xx": Apple wants the + and the country code
+    review["contactPhone"] = cfg["REVIEW_PHONE"]
+if detail:
+    call(cfg, "PATCH", f"/appStoreReviewDetails/{detail['id']}", {"data": {
+        "type": "appStoreReviewDetails", "id": detail["id"], "attributes": review}})
+    print("review details: updated")
+elif "contactPhone" in review:
+    call(cfg, "POST", "/appStoreReviewDetails", {"data": {"type": "appStoreReviewDetails", "attributes": review,
+        "relationships": {"appStoreVersion": {"data": {"type": "appStoreVersions", "id": version["id"]}}}}})
+    print("review details: created")
+else:
+    # Apple refuses to create them without a phone number.
+    print("review details: NOT SET, add REVIEW_PHONE=+90… to", asc.HOME / "app-store-connect.env")

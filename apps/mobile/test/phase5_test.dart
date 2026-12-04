@@ -60,6 +60,7 @@ void main() {
     expect(find.text("Hayalo'nun tamamı ailenize"), findsOneWidget);
     expect(find.byKey(const Key('product-family_yearly')), findsOneWidget);
     expect(find.text('₺499,99'), findsOneWidget);
+    expect(find.text('7 gün ücretsiz, sonra yıllık'), findsOneWidget);
     await screenshot(tester, 'p2_paywall');
     expect(
       tester.getTopLeft(find.byKey(const Key('product-family_yearly'))).dy,
@@ -285,6 +286,15 @@ void main() {
     expect(find.byKey(const Key('paywall-unavailable')), findsOneWidget);
     await tapKey(tester, 'paywall-close');
     expect(find.text('Ebeveyn alanı'), findsOneWidget);
+
+    // A family that already had its trial is not promised another.
+    app.store
+      ..available = true
+      ..trial = false;
+    await tapKey(tester, 'parent-paywall');
+    expect(find.byKey(const Key('product-family_yearly')), findsOneWidget);
+    expect(find.text('7 gün ücretsiz, sonra yıllık'), findsNothing);
+    await tapKey(tester, 'paywall-close');
 
     await tapKey(tester, 'parent-settings');
     await tapKey(tester, 'settings-sound');

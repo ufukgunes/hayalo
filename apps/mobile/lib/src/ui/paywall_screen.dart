@@ -130,7 +130,9 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
                             Products.monthly => l10n.paywallMonthly,
                             _ => l10n.paywallLifetime,
                           },
-                          note: p.id == Products.yearly
+                          // Only where the store really gives one: a
+                          // family that had its trial pays from day one.
+                          note: p.id == Products.yearly && p.freeTrial
                               ? l10n.paywallTrial
                               : null,
                           highlighted: p.id == Products.yearly,

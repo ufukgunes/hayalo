@@ -11,6 +11,48 @@ import 'package:in_app_purchase_storekit/store_kit_2_wrappers.dart';
 import '../state/access.dart';
 import 'purchases.dart';
 
+/// What the paywall shows for a product and what a tap on it buys.
+/// [freeTrial] is `null` where the store's list does not tell (App Store).
+typedef StoreOffer = ({ProductDetails details, String price, bool? freeTrial});
+
+/// The offer to show out of the [rows] a store lists for one product; `null`
+/// when it lists none.
+///
+/// The App Store lists a product once. Play lists a subscription once for
+/// its base plan and once for every offer this buyer may use (the yearly
+/// plan's 7-day trial, SPEC §8): the row that starts free is the one to buy,
+/// and the price to show is what a renewal costs, where the row's own price
+/// is the first phase ("Free").
+StoreOffer? pickOffer(List<ProductDetails> rows) {
+  if (rows.isEmpty) return null;
+  final plans = [
+    for (final r in rows)
+      if (r is GooglePlayProductDetails && r.subscriptionIndex != null) r,
+  ];
+  if (plans.isEmpty) {
+    final only = rows.first;
+    return (
+      details: only,
+      price: only.price,
+      freeTrial: only is GooglePlayProductDetails ? false : null,
+    );
+  }
+  SubscriptionOfferDetailsWrapper offer(GooglePlayProductDetails r) =>
+      r.productDetails.subscriptionOfferDetails![r.subscriptionIndex!];
+  final trial = plans
+      .where((r) => offer(r).pricingPhases.first.priceAmountMicros == 0)
+      .firstOrNull;
+  final chosen =
+      trial ??
+      plans.where((r) => offer(r).offerId == null).firstOrNull ??
+      plans.first;
+  return (
+    details: chosen,
+    price: offer(chosen).pricingPhases.last.formattedPrice,
+    freeTrial: trial != null,
+  );
+}
+
 /// [PurchaseService] over App Store and Google Play (SPEC §8). No server:
 ///
 /// * iOS: StoreKit 2. Only transactions StoreKit verified on the device
@@ -43,16 +85,41 @@ class StorePurchases implements PurchaseService {
     try {
       if (!await _iap.isAvailable()) return const [];
       final response = await _iap.queryProductDetails(Products.all.toSet());
-      for (final d in response.productDetails) {
-        _details[d.id] = d;
+      final products = <StoreProduct>[];
+      for (final id in Products.all) {
+        final offer = pickOffer([
+          for (final d in response.productDetails)
+            if (d.id == id) d,
+        ]);
+        if (offer == null) continue;
+        _details[id] = offer.details;
+        products.add(
+          StoreProduct(
+            id: id,
+            title: offer.details.title,
+            price: offer.price,
+            freeTrial: offer.freeTrial ?? await _trialOpen(id),
+          ),
+        );
       }
-      return [
-        for (final d in response.productDetails)
-          StoreProduct(id: d.id, title: d.title, price: d.price),
-      ];
+      return products;
     } on Object catch (e) {
       debugPrint('store products: $e');
       return const [];
+    }
+  }
+
+  /// Whether the App Store still gives this buyer the yearly plan's trial
+  /// (the only product with one, SPEC §8).
+  Future<bool> _trialOpen(String id) async {
+    if (id != Products.yearly || !(Platform.isIOS || Platform.isMacOS)) {
+      return false;
+    }
+    try {
+      return await SK2Product.isIntroductoryOfferEligible(id);
+    } on Object catch (e) {
+      debugPrint('store trial: $e');
+      return true; // The App Store's own sheet states the terms either way.
     }
   }
 

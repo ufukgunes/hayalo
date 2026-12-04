@@ -1,0 +1,16 @@
+Hayalo teaches children to draw on real paper, step by step, and then brings a photo of their drawing to life. There is no account and no sign-in.
+
+HOW TO TEST
+1. Choose a language and create a child profile (a name and an age; they stay on the device).
+2. Open the first lesson of any path (it is free), follow the steps and tap "Take a photo" at the end.
+3. Take a photo of a drawing on white paper. Any pencil or marker drawing works, and so does a printed line drawing. If the app finds no drawing in the photo, it turns the photo into a sticker instead.
+4. The drawing moves on the screen. "Add to my world" places it in a scene.
+
+PURCHASES
+The paywall opens from a locked lesson on the map, and once after the first lesson. It is always behind a parental gate (a multiplication, or a number written out in words). Products: family_yearly (7-day free trial), family_monthly and family_lifetime. Each unlocks every lesson for all child profiles on the device. "Restore purchases" is in the parents' area, under Settings.
+
+CONTENT THAT APPEARS LATER
+The build carries two more lesson paths that are shown by date: Space from 15 January 2027 and Fairy Tales from 15 February 2027. Until then they are not listed anywhere in the app. To see them now, set the device date to 15 February 2027 or later and restart the app.
+
+KIDS CATEGORY
+No ads, no analytics and no third-party SDK that collects data. Photos and drawings are processed on the device and never leave it; the only network traffic is the App Store purchase flow. The share sheet, the rating prompt, the link to the privacy policy and every purchase are behind the parental gate.

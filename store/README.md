@@ -9,6 +9,9 @@ Drafts in the fastlane layout, so `deliver` (App Store) and `supply`
   every folder and copies `en-US` to `en-GB`, `en-AU` and `en-CA`. The
   primary language is English: a storefront with no listing in its
   languages shows the primary one.
+- `ios/review_notes.txt`: what App Review reads (how to test, the parental
+  gate, the monthly packs hidden until their day). `listing.py` uploads it
+  with the review contact; keep it true when the app changes.
 - Only tr and en mention narration (the other languages have no audio) and
   only tr lists the Türkiye path. The six other languages are my
   translations and link the English privacy and support pages.
@@ -34,7 +37,9 @@ short description 80, descriptions 4000 characters. All drafts fit.
   description with the next app version.
 - The iOS app is iPhone-only for the first release (no iPad screenshots
   needed). iPad support can be added later, never removed again.
-- Screenshots: not made yet (see below).
+- Screenshots: made by a tool from the real app (see below).
+- `python -I tools/app_store/status.py` reads the App Store record and
+  lists what is still missing before the version can be sent to review.
 
 ## Rules the texts follow
 
@@ -58,8 +63,39 @@ short description 80, descriptions 4000 characters. All drafts fit.
 
 ## Screenshots
 
-Required: iPhone 6.9" (1290×2796 is accepted), iPad 13" only if iPad is
-supported, Play phone screenshots (9:16). The widget-test screenshots in
-`apps/mobile/build/screens/` are not usable (emoji render as boxes, and
-the scene art and mascot are still placeholders). Take them on a device
-once the art is final.
+`flutter test tool/store_screenshots.dart` (from `apps/mobile`) drives the
+real app through a lesson, a photo, My World and the parents' area and
+writes `apps/mobile/build/store/` (not committed):
+
+- `ios/<locale>/`: 1290×2796 (the 6.9"/6.7" iPhone set, no alpha), a caption
+  over each screen. `python -I tools/app_store/screenshots.py` uploads them.
+- `play/<locale>/`: 1242×2208 (9:16), and `play/feature_graphic.png`
+  (1024×500). Uploaded by hand in Play Console (store listing).
+
+Languages: en, tr, it, pl, id. A language without screenshots shows the
+default language's (English) in both stores; ja, ko and ar need their fonts
+in the tool first. The drawings in the pictures are the lessons' own
+drawings, coloured in and run through the app's real pipeline; the scene art
+and mascot are still the placeholders drawn in code. Make them again after
+the art or the texts change.
+
+## Google Play
+
+- App record: "Hayalo: Draw & Animate", `com.guneslabs.hayalo`, default
+  language en-US, free, in the personal developer account "GunesLabs". A
+  personal account must run a closed test with 12 testers for 14 days before
+  it may publish to production.
+- The bundle: `flutter build appbundle --release --target-platform
+  android-arm64 --build-number=N` from `apps/mobile` (N must grow with every
+  upload). It is signed with the upload key in
+  `%USERPROFILE%\.hayalo\android\` (`tools/android_signing/upload_key.py`
+  makes it once; keep a copy, it is not in the repository). Check the result:
+  `unzip -l build/app/outputs/bundle/release/app-release.aab | grep "\.so"`
+  must list `arm64-v8a` only, `libdartcv.so` included.
+- arm64 only for now: 32-bit phones and tablets cannot install it. Each
+  further ABI needs its own OpenCV build (about 25 minutes and 3 GB).
+- Products mirror the App Store: subscriptions `family_yearly` (base plan +
+  a 7-day free trial offer for new subscribers) and `family_monthly`, the
+  one-time product `family_lifetime`; prices as in
+  `tools/app_store/products.py`. They can only be created after a bundle with
+  the billing permission has been uploaded.
