@@ -12,8 +12,8 @@ Son güncelleme: 2026-12-04 (status.py çıktısıyla)
 ## Şu an
 
 **Aşama:** 1.0.0 `PREPARE_FOR_SUBMISSION`, build 4 seçili, incelemeye hiç gönderilmedi.
-**Sıradaki adım:** Kullanıcıdan: inceleme telefonu (`REVIEW_PHONE`), sözleşme/vergi/banka
-kontrolü, aboneliklerin App Store Connect'te ne eksik dediği. Sonra `listing.py` →
+**Sıradaki adım:** Kullanıcı App Store Connect'te abonelik sayfasındaki uyarıyı ve
+İş bölümünü (sözleşme/vergi/banka, DSA) söyleyecek; abonelikler tamamlanınca
 `status.py` → incelemeye gönderme.
 
 ## Kontrol listesi
@@ -42,8 +42,7 @@ kontrolü, aboneliklerin App Store Connect'te ne eksik dediği. Sonra `listing.p
 - [x] Telif: "2026 Ufuk Güneş"; yayın: onaydan sonra otomatik
 - [x] Build seçili: 1.0.0 (4)
 - [x] Ekran görüntüleri: en-US, tr, it, pl, id (5'er adet, iPhone 6.9"); ja/ko/ar ve en-GB/AU/CA İngilizceyi gösterir
-- [ ] **İnceleme iletişim bilgisi eksik: telefon gerekiyor.** Kullanıcı `%USERPROFILE%\.hayalo\app-store-connect.env`'e
-  `REVIEW_PHONE=+90…` ekleyecek, sonra `python -I tools/app_store/listing.py` (ad/e-posta/not hazır)
+- [x] İnceleme iletişim bilgisi ve notu girildi (telefon `REVIEW_PHONE`, repo dışındaki env dosyasında)
 - [ ] İncelemeye gönderildi
 
 ### Satın alma ürünleri (grup "Hayalo Aile", 11 dil)
@@ -74,6 +73,8 @@ kontrolü, aboneliklerin App Store Connect'te ne eksik dediği. Sonra `listing.p
 - Mac yok: iOS'a özel kod (klip kanalı, StoreKit) yalnız CI'da derleniyor, cihazda denenmedi.
 
 ## Günlük
+- 2026-12-04: İnceleme iletişim bilgisi girildi (`listing.py`); abonelik ve İş sayfaları
+  kullanıcının tarayıcısında açıldı (bu oturumda tarayıcı aracı yok).
 - 2026-12-04: Ekran görüntüleri yüklendi (5 dil), hesap sahibi "Ev" grubuna eklendi,
   Kids bandının 6–8 olduğu doğrulandı; abonelikler API'de tam ama hâlâ MISSING_METADATA.
 - 2026-12-04: Dosya açıldı, durum `status.py` ile okundu (yukarıdaki gibi).
