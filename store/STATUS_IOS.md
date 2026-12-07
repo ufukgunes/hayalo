@@ -7,7 +7,7 @@ Gerçek durumu API'den okumak için: `python -I -u tools/app_store/status.py`
 (birkaç dakika sürer; hiçbir şeyi değiştirmez). Depo açık: adres, telefon,
 anahtar kimlikleri, test kullanıcılarının e-postaları buraya yazılmaz.
 
-Son güncelleme: 2026-12-04 (status.py çıktısıyla)
+Son güncelleme: 2026-12-07 (status.py çıktısıyla)
 
 ## Şu an
 
@@ -72,6 +72,9 @@ profil `%USERPROFILE%\.hayalo\browser` (giriş orada kalıcı).
 - Mac yok: iOS'a özel kod (klip kanalı, StoreKit) yalnız CI'da derleniyor, cihazda denenmedi.
 
 ## Günlük
+- 2026-12-07: Kontrol: değişiklik yok (1.0.0 hâlâ gönderilmedi, DSA belgesi bekliyor). API 401 veriyordu:
+  Apple 20 dakikalık token'ı artık reddediyor, `asc.py` 19 dakikaya indirildi. Yaş derecelendirmesindeki
+  yeni sorular (konum paylaşımı, flört) zaten "hayır" cevaplı.
 - 2026-12-04: DSA: tacir, iletişim bilgisi girildi, e-posta doğrulandı; kimlik belgesi bekleniyor.
 - 2026-12-04: Playwright ile App Store Connect'e bakıldı: abonelikler tam, sözleşme/vergi/banka
   aktif; eksik yalnız DSA beyanı.

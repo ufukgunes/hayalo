@@ -87,7 +87,7 @@ _tokens = {}
 
 
 def token(cfg):
-    """A token lives 20 minutes; reuse it for 15 (one openssl run per token)."""
+    """A token lives 19 minutes; reuse it for 15 (one openssl run per token)."""
     now = int(time.time())
     cached = _tokens.get(cfg["ASC_KEY_ID"])
     if cached and now - cached[0] < 900:
@@ -99,7 +99,7 @@ def token(cfg):
 def _new_token(cfg, now):
     header = b64url(json.dumps({"alg": "ES256", "kid": cfg["ASC_KEY_ID"], "typ": "JWT"}).encode())
     payload = b64url(json.dumps({
-        "iss": cfg["ASC_ISSUER_ID"], "iat": now, "exp": now + 1200,
+        "iss": cfg["ASC_ISSUER_ID"], "iat": now, "exp": now + 1140,  # 1200 (the limit) is refused since Dec 2026
         "aud": "appstoreconnect-v1"}).encode())
     signing_input = f"{header}.{payload}".encode()
     sig = subprocess.run(
