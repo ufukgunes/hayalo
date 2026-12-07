@@ -11,9 +11,11 @@ Son güncelleme: 2026-12-07 (status.py çıktısıyla)
 
 ## Şu an
 
-**Aşama:** 1.0.0 `PREPARE_FOR_SUBMISSION`, build 4 seçili, incelemeye hiç gönderilmedi.
-**Sıradaki adım:** Kullanıcı DSA için kimlik belgesini yükleyecek; sonra sürüme 3 ürün eklenip
-incelemeye gönderilecek (kullanıcı onayıyla). Tarayıcı: Playwright, CDP portu 9333,
+**Aşama:** 1.0.0 (build 4) + 2 abonelik + grup + ömür boyu ürün 2026-12-07'de incelemeye
+gönderildi: `WAITING_FOR_REVIEW`.
+**Sıradaki adım:** App Review sonucunu bekle (e-posta gelir; `status.py` ile bakılabilir). Ret
+gelirse App Review mesajını oku, düzelt. Ayrıca DSA kimlik belgesi (kullanıcı, pasaport) bekliyor:
+tamamlanmadan uygulama AB'de görünmez. Tarayıcı: Playwright, CDP portu 9333,
 profil `%USERPROFILE%\.hayalo\browser` (giriş orada kalıcı).
 
 ## Kontrol listesi
@@ -45,12 +47,16 @@ profil `%USERPROFILE%\.hayalo\browser` (giriş orada kalıcı).
 - [x] Build seçili: 1.0.0 (4)
 - [x] Ekran görüntüleri: en-US, tr, it, pl, id (5'er adet, iPhone 6.9"); ja/ko/ar ve en-GB/AU/CA İngilizceyi gösterir
 - [x] İnceleme iletişim bilgisi ve notu girildi (telefon `REVIEW_PHONE`, repo dışındaki env dosyasında)
-- [ ] İncelemeye gönderildi
+- [x] İncelemeye gönderildi (2026-12-07, 5 öğe birlikte)
+- [ ] İnceleme onaylandı
 
 ### Satın alma ürünleri (grup "Hayalo Aile", 11 dil)
 - [x] `family_monthly`, `family_yearly` (7 gün deneme): eksik yok. Web'de "Prepare for Submission",
   API aynı durumu `MISSING_METADATA` diye veriyor. İlk abonelik yeni bir uygulama sürümüyle
-  birlikte gönderilmeli (sürüm sayfasında "In-App Purchases and Subscriptions" bölümünden eklenir).
+  birlikte gönderilmeli. Yeni arayüzde sürüm sayfasında bölüm yok: önce sürümde "Add for Review",
+  sonra her ürünün ve **abonelik grubunun** sayfasında "Add for Review" → mevcut taslak.
+- Abonelik fiyatı satılmayan Çin (CHN) için de şart ("missing pricing for CHN"); 2026-12-07'de
+  TUR fiyatının karşılığı API ile eklendi (aylık 15, yıllık 68 CNY). Kullanılabilirlik CHN'i hâlâ dışlıyor.
 - Abonelikte "Multiseat purchases: Allowed", satış: App Store + Apple Business + Apple School Manager (varsayılan)
 - [x] `family_lifetime` — `READY_TO_SUBMIT` (tek seferlik)
 - Aile Paylaşımı kapalı (bilinçli; açılınca geri kapanmaz)
@@ -72,6 +78,9 @@ profil `%USERPROFILE%\.hayalo\browser` (giriş orada kalıcı).
 - Mac yok: iOS'a özel kod (klip kanalı, StoreKit) yalnız CI'da derleniyor, cihazda denenmedi.
 
 ## Günlük
+- 2026-12-07: İncelemeye gönderildi (1.0.0 build 4, family_monthly, family_yearly, grup "Hayalo Aile",
+  family_lifetime) → `WAITING_FOR_REVIEW`. DSA belgesi eksikken gönderim engellenmedi.
+  Önce aboneliklere CHN fiyatı eklenmesi gerekti.
 - 2026-12-07: Kontrol: değişiklik yok (1.0.0 hâlâ gönderilmedi, DSA belgesi bekliyor). API 401 veriyordu:
   Apple 20 dakikalık token'ı artık reddediyor, `asc.py` 19 dakikaya indirildi. Yaş derecelendirmesindeki
   yeni sorular (konum paylaşımı, flört) zaten "hayır" cevaplı.
