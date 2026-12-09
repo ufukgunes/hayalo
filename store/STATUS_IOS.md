@@ -11,11 +11,9 @@ Son güncelleme: 2026-12-07 (status.py çıktısıyla)
 
 ## Şu an
 
-**Aşama:** 1.0.0 (build 4) 2026-12-09'da `REJECTED` (2.1.0 App Completeness), ama gerçek bir hata
-değil: Çocuklar kategorisi için otomatik bilgi isteği (Guideline 1.3: analiz, reklam, üçüncü tarafla
-paylaşım, başka veri toplama var mı). 4 ürün "Ready for Review", sürümü bekliyor.
-**Sıradaki adım:** Cevap 2026-12-09'da gönderildi (hepsi "hayır", gizlilik politikası bağlantısı).
-Apple'ın dönüşünü bekle; inceleme sürmezse gönderim sayfasında "Resubmit to App Review". Ayrıca DSA kimlik belgesi (kullanıcı, pasaport) bekliyor:
+**Aşama:** 1.0.0 (build 4) + 4 ürün 2026-12-09'da yeniden gönderildi: `WAITING_FOR_REVIEW`
+(ilk gönderim Kids kategorisi soruları yüzünden 2.1.0 ile reddedilmişti; cevap yazıldı).
+**Sıradaki adım:** App Review sonucunu bekle. DSA kimlik belgesi (kullanıcı, pasaport) hâlâ bekliyor:
 tamamlanmadan uygulama AB'de görünmez. Tarayıcı: Playwright, CDP portu 9333,
 profil `%USERPROFILE%\.hayalo\browser` (giriş orada kalıcı).
 
@@ -79,6 +77,9 @@ profil `%USERPROFILE%\.hayalo\browser` (giriş orada kalıcı).
 - Mac yok: iOS'a özel kod (klip kanalı, StoreKit) yalnız CI'da derleniyor, cihazda denenmedi.
 
 ## Günlük
+- 2026-12-09: Yeniden gönderildi → `WAITING_FOR_REVIEW`. "Resubmit" düğmesi sürüm düzenlenene kadar
+  pasif: sürüm sayfasında "Update Review" ile açılıyor. İnceleme notunun Kids bölümü 1.3'ün dört
+  sorusunu tek tek cevaplıyor (`store/ios/review_notes.txt`).
 - 2026-12-09: Ret: Kids kategorisi otomatik soru listesi (Guideline 1.3). Cevap gönderildi.
 - 2026-12-07: İncelemeye gönderildi (1.0.0 build 4, family_monthly, family_yearly, grup "Hayalo Aile",
   family_lifetime) → `WAITING_FOR_REVIEW`. DSA belgesi eksikken gönderim engellenmedi.

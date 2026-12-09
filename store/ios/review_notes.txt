@@ -12,5 +12,9 @@ The paywall opens from a locked lesson on the map, and once after the first less
 CONTENT THAT APPEARS LATER
 The build carries two more lesson paths that are shown by date: Space from 15 January 2027 and Fairy Tales from 15 February 2027. Until then they are not listed anywhere in the app. To see them now, set the device date to 15 February 2027 or later and restart the app.
 
-KIDS CATEGORY
-No ads, no analytics and no third-party SDK that collects data. Photos and drawings are processed on the device and never leave it; the only network traffic is the App Store purchase flow. The share sheet, the rating prompt, the link to the privacy policy and every purchase are behind the parental gate.
+KIDS CATEGORY (Guideline 1.3)
+- Third-party analytics: none, and no crash reporting.
+- Third-party advertising: none.
+- Data shared with third parties: none. There is no server and no account; the only network traffic is the App Store purchase flow.
+- Other user or device data: none collected. Profiles, progress and photos of drawings stay on the device; drawings are processed on the device and never leave it.
+The share sheet, the rating prompt, the link to the privacy policy and every purchase are behind the parental gate. App Privacy: Data Not Collected.
