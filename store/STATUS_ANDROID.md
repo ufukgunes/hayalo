@@ -6,12 +6,13 @@ güncellenir (en yeni olay günlüğün en üstünde). Nasıl yapılır kısmı
 Depo açık: adres, telefon, hesap kimliği, test kullanıcılarının e-postaları
 buraya yazılmaz.
 
-Son güncelleme: 2026-12-04
+Son güncelleme: 2026-12-10
 
 ## Şu an
 
-**Aşama:** Uygulama kaydı açık; yüklemeye hazır AAB var (1.0.0, build 1, yalnız arm64).
-**Sıradaki adım (kullanıcı, Play Console'da):** AAB'yi dahili teste yüklemek
+**Aşama:** Uygulama kaydı YOK (2026-12-10'da görüldü; hesapta yalnız Treadfire ve Enkido var).
+`com.guneslabs.hayalo` kullanılabilir. Yüklemeye hazır AAB var (1.0.0, build 1, yalnız arm64).
+**Sıradaki adım:** Uygulamayı oluşturmak (form dolduruldu, kullanıcı onayı bekleniyor) → AAB'yi dahili teste yüklemek
 (`apps/mobile/build/app/outputs/bundle/release/app-release.aab`, Play App Signing'i kabul et)
 → ürünleri açmak → 12 test kullanıcısıyla 14 günlük kapalı testi başlatmak.
 Play Console API için servis hesabı yok: Console'daki işler ya kullanıcıda ya da
@@ -23,7 +24,8 @@ servis hesabı JSON'u `%USERPROFILE%\.hayalo\` altına konunca bende.
 
 ### Hesap ve kayıt
 - [x] Kişisel geliştirici hesabı "GunesLabs"
-- [x] Uygulama kaydı: "Hayalo: Draw & Animate", `com.guneslabs.hayalo`, varsayılan dil en-US, ücretsiz
+- [ ] Uygulama kaydı: "Hayalo: Draw & Animate", `com.guneslabs.hayalo`, varsayılan dil en-US, ücretsiz
+  (önceki dosya "açık" diyordu; yanlıştı)
 - [?] Ödeme profili (Payments profile) ve banka hesabı: uygulama içi satış için gerekli
 - [?] Geliştirici kimlik doğrulaması / D-U-N-S gerekmez (kişisel hesap); kimlik doğrulaması tamam mı?
 
@@ -71,6 +73,7 @@ servis hesabı JSON'u `%USERPROFILE%\.hayalo\` altına konunca bende.
 - Paket yalnız arm64: 32-bit cihazlar kuramaz (bilinçli karar, `store/README.md`).
 
 ## Günlük
+- 2026-12-10: Play Console'a tarayıcıdan bakıldı (Playwright, aynı CDP tarayıcısı): Hayalo kaydı yok.
 - 2026-12-04: Yüklemeye hazır AAB üretildi. Önceki paket armeabi-v7a/x86_64 eklenti
   kütüphanelerini de taşıyordu (`abiFilters` yetmiyordu): release paketlemesinden
   çıkarıldı (`build.gradle.kts`), artık yalnız arm64. Play ekran görüntüleri ve
