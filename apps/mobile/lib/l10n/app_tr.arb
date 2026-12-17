@@ -189,5 +189,13 @@
   "artBookClosing": "Çizmeye devam!",
   "artBookMaking": "Kitap hazırlanıyor…",
   "artBookFailed": "Kitap hazırlanamadı.",
-  "artBookShareText": "Hayalo ile çizilmiş bir yıl."
+  "artBookShareText": "Hayalo ile çizilmiş bir yıl.",
+  "linkPrivacyPolicy": "Gizlilik politikası",
+  "linkTerms": "Kullanım koşulları",
+  "paywallFailed": "Satın alma tamamlanamadı.",
+  "paywallPending": "Satın alma onay bekliyor. Onaylanınca çizimler açılır.",
+  "photoSaveFailed": "Çizim kaydedilemedi. Cihazın depolama alanı dolmuş olabilir.",
+  "artworkDelete": "Çizimi sil",
+  "artworkDeleteTitle": "Bu çizim silinsin mi?",
+  "artworkDeleteBody": "Çizim bu cihazdan ve Benim Dünyam'dan silinir. Bu işlem geri alınamaz."
 }

@@ -189,5 +189,13 @@
   "artBookClosing": "Continua a disegnare!",
   "artBookMaking": "Preparo il libro…",
   "artBookFailed": "Non è stato possibile creare il libro.",
-  "artBookShareText": "Un anno di disegni, fatti con Hayalo."
+  "artBookShareText": "Un anno di disegni, fatti con Hayalo.",
+  "linkPrivacyPolicy": "Informativa sulla privacy",
+  "linkTerms": "Condizioni d'uso",
+  "paywallFailed": "Non è stato possibile completare l'acquisto.",
+  "paywallPending": "L'acquisto è in attesa di approvazione. I disegni si apriranno appena sarà confermato.",
+  "photoSaveFailed": "Non è stato possibile salvare il disegno. La memoria del dispositivo potrebbe essere piena.",
+  "artworkDelete": "Elimina disegno",
+  "artworkDeleteTitle": "Eliminare questo disegno?",
+  "artworkDeleteBody": "Sarà eliminato da questo dispositivo e da Il mio mondo. Non si può annullare."
 }

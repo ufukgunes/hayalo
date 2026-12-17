@@ -1,9 +1,9 @@
-import 'dart:async';
 import 'dart:typed_data';
 
 import 'package:camera/camera.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'camera_view.dart';
 import 'theme.dart';
 
 /// [PhotoCapture] backed by the device camera.
@@ -23,55 +23,25 @@ class CameraScreen extends StatefulWidget {
   State<CameraScreen> createState() => _CameraScreenState();
 }
 
-class _CameraScreenState extends State<CameraScreen> {
-  CameraController? _controller;
-  bool _failed = false;
+class _CameraScreenState extends State<CameraScreen>
+    with WidgetsBindingObserver, BackCamera {
   bool _busy = false;
 
   @override
-  void initState() {
-    super.initState();
-    unawaited(_open());
-  }
+  ResolutionPreset get resolution => ResolutionPreset.veryHigh;
 
-  Future<void> _open() async {
+  @override
+  Future<void> prepare(CameraController controller) async {
+    // Flash flattens pencil lines and glares on paper (SPEC §5.1).
     try {
-      final cameras = await availableCameras();
-      final camera = cameras.firstWhere(
-        (c) => c.lensDirection == CameraLensDirection.back,
-        orElse: () => cameras.first,
-      );
-      final controller = CameraController(
-        camera,
-        ResolutionPreset.veryHigh,
-        enableAudio: false,
-      );
-      await controller.initialize();
-      // Flash flattens pencil lines and glares on paper (SPEC §5.1).
-      try {
-        await controller.setFlashMode(FlashMode.off);
-      } on CameraException {
-        // No flash on this camera.
-      }
-      if (!mounted) {
-        await controller.dispose();
-        return;
-      }
-      setState(() => _controller = controller);
-    } on Object {
-      // No camera, or the permission was denied.
-      if (mounted) setState(() => _failed = true);
+      await controller.setFlashMode(FlashMode.off);
+    } on CameraException {
+      // No flash on this camera.
     }
   }
 
-  @override
-  void dispose() {
-    unawaited(_controller?.dispose());
-    super.dispose();
-  }
-
   Future<void> _shoot() async {
-    final controller = _controller;
+    final controller = camera;
     if (controller == null || _busy) return;
     setState(() => _busy = true);
     try {
@@ -86,7 +56,7 @@ class _CameraScreenState extends State<CameraScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final controller = _controller;
+    final controller = camera;
     return Scaffold(
       backgroundColor: Colors.black,
       body: SafeArea(
@@ -95,7 +65,7 @@ class _CameraScreenState extends State<CameraScreen> {
           children: [
             if (controller != null)
               Center(child: CameraPreview(controller))
-            else if (_failed)
+            else if (cameraFailed)
               Center(
                 child: Padding(
                   padding: const EdgeInsets.all(32),

@@ -636,4 +636,31 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get artBookShareText => 'Hayalo ile çizilmiş bir yıl.';
+
+  @override
+  String get linkPrivacyPolicy => 'Gizlilik politikası';
+
+  @override
+  String get linkTerms => 'Kullanım koşulları';
+
+  @override
+  String get paywallFailed => 'Satın alma tamamlanamadı.';
+
+  @override
+  String get paywallPending =>
+      'Satın alma onay bekliyor. Onaylanınca çizimler açılır.';
+
+  @override
+  String get photoSaveFailed =>
+      'Çizim kaydedilemedi. Cihazın depolama alanı dolmuş olabilir.';
+
+  @override
+  String get artworkDelete => 'Çizimi sil';
+
+  @override
+  String get artworkDeleteTitle => 'Bu çizim silinsin mi?';
+
+  @override
+  String get artworkDeleteBody =>
+      'Çizim bu cihazdan ve Benim Dünyam\'dan silinir. Bu işlem geri alınamaz.';
 }

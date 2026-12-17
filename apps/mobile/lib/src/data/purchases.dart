@@ -35,6 +35,17 @@ class PurchaseUpdate {
   final DateTime? expiresAt;
 }
 
+/// Why a purchase that was started did not unlock anything (yet).
+enum PurchaseEnd {
+  /// The parent closed the store's sheet.
+  cancelled,
+
+  /// Waiting for approval (Ask to Buy) or a slow payment; if it goes
+  /// through, it arrives as a [PurchaseUpdate].
+  pending,
+  failed,
+}
+
 /// The app's only door to the stores. Everything else is offline.
 abstract class PurchaseService {
   /// The products that can be bought; empty when the store is unreachable.
@@ -55,6 +66,9 @@ abstract class PurchaseService {
   Future<void> redeemCode();
 
   Stream<PurchaseUpdate> get updates;
+
+  /// Purchases that ended without [updates] confirming them.
+  Stream<PurchaseEnd> get ended;
 
   void dispose();
 }
@@ -78,6 +92,9 @@ class NoStore implements PurchaseService {
 
   @override
   Stream<PurchaseUpdate> get updates => const Stream.empty();
+
+  @override
+  Stream<PurchaseEnd> get ended => const Stream.empty();
 
   @override
   void dispose() {}

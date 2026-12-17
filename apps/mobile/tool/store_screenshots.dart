@@ -20,7 +20,6 @@
 // plugin registrant.
 import 'dart:io';
 import 'dart:math' as math;
-import 'dart:typed_data';
 import 'dart:ui' as ui;
 
 import 'package:drift/drift.dart' show Value;
@@ -122,7 +121,8 @@ Future<void> loadFamily(String family, List<String> files) async {
   final loader = FontLoader(family);
   for (final path in files) {
     final file = File(path);
-    if (!file.existsSync()) fail('missing font $path (see the top of this file)');
+    if (!file.existsSync())
+      fail('missing font $path (see the top of this file)');
     loader.addFont(Future.value(ByteData.sublistView(file.readAsBytesSync())));
   }
   await loader.load();
@@ -298,7 +298,9 @@ Future<void> shoot(WidgetTester tester, String lang, int n, String name) async {
   );
   final (ios, play) = kLocales[lang]!;
   await tester.runAsync(() async {
-    final shot = await boundary.toImage(pixelRatio: kIosShot.width / kPhone.width);
+    final shot = await boundary.toImage(
+      pixelRatio: kIosShot.width / kPhone.width,
+    );
     save('$kOut/raw/$lang/${n}_$name.png', await opaquePng(shot));
     for (final (dir, size) in [
       ('ios/$ios', kIosShot),
@@ -415,7 +417,10 @@ void main() {
         }
         await tapKey(tester, 'player-done');
         await tapKey(tester, 'done-photo');
-        if (find.byKey(const Key('camera-explain-continue')).evaluate().isNotEmpty) {
+        if (find
+            .byKey(const Key('camera-explain-continue'))
+            .evaluate()
+            .isNotEmpty) {
           await tapKey(tester, 'camera-explain-continue');
           await passGate(tester);
         }

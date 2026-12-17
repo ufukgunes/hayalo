@@ -35,3 +35,4 @@ HARGA
 Pelajaran pertama gratis, dan setiap minggu satu pelajaran lagi terbuka sebagai hadiah. Gambar yang dibuat anak dari imajinasinya sendiri, di luar pelajaran, juga menjadi hidup dan bisa dibagikan tanpa pembelian. Semua pelajaran tersedia dengan langganan keluarga bulanan atau tahunan (uji coba 7 hari untuk tahunan) atau dengan sekali beli. Satu pembelian berlaku untuk semua profil anak. Langganan diperpanjang otomatis kecuali dibatalkan paling lambat 24 jam sebelum akhir periode, dan dapat dikelola serta dibatalkan di pengaturan akun App Store.
 
 Kebijakan privasi (dalam bahasa Inggris): https://ufukgunes.github.io/hayalo/en/privacy.html
+Ketentuan penggunaan (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/

@@ -635,4 +635,30 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get artBookShareText => 'سنة من الرسوم مع Hayalo.';
+
+  @override
+  String get linkPrivacyPolicy => 'سياسة الخصوصية';
+
+  @override
+  String get linkTerms => 'شروط الاستخدام';
+
+  @override
+  String get paywallFailed => 'تعذّر إتمام عملية الشراء.';
+
+  @override
+  String get paywallPending =>
+      'عملية الشراء بانتظار الموافقة. ستُفتح الرسوم فور الموافقة عليها.';
+
+  @override
+  String get photoSaveFailed => 'تعذّر حفظ الرسم. قد تكون ذاكرة الجهاز ممتلئة.';
+
+  @override
+  String get artworkDelete => 'حذف الرسم';
+
+  @override
+  String get artworkDeleteTitle => 'هل تريد حذف هذا الرسم؟';
+
+  @override
+  String get artworkDeleteBody =>
+      'سيُحذف من هذا الجهاز ومن «عالمي». لا يمكن التراجع عن ذلك.';
 }

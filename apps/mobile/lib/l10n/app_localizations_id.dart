@@ -634,4 +634,31 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get artBookShareText => 'Setahun penuh gambar, dibuat dengan Hayalo.';
+
+  @override
+  String get linkPrivacyPolicy => 'Kebijakan privasi';
+
+  @override
+  String get linkTerms => 'Ketentuan penggunaan';
+
+  @override
+  String get paywallFailed => 'Pembelian tidak dapat diselesaikan.';
+
+  @override
+  String get paywallPending =>
+      'Pembelian menunggu persetujuan. Gambar akan terbuka setelah disetujui.';
+
+  @override
+  String get photoSaveFailed =>
+      'Gambar tidak dapat disimpan. Penyimpanan perangkat mungkin penuh.';
+
+  @override
+  String get artworkDelete => 'Hapus gambar';
+
+  @override
+  String get artworkDeleteTitle => 'Hapus gambar ini?';
+
+  @override
+  String get artworkDeleteBody =>
+      'Gambar akan dihapus dari perangkat ini dan dari Duniaku. Ini tidak bisa dibatalkan.';
 }

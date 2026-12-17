@@ -20,11 +20,24 @@ class MapScreen extends ConsumerStatefulWidget {
 }
 
 class _MapScreenState extends ConsumerState<MapScreen> {
+  late final AppLifecycleListener _lifecycle;
+
   @override
   void initState() {
     super.initState();
+    // The map stays alive under the other screens, and phones keep apps
+    // around for days.
+    _lifecycle = AppLifecycleListener(
+      onResume: () => ref.read(appProvider.notifier).refreshDay(),
+    );
     // A new day (or a new child) gets its task when the map opens.
     Future.microtask(() => ref.read(appProvider.notifier).ensureTodayQuest());
+  }
+
+  @override
+  void dispose() {
+    _lifecycle.dispose();
+    super.dispose();
   }
 
   @override

@@ -641,4 +641,31 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get artBookShareText => 'Rok rysunków z Hayalo.';
+
+  @override
+  String get linkPrivacyPolicy => 'Polityka prywatności';
+
+  @override
+  String get linkTerms => 'Warunki korzystania';
+
+  @override
+  String get paywallFailed => 'Nie udało się dokończyć zakupu.';
+
+  @override
+  String get paywallPending =>
+      'Zakup czeka na zatwierdzenie. Rysunki otworzą się, gdy tylko zostanie potwierdzony.';
+
+  @override
+  String get photoSaveFailed =>
+      'Nie udało się zapisać rysunku. Pamięć urządzenia może być pełna.';
+
+  @override
+  String get artworkDelete => 'Usuń rysunek';
+
+  @override
+  String get artworkDeleteTitle => 'Usunąć ten rysunek?';
+
+  @override
+  String get artworkDeleteBody =>
+      'Zostanie usunięty z tego urządzenia i z Mojego świata. Tego nie da się cofnąć.';
 }

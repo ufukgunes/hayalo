@@ -35,3 +35,4 @@ Hayalo에서는 화면에 그림을 그리지 않습니다. 각 단계가 화면
 첫 수업은 무료이고, 매주 수업 하나가 선물로 열립니다. 수업 밖에서 아이가 스스로 상상해서 그린 그림도 구매 없이 살아나고 공유할 수 있습니다. 모든 수업은 월간 또는 연간 가족 구독(연간은 7일 무료 체험) 또는 한 번 구매로 이용할 수 있습니다. 한 번 구매하면 모든 아이 프로필에 적용됩니다. 구독은 기간이 끝나기 최소 24시간 전에 해지하지 않으면 자동으로 갱신되며, App Store 계정 설정에서 관리하고 해지할 수 있습니다.
 
 개인정보 처리방침(영어): https://ufukgunes.github.io/hayalo/en/privacy.html
+이용 약관(EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/

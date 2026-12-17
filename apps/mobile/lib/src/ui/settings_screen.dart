@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../data/links.dart';
 import '../state/app_state.dart';
 import 'onboarding_screen.dart';
 import 'paywall_screen.dart';
@@ -115,6 +116,13 @@ class SettingsScreen extends ConsumerWidget {
                 content: Text(l10n.settingsPrivacyBody),
                 actions: [
                   TextButton(
+                    key: const Key('settings-privacy-policy'),
+                    onPressed: () => ref.read(openLinkProvider)(
+                      privacyPolicyUrl(context.lang),
+                    ),
+                    child: Text(l10n.linkPrivacyPolicy),
+                  ),
+                  TextButton(
                     onPressed: () => Navigator.of(context).pop(),
                     child: Text(l10n.ok),
                   ),
@@ -122,6 +130,13 @@ class SettingsScreen extends ConsumerWidget {
               ),
             ),
           ),
+          if (Theme.of(context).platform == TargetPlatform.iOS)
+            ListTile(
+              key: const Key('settings-terms'),
+              leading: const Icon(Icons.description_outlined),
+              title: Text(l10n.linkTerms),
+              onTap: () => ref.read(openLinkProvider)(appleTermsUrl),
+            ),
         ],
       ),
     );

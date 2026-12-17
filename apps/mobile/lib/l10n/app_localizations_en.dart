@@ -637,4 +637,31 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get artBookShareText => 'A year of drawings, made with Hayalo.';
+
+  @override
+  String get linkPrivacyPolicy => 'Privacy policy';
+
+  @override
+  String get linkTerms => 'Terms of use';
+
+  @override
+  String get paywallFailed => 'The purchase could not be completed.';
+
+  @override
+  String get paywallPending =>
+      'The purchase is waiting for approval. The drawings open as soon as it goes through.';
+
+  @override
+  String get photoSaveFailed =>
+      'The drawing could not be saved. The device may be full.';
+
+  @override
+  String get artworkDelete => 'Delete drawing';
+
+  @override
+  String get artworkDeleteTitle => 'Delete this drawing?';
+
+  @override
+  String get artworkDeleteBody =>
+      'It will be deleted from this device, and from My World. This cannot be undone.';
 }

@@ -89,7 +89,18 @@ Future<Artwork?> addPhotoFlow(
     }
   }
   // Even without a processed drawing the photo is kept (as a plain picture).
-  return app.addPhoto(bytes, lessonId: lessonId, drawing: drawing);
+  try {
+    return await app.addPhoto(bytes, lessonId: lessonId, drawing: drawing);
+  } on Object catch (e) {
+    // Most likely a full device: say so instead of doing nothing.
+    debugPrint('save photo: $e');
+    if (context.mounted) {
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(context.l10n.photoSaveFailed)));
+    }
+    return null;
+  }
 }
 
 /// Runs the pipeline behind a "coming alive" dialog. Never throws.

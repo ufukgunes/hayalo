@@ -620,4 +620,28 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get artBookShareText => 'Hayaloでかいた一年分の絵。';
+
+  @override
+  String get linkPrivacyPolicy => 'プライバシーポリシー';
+
+  @override
+  String get linkTerms => '利用規約';
+
+  @override
+  String get paywallFailed => '購入を完了できませんでした。';
+
+  @override
+  String get paywallPending => '購入は承認待ちです。承認されると絵が開きます。';
+
+  @override
+  String get photoSaveFailed => '絵を保存できませんでした。端末の空き容量が足りない可能性があります。';
+
+  @override
+  String get artworkDelete => '絵を削除';
+
+  @override
+  String get artworkDeleteTitle => 'この絵を削除しますか？';
+
+  @override
+  String get artworkDeleteBody => 'この端末とマイワールドから削除されます。元に戻せません。';
 }

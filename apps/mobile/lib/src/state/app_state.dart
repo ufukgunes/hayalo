@@ -130,6 +130,7 @@ class AppState {
     Map<int, WorldItem>? world,
     List<Entitlement>? entitlements,
     bool? fullAccess,
+    String? weeklyFree,
     Map<String, DailyQuest>? quests,
     Map<String, EarnedBadge>? badges,
   }) => AppState(
@@ -141,7 +142,7 @@ class AppState {
     world: world ?? this.world,
     entitlements: entitlements ?? this.entitlements,
     fullAccess: fullAccess ?? this.fullAccess,
-    weeklyFree: weeklyFree,
+    weeklyFree: weeklyFree ?? this.weeklyFree,
     quests: quests ?? this.quests,
     badges: badges ?? this.badges,
   );
@@ -169,6 +170,30 @@ class AppState {
   );
 }
 
+/// The free lesson of [today]'s week. Fixed once chosen, so a content update
+/// cannot take it away mid-week.
+Future<String?> grantWeeklyFree(
+  AppDatabase db,
+  ContentCatalog content,
+  DateTime today,
+) async {
+  final week = isoWeekKey(today);
+  final grant = await (db.select(
+    db.freeLessonGrants,
+  )..where((g) => g.weekKey.equals(week))).getSingleOrNull();
+  if (grant != null) return grant.lessonId;
+  final lessonId = pickWeeklyFree(content, week);
+  if (lessonId != null) {
+    await db
+        .into(db.freeLessonGrants)
+        .insert(
+          FreeLessonGrantsCompanion.insert(weekKey: week, lessonId: lessonId),
+          mode: InsertMode.insertOrIgnore,
+        );
+  }
+  return lessonId;
+}
+
 /// Loads what the first frame needs. With a single profile it is selected
 /// right away; with several the child picks one first.
 Future<AppState> loadAppState(
@@ -180,25 +205,9 @@ Future<AppState> loadAppState(
   final settings = await db.loadSettings();
   final profiles = await db.loadProfiles();
   final entitlements = await db.loadEntitlements();
-  String? weeklyFree;
-  if (content != null) {
-    // Fixed once chosen, so a content update cannot take it away mid-week.
-    final week = isoWeekKey(today);
-    final grant = await (db.select(
-      db.freeLessonGrants,
-    )..where((g) => g.weekKey.equals(week))).getSingleOrNull();
-    weeklyFree = grant?.lessonId ?? pickWeeklyFree(content, week);
-    if (grant == null && weeklyFree != null) {
-      await db
-          .into(db.freeLessonGrants)
-          .insert(
-            FreeLessonGrantsCompanion.insert(
-              weekKey: week,
-              lessonId: weeklyFree,
-            ),
-          );
-    }
-  }
+  final weeklyFree = content == null
+      ? null
+      : await grantWeeklyFree(db, content, today);
   final base = AppState(
     settings: settings,
     profiles: profiles,
@@ -454,6 +463,39 @@ class AppController extends Notifier<AppState> {
     final artwork = artworks.firstWhere((a) => a.id == id);
     await _afterDrawing(profileId, artwork);
     return artwork;
+  }
+
+  /// Deletes one drawing: its row, its place in "My World" (cascades) and
+  /// its files. Tasks and badges it earned stay earned.
+  Future<void> deleteArtwork(int id) async {
+    final artwork = state.artworks.where((a) => a.id == id).firstOrNull;
+    if (artwork == null) return;
+    await (_db.delete(_db.artworks)..where((a) => a.id.equals(id))).go();
+    final store = ref.read(photoStoreProvider);
+    for (final path in [artwork.photoPath, artwork.texturePath].nonNulls) {
+      store.delete(path);
+    }
+    state = state.copyWith(
+      artworks: [
+        for (final a in state.artworks)
+          if (a.id != id) a,
+      ],
+      world: {...state.world}..remove(id),
+    );
+  }
+
+  /// Back in the app, maybe on another day: that day's task, and that
+  /// week's free lesson.
+  Future<void> refreshDay() async {
+    final weeklyFree = await grantWeeklyFree(
+      _db,
+      ref.read(contentProvider),
+      _now(),
+    );
+    if (weeklyFree != state.weeklyFree) {
+      state = state.copyWith(weeklyFree: weeklyFree);
+    }
+    await ensureTodayQuest();
   }
 
   /// Picks today's task for the active profile, once a day (SPEC Faz 7).

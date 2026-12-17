@@ -175,6 +175,35 @@ class _AliveScreenState extends ConsumerState<AliveScreen>
     );
   }
 
+  /// Deletes the drawing, after the gate and one more question.
+  Future<void> _delete(Artwork artwork) async {
+    if (!await showParentGate(context, ref.read(randomProvider)) || !mounted) {
+      return;
+    }
+    final l10n = context.l10n;
+    final sure = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(l10n.artworkDeleteTitle),
+        content: Text(l10n.artworkDeleteBody),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(false),
+            child: Text(l10n.cancel),
+          ),
+          FilledButton(
+            key: const Key('alive-delete-confirm'),
+            onPressed: () => Navigator.of(context).pop(true),
+            child: Text(l10n.profileDeleteConfirm),
+          ),
+        ],
+      ),
+    );
+    if (sure != true || !mounted) return;
+    await ref.read(appProvider.notifier).deleteArtwork(artwork.id);
+    if (mounted) context.go('/gallery');
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
@@ -229,6 +258,13 @@ class _AliveScreenState extends ConsumerState<AliveScreen>
                           icon: const Icon(Icons.close_rounded),
                         ),
                         const Spacer(),
+                        if (widget.fromGallery)
+                          IconButton(
+                            key: const Key('alive-delete'),
+                            tooltip: l10n.artworkDelete,
+                            onPressed: () => _delete(artwork),
+                            icon: const Icon(Icons.delete_outline_rounded),
+                          ),
                         Builder(
                           builder: (context) => IconButton(
                             key: const Key('alive-share'),

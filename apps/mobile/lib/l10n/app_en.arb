@@ -305,5 +305,13 @@
   "artBookClosing": "Keep on drawing!",
   "artBookMaking": "Making the book…",
   "artBookFailed": "The book could not be made.",
-  "artBookShareText": "A year of drawings, made with Hayalo."
+  "artBookShareText": "A year of drawings, made with Hayalo.",
+  "linkPrivacyPolicy": "Privacy policy",
+  "linkTerms": "Terms of use",
+  "paywallFailed": "The purchase could not be completed.",
+  "paywallPending": "The purchase is waiting for approval. The drawings open as soon as it goes through.",
+  "photoSaveFailed": "The drawing could not be saved. The device may be full.",
+  "artworkDelete": "Delete drawing",
+  "artworkDeleteTitle": "Delete this drawing?",
+  "artworkDeleteBody": "It will be deleted from this device, and from My World. This cannot be undone."
 }

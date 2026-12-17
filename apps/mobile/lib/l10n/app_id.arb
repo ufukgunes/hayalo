@@ -189,5 +189,13 @@
   "artBookClosing": "Terus menggambar!",
   "artBookMaking": "Membuat buku…",
   "artBookFailed": "Buku tidak bisa dibuat.",
-  "artBookShareText": "Setahun penuh gambar, dibuat dengan Hayalo."
+  "artBookShareText": "Setahun penuh gambar, dibuat dengan Hayalo.",
+  "linkPrivacyPolicy": "Kebijakan privasi",
+  "linkTerms": "Ketentuan penggunaan",
+  "paywallFailed": "Pembelian tidak dapat diselesaikan.",
+  "paywallPending": "Pembelian menunggu persetujuan. Gambar akan terbuka setelah disetujui.",
+  "photoSaveFailed": "Gambar tidak dapat disimpan. Penyimpanan perangkat mungkin penuh.",
+  "artworkDelete": "Hapus gambar",
+  "artworkDeleteTitle": "Hapus gambar ini?",
+  "artworkDeleteBody": "Gambar akan dihapus dari perangkat ini dan dari Duniaku. Ini tidak bisa dibatalkan."
 }

@@ -189,5 +189,13 @@
   "artBookClosing": "Rysuj dalej!",
   "artBookMaking": "Przygotowuję album…",
   "artBookFailed": "Nie udało się przygotować albumu.",
-  "artBookShareText": "Rok rysunków z Hayalo."
+  "artBookShareText": "Rok rysunków z Hayalo.",
+  "linkPrivacyPolicy": "Polityka prywatności",
+  "linkTerms": "Warunki korzystania",
+  "paywallFailed": "Nie udało się dokończyć zakupu.",
+  "paywallPending": "Zakup czeka na zatwierdzenie. Rysunki otworzą się, gdy tylko zostanie potwierdzony.",
+  "photoSaveFailed": "Nie udało się zapisać rysunku. Pamięć urządzenia może być pełna.",
+  "artworkDelete": "Usuń rysunek",
+  "artworkDeleteTitle": "Usunąć ten rysunek?",
+  "artworkDeleteBody": "Zostanie usunięty z tego urządzenia i z Mojego świata. Tego nie da się cofnąć."
 }

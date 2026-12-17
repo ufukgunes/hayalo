@@ -35,3 +35,4 @@ CENY
 Pierwsza lekcja jest za darmo, a co tydzień w prezencie otwiera się kolejna. Rysunki, które dzieci wymyślą same, poza lekcjami, też ożywają i można się nimi dzielić, bez żadnego zakupu. Wszystkie lekcje w miesięcznej lub rocznej subskrypcji rodzinnej (7 dni próbnych w rocznej) albo za jednorazowym zakupem. Jeden zakup obejmuje wszystkie profile dzieci. Subskrypcja odnawia się automatycznie, jeśli nie zostanie anulowana co najmniej 24 godziny przed końcem okresu; można nią zarządzać i ją anulować w ustawieniach konta App Store.
 
 Polityka prywatności (po angielsku): https://ufukgunes.github.io/hayalo/en/privacy.html
+Warunki korzystania (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/

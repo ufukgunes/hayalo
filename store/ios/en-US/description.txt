@@ -38,3 +38,4 @@ PRICING
 The first lesson is free, and one more lesson opens as a gift every week. Drawings children make up on their own, outside the lessons, also come alive and can be shared, with no purchase needed. All lessons with a monthly or yearly family subscription (7-day trial on yearly) or a one-time purchase. One purchase covers every child profile. Subscriptions renew unless cancelled at least 24 hours before the end of the period, and can be managed and cancelled in your App Store account settings.
 
 Privacy policy: https://ufukgunes.github.io/hayalo/en/privacy.html
+Terms of use (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/

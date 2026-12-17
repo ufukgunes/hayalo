@@ -19,7 +19,7 @@ void main() {
   testWidgets('trace mode: camera, lines, opacity, move, lock, steps', (
     tester,
   ) async {
-    // The screen must stay on while tracing, and only then.
+    // The screen stays on for the whole lesson, tracing or not.
     final screenCalls = <Object?>[];
     tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
       const MethodChannel('hayalo/screen'),
@@ -121,7 +121,7 @@ void main() {
     await tapKey(tester, 'trace-close');
     expect(find.byKey(const Key('player-canvas')), findsOneWidget);
     expect(find.text('3 / 9'), findsOneWidget);
-    expect(screenCalls, [true, false]);
+    expect(screenCalls, [true], reason: 'the lesson goes on');
 
     // Second time: straight in, no explanation or gate.
     await tapKey(tester, 'player-trace');
@@ -137,7 +137,7 @@ void main() {
     expect(find.text('Harikasın, Ada!'), findsOneWidget);
     final done = (await app.database.loadProgress(profile.id))['sea.fish_01']!;
     expect(done.status, LessonStatus.done);
-    expect(screenCalls, [true, false, true, false]);
+    expect(screenCalls, [true, false]);
   });
 
   testWidgets('trace mode stays closed when the parent backs out', (
@@ -152,5 +152,8 @@ void main() {
     expect(find.byKey(const Key('fake-camera')), findsNothing);
     expect(find.byKey(const Key('player-canvas')), findsOneWidget);
     expect((await app.database.loadSettings()).cameraExplained, isFalse);
+    // Closed here: the player stores its time when it goes away, which must
+    // not happen after the database is closed.
+    await tapKey(tester, 'player-close');
   });
 }

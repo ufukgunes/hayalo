@@ -46,7 +46,14 @@ String lessonSource(
 class FakeStore implements PurchaseService {
   final StreamController<PurchaseUpdate> _updates =
       StreamController.broadcast();
+  final StreamController<PurchaseEnd> _ended = StreamController.broadcast();
   final List<String> bought = [];
+
+  /// How the next purchases end instead of being bought.
+  PurchaseEnd? end;
+
+  @override
+  Stream<PurchaseEnd> get ended => _ended.stream;
   bool available = true;
 
   /// Whether the store still offers this family the yearly plan's trial.
@@ -76,6 +83,10 @@ class FakeStore implements PurchaseService {
 
   @override
   Future<bool> buy(String productId) async {
+    if (end case final end?) {
+      _ended.add(end);
+      return true; // Like the App Store: started, then nothing came of it.
+    }
     bought.add(productId);
     _updates.add(PurchaseUpdate(productId: productId, active: true));
     return true;
@@ -102,7 +113,10 @@ class FakeStore implements PurchaseService {
   Stream<PurchaseUpdate> get updates => _updates.stream;
 
   @override
-  void dispose() => unawaited(_updates.close());
+  void dispose() {
+    unawaited(_updates.close());
+    unawaited(_ended.close());
+  }
 }
 
 /// Two paths: sea (3 lessons) and animals (2 lessons). With [paid], only
@@ -225,6 +239,9 @@ class TestApp {
   /// What reached the system share sheet: the file and its text.
   final List<(ClipFile, String)> shared = [];
 
+  /// Web pages opened.
+  final List<Uri> links = [];
+
   /// Photos handed to the pipeline, with the corners set by hand (if any).
   final List<List<double>?> processed = [];
 
@@ -263,6 +280,10 @@ class TestApp {
           requestReview: () async => reviews++,
           clipMaker: clips,
           artBookMaker: books,
+          openLink: (url) async {
+            links.add(url);
+            return true;
+          },
           theme: theme,
           shareFile: (file, {required text, origin}) async =>
               shared.add((file, text)),

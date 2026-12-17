@@ -173,7 +173,8 @@ class _ProfileEditScreenState extends ConsumerState<ProfileEditScreen> {
       ageBand: _draft.ageBand,
       leftHanded: _draft.leftHanded,
     );
-    if (id != null) await app.selectProfile(id);
+    // Editing from the parent settings must not change who is drawing.
+    if (id != null && widget.backTo == null) await app.selectProfile(id);
     if (!mounted) return;
     context.go(widget.backTo ?? (id == null ? '/profiles' : '/'));
   }

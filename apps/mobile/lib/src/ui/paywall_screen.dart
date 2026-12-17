@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../data/links.dart';
 import '../data/purchases.dart';
 import '../state/access.dart';
 import '../state/app_state.dart';
@@ -37,11 +38,45 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
       .read(purchaseServiceProvider)
       .loadProducts();
   String? _buying;
+  late final StreamSubscription<PurchaseEnd> _ended;
+
+  @override
+  void initState() {
+    super.initState();
+    _ended = ref.read(purchaseServiceProvider).ended.listen(_onEnded);
+  }
+
+  @override
+  void dispose() {
+    unawaited(_ended.cancel());
+    super.dispose();
+  }
+
+  /// Nothing was bought (yet): the products can be tapped again.
+  void _onEnded(PurchaseEnd end) {
+    if (!mounted) return;
+    setState(() => _buying = null);
+    final text = switch (end) {
+      PurchaseEnd.cancelled => null, // The parent's own choice.
+      PurchaseEnd.pending => context.l10n.paywallPending,
+      PurchaseEnd.failed => context.l10n.paywallFailed,
+    };
+    if (text != null) _say(text);
+  }
+
+  void _say(String text) => ScaffoldMessenger.of(context)
+    ..hideCurrentSnackBar()
+    ..showSnackBar(SnackBar(content: Text(text)));
+
+  Future<void> _restore() async {
+    await ref.read(purchaseServiceProvider).restore();
+    if (mounted) _say(context.l10n.settingsRestoreAsked);
+  }
 
   Future<void> _buy(String id) async {
     setState(() => _buying = id);
     final started = await ref.read(purchaseServiceProvider).buy(id);
-    if (mounted && !started) setState(() => _buying = null);
+    if (mounted && !started) _onEnded(PurchaseEnd.failed);
   }
 
   @override
@@ -146,14 +181,32 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
             ),
             TextButton(
               key: const Key('paywall-restore'),
-              onPressed: () =>
-                  unawaited(ref.read(purchaseServiceProvider).restore()),
+              onPressed: _restore,
               child: Text(l10n.settingsRestore),
             ),
             Text(
               l10n.paywallLegal,
               textAlign: TextAlign.center,
               style: Theme.of(context).textTheme.bodySmall,
+            ),
+            // The App Store wants both links next to a subscription.
+            Wrap(
+              alignment: WrapAlignment.center,
+              children: [
+                TextButton(
+                  key: const Key('paywall-privacy'),
+                  onPressed: () => ref.read(openLinkProvider)(
+                    privacyPolicyUrl(context.lang),
+                  ),
+                  child: Text(l10n.linkPrivacyPolicy),
+                ),
+                if (Theme.of(context).platform == TargetPlatform.iOS)
+                  TextButton(
+                    key: const Key('paywall-terms'),
+                    onPressed: () => ref.read(openLinkProvider)(appleTermsUrl),
+                    child: Text(l10n.linkTerms),
+                  ),
+              ],
             ),
           ],
         ],

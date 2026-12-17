@@ -35,3 +35,4 @@ PREZZI
 La prima lezione è gratis e ogni settimana se ne apre un'altra in regalo. Anche i disegni che i bambini inventano da soli, fuori dalle lezioni, prendono vita e si possono condividere, senza acquisti. Tutte le lezioni con un abbonamento famiglia mensile o annuale (7 giorni di prova sull'annuale) o con un acquisto unico. Un acquisto vale per tutti i profili dei bambini. Gli abbonamenti si rinnovano automaticamente se non vengono annullati almeno 24 ore prima della fine del periodo e si possono gestire e annullare nelle impostazioni dell'account App Store.
 
 Informativa sulla privacy (in inglese): https://ufukgunes.github.io/hayalo/en/privacy.html
+Condizioni d'uso (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/

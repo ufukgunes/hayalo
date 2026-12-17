@@ -41,6 +41,7 @@ class TraceScreen extends ConsumerStatefulWidget {
 class _TraceScreenState extends ConsumerState<TraceScreen>
     with SingleTickerProviderStateMixin {
   late final AnimationController _anim = AnimationController(vsync: this);
+  final ScreenAwake _awake = ScreenAwake();
   late final Lesson? _lesson = ref
       .read(contentProvider)
       .lesson(widget.lessonId);
@@ -67,7 +68,7 @@ class _TraceScreenState extends ConsumerState<TraceScreen>
   @override
   void initState() {
     super.initState();
-    unawaited(keepScreenOn(true));
+    _awake.hold();
   }
 
   @override
@@ -80,7 +81,7 @@ class _TraceScreenState extends ConsumerState<TraceScreen>
 
   @override
   void dispose() {
-    unawaited(keepScreenOn(false));
+    _awake.release();
     _anim.dispose();
     super.dispose();
   }

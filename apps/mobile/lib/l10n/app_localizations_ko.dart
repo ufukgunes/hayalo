@@ -620,4 +620,28 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get artBookShareText => 'Hayalo로 그린 한 해의 그림.';
+
+  @override
+  String get linkPrivacyPolicy => '개인정보 처리방침';
+
+  @override
+  String get linkTerms => '이용 약관';
+
+  @override
+  String get paywallFailed => '구매를 완료하지 못했어요.';
+
+  @override
+  String get paywallPending => '구매가 승인을 기다리고 있어요. 승인되면 그림이 열려요.';
+
+  @override
+  String get photoSaveFailed => '그림을 저장하지 못했어요. 기기 저장 공간이 부족할 수 있어요.';
+
+  @override
+  String get artworkDelete => '그림 삭제';
+
+  @override
+  String get artworkDeleteTitle => '이 그림을 삭제할까요?';
+
+  @override
+  String get artworkDeleteBody => '이 기기와 나의 세상에서 삭제됩니다. 되돌릴 수 없어요.';
 }

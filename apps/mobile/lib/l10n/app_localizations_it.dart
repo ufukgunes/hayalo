@@ -634,4 +634,31 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get artBookShareText => 'Un anno di disegni, fatti con Hayalo.';
+
+  @override
+  String get linkPrivacyPolicy => 'Informativa sulla privacy';
+
+  @override
+  String get linkTerms => 'Condizioni d\'uso';
+
+  @override
+  String get paywallFailed => 'Non è stato possibile completare l\'acquisto.';
+
+  @override
+  String get paywallPending =>
+      'L\'acquisto è in attesa di approvazione. I disegni si apriranno appena sarà confermato.';
+
+  @override
+  String get photoSaveFailed =>
+      'Non è stato possibile salvare il disegno. La memoria del dispositivo potrebbe essere piena.';
+
+  @override
+  String get artworkDelete => 'Elimina disegno';
+
+  @override
+  String get artworkDeleteTitle => 'Eliminare questo disegno?';
+
+  @override
+  String get artworkDeleteBody =>
+      'Sarà eliminato da questo dispositivo e da Il mio mondo. Non si può annullare.';
 }

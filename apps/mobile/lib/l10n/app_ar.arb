@@ -189,5 +189,13 @@
   "artBookClosing": "واصل الرسم!",
   "artBookMaking": "جارٍ إعداد الكتاب…",
   "artBookFailed": "تعذّر إعداد الكتاب.",
-  "artBookShareText": "سنة من الرسوم مع Hayalo."
+  "artBookShareText": "سنة من الرسوم مع Hayalo.",
+  "linkPrivacyPolicy": "سياسة الخصوصية",
+  "linkTerms": "شروط الاستخدام",
+  "paywallFailed": "تعذّر إتمام عملية الشراء.",
+  "paywallPending": "عملية الشراء بانتظار الموافقة. ستُفتح الرسوم فور الموافقة عليها.",
+  "photoSaveFailed": "تعذّر حفظ الرسم. قد تكون ذاكرة الجهاز ممتلئة.",
+  "artworkDelete": "حذف الرسم",
+  "artworkDeleteTitle": "هل تريد حذف هذا الرسم؟",
+  "artworkDeleteBody": "سيُحذف من هذا الجهاز ومن «عالمي». لا يمكن التراجع عن ذلك."
 }

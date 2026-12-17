@@ -189,5 +189,13 @@
   "artBookClosing": "これからもかこうね！",
   "artBookMaking": "本をつくっています…",
   "artBookFailed": "本をつくれませんでした。",
-  "artBookShareText": "Hayaloでかいた一年分の絵。"
+  "artBookShareText": "Hayaloでかいた一年分の絵。",
+  "linkPrivacyPolicy": "プライバシーポリシー",
+  "linkTerms": "利用規約",
+  "paywallFailed": "購入を完了できませんでした。",
+  "paywallPending": "購入は承認待ちです。承認されると絵が開きます。",
+  "photoSaveFailed": "絵を保存できませんでした。端末の空き容量が足りない可能性があります。",
+  "artworkDelete": "絵を削除",
+  "artworkDeleteTitle": "この絵を削除しますか？",
+  "artworkDeleteBody": "この端末とマイワールドから削除されます。元に戻せません。"
 }

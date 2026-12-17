@@ -16,6 +16,11 @@ Son güncelleme: 2026-12-07 (status.py çıktısıyla)
 **Sıradaki adım:** App Review sonucunu bekle. DSA kimlik belgesi (kullanıcı, pasaport) hâlâ bekliyor:
 tamamlanmadan uygulama AB'de görünmez. Tarayıcı: Playwright, CDP portu 9333,
 profil `%USERPROFILE%\.hayalo\browser` (giriş orada kalıcı).
+**Sonraki build'i (5) bekleyen düzeltmeler (2026-12-17, kodda hazır, yüklenmedi):** build 4'te satın
+alma penceresi kapatılınca paywall kilitleniyor; paywall ve ayarlarda gizlilik politikası ve kullanım
+koşulları bağlantısı yok (3.1.2 ret sebebi olabilir; inceleme notu ve Apple'a cevabımız ise bağlantı var gibi
+yazıyor). Ret gelirse ya da gönderim geri çekilirse: yeni build + `listing.py` (açıklamalara EULA satırı eklendi).
+Yayına çıkınca `site/` gizlilik sayfalarına tek çizim silme eklenecek (Galeri → çizim → çöp kutusu).
 
 ## Kontrol listesi
 
@@ -77,6 +82,7 @@ profil `%USERPROFILE%\.hayalo\browser` (giriş orada kalıcı).
 - Mac yok: iOS'a özel kod (klip kanalı, StoreKit) yalnız CI'da derleniyor, cihazda denenmedi.
 
 ## Günlük
+- 2026-12-17: Hâlâ `WAITING_FOR_REVIEW` (9 Aralık'tan beri). Kod gözden geçirildi, düzeltmeler sonraki build için hazır.
 - 2026-12-09: Yeniden gönderildi → `WAITING_FOR_REVIEW`. "Resubmit" düğmesi sürüm düzenlenene kadar
   pasif: sürüm sayfasında "Update Review" ile açılıyor. İnceleme notunun Kids bölümü 1.3'ün dört
   sorusunu tek tek cevaplıyor (`store/ios/review_notes.txt`).

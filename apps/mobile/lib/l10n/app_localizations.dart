@@ -1249,6 +1249,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'A year of drawings, made with Hayalo.'**
   String get artBookShareText;
+
+  /// No description provided for @linkPrivacyPolicy.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy policy'**
+  String get linkPrivacyPolicy;
+
+  /// No description provided for @linkTerms.
+  ///
+  /// In en, this message translates to:
+  /// **'Terms of use'**
+  String get linkTerms;
+
+  /// No description provided for @paywallFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The purchase could not be completed.'**
+  String get paywallFailed;
+
+  /// No description provided for @paywallPending.
+  ///
+  /// In en, this message translates to:
+  /// **'The purchase is waiting for approval. The drawings open as soon as it goes through.'**
+  String get paywallPending;
+
+  /// No description provided for @photoSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The drawing could not be saved. The device may be full.'**
+  String get photoSaveFailed;
+
+  /// No description provided for @artworkDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete drawing'**
+  String get artworkDelete;
+
+  /// No description provided for @artworkDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this drawing?'**
+  String get artworkDeleteTitle;
+
+  /// No description provided for @artworkDeleteBody.
+  ///
+  /// In en, this message translates to:
+  /// **'It will be deleted from this device, and from My World. This cannot be undone.'**
+  String get artworkDeleteBody;
 }
 
 class _AppLocalizationsDelegate

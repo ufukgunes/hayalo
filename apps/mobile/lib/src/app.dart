@@ -13,6 +13,7 @@ import 'package:material_ui/material_ui.dart';
 import '../l10n/app_localizations.dart';
 import 'data/content_catalog.dart';
 import 'data/database.dart';
+import 'data/links.dart';
 import 'data/photo_store.dart';
 import 'data/purchases.dart';
 import 'data/review.dart';
@@ -78,6 +79,7 @@ class HayaloApp extends StatelessWidget {
     this.clipMaker,
     this.shareFile,
     this.artBookMaker,
+    this.openLink,
     this.theme,
     super.key,
   });
@@ -105,6 +107,9 @@ class HayaloApp extends StatelessWidget {
   /// Makes the year-end art book; on this device by default.
   final ArtBookMaker? artBookMaker;
 
+  /// Opens web pages; the device browser by default.
+  final OpenLink? openLink;
+
   /// [hayaloTheme] by default; the store screenshot tool passes one with an
   /// emoji font, which the test renderer lacks.
   final ThemeData? theme;
@@ -128,6 +133,7 @@ class HayaloApp extends StatelessWidget {
       if (shareFile != null) shareFileProvider.overrideWithValue(shareFile!),
       if (artBookMaker != null)
         artBookMakerProvider.overrideWithValue(artBookMaker!),
+      if (openLink != null) openLinkProvider.overrideWithValue(openLink!),
       if (theme != null) themeProvider.overrideWithValue(theme!),
     ],
     child: const _HayaloRoot(),

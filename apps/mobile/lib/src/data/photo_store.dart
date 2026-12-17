@@ -35,6 +35,15 @@ class PhotoStore {
 
   File file(String relative) => File(p.join(root.path, relative));
 
+  /// Removes one file. A file that is gone or still in use is no error.
+  void delete(String relative) {
+    try {
+      file(relative).deleteSync();
+    } on FileSystemException {
+      // Nothing more to do.
+    }
+  }
+
   /// Removes every file of [profileId] (photos and textures).
   void deleteProfile(int profileId) {
     final dir = Directory(p.join(root.path, 'photos', 'p$profileId'));

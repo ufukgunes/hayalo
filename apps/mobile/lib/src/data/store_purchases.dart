@@ -53,6 +53,14 @@ StoreOffer? pickOffer(List<ProductDetails> rows) {
   );
 }
 
+/// How a purchase ended that the store did not confirm; `null` when it did.
+PurchaseEnd? purchaseEnd(PurchaseStatus status) => switch (status) {
+  PurchaseStatus.canceled => PurchaseEnd.cancelled,
+  PurchaseStatus.pending => PurchaseEnd.pending,
+  PurchaseStatus.error => PurchaseEnd.failed,
+  PurchaseStatus.purchased || PurchaseStatus.restored => null,
+};
+
 /// [PurchaseService] over App Store and Google Play (SPEC §8). No server:
 ///
 /// * iOS: StoreKit 2. Only transactions StoreKit verified on the device
@@ -74,11 +82,15 @@ class StorePurchases implements PurchaseService {
   final InAppPurchase _iap = InAppPurchase.instance;
   final StreamController<PurchaseUpdate> _updates =
       StreamController.broadcast();
+  final StreamController<PurchaseEnd> _ended = StreamController.broadcast();
   late final StreamSubscription<List<PurchaseDetails>> _purchases;
   final Map<String, ProductDetails> _details = {};
 
   @override
   Stream<PurchaseUpdate> get updates => _updates.stream;
+
+  @override
+  Stream<PurchaseEnd> get ended => _ended.stream;
 
   @override
   Future<List<StoreProduct>> loadProducts() async {
@@ -174,6 +186,8 @@ class StorePurchases implements PurchaseService {
         // this state once the payment went through.
         _updates.add(PurchaseUpdate(productId: p.productID, active: true));
       }
+      final end = purchaseEnd(p.status);
+      if (end != null) _ended.add(end);
       if (p.pendingCompletePurchase) {
         // Finishes the transaction (iOS) / acknowledges it (Android);
         // unacknowledged Play purchases are refunded after three days.
@@ -242,5 +256,6 @@ class StorePurchases implements PurchaseService {
   void dispose() {
     unawaited(_purchases.cancel());
     unawaited(_updates.close());
+    unawaited(_ended.close());
   }
 }

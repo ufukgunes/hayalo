@@ -6,6 +6,7 @@ import 'package:lesson_core/lesson_render.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../data/database.dart';
+import '../data/screen_awake.dart';
 import '../state/app_state.dart';
 import 'capture_flow.dart';
 import 'trace_screen.dart';
@@ -37,6 +38,14 @@ class _LessonPlayerState extends ConsumerState<LessonPlayerScreen>
 
   // Read up front: `ref` cannot be used in dispose().
   late final AppController _app;
+  late final Narrator _narrator;
+  late final AppLifecycleListener _lifecycle;
+
+  /// The screen stays on while the child draws a step on paper, but not
+  /// forever on a phone left on the table.
+  static const Duration _awakeFor = Duration(minutes: 10);
+  final ScreenAwake _awake = ScreenAwake();
+  Timer? _awakeTimer;
 
   /// Time spent in the lesson, for the parent panel.
   final Stopwatch _time = Stopwatch()..start();
@@ -50,6 +59,22 @@ class _LessonPlayerState extends ConsumerState<LessonPlayerScreen>
   void initState() {
     super.initState();
     _app = ref.read(appProvider.notifier);
+    _narrator = ref.read(narratorProvider);
+    // In the background nobody is drawing along: no time, no voice. Trace
+    // mode lies over this screen, so this covers it too.
+    _lifecycle = AppLifecycleListener(
+      onHide: () {
+        _time.stop();
+        unawaited(_narrator.stop());
+      },
+      onShow: _time.start,
+    );
+  }
+
+  void _stayAwake() {
+    _awake.hold();
+    _awakeTimer?.cancel();
+    _awakeTimer = Timer(_awakeFor, _awake.release);
   }
 
   @override
@@ -68,6 +93,9 @@ class _LessonPlayerState extends ConsumerState<LessonPlayerScreen>
 
   @override
   void dispose() {
+    _lifecycle.dispose();
+    _awakeTimer?.cancel();
+    _awake.release();
     unawaited(_app.addActiveTime(_time.elapsed));
     _anim.dispose();
     super.dispose();
@@ -79,6 +107,7 @@ class _LessonPlayerState extends ConsumerState<LessonPlayerScreen>
 
   /// Animates the current step from the start and narrates it.
   void _play() {
+    _stayAwake();
     final step = _lesson!.steps[_step];
     _anim.duration = _duration(step);
     unawaited(_anim.forward(from: 0));
