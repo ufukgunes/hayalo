@@ -7,7 +7,7 @@ Gerçek durumu API'den okumak için: `python -I -u tools/app_store/status.py`
 (birkaç dakika sürer; hiçbir şeyi değiştirmez). Depo açık: adres, telefon,
 anahtar kimlikleri, test kullanıcılarının e-postaları buraya yazılmaz.
 
-Son güncelleme: 2026-12-07 (status.py çıktısıyla)
+Son güncelleme: 2026-12-17 (API'den)
 
 ## Şu an
 
@@ -16,10 +16,10 @@ Son güncelleme: 2026-12-07 (status.py çıktısıyla)
 **Sıradaki adım:** App Review sonucunu bekle. DSA kimlik belgesi (kullanıcı, pasaport) hâlâ bekliyor:
 tamamlanmadan uygulama AB'de görünmez. Tarayıcı: Playwright, CDP portu 9333,
 profil `%USERPROFILE%\.hayalo\browser` (giriş orada kalıcı).
-**Sonraki build'i (5) bekleyen düzeltmeler (2026-12-17, kodda hazır, yüklenmedi):** build 4'te satın
-alma penceresi kapatılınca paywall kilitleniyor; paywall ve ayarlarda gizlilik politikası ve kullanım
-koşulları bağlantısı yok (3.1.2 ret sebebi olabilir; inceleme notu ve Apple'a cevabımız ise bağlantı var gibi
-yazıyor). Ret gelirse ya da gönderim geri çekilirse: yeni build + `listing.py` (açıklamalara EULA satırı eklendi).
+**Build 5 TestFlight'ta (2026-12-17, VALID), incelemeye gönderilmedi.** Düzelttikleri: build 4'te satın alma
+penceresi iptal edilince paywall kilitleniyor; gizlilik politikası ve kullanım koşulları bağlantısı yok (3.1.2 ret
+sebebi olabilir). Kullanıcı iPhone'da deneyip onaylayınca: gönderimi geri çek, sürümde build 5'i seç, `listing.py`
+(açıklamalara EULA satırı), sonra sürüm + 3 ürün + grup birlikte yeniden gönder.
 Yayına çıkınca `site/` gizlilik sayfalarına tek çizim silme eklenecek (Galeri → çizim → çöp kutusu).
 
 ## Kontrol listesi
@@ -67,7 +67,7 @@ Yayına çıkınca `site/` gizlilik sayfalarına tek çizim silme eklenecek (Gal
 - İlk ürünler uygulamanın ilk sürümüyle birlikte incelemeye gönderilmeli
 
 ### TestFlight
-- Buildler (hepsi VALID, beta testine hazır): 0.1.0 (1), 1.0.0 (2), (3), (4)
+- Buildler (hepsi VALID, beta testine hazır): 0.1.0 (1), 1.0.0 (2), (3), (4), (5)
 - [x] İç test grubu "Ev": hesap sahibi test kullanıcısı olarak eklendi (davet e-postası Apple ID adresine)
 - [ ] iPhone'da gerçek kurulum ve deneme (henüz yapılmadı)
 - [ ] Sandbox hesabıyla satın alma, geri yükleme, iptal, teklif kodu denemesi
@@ -82,6 +82,7 @@ Yayına çıkınca `site/` gizlilik sayfalarına tek çizim silme eklenecek (Gal
 - Mac yok: iOS'a özel kod (klip kanalı, StoreKit) yalnız CI'da derleniyor, cihazda denenmedi.
 
 ## Günlük
+- 2026-12-17: 1.0.0 (5) yüklendi (`ios-1.0.0-polish`), VALID. İncelemedeki gönderim hâlâ build 4.
 - 2026-12-17: Hâlâ `WAITING_FOR_REVIEW` (9 Aralık'tan beri). Kod gözden geçirildi, düzeltmeler sonraki build için hazır.
 - 2026-12-09: Yeniden gönderildi → `WAITING_FOR_REVIEW`. "Resubmit" düğmesi sürüm düzenlenene kadar
   pasif: sürüm sayfasında "Update Review" ile açılıyor. İnceleme notunun Kids bölümü 1.3'ün dört
