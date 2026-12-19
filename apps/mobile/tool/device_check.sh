@@ -18,8 +18,9 @@ for name in come_alive clip smoke; do
   echo "::group::$name"
   rm -rf build/integration
   mkdir -p "build/device_check/$name"
-  # A drive that cannot reach the app would wait for hours.
-  if timeout 1500 flutter drive --driver=test_driver/integration_test.dart \
+  # A drive that cannot reach the app would wait for hours (macOS has no
+  # `timeout`).
+  if perl -e 'alarm shift; exec @ARGV' 1500 flutter drive --driver=test_driver/integration_test.dart \
       --target="integration_test/${name}_test.dart" -d "$device" 2>&1 \
       | tee "build/device_check/$name/log.txt"; [[ ${PIPESTATUS[0]} -eq 0 ]]; then
     result=passed

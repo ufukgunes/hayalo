@@ -9,6 +9,10 @@ on:
   push:
     tags: ['check-*']
   workflow_dispatch:
+    inputs:
+      only:
+        description: ios, android or both
+        default: both
 
 permissions:
   contents: read
@@ -19,6 +23,7 @@ defaults:
 
 jobs:
   ios:
+    if: ${{ inputs.only != 'android' }}
     runs-on: macos-26
     timeout-minutes: 120
     steps:
@@ -56,6 +61,7 @@ jobs:
           path: apps/mobile/build/device_check
 
   android:
+    if: ${{ inputs.only != 'ios' }}
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:
