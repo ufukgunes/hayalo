@@ -11,15 +11,15 @@ Son güncelleme: 2026-12-19 (API'den)
 
 ## Şu an
 
-**Aşama:** 1.0.0 (build 4) + 4 ürün 2026-12-09'da yeniden gönderildi: `WAITING_FOR_REVIEW`
-(ilk gönderim Kids kategorisi soruları yüzünden 2.1.0 ile reddedilmişti; cevap yazıldı).
+**Aşama:** 1.0.0 (build 5) + 4 ürün 2026-12-19'da gönderildi: `WAITING_FOR_REVIEW`
+(build 4 gönderimi 9 Aralık'tan beri sıradaydı, incelenmeden geri çekildi; ilk gönderim Kids kategorisi
+soruları yüzünden 2.1.0 ile reddedilmişti, cevap inceleme notunda).
 **Sıradaki adım:** App Review sonucunu bekle. DSA kimlik belgesi (kullanıcı, pasaport) hâlâ bekliyor:
 tamamlanmadan uygulama AB'de görünmez. Tarayıcı: Playwright, CDP portu 9333,
 profil `%USERPROFILE%\.hayalo\browser` (giriş orada kalıcı).
-**Build 5 TestFlight'ta (2026-12-17, VALID), incelemeye gönderilmedi.** Düzelttikleri: build 4'te satın alma
-penceresi iptal edilince paywall kilitleniyor; gizlilik politikası ve kullanım koşulları bağlantısı yok (3.1.2 ret
-sebebi olabilir). Kullanıcı iPhone'da deneyip onaylayınca: gönderimi geri çek, sürümde build 5'i seç, `listing.py`
-(açıklamalara EULA satırı), sonra sürüm + 3 ürün + grup birlikte yeniden gönder.
+Build 5'in build 4'e göre düzelttikleri: satın alma penceresi iptal edilince paywall kilitleniyordu; gizlilik
+politikası ve kullanım koşulları bağlantısı yoktu. Açıklamalarda EULA satırı var (`listing.py`, 11 dil).
+iPhone'da elle denenmedi: iOS simülatöründe `device-check.yml` üç testi de geçti (canlanma, klip, genel akış).
 Yayına çıkınca `site/` gizlilik sayfalarına tek çizim silme eklenecek (Galeri → çizim → çöp kutusu).
 
 ## Kontrol listesi
@@ -48,10 +48,10 @@ Yayına çıkınca `site/` gizlilik sayfalarına tek çizim silme eklenecek (Gal
 ### Sürüm 1.0.0
 - [x] Açıklama, anahtar kelimeler, tanıtım metni, destek URL'si: 11 dil
 - [x] Telif: "2026 Ufuk Güneş"; yayın: onaydan sonra otomatik
-- [x] Build seçili: 1.0.0 (4)
+- [x] Build seçili: 1.0.0 (5)
 - [x] Ekran görüntüleri: en-US, tr, it, pl, id (5'er adet, iPhone 6.9"); ja/ko/ar ve en-GB/AU/CA İngilizceyi gösterir
 - [x] İnceleme iletişim bilgisi ve notu girildi (telefon `REVIEW_PHONE`, repo dışındaki env dosyasında)
-- [x] İncelemeye gönderildi (2026-12-07, 5 öğe birlikte)
+- [x] İncelemeye gönderildi (2026-12-19, build 5, 5 öğe birlikte; önceki gönderimler 7 ve 9 Aralık, build 4)
 - [ ] İnceleme onaylandı
 
 ### Satın alma ürünleri (grup "Hayalo Aile", 11 dil)
@@ -79,9 +79,18 @@ Yayına çıkınca `site/` gizlilik sayfalarına tek çizim silme eklenecek (Gal
 - [ ] Nisan 2027'den sonra iOS 27 SDK (Xcode 27) gerekecek: `ios.yml` runner'ı
 
 ## Açık sorular / engeller
-- Mac yok: iOS'a özel kod (klip kanalı, StoreKit) yalnız CI'da derleniyor, cihazda denenmedi.
+- Mac yok: iOS'a özel kod (klip kanalı, StoreKit) CI'da derleniyor ve simülatörde deneniyor (`device-check.yml`);
+  gerçek iPhone'da ve gerçek satın almayla denenmedi.
+- Sürüm sayfasında yeni uyarılar: Çin anakarası için güvenlik değerlendirmesi ve AIGC beyanı (31.01.2027). Çin'de
+  satılmadığı için işlem yapılmadı.
 
 ## Günlük
+- 2026-12-19: Build 5 gönderildi → `WAITING_FOR_REVIEW`. Sıra: gönderim API ile iptal (`canceled: true`; ürünler
+  "Developer Rejected" olur), `listing.py` (build 5'i seçer, EULA satırı), web'de sürümde "Add for Review", sonra
+  iki abonelik, grup ve tek seferlik ürünün sayfasında "Add for Review" → "Draft iOS Submission", en son
+  "Submit for Review". Abonelik grubu eklenmeden gönderim açılmıyor.
+- 2026-12-19: iOS simülatör testi geçti (`device-check.yml`, koşu 50464432678): canlanma, klip (MP4), genel akış.
+  İlk koşudaki iki hata testin kendisindeydi (MP4 okuyucu 64 bit kutu boyutu, ilk xcodebuild).
 - 2026-12-19: Hâlâ `WAITING_FOR_REVIEW` (build 4, 5 öğe). Build 5 gönderilmedi: App Store Connect tarayıcı
   oturumu dolmuş (ürünleri gönderime eklemek için gerekli), iOS simülatör testi (`device-check.yml`) henüz geçmedi.
 - 2026-12-17: 1.0.0 (5) yüklendi (`ios-1.0.0-polish`), VALID. İncelemedeki gönderim hâlâ build 4.
