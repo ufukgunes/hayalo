@@ -18,13 +18,18 @@ for name in come_alive clip smoke; do
   echo "::group::$name"
   rm -rf build/integration
   mkdir -p "build/device_check/$name"
-  if flutter drive --driver=test_driver/integration_test.dart \
+  # A drive that cannot reach the app would wait for hours.
+  if timeout 1500 flutter drive --driver=test_driver/integration_test.dart \
       --target="integration_test/${name}_test.dart" -d "$device" 2>&1 \
       | tee "build/device_check/$name/log.txt"; [[ ${PIPESTATUS[0]} -eq 0 ]]; then
     result=passed
   else
     result=FAILED
     failed=1
+    if [[ "$device" == emulator-* ]]; then
+      adb -s "$device" logcat -d -t 400 > "build/device_check/$name/logcat.txt" 2>&1
+      grep -E "FATAL|AndroidRuntime|F/libc|flutter" "build/device_check/$name/logcat.txt" | tail -60
+    fi
   fi
   cp build/integration/* "build/device_check/$name/" 2> /dev/null
   echo "::endgroup::"
