@@ -7,7 +7,7 @@ Gerçek durumu API'den okumak için: `python -I -u tools/app_store/status.py`
 (birkaç dakika sürer; hiçbir şeyi değiştirmez). Depo açık: adres, telefon,
 anahtar kimlikleri, test kullanıcılarının e-postaları buraya yazılmaz.
 
-Son güncelleme: 2026-12-17 (API'den)
+Son güncelleme: 2026-12-19 (API'den)
 
 ## Şu an
 
@@ -82,6 +82,8 @@ Yayına çıkınca `site/` gizlilik sayfalarına tek çizim silme eklenecek (Gal
 - Mac yok: iOS'a özel kod (klip kanalı, StoreKit) yalnız CI'da derleniyor, cihazda denenmedi.
 
 ## Günlük
+- 2026-12-19: Hâlâ `WAITING_FOR_REVIEW` (build 4, 5 öğe). Build 5 gönderilmedi: App Store Connect tarayıcı
+  oturumu dolmuş (ürünleri gönderime eklemek için gerekli), iOS simülatör testi (`device-check.yml`) henüz geçmedi.
 - 2026-12-17: 1.0.0 (5) yüklendi (`ios-1.0.0-polish`), VALID. İncelemedeki gönderim hâlâ build 4.
 - 2026-12-17: Hâlâ `WAITING_FOR_REVIEW` (9 Aralık'tan beri). Kod gözden geçirildi, düzeltmeler sonraki build için hazır.
 - 2026-12-09: Yeniden gönderildi → `WAITING_FOR_REVIEW`. "Resubmit" düğmesi sürüm düzenlenene kadar
