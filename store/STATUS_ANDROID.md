@@ -17,7 +17,10 @@ girebilmesini istiyor (satın alma yapamazlar, deneme kullanamazlar) ve formdaki
 erişim sağlar" diyor. Bugünkü pakette satın almadan kilit açmanın yolu yok: ya ebeveyn alanına bir inceleme kodu
 eklenir (yeni paket), ya da başka bir yol bulunur. Bu beyan bitmeden "Hedef kitle" açılmıyor, "Veri güvenliği"
 gönderilemiyor (taslağı kayıtlı: veri toplanmıyor/paylaşılmıyor), kapalı test de bu üçüne bağlı.
-**Sonra:** mağaza sayfasının 7 çevirisi (en-US taslağı kayıtlı) → dahili test kullanıcıları → ürünler →
+**Mağaza sayfası:** 8 dilde taslak kayıtlı. Son adımda ("Yorum") "öğeleri yapay zekayla oluşturulmuş veya
+düzenlenmiş olarak etiketle" beyanı var: kullanıcı karar verecek (metinler ve çeviriler yapay zekayla yazıldı,
+görseller uygulamadan), sonra "Kaydet".
+**Sonra:** dahili test kullanıcıları (e-posta listesi gerekli) → ürünler →
 12 test kullanıcısıyla 14 günlük kapalı test.
 Tarayıcı: Playwright, CDP portu 9333 (App Store ile aynı profil). Görseller sürükle-bırak olayıyla yükleniyor
 (dosya girişi yok); 50 MB'ı aşan AAB CDP'nin `DOM.setFileInputFiles` komutuyla.
@@ -51,10 +54,10 @@ Play Console API için servis hesabı yok.
 - [?] Families politikası ve "Öğretmen onaylı" (isteğe bağlı) başvurusu
 
 ### Mağaza sayfası
-- [ ] Metinler: en-US taslakta; 7 çeviri (`store/android/<locale>/`) yüklenecek
+- [x] Metinler 8 dilde (`store/android/<locale>/`) taslakta; son "Kaydet" yapay zeka beyanını bekliyor
 - [x] Uygulama simgesi 512 (`store/icon_512.png`)
 - [x] Öne çıkan görsel 1024×500 (`apps/mobile/build/store/play/feature_graphic.png`)
-- [ ] Telefon ekran görüntüleri: en-US yüklendi (5); kalan (tr-TR, it-IT, pl-PL, id; `apps/mobile/build/store/play/<locale>/`, 2026-12-04 üretildi)
+- [x] Telefon ekran görüntüleri 5'er adet: en-US, (tr-TR, it-IT, pl-PL, id; `apps/mobile/build/store/play/<locale>/`, 2026-12-04 üretildi)
 - [x] Kategori: Eğitim; iletişim e-postası ve web sitesi (etiket seçilmedi)
 
 ### Ürünler (ilk AAB'den sonra açılabilir)
