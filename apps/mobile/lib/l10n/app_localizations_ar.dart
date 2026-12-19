@@ -377,6 +377,12 @@ class AppLocalizationsAr extends AppLocalizations {
   String get settingsRedeem => 'استخدام رمز عرض';
 
   @override
+  String get settingsAccessCode => 'رمز الدخول';
+
+  @override
+  String get settingsAccessCodeWrong => 'هذا الرمز غير صالح.';
+
+  @override
   String get settingsPrivacy => 'الخصوصية';
 
   @override

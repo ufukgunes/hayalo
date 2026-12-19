@@ -380,6 +380,12 @@ class AppLocalizationsIt extends AppLocalizations {
   String get settingsRedeem => 'Riscatta un codice promozionale';
 
   @override
+  String get settingsAccessCode => 'Codice di accesso';
+
+  @override
+  String get settingsAccessCodeWrong => 'Questo codice non è valido.';
+
+  @override
   String get settingsPrivacy => 'Privacy';
 
   @override

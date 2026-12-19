@@ -123,6 +123,8 @@
   "settingsRestore": "استعادة المشتريات",
   "settingsRestoreAsked": "طلبنا من المتجر المشتريات السابقة.",
   "settingsRedeem": "استخدام رمز عرض",
+  "settingsAccessCode": "رمز الدخول",
+  "settingsAccessCodeWrong": "هذا الرمز غير صالح.",
   "settingsPrivacy": "الخصوصية",
   "settingsPrivacyBody": "لا يجمع Hayalo أي بيانات. لا حسابات ولا تحليلات ولا إعلانات. تبقى الرسوم على هذا الجهاز، ولا تخرج منه إلا إذا شاركها أحد الوالدين من قائمة المشاركة في الهاتف. حركة الشبكة الوحيدة هي عمليات الشراء عبر App Store أو Google Play.",
   "paywallTitle": "كل Hayalo لعائلتك",

@@ -382,6 +382,12 @@ class AppLocalizationsPl extends AppLocalizations {
   String get settingsRedeem => 'Wykorzystaj kod promocyjny';
 
   @override
+  String get settingsAccessCode => 'Kod dostępu';
+
+  @override
+  String get settingsAccessCodeWrong => 'Ten kod jest nieprawidłowy.';
+
+  @override
   String get settingsPrivacy => 'Prywatność';
 
   @override

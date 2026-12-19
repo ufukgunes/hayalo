@@ -1,3 +1,6 @@
+import 'dart:convert';
+
+import 'package:crypto/crypto.dart';
 import 'package:lesson_core/lesson_core.dart';
 
 import '../data/content_catalog.dart';
@@ -56,6 +59,25 @@ String? pickWeeklyFree(ContentCatalog content, String weekKey) {
 /// opens every lesson without a store (products are not set up yet). Store
 /// builds never pass it, so it is always false there.
 const bool kUnlockAllForTesting = bool.fromEnvironment('HAYALO_UNLOCK_ALL');
+
+/// SHA-256 of the access code Google Play's reviewers get (Play Console → App
+/// access), so they can see the paid lessons without buying. Only the hash is
+/// here: the repository is public. The code is typed in the parents'
+/// settings, on Android only (App Review buys in the sandbox instead).
+const String kReviewCodeHash =
+    '9808283e933c4bbc9c577a031eac980ad80972fd504d21264c36a5277b5b1f8c';
+
+/// The entitlement an accepted access code is stored as.
+const String kReviewProduct = 'review_access';
+
+/// How long an accepted access code opens the lessons.
+const Duration kReviewAccess = Duration(days: 30);
+
+/// Whether [typed] is the reviewers' code; spaces, dashes and case are free.
+bool isReviewCode(String typed) {
+  final code = typed.toUpperCase().replaceAll(RegExp('[^A-Z0-9]'), '');
+  return sha256.convert(utf8.encode(code)).toString() == kReviewCodeHash;
+}
 
 /// Whether a purchase the store confirmed is still in force.
 bool hasFullAccess(List<Entitlement> entitlements, DateTime now) =>

@@ -373,6 +373,12 @@ class AppLocalizationsJa extends AppLocalizations {
   String get settingsRedeem => 'オファーコードを使う';
 
   @override
+  String get settingsAccessCode => 'アクセスコード';
+
+  @override
+  String get settingsAccessCodeWrong => 'このコードは使えません。';
+
+  @override
   String get settingsPrivacy => 'プライバシー';
 
   @override

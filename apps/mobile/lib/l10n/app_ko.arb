@@ -123,6 +123,8 @@
   "settingsRestore": "구매 복원",
   "settingsRestoreAsked": "스토어에 이전 구매를 요청했어요.",
   "settingsRedeem": "오퍼 코드 사용",
+  "settingsAccessCode": "액세스 코드",
+  "settingsAccessCodeWrong": "유효하지 않은 코드입니다.",
   "settingsPrivacy": "개인정보",
   "settingsPrivacyBody": "Hayalo는 어떤 데이터도 수집하지 않습니다. 계정, 분석, 광고가 없습니다. 그림은 이 기기에 남고, 부모님이 휴대폰의 공유 메뉴로 공유할 때만 기기 밖으로 나갑니다. 네트워크 통신은 App Store 또는 Google Play 구매뿐입니다.",
   "paywallTitle": "온 가족을 위한 Hayalo 전체",

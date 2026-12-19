@@ -158,6 +158,8 @@
   "settingsRestore": "Restore purchases",
   "settingsRestoreAsked": "Asked the store for earlier purchases.",
   "settingsRedeem": "Redeem an offer code",
+  "settingsAccessCode": "Access code",
+  "settingsAccessCodeWrong": "That code is not valid.",
   "settingsPrivacy": "Privacy",
   "settingsPrivacyBody": "Hayalo collects no data. There is no account, no analytics and no advertising. Drawings stay on this device; one leaves it only when a parent shares it through the phone's share menu. The only network traffic is purchases through the App Store or Google Play.",
   "paywallTitle": "All of Hayalo for your family",

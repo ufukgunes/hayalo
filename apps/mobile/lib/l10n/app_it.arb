@@ -123,6 +123,8 @@
   "settingsRestore": "Ripristina acquisti",
   "settingsRestoreAsked": "Ho chiesto allo store gli acquisti precedenti.",
   "settingsRedeem": "Riscatta un codice promozionale",
+  "settingsAccessCode": "Codice di accesso",
+  "settingsAccessCodeWrong": "Questo codice non è valido.",
   "settingsPrivacy": "Privacy",
   "settingsPrivacyBody": "Hayalo non raccoglie dati. Niente account, analisi o pubblicità. I disegni restano su questo dispositivo; uno esce solo quando un genitore lo condivide dal menu di condivisione del telefono. L'unico traffico di rete sono gli acquisti tramite App Store o Google Play.",
   "paywallTitle": "Tutto Hayalo per la tua famiglia",

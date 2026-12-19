@@ -812,6 +812,18 @@ abstract class AppLocalizations {
   /// **'Redeem an offer code'**
   String get settingsRedeem;
 
+  /// No description provided for @settingsAccessCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Access code'**
+  String get settingsAccessCode;
+
+  /// No description provided for @settingsAccessCodeWrong.
+  ///
+  /// In en, this message translates to:
+  /// **'That code is not valid.'**
+  String get settingsAccessCodeWrong;
+
   /// No description provided for @settingsPrivacy.
   ///
   /// In en, this message translates to:

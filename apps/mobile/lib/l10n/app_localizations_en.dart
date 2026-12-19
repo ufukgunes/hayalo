@@ -380,6 +380,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsRedeem => 'Redeem an offer code';
 
   @override
+  String get settingsAccessCode => 'Access code';
+
+  @override
+  String get settingsAccessCodeWrong => 'That code is not valid.';
+
+  @override
   String get settingsPrivacy => 'Privacy';
 
   @override

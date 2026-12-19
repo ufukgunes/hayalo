@@ -105,6 +105,30 @@ class SettingsScreen extends ConsumerWidget {
               title: Text(l10n.settingsRedeem),
               onTap: () => ref.read(purchaseServiceProvider).redeemCode(),
             ),
+          // For the store's reviewers (see kReviewCodeHash).
+          if (Theme.of(context).platform == TargetPlatform.android)
+            ListTile(
+              key: const Key('settings-access-code'),
+              leading: const Icon(Icons.vpn_key_outlined),
+              title: Text(l10n.settingsAccessCode),
+              onTap: () async {
+                final typed = await showDialog<String>(
+                  context: context,
+                  builder: (context) => const _AccessCodeDialog(),
+                );
+                if (typed == null) return;
+                final ok = await controller.redeemAccessCode(typed);
+                if (context.mounted) {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(
+                      content: Text(
+                        ok ? l10n.paywallThanks : l10n.settingsAccessCodeWrong,
+                      ),
+                    ),
+                  );
+                }
+              },
+            ),
           ListTile(
             key: const Key('settings-privacy'),
             leading: const Icon(Icons.privacy_tip_outlined),
@@ -141,4 +165,45 @@ class SettingsScreen extends ConsumerWidget {
       ),
     );
   }
+}
+
+class _AccessCodeDialog extends StatefulWidget {
+  const _AccessCodeDialog();
+
+  @override
+  State<_AccessCodeDialog> createState() => _AccessCodeDialogState();
+}
+
+class _AccessCodeDialogState extends State<_AccessCodeDialog> {
+  final _code = TextEditingController();
+
+  @override
+  void dispose() {
+    _code.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => AlertDialog(
+    title: Text(context.l10n.settingsAccessCode),
+    content: TextField(
+      key: const Key('access-code-field'),
+      controller: _code,
+      autofocus: true,
+      autocorrect: false,
+      textCapitalization: TextCapitalization.characters,
+      onSubmitted: (v) => Navigator.of(context).pop(v),
+    ),
+    actions: [
+      TextButton(
+        onPressed: () => Navigator.of(context).pop(),
+        child: Text(context.l10n.cancel),
+      ),
+      TextButton(
+        key: const Key('access-code-ok'),
+        onPressed: () => Navigator.of(context).pop(_code.text),
+        child: Text(context.l10n.ok),
+      ),
+    ],
+  );
 }

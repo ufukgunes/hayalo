@@ -172,4 +172,39 @@ void main() {
     await tapKey(tester, 'settings-redeem');
     expect(app.store.redeemSheets, 1);
   });
+
+  testWidgets('the reviewers\' access code opens the lessons, on Android '
+      'only', (tester) async {
+    final app = createTestApp()..screen = const Size(390, 1200);
+    await app.pump(tester);
+    await onboard(tester);
+    await app.pump(tester);
+    await tapKey(tester, 'map-parent');
+    await passGate(tester);
+    await tapKey(tester, 'parent-settings');
+
+    Future<void> type(String code) async {
+      await tapKey(tester, 'settings-access-code');
+      await tester.enterText(find.byKey(const Key('access-code-field')), code);
+      await tapKey(tester, 'access-code-ok');
+      await tester.pump(const Duration(milliseconds: 300));
+    }
+
+    await type('AAAA-BBBB-CCCC-DDDD');
+    expect(find.byType(SnackBar), findsOneWidget);
+    expect(await app.database.loadEntitlements(), isEmpty);
+
+    // The code itself is kept outside the (public) repository: the accepted
+    // path is only checked on a machine that has it.
+    final file = File(
+      '${Platform.environment['USERPROFILE']}/.hayalo/play-review-code.txt',
+    );
+    if (file.existsSync()) {
+      await type(file.readAsStringSync().trim().toLowerCase());
+      final granted = (await app.database.loadEntitlements()).single;
+      expect(granted.productId, 'review_access');
+      expect(granted.state, 'active');
+      expect(granted.expiresAt, isNotNull);
+    }
+  });
 }

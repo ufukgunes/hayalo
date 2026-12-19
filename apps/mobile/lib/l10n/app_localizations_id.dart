@@ -381,6 +381,12 @@ class AppLocalizationsId extends AppLocalizations {
   String get settingsRedeem => 'Tukarkan kode penawaran';
 
   @override
+  String get settingsAccessCode => 'Kode akses';
+
+  @override
+  String get settingsAccessCodeWrong => 'Kode ini tidak valid.';
+
+  @override
   String get settingsPrivacy => 'Privasi';
 
   @override

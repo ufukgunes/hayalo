@@ -648,6 +648,18 @@ class AppController extends Notifier<AppState> {
     state = state.copyWith(world: {...state.world, artworkId: moved});
   }
 
+  /// Opens every lesson for [kReviewAccess] when [typed] is the reviewers'
+  /// access code. Returns whether it was.
+  Future<bool> redeemAccessCode(String typed) async {
+    if (!isReviewCode(typed)) return false;
+    await setEntitlement(
+      kReviewProduct,
+      active: true,
+      expiresAt: _now().add(kReviewAccess),
+    );
+    return true;
+  }
+
   /// Stores what the store confirmed (SPEC §8: verified on the device).
   Future<void> setEntitlement(
     String productId, {

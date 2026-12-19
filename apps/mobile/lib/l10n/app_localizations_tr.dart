@@ -379,6 +379,12 @@ class AppLocalizationsTr extends AppLocalizations {
   String get settingsRedeem => 'Teklif kodu kullan';
 
   @override
+  String get settingsAccessCode => 'Erişim kodu';
+
+  @override
+  String get settingsAccessCodeWrong => 'Bu kod geçerli değil.';
+
+  @override
   String get settingsPrivacy => 'Gizlilik';
 
   @override

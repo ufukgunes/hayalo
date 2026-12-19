@@ -117,6 +117,8 @@
   "settingsRestore": "Satın almaları geri yükle",
   "settingsRestoreAsked": "Önceki satın almalar mağazadan istendi.",
   "settingsRedeem": "Teklif kodu kullan",
+  "settingsAccessCode": "Erişim kodu",
+  "settingsAccessCodeWrong": "Bu kod geçerli değil.",
   "settingsPrivacy": "Gizlilik",
   "settingsPrivacyBody": "Hayalo hiçbir veri toplamaz. Hesap, analiz ve reklam yoktur. Çizimler bu cihazda kalır; yalnızca bir ebeveyn telefonun paylaşım menüsüyle paylaşırsa cihazdan çıkar. Tek ağ trafiği App Store veya Google Play üzerinden yapılan satın almalardır.",
   "paywallTitle": "Hayalo'nun tamamı ailenize",

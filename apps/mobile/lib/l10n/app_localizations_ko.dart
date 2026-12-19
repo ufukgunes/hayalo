@@ -373,6 +373,12 @@ class AppLocalizationsKo extends AppLocalizations {
   String get settingsRedeem => '오퍼 코드 사용';
 
   @override
+  String get settingsAccessCode => '액세스 코드';
+
+  @override
+  String get settingsAccessCodeWrong => '유효하지 않은 코드입니다.';
+
+  @override
   String get settingsPrivacy => '개인정보';
 
   @override

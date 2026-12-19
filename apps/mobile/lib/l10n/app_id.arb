@@ -123,6 +123,8 @@
   "settingsRestore": "Pulihkan pembelian",
   "settingsRestoreAsked": "Pembelian sebelumnya sudah diminta dari toko.",
   "settingsRedeem": "Tukarkan kode penawaran",
+  "settingsAccessCode": "Kode akses",
+  "settingsAccessCodeWrong": "Kode ini tidak valid.",
   "settingsPrivacy": "Privasi",
   "settingsPrivacyBody": "Hayalo tidak mengumpulkan data. Tidak ada akun, analitik, atau iklan. Gambar tetap di perangkat ini; gambar hanya keluar jika orang tua membagikannya lewat menu bagikan ponsel. Satu-satunya lalu lintas jaringan adalah pembelian lewat App Store atau Google Play.",
   "paywallTitle": "Seluruh Hayalo untuk keluarga Anda",
