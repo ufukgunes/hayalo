@@ -6,7 +6,7 @@ güncellenir (en yeni olay günlüğün en üstünde). Nasıl yapılır kısmı
 Depo açık: adres, telefon, hesap kimliği, test kullanıcılarının e-postaları
 buraya yazılmaz.
 
-Son güncelleme: 2026-12-19
+Son güncelleme: 2026-12-20
 
 ## Şu an
 
@@ -14,10 +14,14 @@ Son güncelleme: 2026-12-19
 Kurulum görevlerinin hepsi tamam: erişim beyanı (inceleme kodu), hedef kitle 6–8 ve 9–12 + Öğretmen Onaylı,
 veri güvenliği (veri yok, Aile Politikası taahhüdü gösteriliyor), mağaza sayfası 8 dilde kaydedildi (simge ve özellik
 grafiği yapay zeka ürünü olarak etiketli). Üç ürün etkin: `family_monthly`, `family_yearly` (+7 gün deneme
-`trial-7d`), `family_lifetime`. Henüz hiçbir şey Google incelemesine gönderilmedi.
-**Sıradaki adım (kullanıcı):** telefonda dahili testi kur (katılma bağlantısı Console → Dahili test → Test
-kullanıcıları), satın almayı dene. Sonra kapalı test: 12 test kullanıcısının Google e-postaları gerekli
-(hesapta 5 kişilik hazır bir liste var), 14 gün sürmeli; ardından üretim başvurusu.
+`trial-7d`), `family_lifetime`.
+**Kapalı test (Alpha) 2026-12-20'de Google incelemesine gönderildi:** sürüm 6 (1.0.0), Çin hariç tüm ülkeler,
+listeler "GooglePlayTestListem" (5 kişi) + "Hayalo gelistirici"; mağaza sayfaları ve beyanlar da aynı gönderimde
+(23 değişiklik, yönetilen yayınlama kapalı: onaylanınca kendiliğinden yayına girer). İnceleme genellikle 7 güne kadar.
+**Sıradaki adım:** inceleme sonucunu bekle (Yayın özeti sayfası). Onaydan sonra test kullanıcıları
+https://play.google.com/apps/testing/com.guneslabs.hayalo adresinden katılır. 12 kişi gerekli: kullanıcı listeye
+7 adres daha ekleyecek (liste sonradan düzenlenebilir); 14 gün, 12 kişi katılmış olduğu günlerden sayılır.
+**Kullanıcı:** telefonda dahili testi kur, satın almayı dene.
 **İnceleme kodu:** ebeveyn ayarlarında "Access code" (yalnız Android), 30 gün tüm dersleri açar. Kod depoda yok
 (yalnız SHA-256'sı, `access.dart` `kReviewCodeHash`); kendisi `%USERPROFILE%\.hayalo\play-review-code.txt` ve Play'in
 erişim beyanında. Kod değişirse: yeni özet + yeni paket + beyanı güncelle.
@@ -71,7 +75,9 @@ Play Console API için servis hesabı yok.
 ### Test ve yayın
 - [x] Dahili test kanalı yayında (1.0.0 build 6)
 - [ ] Kendi telefonunda kurulum ve satın alma denemesi
-- [ ] Kapalı test: en az 12 test kullanıcısı katıldı (sayı: `0/12`)
+- [x] Kapalı test kanalı kuruldu (Alpha): ülkeler, listeler, sürüm 6 (1.0.0); incelemeye gönderildi 2026-12-20
+- [ ] Kapalı test incelemesi onaylandı
+- [ ] Kapalı test: en az 12 test kullanıcısı katıldı (sayı: `0/12`; listelerde şimdilik 5 + hesap sahibi)
 - [ ] Kapalı test 14 gün kesintisiz sürdü (başlangıç: `—`, bitiş en erken: `—`)
 - [ ] Üretim erişimi başvurusu (kapalı testten sonra Console'daki form)
 - [ ] Üretim yayını, ülkeler: Çin hariç hepsi (App Store ile aynı karar)
@@ -82,6 +88,8 @@ Play Console API için servis hesabı yok.
 - Paket yalnız arm64: 32-bit cihazlar kuramaz (bilinçli karar, `store/README.md`).
 
 ## Günlük
+- 2026-12-20: Kapalı test kanalı kuruldu (Çin hariç 177 satır ülke, iki e-posta listesi, geri bildirim adresi,
+  sürüm 6 (1.0.0) kitaplıktan eklendi, sürüm notları 8 dilde) ve 23 değişiklik incelemeye gönderildi.
 - 2026-12-19: İnceleme kodu eklendi, 1.0.0 (6) yüklendi ve dahili testte yayınlandı. Erişim beyanı, hedef kitle,
   veri güvenliği, mağaza sayfası kaydedildi; üç ürün oluşturulup etkinleştirildi. Mağaza sayfası adresi değişmiş:
   `store-listings/default/edit` (`main-store-listing` ana sayfaya atıyor). Arka plandaki sekmede Console donuyor:
