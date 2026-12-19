@@ -33,7 +33,7 @@ jobs:
           channel: stable
           flutter-version: 3.50.1
           cache: true
-      - uses: actions/cache@v4
+      - uses: actions/cache/restore@v4
         with:
           path: |
             .dart_tool/hooks_runner
@@ -51,9 +51,22 @@ jobs:
           xcrun simctl boot "$udid"
           xcrun simctl bootstatus "$udid" -b
           echo "DEVICE=$udid" >> "$GITHUB_ENV"
+      # The first xcodebuild call on a fresh runner has timed out ("No Xcode
+      # build settings have been found"), so build once before the tests.
+      - name: Build
+        working-directory: apps/mobile
+        run: flutter build ios --simulator --debug --target=integration_test/come_alive_test.dart || flutter build ios --simulator --debug --target=integration_test/come_alive_test.dart
       - name: Tests
         working-directory: apps/mobile
         run: bash tool/device_check.sh "$DEVICE"
+      # Also after a failed test: the OpenCV build takes 20 minutes.
+      - uses: actions/cache/save@v4
+        if: always()
+        with:
+          path: |
+            .dart_tool/hooks_runner
+            apps/mobile/.dart_tool/hooks_runner
+          key: hooks-iossim-${{ hashFiles('pubspec.lock') }}-${{ github.run_id }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:

@@ -20,10 +20,18 @@ import 'package:path_provider/path_provider.dart';
   void walk(int start, int end) {
     var at = start;
     while (at + 8 <= end) {
-      final size = data.getUint32(at);
+      var size = data.getUint32(at);
       final type = String.fromCharCodes(bytes.sublist(at + 4, at + 8));
+      var body = at + 8;
+      // iOS writes the media box with a 64-bit size (1) before `moov`; 0
+      // means "to the end".
+      if (size == 1 && at + 16 <= end) {
+        size = data.getUint64(at + 8);
+        body = at + 16;
+      } else if (size == 0) {
+        size = end - at;
+      }
       if (size < 8 || at + size > end) return;
-      final body = at + 8;
       switch (type) {
         case 'moov' || 'trak':
           walk(body, at + size);
