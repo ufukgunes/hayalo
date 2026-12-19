@@ -10,9 +10,9 @@ Son güncelleme: 2026-12-19
 
 ## Şu an
 
-**Aşama:** Uygulama kaydı YOK (2026-12-19'da yine görüldü; hesapta Yaratiko, Fokurdi, Treadfire, Enkido var).
-`com.guneslabs.hayalo` kullanılabilir. Yüklemeye hazır AAB var (1.0.0, build 5, yalnız arm64, 2026-12-17 koduyla).
-**Sıradaki adım:** Uygulamayı oluşturmak (form dolu; "Uygulama oluştur" tıklaması kullanıcı onayı bekliyor) → AAB'yi dahili teste yüklemek
+**Aşama:** Uygulama kaydı 2026-12-19'da oluşturuldu (taslak; Console'daki uygulama kimliği 4975625831225898940).
+Yüklemeye hazır AAB var (1.0.0, build 5, yalnız arm64, 2026-12-17 koduyla).
+**Sıradaki adım:** AAB'yi dahili teste yüklemek
 (`apps/mobile/build/app/outputs/bundle/release/app-release.aab`, Play App Signing'i kabul et)
 → ürünleri açmak → 12 test kullanıcısıyla 14 günlük kapalı testi başlatmak.
 Play Console API için servis hesabı yok: Console'daki işler ya kullanıcıda ya da
@@ -24,8 +24,7 @@ servis hesabı JSON'u `%USERPROFILE%\.hayalo\` altına konunca bende.
 
 ### Hesap ve kayıt
 - [x] Kişisel geliştirici hesabı "GunesLabs"
-- [ ] Uygulama kaydı: "Hayalo: Draw & Animate", `com.guneslabs.hayalo`, varsayılan dil en-US, ücretsiz
-  (önceki dosya "açık" diyordu; yanlıştı)
+- [x] Uygulama kaydı: "Hayalo: Draw & Animate", `com.guneslabs.hayalo`, varsayılan dil en-US, uygulama, ücretsiz
 - [?] Ödeme profili (Payments profile) ve banka hesabı: uygulama içi satış için gerekli
 - [?] Geliştirici kimlik doğrulaması / D-U-N-S gerekmez (kişisel hesap); kimlik doğrulaması tamam mı?
 
@@ -73,6 +72,7 @@ servis hesabı JSON'u `%USERPROFILE%\.hayalo\` altına konunca bende.
 - Paket yalnız arm64: 32-bit cihazlar kuramaz (bilinçli karar, `store/README.md`).
 
 ## Günlük
+- 2026-12-19: Uygulama kaydı oluşturuldu (kullanıcı onayıyla).
 - 2026-12-19: Kayıt hâlâ yok. Oluşturma formu dolduruldu (ad, paket adı kullanılabilir, en-US, uygulama, ücretsiz,
   iki beyan); gönderilmedi. Yeni AAB: 1.0.0 (5). CI'da Android emülatöründe `come_alive` ve `clip` geçti
   (`device-check.yml`).
